@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6efe3">
+  <title>拯救公主 · 试玩</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #2a2440;
+      --muted: #685e70;
+      --line: #e7dbcb;
+      --paper: #fffbf4;
+      --gold: #ffda93;
+      font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      color: var(--ink);
+      background: #f6efe3;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-width: 0; background: radial-gradient(ellipse at 50% 0, #fff9ed, transparent 65%); }
+    button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+    button:focus-visible { outline: 3px solid #9261b0; outline-offset: 3px; }
+    button:disabled { cursor: default; }
+    [hidden] { display: none !important; }
+    canvas { image-rendering: pixelated; }
+    h1, h2, h3, p { margin: 0; }
+
+    .shell { width: min(100% - 56px, 1080px); margin: 0 auto; }
+    .masthead { padding: 34px 0 23px; display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 15px; }
+    .brand-mark { width: 53px; height: 53px; border-radius: 15px; background: #393052; display: grid; place-items: center; box-shadow: 0 3px 0 #241f38; flex: none; }
+    .brand-mark canvas { width: 32px; height: 32px; }
+    .brand h1 { font-size: clamp(24px, 4vw, 38px); letter-spacing: .07em; line-height: 1.2; font-weight: 900; }
+    .brand p { color: var(--muted); font-size: 13px; letter-spacing: .08em; margin-top: 5px; }
+    .reset { min-height: 44px; border: 1px solid #e0d0bc; padding: 0 15px; border-radius: 12px; background: #fffbf5; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .reset:hover { background: #fff; border-color: #bda79c; }
+
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 286px; gap: 22px; align-items: start; padding-bottom: 36px; }
+    .game { padding: 12px; min-width: 0; }
+    .game, .side-card { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 7px 22px #5537350b; }
+    .scene { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto auto; min-height: 466px; border-radius: 14px; color: #fff2dc; background: #211a36; }
+    .landscape { z-index: -2; position: absolute; inset: 0; width: 100%; height: 100%; }
+    .scene::before { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(#17122cde, transparent 32%, transparent 68%, #19142deb); pointer-events: none; }
+    .scene-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 19px 22px 0; }
+    .stage-type { font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #f5cc8e; margin-bottom: 5px; }
+    .scene-head h2 { font-size: clamp(22px, 4vw, 27px); font-weight: 900; letter-spacing: .05em; }
+    .progress-panel { min-width: 95px; padding: 7px 10px; border: 1px solid #eac9ff36; background: #251d39e8; border-radius: 10px; }
+    .progress-panel span { display: block; white-space: nowrap; font-size: 12px; color: #ffebcd; }
+    progress { display: block; appearance: none; width: 100%; height: 4px; margin-top: 6px; overflow: hidden; border: 0; border-radius: 99px; background: #51435e; accent-color: var(--gold); }
+    progress::-webkit-progress-bar { background: #51435e; }
+    progress::-webkit-progress-value { background: var(--gold); }
+    progress::-moz-progress-bar { background: var(--gold); }
+    .board-area { display: grid; place-items: center; gap: 7px; padding: 9px 12px; }
+    .range-caption { display: flex; gap: 6px; align-items: center; color: #f8dba0; font-size: 11px; }
+    .range-caption::before { content: ""; width: 8px; height: 8px; border: 1px solid currentColor; border-radius: 1px; }
+    .board-frame { position: relative; isolation: isolate; width: min(100%, 412px); background: radial-gradient(ellipse at 50% 53%, #5b3f65, #211a32 72%); border: 1px solid #a488ac80; border-radius: 12px; box-shadow: 0 10px 25px #0d0a1c85; }
+    .board { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--groups), minmax(0, 1fr)); width: 100%; gap: 5px; padding: 6px; border-radius: inherit; }
+    .prisoner { position: absolute; inset: 7% 12%; width: 76%; height: 86%; object-fit: contain; opacity: 0; pointer-events: none; filter: drop-shadow(0 0 18px #f3c5867a); }
+    .prisoner[data-visible] { transition: opacity .25s ease-out; }
+    .board-frame[data-rescued] { background: radial-gradient(ellipse at 50% 55%, #7d5369 0, #493453 46%, #21192f 80%); }
+    .board-frame[data-rescued] .board { outline: none; }
+    .board-frame[data-rescued] .tile, .board-frame[data-rescued] .cell { background: transparent; border-color: transparent; box-shadow: none; }
+    .board-frame[data-rescued] .prisoner { animation: reveal .45s cubic-bezier(.2,.7,.3,1) both; }
+    @keyframes reveal { from { transform: scale(.92); } 60% { transform: scale(1.035); } to { transform: scale(1); } }
+    .tile { display: grid; grid-template-columns: repeat(var(--size), minmax(0, 1fr)); min-width: 0; aspect-ratio: 1; gap: 1px; padding: 3px; border-radius: 7px; border: 1px solid #ae8cb447; background: #241a3242; }
+    button.tile { transition: border-color .15s, background .15s; }
+    button.tile:hover { border-color: #e2c4e3; }
+    .tile[aria-pressed="true"] { border-color: #ffe2a0; box-shadow: 0 0 0 1px #ffe2a0; background: #41324c38; }
+    .board[data-whole="true"] { outline: 2px solid #ffe2a0; outline-offset: 3px; }
+    .cell { position: relative; min-width: 0; aspect-ratio: 1; place-self: stretch; display: grid; place-items: center; border-radius: 1px; }
+    .cell[data-gap] { background: #211a31; }
+    .cell:not([data-color=""]) { background: var(--tone); box-shadow: inset 0 1px #fff3; color: var(--dark); }
+    .cell[data-detail]:not([data-color=""]) { background: var(--dark); box-shadow: inset 0 1px #fff3; }
+    [data-color="R"] { --tone: #ee826f; --lit: #ffba9a; --dark: #5f2a3c; --wash: #fcebe5; --edge: #dca59a; }
+    [data-color="G"] { --tone: #91d3a2; --lit: #c3f2b9; --dark: #263e3a; --wash: #ecf6e9; --edge: #a9c6a3; }
+    [data-color="B"] { --tone: #8fb6ed; --lit: #c0dcff; --dark: #344277; --wash: #edf1fb; --edge: #a6b7dd; }
+    [data-color="Y"] { --tone: #eec672; --lit: #fff0a8; --dark: #634730; --wash: #fff3d8; --edge: #dabc82; }
+    [data-color="V"] { --tone: #c294de; --lit: #ecd1fc; --dark: #513763; --wash: #f4e8fb; --edge: #ccafd8; }
+    .cell[data-target] { outline: 1px solid #fff4bddb; outline-offset: -1px; }
+    .cell[data-target]::after { content: ""; position: absolute; bottom: 2px; left: calc(50% - 1px); width: 2px; height: 2px; background: #fff9e4; transform: rotate(45deg); }
+    .cell-mark { width: 31%; aspect-ratio: 1; display: block; color: var(--dark); background: currentColor; opacity: 0; }
+    .cell[data-target] .cell-mark { opacity: .72; }
+    .cell[data-detail][data-target] .cell-mark { color: var(--lit); }
+    [data-color="R"] .cell-mark { clip-path: polygon(50% 10%, 96% 90%, 4% 90%); }
+    [data-color="G"] .cell-mark { clip-path: circle(43%); }
+    [data-color="B"] .cell-mark { clip-path: polygon(50% 4%, 96% 50%, 50% 96%, 4% 50%); }
+    [data-color="Y"] .cell-mark { clip-path: inset(14%); }
+    [data-color="V"] .cell-mark { clip-path: polygon(36% 4%, 64% 4%, 64% 36%, 96% 36%, 96% 64%, 64% 64%, 64% 96%, 36% 96%, 36% 64%, 4% 64%, 4% 36%, 36% 36%); }
+    .tile.is-turning { position: relative; z-index: 2; }
+    .shot, .impact { position: absolute; z-index: 4; pointer-events: none; }
+    .shot { width: 28px; height: 4px; transform-origin: right center; background: linear-gradient(90deg, transparent, var(--tone) 32%, #fff1c6 88%); clip-path: polygon(0 30%, 76% 30%, 76% 0, 100% 50%, 76% 100%, 76% 70%, 0 70%); animation: shot var(--flight) var(--launch) linear both; }
+    @keyframes shot {
+      from { transform: translate(var(--travel-x), var(--travel-y)) rotate(var(--angle-start)); opacity: 0; }
+      8% { opacity: 1; }
+      47% { transform: translate(var(--curve-x), var(--curve-y)) rotate(var(--angle-mid)); }
+      to { transform: translate(0, 0) rotate(var(--angle-end)); opacity: .9; }
+    }
+    .impact { width: 0; height: 0; color: var(--lit); }
+    .impact::before { content: ""; position: absolute; inset: -5px auto auto -5px; width: 10px; height: 10px; border: 1px solid currentColor; animation: impact-ring .24s ease-out both; }
+    .shard { position: absolute; width: var(--chip); height: var(--chip); background: var(--tone); box-shadow: inset 1px 1px #fff6; animation: chip .38s cubic-bezier(.16,.7,.42,1) both; }
+    .shard:nth-child(even) { background: var(--lit); }
+    @keyframes impact-ring { from { transform: scale(.5) rotate(45deg); opacity: .9; } to { transform: scale(1.65) rotate(45deg); opacity: 0; } }
+    @keyframes chip { from { transform: translate(-50%, -50%) scale(.7); opacity: 1; } 60% { opacity: .9; } to { transform: translate(var(--dx), var(--dy)) rotate(var(--spin)) scale(.26); opacity: 0; } }
+    .slot-archer.aiming { animation: aim .26s ease-out both; }
+    @keyframes aim { 35% { transform: translateY(2px) rotate(-11deg); } 64% { transform: translateY(-2px) rotate(10deg); } }
+
+    .scene-foot { display: flex; justify-content: space-between; align-items: center; gap: 9px; padding: 4px 16px 9px; min-height: 57px; }
+    .scene-foot p { color: #fff2df; font-size: 13px; line-height: 1.5; min-width: 0; }
+    .rotation { display: flex; flex: none; align-items: center; gap: 5px; }
+    .scope { display: flex; gap: 1px; background: #211a32; padding: 2px; border: 1px solid #685373; border-radius: 9px; margin-right: 4px; }
+    .scope button { min-width: 44px; min-height: 44px; padding: 0 5px; border: 0; border-radius: 6px; background: transparent; color: #f8e5d2; font-size: 12px; }
+    .scope button[aria-pressed="true"] { background: #f2d59c; color: #382c43; font-weight: 900; }
+    .turn { min-height: 44px; min-width: 44px; padding: 0 7px; border: 1px solid #907898; border-radius: 9px; background: #392e4e; color: #fff0d2; font-size: 13px; }
+    .turn:hover:not(:disabled) { background: #544369; }
+    .turn:disabled { opacity: .5; }
+    .budget { padding-inline: 5px; color: var(--gold); font-size: 12px; white-space: nowrap; }
+
+    .arsenal { padding: 14px 6px 5px; }
+    .arsenal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 7px; margin-bottom: 9px; }
+    .arsenal-head h3, .side-card h2 { font-size: 15px; font-weight: 900; }
+    .arsenal-head span { font-size: 12px; color: var(--muted); }
+    .supplies { display: grid; gap: 6px; }
+    .squad { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 6px; background: var(--wash); border: 1px solid var(--edge); border-radius: 10px; padding: 4px 5px; }
+    .squad-name { color: var(--dark); font-weight: 800; font-size: 12px; text-align: center; white-space: nowrap; }
+    .squad-cards { display: grid; grid-template-columns: repeat(var(--archers), minmax(0, 1fr)); gap: 5px; }
+    .rampart { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 3px; width: min(100% - 32px, 364px); justify-self: center; margin-bottom: 1px; }
+    .slot { min-width: 0; min-height: 65px; position: relative; display: grid; align-items: end; justify-items: center; }
+    .wall-stone { width: 100%; height: 31px; border-bottom: 4px solid #29243d; background: repeating-linear-gradient(90deg, #5e5876 0 17px, #504961 17px 19px, #625b79 19px 35px, #4c455c 35px 37px); box-shadow: inset 0 3px #a59ab0, inset 0 -8px #0002; position: relative; }
+    .wall-stone::before { content: ""; height: 9px; position: absolute; inset: -8px 0 auto; background: repeating-linear-gradient(90deg, #8c7f99 0 13px, transparent 13px 21px); }
+    .wall-stone::after { content: ""; position: absolute; inset: 8px 0 auto; height: 2px; background: #413951; box-shadow: 0 9px #413951; }
+    .slot[data-color]:not([data-color=""]) .wall-stone { box-shadow: inset 0 3px var(--tone), inset 0 -8px #0002; }
+    .slot-archer { position: absolute; z-index: 1; bottom: 27px; width: 30px; height: 30px; }
+    .ammo { z-index: 2; position: absolute; top: 0; left: calc(50% + 12px); color: #fff3d7; display: flex; align-items: center; gap: 3px; padding: 2px 5px; border: 1px solid var(--tone); border-radius: 6px; background: #29213b; font-size: 12px; font-weight: 900; line-height: 1.2; white-space: nowrap; }
+    .ammo::before { content: "↗"; color: var(--lit); }
+    .supply { min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 3px; padding: 2px; background: #fffbf5; border: 1px solid var(--edge); box-shadow: 0 1px 0 var(--edge); border-radius: 7px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .supply small { color: var(--dark); font-size: inherit; }
+    .supply:hover:not(:disabled) { border-color: var(--dark); }
+    .supply:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+    .supply:disabled { box-shadow: none; opacity: .52; }
+    .supply[data-used="true"] { background: #f4eee7; border-color: #e3d9cf; }
+    .supply canvas { display: block; flex: none; width: 22px; height: 22px; }
+
+    .side { display: grid; gap: 14px; }
+    .side-card { padding: 17px; }
+    .levels { display: grid; gap: 7px; margin-top: 11px; }
+    .level-button { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 55px; padding: 6px 9px; border: 1px solid transparent; background: #f8f1e8; text-align: left; border-radius: 11px; }
+    .level-button:hover { border-color: #c5b6bd; }
+    .level-button[aria-current="true"] { border-color: #ad98b6; background: #eee6f1; }
+    .level-number { display: grid; flex: none; width: 30px; height: 30px; place-items: center; border-radius: 8px; background: #eee2d7; font-size: 12px; font-weight: 900; }
+    .level-button[aria-current="true"] .level-number { background: #493657; color: #fff4df; }
+    .level-button b { display: block; font-size: 13px; }
+    .level-button small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+    .level-done { margin-left: auto; color: #466350; font-weight: 900; }
+    .guide { display: grid; gap: 11px; list-style: none; margin: 13px 0 0; padding: 0; }
+    .guide li { display: grid; grid-template-columns: 29px 1fr; gap: 9px; align-items: start; }
+    .guide-icon { width: 29px; height: 29px; display: grid; place-items: center; color: #633f65; background: #f0e2ec; border-radius: 8px; font-size: 16px; font-weight: 900; }
+    .guide b { display: block; font-size: 13px; margin-bottom: 2px; }
+    .guide p { color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+    .win { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 7px; padding: 5px 8px 0; }
+    .win h2 { margin: 0; font-size: clamp(17px, 3vw, 23px); color: #ffe1a8; }
+    .win p { margin-top: 3px; font-size: 12px; color: #fff0dc; }
+    .win-actions { display: flex; gap: 7px; justify-content: center; }
+    .win-actions button { min-height: 44px; padding: 0 11px; border: 1px solid #a987ac; border-radius: 8px; background: #483453; color: #fff4df; font-size: 13px; font-weight: 800; }
+    .win-actions .next { background: var(--gold); color: #34223d; border-color: #f0be80; }
+
+    @media (max-width: 790px) {
+      .shell { width: min(100% - 32px, 600px); }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .masthead { padding-block: 20px 16px; }
+      .levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .level-button { min-width: 0; padding: 6px; gap: 5px; }
+    }
+
+    @media (max-width: 480px) {
+      .shell { width: calc(100% - 22px); }
+      .masthead { padding-block: 13px 12px; }
+      .brand { gap: 10px; }
+      .brand-mark { width: 43px; height: 43px; border-radius: 11px; }
+      .brand-mark canvas { width: 26px; height: 26px; }
+      .brand p { font-size: 11px; margin-top: 3px; }
+      .reset { padding-inline: 9px; }
+      .game { padding: 7px; border-radius: 16px; }
+      .scene { min-height: 422px; }
+      .scene-head { padding: 13px 12px 0; }
+      .scene-foot { padding-inline: 9px; }
+      .scene-foot p { font-size: 12px; }
+      .board-area { padding-block: 8px; }
+      .board-frame { width: min(100%, 334px); }
+      .win { padding-inline: 1px; }
+      .win-actions button { padding-inline: 7px; }
+      .scene-foot[data-multiple] { flex-direction: column; align-items: stretch; }
+      .scene-foot[data-multiple] .rotation { justify-content: center; }
+      .squad { grid-template-columns: 47px minmax(0, 1fr); gap: 4px; padding: 3px; }
+      .squad-cards { gap: 3px; }
+      .supply { flex-direction: column; gap: 0; font-size: 11px; }
+      .supply canvas { width: 18px; height: 18px; }
+      .side-card { padding: 12px; border-radius: 16px; }
+      .level-button small { display: none; }
+      .level-number { width: 22px; height: 25px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><canvas id="logo" width="16" height="16"></canvas></span>
+      <div><h1>拯救公主</h1><p>像素解谜 · 试玩版</p></div>
+    </div>
+    <button type="button" class="reset" id="reset">↻ 重开本关</button>
+  </header>
+
+  <main class="shell layout">
+    <section class="game" aria-labelledby="level-title">
+      <div class="scene" id="scene">
+        <canvas class="landscape" id="landscape" width="320" height="180" aria-hidden="true"></canvas>
+        <header class="scene-head">
+          <div><p class="stage-type" id="stage-type"></p><h2 id="level-title" tabindex="-1"></h2></div>
+          <div class="progress-panel">
+            <span id="progress-label"></span>
+            <progress id="progress" value="0" max="1" aria-label="像素清除进度"></progress>
+          </div>
+        </header>
+        <div class="board-area">
+          <div class="board-frame" id="board-frame">
+            <canvas class="prisoner" id="princess" width="30" height="34" aria-hidden="true"></canvas>
+            <div class="board" id="board" role="group" aria-label="怪物像素棋盘"></div>
+          </div>
+          <span class="range-caption" id="range-caption"></span>
+        </div>
+        <div class="scene-foot" id="scene-foot">
+          <p id="status" role="status"></p>
+          <div class="rotation" id="rotation" hidden>
+            <div class="scope" id="scope" role="group" aria-label="旋转范围" hidden>
+              <button type="button" id="single">单格</button>
+              <button type="button" id="whole">整盘</button>
+            </div>
+            <button type="button" class="turn" id="left" aria-label="向左旋转 90 度">↶ 左转</button>
+            <span class="budget" id="budget"></span>
+            <button type="button" class="turn" id="right" aria-label="向右旋转 90 度">↷ 右转</button>
+          </div>
+          <div class="win" id="win" hidden>
+            <div>
+              <h2 id="win-title" tabindex="-1"></h2>
+              <p>公主获救！</p>
+            </div>
+            <div class="win-actions">
+              <button type="button" id="retry">再玩一次</button>
+              <button type="button" class="next" id="next">下一关 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="rampart" id="slots" role="group" aria-label="城墙"></div>
+      </div>
+
+      <div class="arsenal">
+        <div class="arsenal-head"><h3>派遣弓箭手</h3><span id="slot-count"></span></div>
+        <div class="supplies" id="supplies" role="group" aria-label="待命弓箭手"></div>
+      </div>
+    </section>
+
+    <aside class="side" aria-label="关卡和玩法">
+      <section class="side-card">
+        <h2>选择关卡</h2>
+        <nav class="levels" id="levels" aria-label="试炼关卡"></nav>
+      </section>
+      <section class="side-card">
+        <h2>怎么玩</h2>
+        <ul class="guide">
+          <li><span class="guide-icon" aria-hidden="true">▦</span><div><b>挑选箭量</b><p>同色弓箭手带的箭也不同。每支箭清除一块同色像素，射完就腾出城墙。</p></div></li>
+          <li><span class="guide-icon" aria-hidden="true">↑</span><div><b>亮边标出射程</b><p>弓手能越过前排，射中亮边内的同色像素。最下面两小行清空后，射程向上推进。</p></div></li>
+          <li><span class="guide-icon" aria-hidden="true">↻</span><div><b>旋转打开通道</b><p>多格关可以转单格，也可以转整个棋盘。两种旋转共用次数。</p></div></li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <script>
+    'use strict';
+
+    const pixelScale = 2;
+    const pixelsPerOriginal = pixelScale ** 2;
+    const rangeRows = pixelScale * 2;
+    const levels = [
+      {
+        title: '果冻怪', label: '第 01 关 · 派兵教学', mode: '单格 · 派兵教学', princess: '蘑菇公主',
+        rows: ['..RRRR..', '.RRRRRR.', 'RRGGGGRR', 'RGgGGgGR', 'RGgGGgGR', 'RGGrrGGR', '.RRGGRR.', '..RRRR..'],
+        tileSize: 8, slots: 2, turns: 0, canRotate: false, cards: [['R', 6], ['R', 10], ['R', 14], ['G', 8], ['G', 14]],
+        hint: '亮着的是射程。先派红弓手，射程推进后再用绿色接力。', dress: '#e97988'
+      },
+      {
+        title: '尖耳怪', label: '第 02 关 · 自由旋转', mode: '单格 · 自由旋转', princess: '月牙公主',
+        rows: ['r......r', 'RR....RR', 'RRRRRRRR', 'RGgGGgGR', 'RGGGGGGR', 'RGRrrRGR', '.RRRRRR.', '..R..R..'],
+        tileSize: 8, slots: 1, turns: Infinity, canRotate: true, cards: [['R', 3], ['R', 9], ['R', 20], ['G', 5], ['G', 9]],
+        hint: '箭打不到远处时，把需要的颜色转进亮边。', dress: '#9983d7'
+      },
+      {
+        title: '晶壳怪', label: '第 03 关 · 三色包围', mode: '单格 · 三色包围', princess: '星光公主',
+        rows: ['..B...B..', '.BBBRBBB.', '.BBBBBBB.', 'BBbGBGbBB', 'BBBGGGBBB', 'RBBGgGBBR', 'RBBrRrBBR', '.BBBBBBB.', '..RR.RR..'],
+        tileSize: 9, slots: 2, turns: 2, canRotate: true, cards: [['R', 2], ['R', 10], ['G', 3], ['G', 5], ['B', 14], ['B', 29]],
+        hint: '看看射程内有哪些颜色，再挑合适的箭量。', dress: '#7ba9df'
+      },
+      {
+        title: '琥珀卫士', label: '第 04 关 · 多层甲壳', mode: '单格 · 多层甲壳', princess: '琥珀公主',
+        rows: ['...RRRR...', '..RYYYYR..', '.RYYYYYYR.', 'RYYBGGBYYR', 'RYBgbbgBYR', 'RYBGGggBYR', 'RYYBrrBYYR', '.RYYYYYYR.', '..YRRRRY..', '..RR..RR..'],
+        tileSize: 10, slots: 2, turns: 3, canRotate: true, cards: [['R', 5], ['R', 23], ['G', 2], ['G', 6], ['B', 2], ['B', 8], ['Y', 2], ['Y', 28]],
+        hint: '先清外甲，再把剩余的颜色转入射程。', dress: '#eeb976'
+      },
+      {
+        title: '彩甲兽', label: '第 05 关 · 单格挑战', mode: '单格 · 单格挑战', princess: '蔷薇公主',
+        rows: ['..B.....B..', '.BB.RRR.BB.', 'BBBRRRRRBBB', 'BBRYYGYYRBB', 'BRYbgGgbYRB', 'BRYGGGGGYRB', 'BRYgYyYgYRB', '.BRYYYYYRB.', '..BRRRRRB..', '...BGRGB...', '..BB...BB..'],
+        tileSize: 11, slots: 2, turns: 4, canRotate: true, cards: [['R', 2], ['R', 3], ['R', 4], ['R', 5], ['R', 10], ['G', 3], ['G', 10], ['B', 9], ['B', 25], ['Y', 5], ['Y', 13]],
+        hint: '射程里颜色交错，箭少的弓手能更快腾出墙位。', dress: '#db7bad'
+      },
+      {
+        title: '裂岩兽', label: '第 06 关 · 四宫格', mode: '四宫格 · 分块开路', princess: '晨曦公主',
+        rows: ['..RR....RR..', '.RRRBBBBRRR.', 'RRBBBBBBBBRR', 'RBBgBYYBgBBR', 'RBBgGYYGgBBR', 'RBBGGYYGGBBR', 'RBBYByyBYBBR', '.RBBYYYYBBR.', '.RRYBGGBYRR.', '..BBBBBBBB..', '..GGGGGGGG..', '..RRR..RRR..'],
+        tileSize: 6, slots: 2, turns: 6, canRotate: true, cards: [['R', 8], ['R', 12], ['R', 14], ['G', 7], ['G', 13], ['B', 10], ['B', 16], ['B', 20], ['Y', 6], ['Y', 10]],
+        hint: '城墙满了时，试试整盘旋转，把侧边转进射程。', dress: '#e39477'
+      },
+      {
+        title: '角冠龙', label: '第 07 关 · 九宫格', mode: '九宫格 · 多格配合', princess: '霜羽公主',
+        rows: ['..V......V..', '.VVV....VVV.', 'VVVRBBBBRVVV', 'VVVBBYYBBVVV', 'VVBBbYYbBBVV', 'VVRBBYYBBRVV', 'VVVBBbBBVVVV', '.VVBRrrRBVV.', '..VVBBBBVV..', '..BBBBBBBB..', '..GGGGGGGG..', '..RRR..RRR..'],
+        tileSize: 4, slots: 3, turns: 5, canRotate: true, cards: [['R', 6], ['R', 8], ['G', 3], ['G', 5], ['B', 7], ['B', 12], ['B', 18], ['Y', 2], ['Y', 4], ['V', 9], ['V', 14], ['V', 20]],
+        hint: '可以转动一格或整盘，让不同颜色进入射程。', dress: '#a7c7ed'
+      }
+    ].map((level) => ({
+      ...level,
+      rows: level.rows.flatMap((row) => {
+        const expanded = [...row].map((pixel) => pixel.repeat(pixelScale)).join('');
+        return Array(pixelScale).fill(expanded);
+      }),
+      tileSize: level.tileSize * pixelScale,
+      cards: level.cards.map(([color, count]) => [color, count * pixelsPerOriginal])
+    }));
+
+    const palette = {
+      R: { name: '红弓手', light: '#ffb5a5', main: '#e98174', dark: '#793e50' },
+      G: { name: '绿弓手', light: '#c3e5a3', main: '#84be92', dark: '#406b5b' },
+      B: { name: '蓝弓手', light: '#b7d4ff', main: '#8faee2', dark: '#485884' },
+      Y: { name: '金弓手', light: '#fff0a8', main: '#dfad61', dark: '#775533' },
+      V: { name: '紫弓手', light: '#ead2ff', main: '#b57bd7', dark: '#68457f' }
+    };
+    const byId = (id) => document.getElementById(id);
+    const boardView = byId('board');
+    const supplyView = byId('supplies');
+    const slotView = byId('slots');
+    const levelView = byId('levels');
+    const winView = byId('win');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const completed = new Set();
+    const flightTime = 330;
+    const arrowInterval = 72;
+    const wait = (time) => new Promise((resolve) => setTimeout(resolve, time));
+    let game;
+
+    function paintCanvas(canvas, paint) {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      paint((color, x, y, width, height) => {
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, width, height);
+      });
+    }
+
+    function drawCrown(canvas) {
+      paintCanvas(canvas, (rect) => {
+        rect('#f2bb78', 2, 4, 2, 7);
+        rect('#f2bb78', 12, 4, 2, 7);
+        rect('#ffda93', 7, 2, 2, 9);
+        rect('#ffda93', 4, 6, 8, 5);
+        rect('#ebb579', 3, 11, 10, 2);
+        rect('#e37689', 7, 7, 2, 2);
+        rect('#fff1be', 4, 10, 8, 1);
+      });
+    }
+
+    function drawLandscape() {
+      paintCanvas(byId('landscape'), (rect) => {
+        const bands = ['#241a38', '#2c2143', '#372849', '#4c3154', '#65405c', '#805067', '#9f6574', '#b37a84'];
+        bands.forEach((color, i) => rect(color, 0, i * 20, 320, 20));
+        let seed = 694;
+        for (let i = 0; i < 39; i++) {
+          seed = (seed * 16807) % 2147483647;
+          const x = seed % 313;
+          const y = Math.floor(seed / 313) % 107;
+          rect(i % 6 === 0 ? '#ecd0ae' : '#b496b1', x, y, i % 6 === 0 ? 2 : 1, 1);
+        }
+        rect('#e9ac95', 245, 35, 20, 35);
+        rect('#e9ac95', 238, 42, 34, 21);
+        rect('#f3c5a2', 241, 42, 28, 13);
+        rect('#f3c5a2', 246, 37, 18, 5);
+        rect('#d6968e', 242, 60, 26, 5);
+        rect('#855c77', 223, 53, 19, 2);
+        rect('#855c77', 269, 57, 14, 2);
+
+        const hills = [[0, 111, 35, 69], [19, 102, 32, 78], [38, 115, 61, 65], [78, 125, 67, 55], [214, 120, 55, 60], [258, 104, 62, 76]];
+        hills.forEach(([x, y, w, h]) => rect('#5e4568', x, y, w, h));
+        rect('#372d4d', 0, 143, 320, 37);
+        rect('#27233e', 0, 154, 320, 26);
+
+        const towers = [[9, 105, 30], [42, 120, 23], [259, 115, 24], [285, 99, 28]];
+        towers.forEach(([x, y, w]) => {
+          rect('#2a253f', x, y, w, 180 - y);
+          rect('#413454', x + 3, y + 8, 4, 56);
+          for (let top = x; top < x + w - 2; top += 8) rect('#2a253f', top, y - 5, 5, 6);
+          rect('#775877', x + 10, y + 12, 4, 7);
+          rect('#bc877d', x + 10, y + 14, 2, 4);
+        });
+        rect('#3c304f', 73, 153, 174, 7);
+        for (let x = 77; x < 243; x += 13) rect('#3c304f', x, 150, 7, 3);
+        rect('#241d39', 0, 164, 320, 16);
+        for (let i = 0; i < 22; i++) rect('#3d2f50', (i * 89 + 10) % 319, 166 + (i % 4) * 3, 3, 1);
+      });
+    }
+
+    function archerIcon() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 16;
+      canvas.height = 16;
+      canvas.setAttribute('aria-hidden', 'true');
+      return canvas;
+    }
+
+    function drawArcher(canvas, color) {
+      const { light, main, dark } = palette[color];
+      paintCanvas(canvas, (rect) => {
+        rect(dark, 3, 3, 7, 9);
+        rect(main, 4, 2, 5, 3);
+        rect(light, 5, 1, 3, 1);
+        rect(light, 3, 4, 8, 1);
+        rect('#ffcc9c', 5, 5, 5, 3);
+        rect('#3d2944', 8, 5, 1, 1);
+        rect(main, 4, 8, 7, 4);
+        rect('#ffcc9c', 10, 8, 2, 2);
+        rect('#2b233c', 4, 12, 2, 3);
+        rect('#2b233c', 8, 12, 2, 3);
+        rect('#946049', 12, 3, 1, 2);
+        rect('#bd8252', 13, 5, 1, 6);
+        rect('#946049', 12, 11, 1, 2);
+        rect('#f1d2a5', 11, 5, 1, 7);
+      });
+    }
+
+    function drawPrincess(level, index) {
+      const designs = [
+        ['#854052', '#ad516d', '#ffd7a4'],
+        ['#423160', '#7359a4', '#e4d6ff'],
+        ['#374a73', '#5474ad', '#ffebaa'],
+        ['#613345', '#b4774e', '#ffe19c'],
+        ['#523659', '#a74979', '#ffd3dd'],
+        ['#8d424e', '#bc5d55', '#fff0a6'],
+        ['#454d81', '#617eac', '#ccf2ff']
+      ];
+      const [hair, shadow, trim] = designs[index];
+      paintCanvas(byId('princess'), (rect) => {
+        [[3, 9], [25, 12], [5, 22], [26, 24]].forEach(([x, y]) => {
+          rect(trim, x, y - 1, 1, 3);
+          rect(trim, x - 1, y, 3, 1);
+        });
+        rect('#302238', 5, 31, 20, 2);
+        rect('#ffefce55', 8, 31, 14, 1);
+        rect(hair, 8, 7, 14, index % 2 === 0 ? 15 : 13);
+        rect(hair, 7, 10, 2, index % 2 === 0 ? 11 : 7);
+        rect(hair, 21, 10, 2, index % 2 === 0 ? 11 : 7);
+        rect('#ffcf9e', 10, 9, 10, 8);
+        rect('#f4b990', 12, 16, 6, 2);
+        rect(hair, 10, 9, 4, 2);
+        rect(hair, 17, 9, 3, 2);
+        rect('#37233d', 12, 12, 1, 2);
+        rect('#37233d', 17, 12, 1, 2);
+        rect('#e68184', 11, 14, 2, 1);
+        rect('#e68184', 17, 14, 2, 1);
+        rect('#b86075', 14, 15, 2, 1);
+        rect(level.dress, 10, 18, 10, 7);
+        rect(level.dress, 8, 23, 14, 5);
+        rect(shadow, 6, 27, 18, 4);
+        rect(level.dress, 9, 26, 12, 3);
+        rect(trim, 8, 29, 14, 1);
+        rect(trim, 11, 22, 8, 1);
+        rect('#f4bd99', 8, 20, 2, 4);
+        rect('#f4bd99', 20, 19, 2, 5);
+        rect(trim, 14, 18, 2, 2);
+        if (index === 0) {
+          rect('#df6875', 10, 3, 10, 2);
+          rect('#ef8f91', 8, 5, 14, 3);
+          rect('#fff1d2', 10, 5, 2, 2);
+          rect('#fff1d2', 17, 4, 2, 2);
+          rect('#fee3b1', 9, 8, 12, 1);
+        } else {
+          rect(trim, 9, 6, 12, 2);
+          rect(trim, 9, 4, 2, 2);
+          rect(trim, 19, 4, 2, 2);
+          rect(trim, 14, index === 1 ? 2 : 1, 2, 5);
+          rect(level.dress, 14, 6, 2, 1);
+          const accent = index === 1 || index === 4 ? 22 : 7;
+          rect(trim, accent, 8, 2, 4);
+          if (index === 5 || index === 6) {
+            rect(shadow, 6, 23, 2, 5);
+            rect(shadow, 22, 23, 2, 5);
+          }
+        }
+      });
+    }
+
+    function isPixel(value) {
+      return value !== '.' && value !== '-';
+    }
+
+    function reachableCells(cells) {
+      let front = cells.length - 1;
+      while (front >= 0 && !cells[front].some(isPixel)) front--;
+      const targets = [];
+      const frontBand = Math.floor(front / pixelScale) * pixelScale;
+      const backBand = Math.max(0, frontBand + pixelScale - rangeRows);
+      // Keep range advancement and target priority aligned with the original pixel rows.
+      for (let top = frontBand; top >= backBand; top -= pixelScale) {
+        for (let left = 0; left < cells[top].length; left += pixelScale) {
+          for (let y = top + pixelScale - 1; y >= top; y--) {
+            for (let x = left; x < left + pixelScale; x++) {
+              const pixel = cells[y][x];
+              if (isPixel(pixel)) targets.push({ x, y, color: pixel.toUpperCase() });
+            }
+          }
+        }
+      }
+      return targets;
+    }
+
+    function rotateTile(cells, origin, size, clockwise) {
+      const previous = cells.slice(origin.y, origin.y + size).map((row) => row.slice(origin.x, origin.x + size));
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const nextX = clockwise ? size - 1 - y : y;
+          const nextY = clockwise ? x : size - 1 - x;
+          cells[origin.y + nextY][origin.x + nextX] = previous[y][x];
+        }
+      }
+    }
+
+    function renderLevels() {
+      levelView.replaceChildren();
+      levels.forEach((level, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'level-button';
+        button.setAttribute('aria-current', String(index === game.index));
+        button.innerHTML = `<span class="level-number">${index + 1}</span><span><b>${level.title}</b><small>${level.mode}</small></span>`;
+        if (completed.has(index)) {
+          const mark = document.createElement('span');
+          mark.className = 'level-done';
+          mark.setAttribute('aria-label', '已通关');
+          mark.textContent = '✓';
+          button.append(mark);
+        }
+        button.addEventListener('click', () => {
+          loadLevel(index);
+          if (window.matchMedia('(max-width: 790px)').matches) {
+            byId('level-title').focus({ preventScroll: true });
+            byId('scene').scrollIntoView({ block: 'start' });
+          } else {
+            levelView.children[index].focus({ preventScroll: true });
+          }
+        });
+        levelView.append(button);
+      });
+    }
+
+    function loadLevel(index) {
+      const level = levels[index];
+      const cells = level.rows.map((row) => [...row]);
+      game?.spin?.cancel();
+      boardView.classList.remove('is-turning');
+      game = {
+        index, level, cells, views: [], selected: 0, whole: false, walls: Array(level.slots).fill(null),
+        cards: level.cards.map(([color, count]) => ({ color, count, used: false })),
+        turns: level.turns, count: cells.flat().filter(isPixel).length,
+        removed: 0, nextWall: 0, busy: false, won: false
+      };
+
+      byId('level-title').textContent = level.title;
+      byId('stage-type').textContent = level.label;
+      byId('rotation').hidden = !level.canRotate;
+      byId('range-caption').hidden = false;
+      byId('range-caption').textContent = `亮边 · ${rangeRows} 行射程`;
+      byId('status').hidden = false;
+      drawPrincess(level, index);
+      const multiple = cells.length > level.tileSize;
+      byId('scope').hidden = !multiple;
+      byId('scene-foot').toggleAttribute('data-multiple', multiple);
+      winView.hidden = true;
+      byId('scene').querySelectorAll('.shot, .impact').forEach((effect) => effect.remove());
+      byId('status').textContent = level.hint;
+      renderLevels();
+      createBoard();
+      createArsenal();
+      update();
+    }
+
+    function createBoard() {
+      const { cells, level } = game;
+      const groups = cells.length / level.tileSize;
+      boardView.replaceChildren();
+      boardView.style.setProperty('--groups', groups);
+      boardView.style.setProperty('--size', level.tileSize);
+      game.views = cells.map((row) => Array(row.length));
+      game.tiles = [];
+
+      for (let y = 0; y < cells.length; y += level.tileSize) {
+        for (let x = 0; x < cells[0].length; x += level.tileSize) {
+          const tile = document.createElement(level.canRotate ? 'button' : 'div');
+          const index = game.tiles.length;
+          tile.className = 'tile';
+          if (level.canRotate) {
+            tile.type = 'button';
+            const name = groups === 1 ? '怪物方格' : `第 ${y / level.tileSize + 1} 行第 ${x / level.tileSize + 1} 列方格`;
+            tile.setAttribute('aria-label', name);
+            tile.addEventListener('click', () => {
+              if (game.won || game.busy) return;
+              game.selected = index;
+              game.whole = false;
+              updateSelection();
+            });
+          }
+          for (let iy = y; iy < y + level.tileSize; iy++) {
+            for (let ix = x; ix < x + level.tileSize; ix++) {
+              const cell = document.createElement('span');
+              cell.className = 'cell';
+              cell.setAttribute('aria-hidden', 'true');
+              const mark = document.createElement('span');
+              mark.className = 'cell-mark';
+              cell.append(mark);
+              tile.append(cell);
+              game.views[iy][ix] = cell;
+            }
+          }
+          game.tiles.push({ x, y, element: tile });
+          boardView.append(tile);
+        }
+      }
+    }
+
+    function createArsenal() {
+      const { cards, level } = game;
+      slotView.replaceChildren();
+      supplyView.replaceChildren();
+      slotView.style.setProperty('--columns', level.slots);
+      for (let i = 0; i < level.slots; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'slot';
+        slot.setAttribute('role', 'group');
+
+        const stones = document.createElement('span');
+        stones.className = 'wall-stone';
+        stones.setAttribute('aria-hidden', 'true');
+        const archer = archerIcon();
+        archer.className = 'slot-archer';
+        const ammo = document.createElement('b');
+        ammo.className = 'ammo';
+        ammo.setAttribute('aria-hidden', 'true');
+        slot.append(stones, archer, ammo);
+        slotView.append(slot);
+      }
+      const colorGroups = new Map();
+      game.supplyButtons = cards.map(({ color, count }, index) => {
+        if (!colorGroups.has(color)) {
+          const group = document.createElement('div');
+          group.className = 'squad';
+          group.dataset.color = color;
+          group.setAttribute('role', 'group');
+          group.setAttribute('aria-label', palette[color].name);
+          const name = document.createElement('span');
+          name.className = 'squad-name';
+          name.textContent = palette[color].name;
+          const choices = document.createElement('div');
+          choices.className = 'squad-cards';
+          choices.style.setProperty('--archers', cards.filter((card) => card.color === color).length);
+          group.append(name, choices);
+          colorGroups.set(color, choices);
+          supplyView.append(group);
+        }
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'supply';
+        button.dataset.color = color;
+        button.dataset.ammo = count;
+        button.setAttribute('aria-label', `${palette[color].name}，${count} 支箭`);
+        button.innerHTML = `<small>${count} 支箭</small>`;
+        const archer = archerIcon();
+        drawArcher(archer, color);
+        button.prepend(archer);
+        button.addEventListener('click', () => build(index));
+        colorGroups.get(color).append(button);
+        return button;
+      });
+    }
+
+    function updateSelection() {
+      boardView.dataset.whole = String(game.whole);
+      if (!game.level.canRotate) return;
+      game.tiles.forEach(({ element }, index) => {
+        element.setAttribute('aria-pressed', String(!game.whole && index === game.selected));
+        element.disabled = game.busy || game.won;
+      });
+      byId('single').setAttribute('aria-pressed', String(!game.whole));
+      byId('whole').setAttribute('aria-pressed', String(game.whole));
+      byId('single').disabled = game.busy || game.won;
+      byId('whole').disabled = byId('single').disabled;
+      byId('budget').textContent = game.turns === Infinity ? '不限次' : `余 ${game.turns} 次`;
+      byId('left').disabled = game.busy || game.won || game.turns === 0;
+      byId('right').disabled = byId('left').disabled;
+    }
+
+    function update() {
+      const { cells, views, cards, walls, count, removed } = game;
+      const targets = new Set(reachableCells(cells).map(({ x, y }) => views[y][x]));
+      cells.forEach((row, y) => row.forEach((color, x) => {
+        const view = views[y][x];
+        view.dataset.color = isPixel(color) ? color.toUpperCase() : '';
+        view.toggleAttribute('data-gap', color === '.');
+        view.toggleAttribute('data-detail', isPixel(color) && color !== color.toUpperCase());
+        view.toggleAttribute('data-target', targets.has(view));
+      }));
+      byId('board-frame').toggleAttribute('data-rescued', game.won);
+      const princess = byId('princess');
+      princess.toggleAttribute('data-visible', removed > 0);
+      princess.style.opacity = removed === 0 ? '0' : String(Math.min(1, .28 + removed / count * 1.32));
+
+      walls.forEach((wall, i) => {
+        const slot = slotView.children[i];
+        const color = wall?.color ?? '';
+        const archer = slot.querySelector('.slot-archer');
+        const ammo = slot.querySelector('.ammo');
+        if (slot.dataset.color !== color) {
+          slot.dataset.color = color;
+          archer.hidden = !wall;
+          ammo.hidden = !wall;
+          if (wall) drawArcher(archer, color);
+        }
+        slot.setAttribute('aria-label', wall ? `城墙 ${i + 1}，${palette[color].name}，剩余 ${wall.count} 支箭` : `城墙 ${i + 1}，待派兵`);
+        if (wall) ammo.textContent = wall.count;
+      });
+
+      const occupied = walls.filter(Boolean).length;
+      byId('slot-count').textContent = `驻守 ${occupied} / ${walls.length}`;
+      cards.forEach(({ used, count: startingCount }, i) => {
+        const button = game.supplyButtons[i];
+        button.disabled = used || game.busy || game.won || occupied === walls.length;
+        button.dataset.used = String(used);
+        button.querySelector('small').textContent = used ? '已派出' : `${startingCount} 支箭`;
+      });
+      byId('progress').max = count;
+      byId('progress').value = removed;
+      byId('progress-label').textContent = `已清除 ${removed} / ${count}`;
+      updateSelection();
+    }
+
+    function build(index) {
+      const card = game.cards[index];
+      const slot = game.walls.indexOf(null);
+      if (game.busy || game.won || slot < 0 || card.used) return;
+      card.used = true;
+      game.walls[slot] = { color: card.color, count: card.count, order: game.nextWall++ };
+      settle(game);
+    }
+
+    async function turn(clockwise) {
+      const run = game;
+      if (!run.level.canRotate || run.busy || run.won || run.turns === 0) return;
+      const selected = run.tiles[run.selected];
+      const whole = run.whole;
+      const element = whole ? boardView : selected.element;
+      const width = whole ? run.cells.length : run.level.tileSize;
+      const origin = whole ? { x: 0, y: 0 } : selected;
+      run.busy = true;
+      run.turns--;
+      update();
+
+      if (!reducedMotion.matches && element.animate) {
+        const degrees = clockwise ? 90 : -90;
+        const duration = whole ? 390 : 290;
+        element.classList.add('is-turning');
+        run.spin = element.animate([
+          { transform: 'rotate(0deg) scale(1)', offset: 0 },
+          { transform: `rotate(${-degrees * .06}deg) scale(.96)`, offset: .12 },
+          { transform: `rotate(${degrees / 2}deg) scale(${whole || run.tiles.length === 1 ? .74 : .86})`, offset: .54 },
+          { transform: `rotate(${degrees * 1.035}deg) scale(.98)`, offset: .88 },
+          { transform: `rotate(${degrees}deg) scale(1)`, offset: 1 }
+        ], { duration, easing: 'cubic-bezier(.32,.08,.3,1)' });
+        await Promise.race([run.spin.finished.catch(() => {}), wait(duration + 44)]);
+        if (game !== run) return;
+        run.spin.cancel();
+        run.spin = null;
+        element.classList.remove('is-turning');
+      }
+
+      rotateTile(run.cells, origin, width, clockwise);
+      if (whole) {
+        const side = width / run.level.tileSize;
+        const x = selected.x / run.level.tileSize;
+        const y = selected.y / run.level.tileSize;
+        run.selected = clockwise ? x * side + side - 1 - y : (side - 1 - x) * side + y;
+      }
+      settle(run);
+    }
+
+    function shotEffect(target, source, color, launch) {
+      const scene = byId('scene');
+      const frame = scene.getBoundingClientRect();
+      const cell = target.getBoundingClientRect();
+      const archer = source.getBoundingClientRect();
+      const x = cell.left + cell.width / 2;
+      const y = cell.top + cell.height / 2;
+      const dx = archer.left + archer.width * .72 - x;
+      const dy = archer.top + archer.height * .54 - y;
+      const curveX = dx * .47;
+      const curveY = -Math.min(44, 17 + dy * .08);
+      const shot = document.createElement('span');
+      shot.className = 'shot';
+      shot.dataset.color = color;
+      shot.style.left = `${x - frame.left - 28}px`;
+      shot.style.top = `${y - frame.top - 2}px`;
+      shot.style.setProperty('--flight', `${flightTime}ms`);
+      shot.style.setProperty('--launch', `${launch}ms`);
+      shot.style.setProperty('--travel-x', `${dx}px`);
+      shot.style.setProperty('--travel-y', `${dy}px`);
+      shot.style.setProperty('--curve-x', `${curveX}px`);
+      shot.style.setProperty('--curve-y', `${curveY}px`);
+      shot.style.setProperty('--angle-start', `${Math.atan2(curveY - dy, curveX - dx)}rad`);
+      shot.style.setProperty('--angle-mid', `${Math.atan2(-dy, -dx)}rad`);
+      shot.style.setProperty('--angle-end', `${Math.atan2(-curveY, -curveX)}rad`);
+      return shot;
+    }
+
+    function impactEffect(target, color) {
+      const scene = byId('scene');
+      const frame = scene.getBoundingClientRect();
+      const cell = target.getBoundingClientRect();
+      const impact = document.createElement('span');
+      impact.className = 'impact';
+      impact.dataset.color = color;
+      impact.style.left = `${cell.left + cell.width / 2 - frame.left}px`;
+      impact.style.top = `${cell.top + cell.height / 2 - frame.top}px`;
+      const directions = [[-11, -8], [10, -13], [13, 5], [-7, 12]];
+      directions.forEach(([x, y], i) => {
+        const shard = document.createElement('span');
+        shard.className = 'shard';
+        shard.style.setProperty('--dx', `${x}px`);
+        shard.style.setProperty('--dy', `${y}px`);
+        shard.style.setProperty('--chip', `${i % 2 + 2}px`);
+        shard.style.setProperty('--spin', `${i % 2 ? 135 : -110}deg`);
+        impact.append(shard);
+      });
+      wait(420).then(() => impact.remove());
+      return impact;
+    }
+
+    function planShots(run) {
+      const cells = run.cells.map((row) => [...row]);
+      const walls = run.walls.map((wall) => wall && { ...wall });
+      const shots = [];
+      while (true) {
+        const targets = reachableCells(cells);
+        const wall = walls.filter((item) => item && targets.some(({ color }) => color === item.color))
+          .sort((a, b) => a.order - b.order)[0];
+        if (!wall) return shots;
+        const slot = walls.indexOf(wall);
+        const { x, y, color } = targets.find((cell) => cell.color === wall.color);
+        shots.push({ x, y, slot, color });
+        cells[y][x] = '-';
+        if (--wall.count === 0) walls[slot] = null;
+      }
+    }
+
+    function applyShot(run, { x, y, slot }) {
+      run.cells[y][x] = '-';
+      run.removed++;
+      if (--run.walls[slot].count === 0) run.walls[slot] = null;
+    }
+
+    async function settle(run) {
+      run.busy = true;
+      update();
+      const shots = planShots(run);
+      if (reducedMotion.matches) {
+        shots.forEach((shot) => applyShot(run, shot));
+      } else {
+        const scene = byId('scene');
+        const waveSize = 7 * pixelsPerOriginal;
+        for (let offset = 0; offset < shots.length; offset += waveSize) {
+          const wave = shots.slice(offset, offset + waveSize);
+          const launchPause = offset === 0 ? 100 : 24;
+          const sources = new Set();
+          const arrows = wave.map(({ x, y, slot, color }, index) => {
+            const source = slotView.children[slot].querySelector('.slot-archer');
+            sources.add(source);
+            return shotEffect(run.views[y][x], source, color, launchPause + Math.floor(index / pixelsPerOriginal) * arrowInterval);
+          });
+          scene.append(...arrows);
+          sources.forEach((source) => source.classList.add('aiming'));
+          await wait(flightTime + launchPause);
+          if (game !== run) return;
+          sources.forEach((source) => source.classList.remove('aiming'));
+          for (let start = 0; start < wave.length; start += pixelsPerOriginal) {
+            if (start > 0) await wait(arrowInterval);
+            if (game !== run) return;
+            const impacts = wave.slice(start, start + pixelsPerOriginal).map((shot, index) => {
+              arrows[start + index].remove();
+              const impact = impactEffect(run.views[shot.y][shot.x], shot.color);
+              applyShot(run, shot);
+              return impact;
+            });
+            scene.append(...impacts);
+            update();
+          }
+        }
+      }
+
+      run.busy = false;
+      if (run.removed === run.count) {
+        finish(run);
+        return;
+      }
+
+      const full = run.walls.every(Boolean);
+      if (full && run.turns === 0) {
+        byId('status').textContent = '城墙已满，剩余箭矢够不到目标。试试重开换个派兵顺序。';
+      } else if (full) {
+        byId('status').textContent = '城墙已满。试着旋转，让驻守的弓箭手继续。';
+      } else if (shots.length > 0) {
+        byId('status').textContent = `连消 ${shots.length} 块。看看新露出的颜色。`;
+      } else {
+        byId('status').textContent = '观察亮边，把同色像素转进射程。';
+      }
+      update();
+    }
+
+    function finish(run) {
+      run.won = true;
+      completed.add(run.index);
+      byId('win-title').textContent = run.level.princess;
+      byId('next').hidden = run.index === levels.length - 1;
+      byId('status').hidden = true;
+      byId('rotation').hidden = true;
+      byId('range-caption').hidden = true;
+      winView.hidden = false;
+      renderLevels();
+      update();
+      byId('win-title').focus({ preventScroll: true });
+    }
+
+    byId('reset').addEventListener('click', () => loadLevel(game.index));
+    byId('retry').addEventListener('click', () => loadLevel(game.index));
+    byId('next').addEventListener('click', () => loadLevel(game.index + 1));
+    byId('single').addEventListener('click', () => {
+      game.whole = false;
+      updateSelection();
+    });
+    byId('whole').addEventListener('click', () => {
+      game.whole = true;
+      updateSelection();
+    });
+    byId('left').addEventListener('click', () => turn(false));
+    byId('right').addEventListener('click', () => turn(true));
+    drawCrown(byId('logo'));
+    drawLandscape();
+    loadLevel(0);
+  </script>
+</body>
+</html>
