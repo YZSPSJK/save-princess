@@ -1,0 +1,714 @@
+[
+  {
+    "title": "果冻怪",
+    "label": "第 01 关 · 派兵教学",
+    "mode": "单格 · 派兵教学",
+    "princess": "蘑菇公主",
+    "rows": [
+      "..RRRR..",
+      ".RRRRRR.",
+      "RRGGGGRR",
+      "RGgGGgGR",
+      "RGgGGgGR",
+      "RGGrrGGR",
+      ".RRGGRR.",
+      "..RRRR.."
+    ],
+    "tileSize": 8,
+    "slots": 2,
+    "turns": null,
+    "canRotate": true,
+    "hint": "弓手射击每一列最前方的同色方块。",
+    "dress": "#e97988",
+    "arrowRange": {
+      "min": 3,
+      "max": 21
+    },
+    "queues": [
+      [
+        {
+          "color": "R",
+          "count": 3
+        },
+        {
+          "color": "G",
+          "count": 12
+        },
+        {
+          "color": "R",
+          "count": 15
+        },
+        {
+          "color": "G",
+          "count": 21
+        },
+        {
+          "color": "R",
+          "count": 12
+        }
+      ],
+      [
+        {
+          "color": "G",
+          "count": 21
+        },
+        {
+          "color": "R",
+          "count": 12
+        },
+        {
+          "color": "G",
+          "count": 3
+        },
+        {
+          "color": "R",
+          "count": 21
+        },
+        {
+          "color": "R",
+          "count": 15
+        }
+      ],
+      [
+        {
+          "color": "R",
+          "count": 21
+        },
+        {
+          "color": "G",
+          "count": 15
+        },
+        {
+          "color": "R",
+          "count": 3
+        },
+        {
+          "color": "G",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 18
+        }
+      ]
+    ]
+  },
+  {
+    "title": "尖耳怪",
+    "label": "第 02 关 · 自由旋转",
+    "mode": "单格 · 自由旋转",
+    "princess": "月牙公主",
+    "rows": [
+      "r......r",
+      "RR....RR",
+      "RRRRRRRR",
+      "RGgGGgGR",
+      "RGGGGGGR",
+      "RGRrrRGR",
+      ".RRRRRR.",
+      "..R..R.."
+    ],
+    "tileSize": 8,
+    "slots": 1,
+    "turns": null,
+    "canRotate": true,
+    "hint": "弓手射击每列最前方的同色方块，也可旋转棋盘调整朝向。",
+    "dress": "#9983d7",
+    "arrowRange": {
+      "min": 3,
+      "max": 19
+    },
+    "queues": [
+      [
+        {
+          "color": "R",
+          "count": 3
+        },
+        {
+          "color": "G",
+          "count": 11
+        },
+        {
+          "color": "R",
+          "count": 13
+        },
+        {
+          "color": "R",
+          "count": 19
+        },
+        {
+          "color": "R",
+          "count": 3
+        }
+      ],
+      [
+        {
+          "color": "G",
+          "count": 19
+        },
+        {
+          "color": "R",
+          "count": 11
+        },
+        {
+          "color": "G",
+          "count": 13
+        },
+        {
+          "color": "R",
+          "count": 11
+        },
+        {
+          "color": "R",
+          "count": 19
+        }
+      ],
+      [
+        {
+          "color": "R",
+          "count": 19
+        },
+        {
+          "color": "G",
+          "count": 13
+        },
+        {
+          "color": "R",
+          "count": 3
+        },
+        {
+          "color": "R",
+          "count": 13
+        },
+        {
+          "color": "R",
+          "count": 14
+        }
+      ]
+    ]
+  },
+  {
+    "title": "晶壳怪",
+    "label": "第 03 关 · 三色包围",
+    "mode": "单格 · 三色包围",
+    "princess": "星光公主",
+    "rows": [
+      "..B...B..",
+      ".BBBRBBB.",
+      ".BBBBBBB.",
+      "BBbGBGbBB",
+      "BBBGGGBBB",
+      "RBBGgGBBR",
+      "RBBrRrBBR",
+      ".BBBBBBB.",
+      "..RR.RR.."
+    ],
+    "tileSize": 9,
+    "slots": 2,
+    "turns": null,
+    "canRotate": true,
+    "hint": "观察棋盘上的颜色，挑选每列最前面的弓手。",
+    "dress": "#7ba9df",
+    "arrowRange": {
+      "min": 3,
+      "max": 26
+    },
+    "queues": [
+      [
+        {
+          "color": "R",
+          "count": 3
+        },
+        {
+          "color": "R",
+          "count": 26
+        },
+        {
+          "color": "R",
+          "count": 19
+        },
+        {
+          "color": "B",
+          "count": 14
+        },
+        {
+          "color": "B",
+          "count": 26
+        },
+        {
+          "color": "B",
+          "count": 18
+        }
+      ],
+      [
+        {
+          "color": "G",
+          "count": 26
+        },
+        {
+          "color": "G",
+          "count": 6
+        },
+        {
+          "color": "B",
+          "count": 3
+        },
+        {
+          "color": "B",
+          "count": 18
+        },
+        {
+          "color": "B",
+          "count": 14
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 14
+        },
+        {
+          "color": "B",
+          "count": 18
+        },
+        {
+          "color": "B",
+          "count": 26
+        },
+        {
+          "color": "B",
+          "count": 3
+        },
+        {
+          "color": "B",
+          "count": 18
+        }
+      ]
+    ]
+  },
+  {
+    "title": "琥珀卫士",
+    "label": "第 04 关 · 多层甲壳",
+    "mode": "单格 · 多层甲壳",
+    "princess": "琥珀公主",
+    "rows": [
+      "...RRRR...",
+      "..RYYYYR..",
+      ".RYYYYYYR.",
+      "RYYBGGBYYR",
+      "RYBgbbgBYR",
+      "RYBGGggBYR",
+      "RYYBrrBYYR",
+      ".RYYYYYYR.",
+      "..YRRRRY..",
+      "..RR..RR.."
+    ],
+    "tileSize": 10,
+    "slots": 2,
+    "turns": null,
+    "canRotate": true,
+    "hint": "同色方块清空后，弓手会带着剩余的箭下箭楼。",
+    "dress": "#eeb976",
+    "arrowRange": {
+      "min": 3,
+      "max": 31
+    },
+    "queues": [
+      [
+        {
+          "color": "R",
+          "count": 3
+        },
+        {
+          "color": "R",
+          "count": 3
+        },
+        {
+          "color": "R",
+          "count": 31
+        },
+        {
+          "color": "R",
+          "count": 21
+        },
+        {
+          "color": "R",
+          "count": 6
+        },
+        {
+          "color": "R",
+          "count": 17
+        },
+        {
+          "color": "R",
+          "count": 31
+        }
+      ],
+      [
+        {
+          "color": "Y",
+          "count": 21
+        },
+        {
+          "color": "Y",
+          "count": 31
+        },
+        {
+          "color": "Y",
+          "count": 27
+        },
+        {
+          "color": "Y",
+          "count": 3
+        },
+        {
+          "color": "Y",
+          "count": 21
+        },
+        {
+          "color": "Y",
+          "count": 17
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 23
+        },
+        {
+          "color": "B",
+          "count": 17
+        },
+        {
+          "color": "G",
+          "count": 29
+        },
+        {
+          "color": "G",
+          "count": 3
+        }
+      ]
+    ]
+  },
+  {
+    "title": "彩甲兽",
+    "label": "第 05 关 · 单格挑战",
+    "mode": "单格 · 单格挑战",
+    "princess": "蔷薇公主",
+    "rows": [
+      "..B.....B..",
+      ".BB.RRR.BB.",
+      "BBBRRRRRBBB",
+      "BBRYYGYYRBB",
+      "BRYbgGgbYRB",
+      "BRYGGGGGYRB",
+      "BRYgYyYgYRB",
+      ".BRYYYYYRB.",
+      "..BRRRRRB..",
+      "...BGRGB...",
+      "..BB...BB.."
+    ],
+    "tileSize": 11,
+    "slots": 2,
+    "turns": null,
+    "canRotate": true,
+    "hint": "三列都能派兵，看看下一位弓手的颜色。",
+    "dress": "#db7bad",
+    "arrowRange": {
+      "min": 3,
+      "max": 36
+    },
+    "queues": [
+      [
+        {
+          "color": "B",
+          "count": 25
+        },
+        {
+          "color": "B",
+          "count": 3
+        },
+        {
+          "color": "B",
+          "count": 36
+        },
+        {
+          "color": "B",
+          "count": 19
+        },
+        {
+          "color": "B",
+          "count": 34
+        },
+        {
+          "color": "B",
+          "count": 19
+        }
+      ],
+      [
+        {
+          "color": "R",
+          "count": 3
+        },
+        {
+          "color": "R",
+          "count": 36
+        },
+        {
+          "color": "R",
+          "count": 19
+        },
+        {
+          "color": "R",
+          "count": 25
+        },
+        {
+          "color": "R",
+          "count": 13
+        }
+      ],
+      [
+        {
+          "color": "Y",
+          "count": 25
+        },
+        {
+          "color": "Y",
+          "count": 3
+        },
+        {
+          "color": "Y",
+          "count": 36
+        },
+        {
+          "color": "Y",
+          "count": 8
+        },
+        {
+          "color": "G",
+          "count": 36
+        },
+        {
+          "color": "G",
+          "count": 16
+        }
+      ]
+    ]
+  },
+  {
+    "title": "裂岩兽",
+    "label": "第 06 关 · 四宫格",
+    "mode": "四宫格 · 多色方块",
+    "princess": "晨曦公主",
+    "rows": [
+      "..RR....RR..",
+      ".RRRBBBBRRR.",
+      "RRBBBBBBBBRR",
+      "RBBgBYYBgBBR",
+      "RBBgGYYGgBBR",
+      "RBBGGYYGGBBR",
+      "RBBYByyBYBBR",
+      ".RBBYYYYBBR.",
+      ".RRYBGGBYRR.",
+      "..BBBBBBBB..",
+      "..GGGGGGGG..",
+      "..RRR..RRR.."
+    ],
+    "tileSize": 6,
+    "slots": 2,
+    "turns": null,
+    "canRotate": true,
+    "hint": "箭楼上的弓手各自放箭，旋转棋盘可以调整前排。",
+    "dress": "#e39477",
+    "arrowRange": {
+      "min": 4,
+      "max": 40
+    },
+    "queues": [
+      [
+        {
+          "color": "R",
+          "count": 4
+        },
+        {
+          "color": "Y",
+          "count": 28
+        },
+        {
+          "color": "B",
+          "count": 28
+        },
+        {
+          "color": "B",
+          "count": 4
+        },
+        {
+          "color": "R",
+          "count": 4
+        },
+        {
+          "color": "B",
+          "count": 28
+        }
+      ],
+      [
+        {
+          "color": "G",
+          "count": 40
+        },
+        {
+          "color": "R",
+          "count": 40
+        },
+        {
+          "color": "Y",
+          "count": 36
+        },
+        {
+          "color": "R",
+          "count": 28
+        },
+        {
+          "color": "B",
+          "count": 22
+        },
+        {
+          "color": "B",
+          "count": 40
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 22
+        },
+        {
+          "color": "G",
+          "count": 40
+        },
+        {
+          "color": "R",
+          "count": 22
+        },
+        {
+          "color": "B",
+          "count": 40
+        },
+        {
+          "color": "R",
+          "count": 38
+        }
+      ]
+    ]
+  },
+  {
+    "title": "角冠龙",
+    "label": "第 07 关 · 九宫格",
+    "mode": "九宫格 · 多格配合",
+    "princess": "霜羽公主",
+    "rows": [
+      "..V......V..",
+      ".VVV....VVV.",
+      "VVVRBBBBRVVV",
+      "VVVBBYYBBVVV",
+      "VVBBbYYbBBVV",
+      "VVRBBYYBBRVV",
+      "VVVBBbBBVVVV",
+      ".VVBRrrRBVV.",
+      "..VVBBBBVV..",
+      "..BBBBBBBB..",
+      "..GGGGGGGG..",
+      "..RRR..RRR.."
+    ],
+    "tileSize": 4,
+    "slots": 3,
+    "turns": null,
+    "canRotate": true,
+    "hint": "每座箭楼容纳一位弓手，可以选择不同颜色的弓手。",
+    "dress": "#a7c7ed",
+    "arrowRange": {
+      "min": 4,
+      "max": 40
+    },
+    "queues": [
+      [
+        {
+          "color": "R",
+          "count": 4
+        },
+        {
+          "color": "Y",
+          "count": 24
+        },
+        {
+          "color": "B",
+          "count": 28
+        },
+        {
+          "color": "B",
+          "count": 4
+        },
+        {
+          "color": "V",
+          "count": 28
+        },
+        {
+          "color": "B",
+          "count": 32
+        }
+      ],
+      [
+        {
+          "color": "G",
+          "count": 32
+        },
+        {
+          "color": "V",
+          "count": 4
+        },
+        {
+          "color": "V",
+          "count": 40
+        },
+        {
+          "color": "V",
+          "count": 22
+        },
+        {
+          "color": "B",
+          "count": 22
+        },
+        {
+          "color": "V",
+          "count": 40
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 22
+        },
+        {
+          "color": "R",
+          "count": 40
+        },
+        {
+          "color": "R",
+          "count": 12
+        },
+        {
+          "color": "B",
+          "count": 40
+        },
+        {
+          "color": "V",
+          "count": 4
+        },
+        {
+          "color": "V",
+          "count": 34
+        }
+      ]
+    ]
+  }
+]
