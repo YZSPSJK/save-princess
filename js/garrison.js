@@ -2,7 +2,7 @@
   'use strict';
 
   const isModule = typeof module === 'object' && module.exports;
-  const { palette, climbTime, descentTime, mealTime, paintArcher } = isModule ? require('./puzzle.js') : window.PrincessPuzzle;
+  const { palette, climbTime, descentTime, mealTime, archerBadge, paintArcher } = isModule ? require('./puzzle.js') : window.PrincessPuzzle;
   const fortWidth = 360;
   const fortHeight = 116;
   const steps = [[65, 91], [73, 82], [81, 73], [89, 64], [97, 55], [105, 46], [113, 37]];
@@ -22,7 +22,7 @@
     ctx.fillText(value, x, y);
   }
 
-  function drawMasonry(ctx, count) {
+  function drawMasonry(ctx, count, sealedSlots) {
     rect(ctx, '#272037', 9, 91, 342, 17);
     rect(ctx, '#574364', 9, 91, 342, 2);
     rect(ctx, '#4b415f', 113, 30, 134, 62);
@@ -46,12 +46,18 @@
     }
     for (let slot = 0; slot < count; slot++) {
       const x = position(slot, count);
+      const sealed = sealedSlots && sealedSlots[slot] > 0;
       rect(ctx, '#382d43', x - 19, 4, 38, 27);
-      rect(ctx, '#917e91', x - 17, 6, 34, 23);
-      rect(ctx, '#392d43', x - 10, 10, 20, 18);
-      rect(ctx, '#b6a0a3', x - 21, 2, 42, 5);
+      rect(ctx, sealed ? '#5a3a4f' : '#917e91', x - 17, 6, 34, 23);
+      rect(ctx, sealed ? '#291a2d' : '#392d43', x - 10, 10, 20, 18);
+      rect(ctx, sealed ? '#a66b85' : '#b6a0a3', x - 21, 2, 42, 5);
       rect(ctx, '#65536c', x - 18, -1, 8, 5);
       rect(ctx, '#65536c', x + 10, -1, 8, 5);
+      if (sealed) {
+        rect(ctx, '#d48aa5', x - 14, 15, 28, 2);
+        rect(ctx, '#d48aa5', x - 1, 7, 2, 20);
+        label(ctx, `封${sealedSlots[slot]}`, x, 19, '#ffd7e5', 9);
+      }
     }
     for (let side = 0; side < 2; side++) {
       steps.slice(0, -1).forEach(([x], index) => {
@@ -92,7 +98,7 @@
       else sleeping = soldier;
     }
     if (eating) {
-      const color = palette[eating.color];
+      const color = palette[eating.color] || palette.W;
       const hand = Math.floor((now - eating.eatAt) / 250) % 2;
       rect(ctx, color.main, x + 12, 74, 9, 11);
       rect(ctx, '#ffd2a4', x + 12, 69, 8, 6);
@@ -102,8 +108,9 @@
       label(ctx, '吃饭', x + 23, 103, '#f0bf90', 10);
     }
     if (sleeping) {
+      const color = palette[sleeping.color] || palette.W;
       rect(ctx, '#ffd2a4', x + 40, 76, 8, 5);
-      rect(ctx, palette[sleeping.color].main, x + 48, 78, 13, 5);
+      rect(ctx, color.main, x + 48, 78, 13, 5);
       label(ctx, 'Z z', x + 54, 70, '#ead8ff', 9);
       label(ctx, '睡觉', x + 52, 103, '#ded1f4', 10);
     }
@@ -130,8 +137,9 @@
       pose = { x: post[0], y: post[1], facing: post[0] <= fortWidth / 2 ? 1 : -1, stride: 0 };
     } else {
       const up = soldier.phase === 'up';
+      const returnEnd = soldier.returnToQueue ? [80 + soldier.column * 100, 112] : [mirror(45, soldier.side), 89];
       const path = up ? [[80 + soldier.column * 100, 112], ...stairs, post]
-        : [post, ...stairs.reverse(), [mirror(45, soldier.side), 89]];
+        : [post, ...stairs.reverse(), returnEnd];
       pose = walk(path, Math.max(0, Math.min(1, (now - soldier.since) / (up ? climbTime : descentTime))));
     }
     const { x, y, facing, stride } = pose;
@@ -140,11 +148,15 @@
     ctx.scale(facing, 1);
     paintArcher((color, dx, dy, w, h) => rect(ctx, color, (dx - 8) * 1.35, dy * 1.35, w * 1.35, h * 1.35), soldier.color, stride);
     ctx.restore();
-    if (soldier.phase === 'wall') label(ctx, `${soldier.count}`, x, y - 24, palette[soldier.color].light);
+    if (soldier.phase === 'wall') {
+      const badge = archerBadge(soldier);
+      const tone = palette[soldier.color] || palette.W;
+      label(ctx, badge ? `${badge}${soldier.count}` : `${soldier.count}`, x, y - 24, tone.light, 9);
+    }
   }
 
   function paintGarrison(ctx, run, now) {
-    drawMasonry(ctx, run.walls.length);
+    drawMasonry(ctx, run.walls.length, run.sealedSlots);
     run.camps.forEach((camp, side) => drawCamp(ctx, side, camp, now));
     run.walls.forEach((soldier, slot) => {
       if (soldier) paintSoldier(ctx, soldier, slot, run.walls.length, now);
@@ -161,24 +173,36 @@
       const to = target(arrow);
       const t = Math.max(0, Math.min(1, (now - arrow.start) / (arrow.end - arrow.start)));
       const x = from.x + (to.x - from.x) * t;
-      const y = from.y + (to.y - from.y) * t - 66 * t * (1 - t);
+      const y = from.y + (to.y - from.y) * t - 52 * t * (1 - t);
+      const tone = palette[arrow.color] || palette.W;
       ctx.save();
       ctx.translate(x, y);
-      ctx.rotate(Math.atan2(to.y - from.y - 66 * (1 - 2 * t), to.x - from.x));
-      rect(ctx, '#36263d', -20, -2, 19, 4);
-      rect(ctx, '#d9b280', -20, -1, 16, 2);
-      rect(ctx, palette[arrow.color].light, -7, -2, 5, 4);
-      rect(ctx, '#fff7d7', -2, -1, 4, 2);
+      ctx.rotate(Math.atan2(to.y - from.y - 52 * (1 - 2 * t), to.x - from.x));
+      if (arrow.type === 'bomb') {
+        rect(ctx, '#ff944d', -16, -3, 14, 6);
+        rect(ctx, '#fff0a8', -4, -3, 6, 6);
+      } else if (arrow.type === 'pierce') {
+        rect(ctx, '#c3f2ff', -22, -2, 24, 4);
+        rect(ctx, '#ffffff', -6, -1, 8, 2);
+      } else {
+        rect(ctx, '#36263d', -20, -2, 19, 4);
+        rect(ctx, '#d9b280', -20, -1, 16, 2);
+        rect(ctx, tone.light, -7, -2, 5, 4);
+        rect(ctx, '#fff7d7', -2, -1, 4, 2);
+      }
       ctx.restore();
     }
     for (const impact of run.impacts) {
       if (now >= impact.end) continue;
       const { x, y } = target(impact);
       const t = (now - impact.start) / (impact.end - impact.start);
+      const tone = palette[impact.color] || palette.W;
       ctx.save();
       ctx.globalAlpha = Math.max(0, 1 - t);
+      const spread = impact.splash ? 14 : (impact.crack ? 6 : 9);
+      const color = impact.splash ? '#ffb969' : (impact.crack ? '#e8eef5' : tone.light);
       for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-        rect(ctx, palette[impact.color].light, x + dx * (3 + 9 * t), y + dy * (3 + 9 * t), 3, 3);
+        rect(ctx, color, x + dx * (3 + spread * t), y + dy * (3 + spread * t), impact.splash ? 4 : 3, impact.splash ? 4 : 3);
       }
       ctx.restore();
     }

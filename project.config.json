@@ -49,11 +49,16 @@
   "simulatorPluginLibVersion": {},
   "packOptions": {
     "ignore": [
-      { "type": "file", "value": "index.html" },
-      { "type": "file", "value": "README.md" }
+      {
+        "value": "README.md",
+        "type": "file"
+      }
     ],
     "include": [
-      { "type": "file", "value": "levels.json" }
+      {
+        "value": "levels.json",
+        "type": "file"
+      }
     ]
   },
   "isGameTourist": false,

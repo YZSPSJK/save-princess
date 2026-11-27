@@ -1,8 +1,8 @@
 [
   {
     "title": "果冻怪",
-    "label": "第 01 关 · 派兵教学",
-    "mode": "单格 · 派兵教学",
+    "label": "第 01 关 · 派兵与旋转",
+    "mode": "教学 · 派兵与旋转",
     "princess": "蘑菇公主",
     "rows": [
       "..RRRR..",
@@ -16,87 +16,101 @@
     ],
     "tileSize": 8,
     "slots": 2,
-    "turns": null,
+    "turns": 4,
+    "recalls": 1,
     "canRotate": true,
-    "hint": "弓手射击每一列最前方的同色方块。",
+    "hint": "点每列最前方弓手出战，或长按方块绕中心拖拽旋转调整前排。",
     "dress": "#e97988",
     "arrowRange": {
-      "min": 3,
+      "min": 4,
       "max": 21
     },
     "queues": [
       [
         {
           "color": "R",
-          "count": 3
+          "count": 16
         },
         {
           "color": "G",
-          "count": 12
+          "count": 5
         },
         {
           "color": "R",
-          "count": 15
+          "count": 13
         },
         {
           "color": "G",
-          "count": 21
+          "count": 14
         },
         {
           "color": "R",
-          "count": 12
+          "count": 9
         }
       ],
       [
-        {
-          "color": "G",
-          "count": 21
-        },
-        {
-          "color": "R",
-          "count": 12
-        },
-        {
-          "color": "G",
-          "count": 3
-        },
-        {
-          "color": "R",
-          "count": 21
-        },
-        {
-          "color": "R",
-          "count": 15
-        }
-      ],
-      [
-        {
-          "color": "R",
-          "count": 21
-        },
-        {
-          "color": "G",
-          "count": 15
-        },
-        {
-          "color": "R",
-          "count": 3
-        },
         {
           "color": "G",
           "count": 16
         },
         {
           "color": "R",
-          "count": 18
+          "count": 16
+        },
+        {
+          "color": "r",
+          "count": 8
+        },
+        {
+          "color": "R",
+          "count": 21
+        },
+        {
+          "color": "G",
+          "count": 16
+        }
+      ],
+      [
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "G",
+          "count": 21
+        },
+        {
+          "color": "g",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 21
         }
       ]
+    ],
+    "guides": [
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "欢迎来到拯救公主！点击第 1 列最前方的红弓手登楼射击。"
+      },
+      {
+        "action": "turn:any",
+        "focus": "board",
+        "text": "长按怪物方块选中，再绕方块中心顺时针或逆时针拖拽即可旋转（本关限 4 次）！"
+      },
+      {
+        "action": "deploy:1",
+        "focus": "queue:1",
+        "text": "现在点击第 2 列的绿弓手，双箭楼协同更快！"
+      }
     ]
   },
   {
     "title": "尖耳怪",
-    "label": "第 02 关 · 自由旋转",
-    "mode": "单格 · 自由旋转",
+    "label": "第 02 关 · 撤退令教学",
+    "mode": "教学 · 有限召回",
     "princess": "月牙公主",
     "rows": [
       "r......r",
@@ -109,88 +123,102 @@
       "..R..R.."
     ],
     "tileSize": 8,
-    "slots": 1,
-    "turns": null,
+    "slots": 2,
+    "turns": 4,
+    "recalls": 2,
     "canRotate": true,
-    "hint": "弓手射击每列最前方的同色方块，也可旋转棋盘调整朝向。",
+    "hint": "撤退令次数有限，谨慎召回箭楼上的弓手。",
     "dress": "#9983d7",
     "arrowRange": {
-      "min": 3,
+      "min": 4,
       "max": 19
     },
     "queues": [
       [
         {
+          "color": "G",
+          "count": 16
+        },
+        {
           "color": "R",
-          "count": 3
+          "count": 16
+        },
+        {
+          "color": "r",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 4
         },
         {
           "color": "G",
-          "count": 11
-        },
-        {
-          "color": "R",
-          "count": 13
-        },
-        {
-          "color": "R",
-          "count": 19
-        },
-        {
-          "color": "R",
-          "count": 3
-        }
-      ],
-      [
-        {
-          "color": "G",
-          "count": 19
-        },
-        {
-          "color": "R",
-          "count": 11
-        },
-        {
-          "color": "G",
-          "count": 13
-        },
-        {
-          "color": "R",
-          "count": 11
-        },
-        {
-          "color": "R",
-          "count": 19
+          "count": 16
         }
       ],
       [
         {
           "color": "R",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 18
+        },
+        {
+          "color": "g",
+          "count": 8
+        },
+        {
+          "color": "R",
+          "count": 18
+        },
+        {
+          "color": "G",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 5
+        },
+        {
+          "color": "R",
           "count": 19
         },
         {
           "color": "G",
-          "count": 13
-        },
-        {
-          "color": "R",
-          "count": 3
-        },
-        {
-          "color": "R",
-          "count": 13
-        },
-        {
-          "color": "R",
-          "count": 14
+          "count": 11
         }
       ]
+    ],
+    "guides": [
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "先派第 1 列绿弓手上楼。外层全是红块，他会先在楼上待命。"
+      },
+      {
+        "action": "recall:0",
+        "focus": "wall:0",
+        "text": "点击 1 号箭楼消耗 1 枚撤退令召回绿弓手（注意撤退令次数有限！）。"
+      },
+      {
+        "action": "deploy:1",
+        "focus": "queue:1",
+        "text": "召回腾出空位后，派第 2 列红弓手清除外层红色方块！"
+      }
     ]
   },
   {
     "title": "晶壳怪",
-    "label": "第 03 关 · 三色包围",
-    "mode": "单格 · 三色包围",
+    "label": "第 03 关 · 混色队列",
+    "mode": "策略 · 混色卡位",
     "princess": "星光公主",
     "rows": [
       "..B...B..",
@@ -205,435 +233,1222 @@
     ],
     "tileSize": 9,
     "slots": 2,
-    "turns": null,
+    "turns": 4,
+    "recalls": 1,
     "canRotate": true,
-    "hint": "观察棋盘上的颜色，挑选每列最前面的弓手。",
+    "hint": "观察队列后排颜色，合理安排出兵顺序。",
     "dress": "#7ba9df",
     "arrowRange": {
-      "min": 3,
+      "min": 4,
       "max": 26
     },
     "queues": [
       [
         {
           "color": "R",
-          "count": 3
+          "count": 12
+        },
+        {
+          "color": "B",
+          "count": 16
+        },
+        {
+          "color": "r",
+          "count": 8
+        },
+        {
+          "color": "b",
+          "count": 8
+        },
+        {
+          "color": "B",
+          "count": 24
         },
         {
           "color": "R",
-          "count": 26
-        },
-        {
-          "color": "R",
-          "count": 19
-        },
-        {
-          "color": "B",
-          "count": 14
-        },
-        {
-          "color": "B",
-          "count": 26
-        },
-        {
-          "color": "B",
-          "count": 18
-        }
-      ],
-      [
-        {
-          "color": "G",
-          "count": 26
-        },
-        {
-          "color": "G",
-          "count": 6
-        },
-        {
-          "color": "B",
-          "count": 3
-        },
-        {
-          "color": "B",
-          "count": 18
-        },
-        {
-          "color": "B",
-          "count": 14
+          "count": 16
         }
       ],
       [
         {
           "color": "B",
-          "count": 14
+          "count": 20
+        },
+        {
+          "color": "B",
+          "count": 16
+        },
+        {
+          "color": "G",
+          "count": 12
         },
         {
           "color": "B",
           "count": 18
+        },
+        {
+          "color": "R",
+          "count": 12
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 20
+        },
+        {
+          "color": "B",
+          "count": 24
+        },
+        {
+          "color": "g",
+          "count": 4
+        },
+        {
+          "color": "G",
+          "count": 16
         },
         {
           "color": "B",
           "count": 26
-        },
-        {
-          "color": "B",
-          "count": 3
-        },
-        {
-          "color": "B",
-          "count": 18
         }
       ]
+    ],
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "queue:0",
+        "text": "从本关起，三列队伍混色交错排列，请先派外层对应颜色的弓手。"
+      },
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "底排露出红色方块，点击第 1 列红弓手开火！"
+      }
     ]
   },
   {
     "title": "琥珀卫士",
-    "label": "第 04 关 · 多层甲壳",
-    "mode": "单格 · 多层甲壳",
+    "label": "第 04 关 · 双层护甲",
+    "mode": "新机制 · 护甲方块",
     "princess": "琥珀公主",
     "rows": [
-      "...RRRR...",
-      "..RYYYYR..",
-      ".RYYYYYYR.",
-      "RYYBGGBYYR",
-      "RYBgbbgBYR",
-      "RYBGGggBYR",
-      "RYYBrrBYYR",
-      ".RYYYYYYR.",
-      "..YRRRRY..",
-      "..RR..RR.."
+      "..RRRRR..",
+      ".RYYYYYR.",
+      "RYBGGGBYR",
+      "RYBgGgBYR",
+      "RYBGGGBYR",
+      "RYBrrrBYR",
+      ".RYYYYYR.",
+      "..YRRRY..",
+      "..RR.RR.."
     ],
-    "tileSize": 10,
+    "tileSize": 9,
     "slots": 2,
-    "turns": null,
+    "turns": 4,
+    "recalls": 1,
     "canRotate": true,
-    "hint": "同色方块清空后，弓手会带着剩余的箭下箭楼。",
+    "hint": "带银色边框的护甲块需要同色箭命中 2 次才能清除。",
     "dress": "#eeb976",
     "arrowRange": {
-      "min": 3,
-      "max": 31
+      "min": 4,
+      "max": 29
     },
     "queues": [
       [
         {
           "color": "R",
-          "count": 3
-        },
-        {
-          "color": "R",
-          "count": 3
-        },
-        {
-          "color": "R",
-          "count": 31
-        },
-        {
-          "color": "R",
-          "count": 21
-        },
-        {
-          "color": "R",
-          "count": 6
-        },
-        {
-          "color": "R",
-          "count": 17
-        },
-        {
-          "color": "R",
-          "count": 31
-        }
-      ],
-      [
-        {
-          "color": "Y",
-          "count": 21
+          "count": 20
         },
         {
           "color": "Y",
-          "count": 31
+          "count": 16
         },
         {
-          "color": "Y",
-          "count": 27
-        },
-        {
-          "color": "Y",
-          "count": 3
-        },
-        {
-          "color": "Y",
-          "count": 21
-        },
-        {
-          "color": "Y",
-          "count": 17
-        }
-      ],
-      [
-        {
-          "color": "B",
-          "count": 23
-        },
-        {
-          "color": "B",
-          "count": 17
-        },
-        {
-          "color": "G",
-          "count": 29
-        },
-        {
-          "color": "G",
-          "count": 3
-        }
-      ]
-    ]
-  },
-  {
-    "title": "彩甲兽",
-    "label": "第 05 关 · 单格挑战",
-    "mode": "单格 · 单格挑战",
-    "princess": "蔷薇公主",
-    "rows": [
-      "..B.....B..",
-      ".BB.RRR.BB.",
-      "BBBRRRRRBBB",
-      "BBRYYGYYRBB",
-      "BRYbgGgbYRB",
-      "BRYGGGGGYRB",
-      "BRYgYyYgYRB",
-      ".BRYYYYYRB.",
-      "..BRRRRRB..",
-      "...BGRGB...",
-      "..BB...BB.."
-    ],
-    "tileSize": 11,
-    "slots": 2,
-    "turns": null,
-    "canRotate": true,
-    "hint": "三列都能派兵，看看下一位弓手的颜色。",
-    "dress": "#db7bad",
-    "arrowRange": {
-      "min": 3,
-      "max": 36
-    },
-    "queues": [
-      [
-        {
-          "color": "B",
-          "count": 25
-        },
-        {
-          "color": "B",
-          "count": 3
-        },
-        {
-          "color": "B",
-          "count": 36
-        },
-        {
-          "color": "B",
-          "count": 19
-        },
-        {
-          "color": "B",
-          "count": 34
-        },
-        {
-          "color": "B",
-          "count": 19
-        }
-      ],
-      [
-        {
-          "color": "R",
-          "count": 3
-        },
-        {
-          "color": "R",
-          "count": 36
-        },
-        {
-          "color": "R",
-          "count": 19
-        },
-        {
-          "color": "R",
-          "count": 25
-        },
-        {
-          "color": "R",
-          "count": 13
-        }
-      ],
-      [
-        {
-          "color": "Y",
-          "count": 25
-        },
-        {
-          "color": "Y",
-          "count": 3
-        },
-        {
-          "color": "Y",
-          "count": 36
-        },
-        {
-          "color": "Y",
+          "color": "g",
           "count": 8
         },
         {
           "color": "G",
-          "count": 36
+          "count": 8
+        },
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "B",
+          "count": 24
+        }
+      ],
+      [
+        {
+          "color": "Y",
+          "count": 20
+        },
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "r",
+          "count": 12
+        },
+        {
+          "color": "B",
+          "count": 8
+        },
+        {
+          "color": "R",
+          "count": 20
+        },
+        {
+          "color": "Y",
+          "count": 28
+        }
+      ],
+      [
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "Y",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "G",
+          "count": 20
+        },
+        {
+          "color": "R",
+          "count": 24
+        }
+      ]
+    ],
+    "armored": [
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【新机制·双层护甲】带银边「2」标记的方块有双层护甲，需要 2 支箭才能击碎！"
+      },
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "点击第 1 列红弓手，体验先碎甲再清除的双击效果。"
+      }
+    ]
+  },
+  {
+    "title": "霜甲兽",
+    "label": "第 05 关 · 冰冻方块",
+    "mode": "新机制 · 冰冻解封",
+    "princess": "蔷薇公主",
+    "rows": [
+      "..B...B..",
+      ".BBRRRBB.",
+      "BBRYYYRBB",
+      "BRYgGgYRB",
+      "BRYGGGYRB",
+      "BRYyyyYRB",
+      ".BYYYYYB.",
+      "..BRRRB..",
+      "..BB.BB.."
+    ],
+    "tileSize": 9,
+    "slots": 2,
+    "turns": 4,
+    "recalls": 1,
+    "canRotate": true,
+    "hint": "冰冻方块无法被直接射中，清除相邻方块即可解冻。",
+    "dress": "#db7bad",
+    "arrowRange": {
+      "min": 4,
+      "max": 25
+    },
+    "queues": [
+      [
+        {
+          "color": "B",
+          "count": 20
+        },
+        {
+          "color": "Y",
+          "count": 16
+        },
+        {
+          "color": "G",
+          "count": 16
+        },
+        {
+          "color": "B",
+          "count": 11
+        },
+        {
+          "color": "Y",
+          "count": 12
+        }
+      ],
+      [
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "B",
+          "count": 16
+        },
+        {
+          "color": "g",
+          "count": 8
+        },
+        {
+          "color": "B",
+          "count": 25
+        },
+        {
+          "color": "Y",
+          "count": 12
+        }
+      ],
+      [
+        {
+          "color": "Y",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "y",
+          "count": 12
+        },
+        {
+          "color": "B",
+          "count": 24
+        },
+        {
+          "color": "R",
+          "count": 24
+        }
+      ]
+    ],
+    "frozen": [
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【新机制·冰冻块】带冰霜纹理的方块无法直接被射中，消除它旁边的方块会自动解冻！"
+      },
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "先派第 1 列蓝弓手打掉外侧蓝块，帮旁边冰冻的红块解冻。"
+      }
+    ]
+  },
+  {
+    "title": "铁盾魔像",
+    "label": "第 06 关 · 方向护盾",
+    "mode": "新机制 · 方向护盾",
+    "princess": "琉璃公主",
+    "rows": [
+      "..GGGGG..",
+      ".GBBBBBG.",
+      "GBRRRRRBG",
+      "GBRYyYRBG",
+      "GBRRRRRBG",
+      "GBBrrrBBG",
+      ".GBBBBBG.",
+      "..GGBGG..",
+      "..GG.GG.."
+    ],
+    "tileSize": 9,
+    "slots": 2,
+    "turns": 6,
+    "recalls": 1,
+    "canRotate": true,
+    "hint": "带金边方向盾的方块只有开口朝下时才能被射中。",
+    "dress": "#7ec4cf",
+    "arrowRange": {
+      "min": 4,
+      "max": 26
+    },
+    "queues": [
+      [
+        {
+          "color": "G",
+          "count": 20
+        },
+        {
+          "color": "B",
+          "count": 16
+        },
+        {
+          "color": "y",
+          "count": 4
+        },
+        {
+          "color": "R",
+          "count": 14
+        },
+        {
+          "color": "G",
+          "count": 12
+        },
+        {
+          "color": "Y",
+          "count": 8
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 20
+        },
+        {
+          "color": "R",
+          "count": 14
+        },
+        {
+          "color": "r",
+          "count": 12
+        },
+        {
+          "color": "G",
+          "count": 24
+        },
+        {
+          "color": "B",
+          "count": 24
+        },
+        {
+          "color": "G",
+          "count": 16
+        }
+      ],
+      [
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 4
+        },
+        {
+          "color": "G",
+          "count": 12
+        },
+        {
+          "color": "B",
+          "count": 24
         },
         {
           "color": "G",
           "count": 16
         }
       ]
+    ],
+    "shields": [
+      [
+        2,
+        8,
+        "E"
+      ],
+      [
+        3,
+        8,
+        "E"
+      ],
+      [
+        5,
+        8,
+        "E"
+      ],
+      [
+        6,
+        8,
+        "E"
+      ],
+      [
+        2,
+        0,
+        "N"
+      ],
+      [
+        6,
+        0,
+        "N"
+      ]
+    ],
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【新机制·方向盾】带金色箭头开口的方块有三面护盾，必须把开口转到朝下（↓）才能击中！"
+      },
+      {
+        "action": "turn:right",
+        "focus": "board",
+        "text": "底排绿块的开口目前朝右（→），长按方块选中并顺时针拖拽旋转，让开口朝下！"
+      },
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "开口已朝下，现在派第 1 列绿弓手击破护盾！"
+      }
     ]
   },
   {
     "title": "裂岩兽",
-    "label": "第 06 关 · 四宫格",
-    "mode": "四宫格 · 多色方块",
+    "label": "第 07 关 · 四宫格",
+    "mode": "新机制 · 四宫格旋转",
     "princess": "晨曦公主",
     "rows": [
-      "..RR....RR..",
-      ".RRRBBBBRRR.",
-      "RRBBBBBBBBRR",
-      "RBBgBYYBgBBR",
-      "RBBgGYYGgBBR",
-      "RBBGGYYGGBBR",
-      "RBBYByyBYBBR",
-      ".RBBYYYYBBR.",
-      ".RRYBGGBYRR.",
-      "..BBBBBBBB..",
-      "..GGGGGGGG..",
-      "..RRR..RRR.."
+      ".RR....RR.",
+      "RRRBBBBRRR",
+      "RBBgYYgBBR",
+      "RBBGYYGBBR",
+      "RBBYYYYBBR",
+      "RBYBGGBYBR",
+      ".RBBBBBBBR",
+      "..GGGGGG..",
+      "..RR..RR..",
+      "...R..R..."
     ],
-    "tileSize": 6,
+    "tileSize": 5,
     "slots": 2,
-    "turns": null,
+    "turns": 6,
+    "recalls": 1,
     "canRotate": true,
-    "hint": "箭楼上的弓手各自放箭，旋转棋盘可以调整前排。",
+    "hint": "四宫格可长按子格拖拽单转，也可长按外圈旋转框拖拽整盘旋转。",
     "dress": "#e39477",
     "arrowRange": {
       "min": 4,
-      "max": 40
+      "max": 30
     },
     "queues": [
       [
         {
           "color": "R",
-          "count": 4
+          "count": 20
         },
         {
           "color": "Y",
           "count": 28
         },
         {
-          "color": "B",
-          "count": 28
-        },
-        {
-          "color": "B",
-          "count": 4
-        },
-        {
           "color": "R",
-          "count": 4
+          "count": 16
         },
         {
           "color": "B",
-          "count": 28
-        }
-      ],
-      [
-        {
-          "color": "G",
-          "count": 40
-        },
-        {
-          "color": "R",
-          "count": 40
+          "count": 24
         },
         {
           "color": "Y",
-          "count": 36
+          "count": 12
+        }
+      ],
+      [
+        {
+          "color": "G",
+          "count": 20
         },
         {
           "color": "R",
           "count": 28
         },
         {
-          "color": "B",
-          "count": 22
+          "color": "g",
+          "count": 8
+        },
+        {
+          "color": "G",
+          "count": 20
         },
         {
           "color": "B",
-          "count": 40
+          "count": 12
         }
       ],
       [
         {
           "color": "B",
-          "count": 22
-        },
-        {
-          "color": "G",
-          "count": 40
+          "count": 20
         },
         {
           "color": "R",
-          "count": 22
+          "count": 16
         },
         {
           "color": "B",
-          "count": 40
+          "count": 24
         },
         {
           "color": "R",
-          "count": 38
+          "count": 24
+        },
+        {
+          "color": "B",
+          "count": 28
         }
       ]
+    ],
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【新机制·四宫格】棋盘拆分为 2×2 四宫格！长按子方块拖拽可单格旋转，长按外圈旋转框拖拽可整盘旋转。"
+      },
+      {
+        "action": "turn-tile:2",
+        "focus": "tile:2",
+        "text": "长按左下角子方块选中，再绕其中心拖拽，单独旋转这一格！"
+      },
+      {
+        "action": "turn-whole:any",
+        "focus": "outer-ring",
+        "text": "长按棋盘最外圈的旋转框选中，再绕中心拖拽，即可旋转整盘！"
+      }
     ]
   },
   {
-    "title": "角冠龙",
-    "label": "第 07 关 · 九宫格",
-    "mode": "九宫格 · 多格配合",
-    "princess": "霜羽公主",
+    "title": "锁链石傀",
+    "label": "第 08 关 · 锁定宫格",
+    "mode": "新机制 · 锁定宫格",
+    "princess": "翡冷公主",
     "rows": [
-      "..V......V..",
-      ".VVV....VVV.",
-      "VVVRBBBBRVVV",
-      "VVVBBYYBBVVV",
-      "VVBBbYYbBBVV",
-      "VVRBBYYBBRVV",
-      "VVVBBbBBVVVV",
-      ".VVBRrrRBVV.",
-      "..VVBBBBVV..",
-      "..BBBBBBBB..",
-      "..GGGGGGGG..",
-      "..RRR..RRR.."
+      "..BBBBBB..",
+      ".BYYYYYYB.",
+      "BYRRRRRRYB",
+      "BYRgGGgRYB",
+      "BYRGGGGRYB",
+      "BYRRRRRRYB",
+      ".BYYYYYYB.",
+      "..BBrrBB..",
+      "..BB..BB..",
+      "..YY..YY.."
     ],
-    "tileSize": 4,
-    "slots": 3,
-    "turns": null,
+    "tileSize": 5,
+    "slots": 2,
+    "turns": 6,
+    "recalls": 1,
     "canRotate": true,
-    "hint": "每座箭楼容纳一位弓手，可以选择不同颜色的弓手。",
-    "dress": "#a7c7ed",
+    "hint": "带锁链的宫格无法单独旋转，只能通过整盘旋转或清理周边来应对。",
+    "dress": "#88c999",
     "arrowRange": {
       "min": 4,
-      "max": 40
+      "max": 32
+    },
+    "queues": [
+      [
+        {
+          "color": "Y",
+          "count": 20
+        },
+        {
+          "color": "B",
+          "count": 16
+        },
+        {
+          "color": "r",
+          "count": 8
+        },
+        {
+          "color": "R",
+          "count": 20
+        },
+        {
+          "color": "Y",
+          "count": 18
+        },
+        {
+          "color": "B",
+          "count": 24
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 20
+        },
+        {
+          "color": "Y",
+          "count": 28
+        },
+        {
+          "color": "Y",
+          "count": 18
+        },
+        {
+          "color": "B",
+          "count": 24
+        },
+        {
+          "color": "G",
+          "count": 24
+        }
+      ],
+      [
+        {
+          "color": "R",
+          "count": 20
+        },
+        {
+          "color": "Y",
+          "count": 28
+        },
+        {
+          "color": "g",
+          "count": 8
+        },
+        {
+          "color": "B",
+          "count": 20
+        },
+        {
+          "color": "R",
+          "count": 24
+        }
+      ]
+    ],
+    "armored": [
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        9
+      ]
+    ],
+    "lockedTiles": [
+      0,
+      3
+    ],
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【新机制·锁定宫格】左上与右下宫格被铁链锁定，无法单格旋转！但仍可长按未锁定格单转，或长按外圈旋转框整盘旋转。"
+      },
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "先派第 1 列金弓手击碎底排护甲黄块。"
+      }
+    ]
+  },
+  {
+    "title": "炎核幼龙",
+    "label": "第 09 关 · 爆破弓手",
+    "mode": "新机制 · 爆破溅射",
+    "princess": "赤焰公主",
+    "rows": [
+      "..VV..VV..",
+      ".VVRRRRVV.",
+      "VVRYYYYRVV",
+      "VRYgGGgYRV",
+      "VRYGGGGYRV",
+      "VRYyYYyYRV",
+      ".VRRRRRRV.",
+      "..VVGGVV..",
+      "..VV..VV..",
+      "..RR..RR.."
+    ],
+    "tileSize": 5,
+    "slots": 2,
+    "turns": 5,
+    "recalls": 1,
+    "canRotate": true,
+    "hint": "带「爆」标记的爆破弓手命中后会触发 3×3 范围溅射，无视颜色清块！",
+    "dress": "#f0876e",
+    "arrowRange": {
+      "min": 4,
+      "max": 32
     },
     "queues": [
       [
         {
           "color": "R",
+          "count": 8,
+          "type": "bomb"
+        },
+        {
+          "color": "V",
+          "count": 20
+        },
+        {
+          "color": "Y",
+          "count": 16
+        },
+        {
+          "color": "V",
+          "count": 24
+        },
+        {
+          "color": "G",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 12
+        }
+      ],
+      [
+        {
+          "color": "V",
+          "count": 20
+        },
+        {
+          "color": "R",
+          "count": 28
+        },
+        {
+          "color": "g",
+          "count": 8
+        },
+        {
+          "color": "G",
+          "count": 16
+        },
+        {
+          "color": "V",
+          "count": 24
+        },
+        {
+          "color": "R",
+          "count": 24
+        }
+      ],
+      [
+        {
+          "color": "Y",
+          "count": 20
+        },
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "y",
+          "count": 8
+        },
+        {
+          "color": "V",
+          "count": 24
+        },
+        {
+          "color": "Y",
+          "count": 12
+        },
+        {
+          "color": "V",
+          "count": 16
+        }
+      ]
+    ],
+    "armored": [
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "frozen": [
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "queue:0",
+        "text": "【新机制·爆破弓手】第 1 列的「爆」字弓手命中后会炸开 3×3 范围，无视颜色并直接破甲解冻！"
+      },
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "派爆破红弓手上楼，感受爽快的范围轰炸！"
+      }
+    ]
+  },
+  {
+    "title": "迷雾魅影",
+    "label": "第 10 关 · 迷雾队列",
+    "mode": "新机制 · 迷雾队列",
+    "princess": "幽兰公主",
+    "rows": [
+      "..VVVVVV..",
+      ".VBBBBBBV.",
+      "VBGGGGGGVB",
+      "VBGyYYyGVB",
+      "VBGYYYYGVB",
+      "VBGGGGGGVB",
+      ".VBBBBBBV.",
+      "..VRRRRV..",
+      "..VV..VV..",
+      "..BB..BB.."
+    ],
+    "tileSize": 5,
+    "slots": 2,
+    "turns": 5,
+    "recalls": 1,
+    "canRotate": true,
+    "hint": "迷雾笼罩后排队伍，只有每列最前方 1 名弓手可见，派兵后才揭晓下一位。",
+    "dress": "#b993e3",
+    "arrowRange": {
+      "min": 4,
+      "max": 31
+    },
+    "queues": [
+      [
+        {
+          "color": "B",
+          "count": 20
+        },
+        {
+          "color": "Y",
+          "count": 20
+        },
+        {
+          "color": "B",
+          "count": 16
+        },
+        {
+          "color": "V",
+          "count": 24
+        },
+        {
+          "color": "B",
+          "count": 24
+        },
+        {
+          "color": "G",
+          "count": 16
+        }
+      ],
+      [
+        {
+          "color": "V",
+          "count": 20
+        },
+        {
+          "color": "B",
+          "count": 16
+        },
+        {
+          "color": "y",
+          "count": 8
+        },
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "B",
+          "count": 20
+        },
+        {
+          "color": "V",
+          "count": 28
+        }
+      ],
+      [
+        {
+          "color": "G",
+          "count": 20
+        },
+        {
+          "color": "V",
+          "count": 20
+        },
+        {
+          "color": "Y",
+          "count": 4
+        },
+        {
+          "color": "G",
+          "count": 28
+        },
+        {
+          "color": "V",
+          "count": 4
+        }
+      ]
+    ],
+    "frozen": [
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "fogVisible": 1,
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "queue:0",
+        "text": "【新机制·迷雾队列】后排弓手被迷雾遮挡显示为「?」，每派走前排才会揭晓下一位，请留好箭楼余量！"
+      },
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "点击第 1 列蓝弓手出发，揭开迷雾后的下一位弓手。"
+      }
+    ]
+  },
+  {
+    "title": "穿云蝎",
+    "label": "第 11 关 · 穿透弓手",
+    "mode": "新机制 · 穿透射击",
+    "princess": "晴空公主",
+    "rows": [
+      "..RR..RR..",
+      ".RRRRRRRR.",
+      "RRBBBBBBBR",
+      "RBYYYYYYBR",
+      "RBYgGGgYBR",
+      "RBYGGGGYBR",
+      "RBYYYYYYBR",
+      ".RBBBBBBBR",
+      "..RRRRRR..",
+      "..RR..RR.."
+    ],
+    "tileSize": 5,
+    "slots": 2,
+    "turns": 5,
+    "recalls": 1,
+    "canRotate": true,
+    "hint": "带「穿」标记的穿透弓手可无视外层异色阻挡，直击该列最前方的同色块！",
+    "dress": "#88b9f2",
+    "arrowRange": {
+      "min": 4,
+      "max": 33
+    },
+    "queues": [
+      [
+        {
+          "color": "Y",
+          "count": 16,
+          "type": "pierce"
+        },
+        {
+          "color": "B",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 24
+        },
+        {
+          "color": "G",
+          "count": 24
+        }
+      ],
+      [
+        {
+          "color": "R",
+          "count": 24
+        },
+        {
+          "color": "Y",
+          "count": 28
+        },
+        {
+          "color": "B",
+          "count": 24
+        },
+        {
+          "color": "R",
+          "count": 24
+        },
+        {
+          "color": "B",
+          "count": 28
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 20
+        },
+        {
+          "color": "R",
+          "count": 28
+        },
+        {
+          "color": "g",
+          "count": 8
+        },
+        {
+          "color": "Y",
+          "count": 20
+        },
+        {
+          "color": "R",
+          "count": 24
+        }
+      ]
+    ],
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "queue:0",
+        "text": "【新机制·穿透弓手】黄色块被红蓝外壳包在里面，但「穿」字穿透弓手可以直接穿透外层狙击同色内芯！"
+      },
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "派第 1 列穿透金弓手上楼，直接隔空点射内层黄块！"
+      }
+    ]
+  },
+  {
+    "title": "熔炉魔偶",
+    "label": "第 12 关 · 倒计时炸弹",
+    "mode": "新机制 · 拆除炸弹",
+    "princess": "金阳公主",
+    "rows": [
+      "..YYYYYY..",
+      ".YRRRRRRY.",
+      "YRBBBBBBRY",
+      "YRBGggGBRY",
+      "YRBGGGGBRY",
+      "YRBBBBBBRY",
+      ".YRRRRRRY.",
+      "..YBBBBY..",
+      "..RR..RR..",
+      "..YY..YY.."
+    ],
+    "tileSize": 5,
+    "slots": 3,
+    "turns": 5,
+    "recalls": 1,
+    "canRotate": true,
+    "hint": "带红色数字的炸弹块在每次派兵或旋转时倒计时 -1，归零即引爆失败！",
+    "dress": "#f5c76e",
+    "arrowRange": {
+      "min": 4,
+      "max": 31
+    },
+    "queues": [
+      [
+        {
+          "color": "Y",
+          "count": 20
+        },
+        {
+          "color": "R",
+          "count": 28
+        },
+        {
+          "color": "g",
+          "count": 8
+        },
+        {
+          "color": "B",
           "count": 4
         },
         {
@@ -643,10 +1458,186 @@
         {
           "color": "B",
           "count": 28
+        }
+      ],
+      [
+        {
+          "color": "R",
+          "count": 20
+        },
+        {
+          "color": "Y",
+          "count": 16
+        },
+        {
+          "color": "G",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 24
+        },
+        {
+          "color": "Y",
+          "count": 12
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 20
+        },
+        {
+          "color": "G",
+          "count": 8
+        },
+        {
+          "color": "Y",
+          "count": 24
+        },
+        {
+          "color": "R",
+          "count": 24
         },
         {
           "color": "B",
-          "count": 4
+          "count": 28
+        }
+      ]
+    ],
+    "timers": [
+      [
+        2,
+        9,
+        8
+      ],
+      [
+        3,
+        9,
+        8
+      ],
+      [
+        6,
+        9,
+        8
+      ],
+      [
+        7,
+        9,
+        8
+      ]
+    ],
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【新机制·倒计时炸弹】底排带红字的炸弹块每次派兵/旋转会 -1，归零就会爆炸失败！务必优先清除！"
+      },
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "立刻派第 1 列金弓手上楼，优先拆除底排炸弹！"
+      }
+    ]
+  },
+  {
+    "title": "虹彩史莱姆王",
+    "label": "第 13 关 · 彩虹万能弓手",
+    "mode": "新机制 · 万能弓手",
+    "princess": "彩霞公主",
+    "rows": [
+      "..RRBBGG..",
+      ".RRBBBBGG.",
+      "RRVVYYVVGG",
+      "RBVyyyyVBG",
+      "RBVYYYYVBG",
+      "RRVVVVVVGG",
+      ".BBGGGGYY.",
+      "..RRVVBB..",
+      "..GG..YY..",
+      "..RR..BB.."
+    ],
+    "tileSize": 5,
+    "slots": 3,
+    "turns": 5,
+    "recalls": 1,
+    "canRotate": true,
+    "hint": "带「虹」标记的万能弓手可射击任意暴露颜色的方块，是绝佳的救场王牌。",
+    "dress": "#f3a4c8",
+    "arrowRange": {
+      "min": 4,
+      "max": 32
+    },
+    "queues": [
+      [
+        {
+          "color": "W",
+          "count": 20,
+          "type": "wild"
+        },
+        {
+          "color": "V",
+          "count": 20
+        },
+        {
+          "color": "Y",
+          "count": 16
+        },
+        {
+          "color": "G",
+          "count": 12
+        },
+        {
+          "color": "Y",
+          "count": 8
+        },
+        {
+          "color": "V",
+          "count": 16
+        }
+      ],
+      [
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "B",
+          "count": 16
+        },
+        {
+          "color": "Y",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 20
+        },
+        {
+          "color": "G",
+          "count": 28
+        },
+        {
+          "color": "B",
+          "count": 28
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 28
+        },
+        {
+          "color": "y",
+          "count": 16
+        },
+        {
+          "color": "G",
+          "count": 24
         },
         {
           "color": "V",
@@ -654,61 +1645,1285 @@
         },
         {
           "color": "B",
-          "count": 32
+          "count": 12
+        }
+      ]
+    ],
+    "armored": [
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        9
+      ]
+    ],
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "queue:0",
+        "text": "【新机制·彩虹弓手】第 1 列的「虹」字万能弓手可以攻击任意颜色的最前排方块，帮你打开复杂局面！"
+      },
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "派出彩虹弓手上楼，体验全色通吃的快感！"
+      }
+    ]
+  },
+  {
+    "title": "旋风魔眼",
+    "label": "第 14 关 · 反制·震转",
+    "mode": "Boss反制 · 自动旋转",
+    "princess": "翠风公主",
+    "rows": [
+      "..GGGGGG..",
+      ".GVVVVVVG.",
+      "GVBBBBBBVG",
+      "GVByYYyBVG",
+      "GVBYYYYBVG",
+      "GVBBBBBBVG",
+      ".GVVVVVVG.",
+      "..GrrrrG..",
+      "..GG..GG..",
+      "..VV..VV.."
+    ],
+    "tileSize": 5,
+    "slots": 3,
+    "turns": 6,
+    "recalls": 1,
+    "canRotate": true,
+    "hint": "清除进度达到 35% 与 70% 时，怪物会反制并自动旋转一个宫格！",
+    "dress": "#87d4ad",
+    "arrowRange": {
+      "min": 4,
+      "max": 31
+    },
+    "queues": [
+      [
+        {
+          "color": "V",
+          "count": 20
+        },
+        {
+          "color": "B",
+          "count": 28
+        },
+        {
+          "color": "Y",
+          "count": 8
+        },
+        {
+          "color": "V",
+          "count": 28
+        },
+        {
+          "color": "G",
+          "count": 16
+        },
+        {
+          "color": "V",
+          "count": 4
         }
       ],
       [
         {
           "color": "G",
-          "count": 32
-        },
-        {
-          "color": "V",
-          "count": 4
-        },
-        {
-          "color": "V",
-          "count": 40
-        },
-        {
-          "color": "V",
-          "count": 22
+          "count": 20
         },
         {
           "color": "B",
-          "count": 22
+          "count": 16
+        },
+        {
+          "color": "y",
+          "count": 8
+        },
+        {
+          "color": "r",
+          "count": 16
         },
         {
           "color": "V",
-          "count": 40
+          "count": 28
+        },
+        {
+          "color": "G",
+          "count": 18
         }
       ],
       [
         {
           "color": "B",
-          "count": 22
+          "count": 20
         },
         {
-          "color": "R",
-          "count": 40
+          "color": "Y",
+          "count": 16
         },
         {
-          "color": "R",
-          "count": 12
-        },
-        {
-          "color": "B",
-          "count": 40
+          "color": "G",
+          "count": 24
         },
         {
           "color": "V",
+          "count": 16
+        },
+        {
+          "color": "G",
+          "count": 18
+        }
+      ]
+    ],
+    "shields": [
+      [
+        2,
+        9,
+        "S"
+      ],
+      [
+        3,
+        9,
+        "S"
+      ],
+      [
+        6,
+        9,
+        "E"
+      ],
+      [
+        7,
+        9,
+        "E"
+      ]
+    ],
+    "counter": {
+      "type": "autoRotate",
+      "thresholds": [
+        0.35,
+        0.7
+      ]
+    },
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【新机制·怪物反制】本关怪物每损失 35% 与 70% 方块时会震怒，自动旋转一个宫格打乱你的阵型！"
+      },
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "先派第 1 列紫弓手开局，留好旋转次数应对怪物的反制！"
+      }
+    ]
+  },
+  {
+    "title": "暗影蛛后",
+    "label": "第 15 关 · 反制·封印",
+    "mode": "Boss反制 · 封印箭楼",
+    "princess": "夜莺公主",
+    "rows": [
+      "V........V",
+      "VV.RRRR.VV",
+      "VVRRRRRRVV",
+      "VRRBBBBBRV",
+      "VRBgYYgBRV",
+      "VRBYYYYBRV",
+      ".VRRRRRRV.",
+      "..VVBBVV..",
+      ".VV....VV.",
+      "V........V"
+    ],
+    "tileSize": 5,
+    "slots": 3,
+    "turns": 6,
+    "recalls": 1,
+    "canRotate": true,
+    "hint": "清除进度达到 35% 与 70% 时，怪物会封印 1 座箭楼 2 回合（派兵 2 次解封）！",
+    "dress": "#9a84cc",
+    "arrowRange": {
+      "min": 4,
+      "max": 28
+    },
+    "queues": [
+      [
+        {
+          "color": "V",
+          "count": 24
+        },
+        {
+          "color": "R",
+          "count": 28
+        },
+        {
+          "color": "V",
+          "count": 24
+        },
+        {
+          "color": "R",
           "count": 4
         },
         {
           "color": "V",
-          "count": 34
+          "count": 28
+        }
+      ],
+      [
+        {
+          "color": "R",
+          "count": 20
+        },
+        {
+          "color": "g",
+          "count": 8
+        },
+        {
+          "color": "V",
+          "count": 24
+        },
+        {
+          "color": "B",
+          "count": 24
+        },
+        {
+          "color": "R",
+          "count": 24
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 20
+        },
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "V",
+          "count": 12
+        },
+        {
+          "color": "Y",
+          "count": 24
         }
       ]
+    ],
+    "frozen": [
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "counter": {
+      "type": "sealSlot",
+      "thresholds": [
+        0.35,
+        0.7
+      ],
+      "sealDuration": 2
+    },
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【新机制·封印箭楼】暗影蛛后在 35% 与 70% 进度时会用锁链封印 1 座箭楼，需再派兵 2 次才会解封！"
+      },
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "派出第 1 列紫弓手，注意不要在封印前把空槽塞满！"
+      }
+    ]
+  },
+  {
+    "title": "冰火双子",
+    "label": "第 16 关 · 九宫格试炼",
+    "mode": "九宫格 · 冰冻+护甲",
+    "princess": "霜羽公主",
+    "rows": [
+      "..RR....BB..",
+      ".RRRR..BBBB.",
+      "RRRRRBBBBBBB",
+      "RRRYYBBYYBBB",
+      "RRyYYBByYYBB",
+      "RRRYYBBYYBBB",
+      "RRGGGGGGGGBB",
+      ".RGGGGGGGGB.",
+      "..RRGGGGGB..",
+      "..RRRRBBBB..",
+      "..RR....BB..",
+      "..RR....BB.."
+    ],
+    "tileSize": 4,
+    "slots": 3,
+    "turns": 7,
+    "recalls": 1,
+    "canRotate": true,
+    "hint": "3×3 九宫格战场！结合爆破弓手与单格旋转破解冰甲阵。",
+    "dress": "#a7c7ed",
+    "arrowRange": {
+      "min": 4,
+      "max": 36
+    },
+    "queues": [
+      [
+        {
+          "color": "R",
+          "count": 10,
+          "type": "bomb"
+        },
+        {
+          "color": "B",
+          "count": 28
+        },
+        {
+          "color": "R",
+          "count": 28
+        },
+        {
+          "color": "Y",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "B",
+          "count": 20
+        },
+        {
+          "color": "R",
+          "count": 24
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 24
+        },
+        {
+          "color": "Y",
+          "count": 20
+        },
+        {
+          "color": "B",
+          "count": 16
+        },
+        {
+          "color": "G",
+          "count": 36
+        },
+        {
+          "color": "R",
+          "count": 30
+        },
+        {
+          "color": "B",
+          "count": 24
+        },
+        {
+          "color": "Y",
+          "count": 12
+        }
+      ],
+      [
+        {
+          "color": "G",
+          "count": 24
+        },
+        {
+          "color": "B",
+          "count": 28
+        },
+        {
+          "color": "y",
+          "count": 8
+        },
+        {
+          "color": "R",
+          "count": 28
+        },
+        {
+          "color": "W",
+          "count": 12,
+          "type": "wild"
+        },
+        {
+          "color": "G",
+          "count": 24
+        },
+        {
+          "color": "B",
+          "count": 24
+        }
+      ]
+    ],
+    "armored": [
+      [
+        2,
+        11
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        9,
+        11
+      ]
+    ],
+    "frozen": [
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        7
+      ]
+    ],
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【九宫格升级】欢迎进入 3×3 九宫格战场！灵活使用单格旋转与爆破弓手撕开冰火防线。"
+      },
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "先派爆破红弓手上楼炸开左翼护甲！"
+      }
+    ]
+  },
+  {
+    "title": "秘银堡垒",
+    "label": "第 17 关 · 铁壁迷阵",
+    "mode": "九宫格 · 锁格+方向盾",
+    "princess": "银月公主",
+    "rows": [
+      "..BBBBBBBB..",
+      ".BYYYYYYYYB.",
+      "BYVVVVVVVVYB",
+      "BYVRRRRRRVYB",
+      "BYVRgGGgRVYB",
+      "BYVRGGGGRVYB",
+      "BYVRRRRRRVYB",
+      "BYVVVVVVVVYB",
+      ".BYYYYYYYYB.",
+      "..BBBBBBBB..",
+      "..BB....BB..",
+      "..YY....YY.."
+    ],
+    "tileSize": 4,
+    "slots": 3,
+    "turns": 7,
+    "recalls": 1,
+    "canRotate": true,
+    "hint": "中心与下中宫格已锁定，善用穿透弓手和整盘旋转破局！",
+    "dress": "#c2d0eb",
+    "arrowRange": {
+      "min": 4,
+      "max": 36
+    },
+    "queues": [
+      [
+        {
+          "color": "V",
+          "count": 20,
+          "type": "pierce"
+        },
+        {
+          "color": "B",
+          "count": 28
+        },
+        {
+          "color": "g",
+          "count": 8
+        },
+        {
+          "color": "Y",
+          "count": 28
+        },
+        {
+          "color": "W",
+          "count": 12,
+          "type": "wild"
+        },
+        {
+          "color": "Y",
+          "count": 16
+        },
+        {
+          "color": "V",
+          "count": 28
+        },
+        {
+          "color": "B",
+          "count": 24
+        }
+      ],
+      [
+        {
+          "color": "Y",
+          "count": 24
+        },
+        {
+          "color": "V",
+          "count": 20
+        },
+        {
+          "color": "B",
+          "count": 16
+        },
+        {
+          "color": "Y",
+          "count": 16
+        },
+        {
+          "color": "B",
+          "count": 20
+        },
+        {
+          "color": "B",
+          "count": 24
+        },
+        {
+          "color": "R",
+          "count": 36
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 24
+        },
+        {
+          "color": "Y",
+          "count": 28
+        },
+        {
+          "color": "R",
+          "count": 28
+        },
+        {
+          "color": "Y",
+          "count": 16
+        },
+        {
+          "color": "V",
+          "count": 28
+        },
+        {
+          "color": "B",
+          "count": 24
+        },
+        {
+          "color": "G",
+          "count": 24
+        }
+      ]
+    ],
+    "armored": [
+      [
+        2,
+        10
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        9,
+        10
+      ]
+    ],
+    "shields": [
+      [
+        2,
+        11,
+        "W"
+      ],
+      [
+        3,
+        11,
+        "W"
+      ],
+      [
+        8,
+        11,
+        "W"
+      ],
+      [
+        9,
+        11,
+        "W"
+      ]
+    ],
+    "lockedTiles": [
+      4,
+      7
+    ]
+  },
+  {
+    "title": "剧毒魔龙",
+    "label": "第 18 关 · 毒雾危机",
+    "mode": "九宫格 · 迷雾+炸弹",
+    "princess": "碧玉公主",
+    "rows": [
+      "..G......G..",
+      ".GGG....GGG.",
+      "GGGVBBBBVGGG",
+      "GGGVVYYVVGGG",
+      "GGVVyYYyVVGG",
+      "GGVVYYYYVVGG",
+      "GGGVVVVVVGGG",
+      ".GGVRRRRVGG.",
+      "..GGRRRRG...",
+      "..GGGGGGGG..",
+      "..GG....GG..",
+      "..GG....GG.."
+    ],
+    "tileSize": 4,
+    "slots": 3,
+    "turns": 7,
+    "recalls": 1,
+    "canRotate": true,
+    "hint": "迷雾队列叠加倒计时炸弹，务必先拆除底排绿块上的炸弹！",
+    "dress": "#7bd4a8",
+    "arrowRange": {
+      "min": 4,
+      "max": 36
+    },
+    "queues": [
+      [
+        {
+          "color": "G",
+          "count": 28
+        },
+        {
+          "color": "B",
+          "count": 16
+        },
+        {
+          "color": "G",
+          "count": 24
+        },
+        {
+          "color": "G",
+          "count": 24
+        },
+        {
+          "color": "V",
+          "count": 24
+        },
+        {
+          "color": "G",
+          "count": 28
+        },
+        {
+          "color": "V",
+          "count": 16
+        }
+      ],
+      [
+        {
+          "color": "W",
+          "count": 16,
+          "type": "wild"
+        },
+        {
+          "color": "Y",
+          "count": 16
+        },
+        {
+          "color": "y",
+          "count": 8
+        },
+        {
+          "color": "G",
+          "count": 24
+        },
+        {
+          "color": "W",
+          "count": 12,
+          "type": "wild"
+        },
+        {
+          "color": "R",
+          "count": 32
+        },
+        {
+          "color": "G",
+          "count": 28
+        }
+      ],
+      [
+        {
+          "color": "V",
+          "count": 24
+        },
+        {
+          "color": "G",
+          "count": 36
+        },
+        {
+          "color": "G",
+          "count": 24
+        },
+        {
+          "color": "V",
+          "count": 24
+        },
+        {
+          "color": "G",
+          "count": 12
+        },
+        {
+          "color": "Y",
+          "count": 16
+        }
+      ]
+    ],
+    "frozen": [
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "timers": [
+      [
+        2,
+        11,
+        10
+      ],
+      [
+        3,
+        11,
+        10
+      ],
+      [
+        8,
+        11,
+        10
+      ],
+      [
+        9,
+        11,
+        10
+      ]
+    ],
+    "fogVisible": 2,
+    "counter": {
+      "type": "sealSlot",
+      "thresholds": [
+        0.35,
+        0.7
+      ],
+      "sealDuration": 2
+    }
+  },
+  {
+    "title": "混沌星兽",
+    "label": "第 19 关 · 星穹乱流",
+    "mode": "九宫格 · 综合Boss",
+    "princess": "星澜公主",
+    "rows": [
+      "..VV....VV..",
+      ".VVVRRRRVVV.",
+      "VVRRBBBBRRVV",
+      "VVRBYYYYBRVV",
+      "VRBYgGGgYBRV",
+      "VRBYGGGGYBRV",
+      "VVRBYYYYBRVV",
+      "VVRRBBBBRRVV",
+      ".VVVRRRRVVV.",
+      "..VVBBBBVV..",
+      "..VV....VV..",
+      "..RR....RR.."
+    ],
+    "tileSize": 4,
+    "slots": 3,
+    "turns": 7,
+    "recalls": 1,
+    "canRotate": true,
+    "hint": "中心宫格锁定且 Boss 会触发震转，把握爆破与彩虹弓手的出手时机！",
+    "dress": "#9aa7f5",
+    "arrowRange": {
+      "min": 4,
+      "max": 36
+    },
+    "queues": [
+      [
+        {
+          "color": "R",
+          "count": 12,
+          "type": "bomb"
+        },
+        {
+          "color": "G",
+          "count": 24
+        },
+        {
+          "color": "R",
+          "count": 28
+        },
+        {
+          "color": "V",
+          "count": 24
+        },
+        {
+          "color": "B",
+          "count": 36
+        },
+        {
+          "color": "V",
+          "count": 28
+        },
+        {
+          "color": "R",
+          "count": 24
+        }
+      ],
+      [
+        {
+          "color": "V",
+          "count": 28
+        },
+        {
+          "color": "B",
+          "count": 28
+        },
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "Y",
+          "count": 20
+        },
+        {
+          "color": "V",
+          "count": 28
+        },
+        {
+          "color": "B",
+          "count": 24
+        },
+        {
+          "color": "V",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 24
+        }
+      ],
+      [
+        {
+          "color": "W",
+          "count": 18,
+          "type": "wild"
+        },
+        {
+          "color": "Y",
+          "count": 28
+        },
+        {
+          "color": "g",
+          "count": 8
+        },
+        {
+          "color": "V",
+          "count": 24
+        },
+        {
+          "color": "W",
+          "count": 12,
+          "type": "wild"
+        },
+        {
+          "color": "V",
+          "count": 28
+        },
+        {
+          "color": "R",
+          "count": 24
+        }
+      ]
+    ],
+    "armored": [
+      [
+        2,
+        11
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        7,
+        9
+      ]
+    ],
+    "frozen": [
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "shields": [
+      [
+        2,
+        10,
+        "S"
+      ],
+      [
+        3,
+        10,
+        "S"
+      ],
+      [
+        8,
+        10,
+        "N"
+      ],
+      [
+        9,
+        10,
+        "N"
+      ]
+    ],
+    "lockedTiles": [
+      4
+    ],
+    "counter": {
+      "type": "autoRotate",
+      "thresholds": [
+        0.3,
+        0.65
+      ]
+    }
+  },
+  {
+    "title": "深渊魔王",
+    "label": "第 20 关 · 终极决战",
+    "mode": "终极Boss · 全机制融合",
+    "princess": "女王公主",
+    "rows": [
+      "V..RR..RR..V",
+      "VV.RRRRRR.VV",
+      "VVVRYYYYRVVV",
+      "VVRYYBBYYRVV",
+      "VRYBgGGgBYRV",
+      "VRYBGGGGBYRV",
+      "VVRYYBBYYRVV",
+      "VVVRYYYYRVVV",
+      ".VVRRRRRRVV.",
+      "..VVGGGGVV..",
+      "..BB....BB..",
+      "..RR....RR.."
+    ],
+    "tileSize": 4,
+    "slots": 3,
+    "turns": 8,
+    "recalls": 2,
+    "canRotate": true,
+    "hint": "最终决战！合理调度爆破、穿透、彩虹弓手，拆弹破盾拯救女王公主！",
+    "dress": "#ffd17a",
+    "arrowRange": {
+      "min": 4,
+      "max": 36
+    },
+    "queues": [
+      [
+        {
+          "color": "R",
+          "count": 12,
+          "type": "bomb"
+        },
+        {
+          "color": "V",
+          "count": 18
+        },
+        {
+          "color": "R",
+          "count": 28
+        },
+        {
+          "color": "B",
+          "count": 32
+        },
+        {
+          "color": "V",
+          "count": 24
+        },
+        {
+          "color": "Y",
+          "count": 24
+        },
+        {
+          "color": "V",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 24
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 16,
+          "type": "pierce"
+        },
+        {
+          "color": "Y",
+          "count": 28
+        },
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "G",
+          "count": 16
+        },
+        {
+          "color": "V",
+          "count": 26
+        },
+        {
+          "color": "G",
+          "count": 16
+        },
+        {
+          "color": "V",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 24
+        }
+      ],
+      [
+        {
+          "color": "W",
+          "count": 20,
+          "type": "wild"
+        },
+        {
+          "color": "Y",
+          "count": 28
+        },
+        {
+          "color": "g",
+          "count": 8
+        },
+        {
+          "color": "R",
+          "count": 16
+        },
+        {
+          "color": "V",
+          "count": 24
+        },
+        {
+          "color": "V",
+          "count": 28
+        },
+        {
+          "color": "G",
+          "count": 16
+        },
+        {
+          "color": "R",
+          "count": 24
+        }
+      ]
+    ],
+    "armored": [
+      [
+        2,
+        11
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        7,
+        9
+      ]
+    ],
+    "frozen": [
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "shields": [
+      [
+        4,
+        9,
+        "S"
+      ],
+      [
+        5,
+        9,
+        "S"
+      ],
+      [
+        6,
+        9,
+        "S"
+      ],
+      [
+        7,
+        9,
+        "S"
+      ]
+    ],
+    "timers": [
+      [
+        2,
+        10,
+        12
+      ],
+      [
+        3,
+        10,
+        12
+      ],
+      [
+        8,
+        10,
+        12
+      ],
+      [
+        9,
+        10,
+        12
+      ]
+    ],
+    "lockedTiles": [
+      1,
+      4
+    ],
+    "fogVisible": 2,
+    "counter": {
+      "type": "mixed",
+      "thresholds": [
+        0.3,
+        0.6,
+        0.85
+      ],
+      "sealDuration": 2
+    },
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【终极决战】深渊魔王集齐全部机制并会交替触发「震转」与「封印」！善用三大特殊弓手夺回最终胜利！"
+      }
     ]
   }
 ]

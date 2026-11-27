@@ -12,7 +12,3 @@
 关卡配置保存在 `levels.json`。每个关卡的 `rows` 定义怪物图案，`queues` 按列列出弓手的 `color` 和 `count`，`arrowRange` 记录该关的箭量范围。每次进入或重开关卡都会读取相同的配置。
 
 现有关卡按方块总数设置箭量范围。下限为方块总数除以 100 后向下取整，最低 3 支。上限为方块总数除以 10 后向上取整，最高 40 支。编辑关卡时，应同步检查 `arrowRange`、弓手箭量，以及每种颜色的箭矢总量。
-
-## 网页试玩
-
-在 `save-princess` 目录启动本地 HTTP 服务器，再通过服务器地址打开 `index.html`，例如运行 `python -m http.server 8000` 后访问 `http://localhost:8000/`。网页与微信版共用 `levels.json` 和游戏规则。
