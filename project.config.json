@@ -52,12 +52,28 @@
       {
         "value": "README.md",
         "type": "file"
+      },
+      {
+        "value": "assets_src",
+        "type": "folder"
+      },
+      {
+        "value": "docs",
+        "type": "folder"
+      },
+      {
+        "value": "tools",
+        "type": "folder"
       }
     ],
     "include": [
       {
         "value": "levels.json",
         "type": "file"
+      },
+      {
+        "value": "assets",
+        "type": "folder"
       }
     ]
   },

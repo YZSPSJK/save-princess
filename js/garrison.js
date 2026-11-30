@@ -2,12 +2,14 @@
   'use strict';
 
   const isModule = typeof module === 'object' && module.exports;
-  const { palette, climbTime, descentTime, mealTime, archerBadge, paintArcher } = isModule ? require('./puzzle.js') : window.PrincessPuzzle;
+  const { palette, getTone, climbTime, descentTime, mealTime, archerBadge, paintArcher } = isModule ? require('./puzzle.js') : window.PrincessPuzzle;
   const fortWidth = 360;
   const fortHeight = 116;
-  const steps = [[65, 91], [73, 82], [81, 73], [89, 64], [97, 55], [105, 46], [113, 37]];
-  const mirror = (x, side) => side ? fortWidth - x : x;
-  const position = (slot, count) => 113 + (slot + .5) * 134 / count;
+  const position = (slot, count) => {
+    const leftEdge = 24;
+    const rightEdge = 244;
+    return leftEdge + (slot + 0.5) * (rightEdge - leftEdge) / count;
+  };
 
   function rect(ctx, color, x, y, width, height) {
     ctx.fillStyle = color;
@@ -23,72 +25,145 @@
   }
 
   function drawMasonry(ctx, count, sealedSlots) {
-    rect(ctx, '#272037', 9, 91, 342, 17);
-    rect(ctx, '#574364', 9, 91, 342, 2);
-    rect(ctx, '#4b415f', 113, 30, 134, 62);
-    for (let row = 0; row < 4; row++) {
-      for (let x = 114 - row % 2 * 12; x < 247; x += 24) {
-        const left = Math.max(114, x);
-        const right = Math.min(246, x + 22);
-        if (right <= left) continue;
-        const y = 37 + row * 13;
-        rect(ctx, (row + x) % 5 < 2 ? '#776982' : '#675b77', left, y, right - left, 11);
-        rect(ctx, '#8c7d94', left, y, right - left, 1);
-      }
-    }
-    rect(ctx, '#30283e', 171, 65, 18, 27);
-    rect(ctx, '#8c7d94', 172, 65, 16, 2);
-    rect(ctx, '#30283e', 175, 62, 10, 5);
-    rect(ctx, '#a792a5', 111, 30, 138, 6);
-    for (let x = 113; x < 245; x += 22) {
-      rect(ctx, '#83728e', x, 22, 13, 9);
-      rect(ctx, '#b09eb0', x, 22, 13, 2);
-    }
+    // Seamless sunlit grass strip blending directly with landscape lawn (no hard dark bar)
+    rect(ctx, '#6cc273', 0, 91, 360, 19);
+    rect(ctx, '#81d484', 0, 91, 360, 2);
+
+    // Draw each slot as its own standalone, clearly separated pixel-art Watchtower!
+    const towerW = 46;
+    const towerH = 74;
     for (let slot = 0; slot < count; slot++) {
-      const x = position(slot, count);
+      const cx = position(slot, count);
+      const tx = Math.round(cx - towerW / 2);
+      const ty = 22;
       const sealed = sealedSlots && sealedSlots[slot] > 0;
-      rect(ctx, '#382d43', x - 19, 4, 38, 27);
-      rect(ctx, sealed ? '#5a3a4f' : '#917e91', x - 17, 6, 34, 23);
-      rect(ctx, sealed ? '#291a2d' : '#392d43', x - 10, 10, 20, 18);
-      rect(ctx, sealed ? '#a66b85' : '#b6a0a3', x - 21, 2, 42, 5);
-      rect(ctx, '#65536c', x - 18, -1, 8, 5);
-      rect(ctx, '#65536c', x + 10, -1, 8, 5);
-      if (sealed) {
-        rect(ctx, '#d48aa5', x - 14, 15, 28, 2);
-        rect(ctx, '#d48aa5', x - 1, 7, 2, 20);
-        label(ctx, `封${sealedSlots[slot]}`, x, 19, '#ffd7e5', 9);
+
+      // Soft ground shadow under tower
+      ctx.save();
+      ctx.fillStyle = 'rgba(42, 76, 46, 0.32)';
+      ctx.fillRect(tx + 3, 93, towerW - 6, 4);
+      ctx.restore();
+
+      const img = getCampSprite('tower');
+      if (img) {
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(img, tx, ty, towerW, towerH);
+        ctx.restore();
+      } else {
+        // Fallback crisp standalone watchtower
+        rect(ctx, '#b9a68d', tx + 4, ty + 24, towerW - 8, 50);
+        rect(ctx, '#e3d5be', tx + 6, ty + 26, towerW - 12, 46);
+        rect(ctx, '#c77c3b', tx, ty + 6, towerW, 20);
+        rect(ctx, '#e39e5a', tx + 2, ty + 8, towerW - 4, 14);
+        rect(ctx, '#6e523e', cx - 6, ty + 54, 12, 20);
       }
-    }
-    for (let side = 0; side < 2; side++) {
-      steps.slice(0, -1).forEach(([x], index) => {
-        const riser = steps[index + 1][1];
-        const left = side ? mirror(x + 4, side) - 8 : x + 4;
-        rect(ctx, '#655773', left, riser, 8, 93 - riser);
-        rect(ctx, '#af9ab0', left, riser, 8, 2);
-        rect(ctx, '#41374f', left + (side ? 0 : 7), riser + 2, 1, 91 - riser);
-      });
+
+      // Subtle slot number tag on grass right under tower so each tower is unmistakable
+      rect(ctx, '#3d2817', cx - 7, 94, 14, 11);
+      rect(ctx, '#fff7e6', cx - 6, 95, 12, 9);
+      label(ctx, String(slot + 1), cx, 99.5, '#6e4016', 8.5);
+
+      if (sealed) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(90, 26, 52, 0.65)';
+        ctx.fillRect(tx + 2, ty + 4, towerW - 4, 24);
+        ctx.strokeStyle = '#ff9eb5';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(tx + 6, ty + 7); ctx.lineTo(tx + towerW - 6, ty + 25);
+        ctx.moveTo(tx + towerW - 6, ty + 7); ctx.lineTo(tx + 6, ty + 25);
+        ctx.stroke();
+        rect(ctx, '#5c1834', cx - 12, ty + 10, 24, 13);
+        label(ctx, `封${sealedSlots[slot]}`, cx, ty + 16.5, '#fff2f5', 9);
+        ctx.restore();
+      }
     }
   }
 
-  function drawCamp(ctx, side, occupants, now) {
-    const x = side ? 278 : 10;
-    const colors = side ? ['#61728b', '#a9b9c9'] : ['#895665', '#de9c8a'];
-    const [roof, trim] = colors;
-    rect(ctx, '#b99a83', x + 4, 58, 64, 34);
-    rect(ctx, '#ddc0a0', x + 7, 61, 58, 28);
-    rect(ctx, '#987e75', x + 5, 88, 62, 4);
-    rect(ctx, '#be9479', x + 4, 59, 2, 33);
-    rect(ctx, '#be9479', x + 66, 59, 2, 33);
-    for (let row = 0; row < 6; row++) rect(ctx, roof, x + 29 - row * 5, 35 + row * 4, 14 + row * 10, 5);
-    rect(ctx, trim, x + 3, 57, 66, 2);
-    label(ctx, side ? '右军营' : '左军营', x + 36, 50, '#fff3db', 9);
-    rect(ctx, '#554052', x + 9, 64, 54, 22);
-    rect(ctx, '#917079', x + 39, 81, 22, 10);
-    rect(ctx, '#d6afb1', x + 38, 79, 25, 4);
-    rect(ctx, '#e8d5cb', x + 40, 77, 8, 4);
-    rect(ctx, '#c88d64', x + 21, 81, 14, 3);
-    rect(ctx, '#917079', x + 23, 84, 2, 6);
-    rect(ctx, '#917079', x + 31, 84, 2, 6);
+  const campSprites = {};
+  const campSpritePaths = {
+    tower: 'assets/camp/tower.png',
+    tent: 'assets/camp/tent.png',
+    campfire: 'assets/camp/campfire.png',
+    food: 'assets/camp/food.png',
+    bed: 'assets/camp/bed.png',
+    sleep: 'assets/camp/sleep.png'
+  };
+
+  function getCampSprite(key) {
+    const src = campSpritePaths[key];
+    if (!src || typeof wx === 'undefined' || !wx.createImage) return null;
+    if (!campSprites[key]) {
+      const img = wx.createImage();
+      img._ready = false;
+      img.onload = () => { img._ready = true; };
+      img.src = src;
+      campSprites[key] = img;
+    }
+    return campSprites[key]._ready ? campSprites[key] : null;
+  }
+
+  function drawPixelSprite(ctx, key, x, y, size, fallback) {
+    const img = getCampSprite(key);
+    if (img) {
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(img, x, y, size, size);
+      ctx.restore();
+    } else if (fallback) {
+      fallback();
+    }
+  }
+
+  function drawThoughtBubble(ctx, cx, cy, size, spriteKey, now) {
+    const bob = Math.sin(now / 280) * 1.8;
+    const bx = Math.round(cx - size / 2 - 4);
+    const by = Math.round(cy - size / 2 - 4 + bob);
+    const bw = size + 8;
+    const bh = size + 8;
+    // Pixel-art bubble frame (zero text!)
+    rect(ctx, '#2b1d36', bx - 1, by, bw + 2, bh);
+    rect(ctx, '#2b1d36', bx, by - 1, bw, bh + 2);
+    rect(ctx, '#fff8ec', bx + 1, by + 1, bw - 2, bh - 2);
+    // Tiny trailing pixel thought dots
+    rect(ctx, '#2b1d36', cx - 2, by + bh + 2, 4, 3);
+    rect(ctx, '#fff8ec', cx - 1, by + bh + 2, 2, 2);
+    rect(ctx, '#2b1d36', cx - 1, by + bh + 6, 3, 2);
+    drawPixelSprite(ctx, spriteKey, bx + 4, by + 4, size);
+  }
+
+  function drawCamp(ctx, occupants, now, run) {
+    // Only keep the RIGHT-side pixel camp (x = 264..352) — zero text labels!
+    const flicker = 0.72 + 0.28 * Math.sin(now / 140);
+    // Warm campfire ambient glow on the ground
+    ctx.save();
+    ctx.globalAlpha = 0.22 * flicker;
+    ctx.fillStyle = '#ffae52';
+    ctx.beginPath();
+    ctx.arc(286, 82, 20, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 1. Pixel Camp Tent (from pixel-search)
+    drawPixelSprite(ctx, 'tent', 298, 43, 48, () => {
+      rect(ctx, '#61728b', 302, 54, 40, 36);
+      rect(ctx, '#a9b9c9', 300, 52, 44, 4);
+    });
+
+    // 2. Pixel Campfire (with rising pixel embers)
+    drawPixelSprite(ctx, 'campfire', 274, 68, 24, () => {
+      rect(ctx, '#ff944d', 281, 74, 10, 14);
+    });
+    const emberPhase = (now % 900) / 900;
+    rect(ctx, '#ffd275', 284 + Math.round(Math.sin(now / 180) * 2), 68 - Math.round(emberPhase * 12), 2, 2);
+    const emberPhase2 = ((now + 450) % 900) / 900;
+    rect(ctx, '#ff8e52', 287 - Math.round(Math.cos(now / 210) * 2), 70 - Math.round(emberPhase2 * 10), 2, 2);
+
+    // 3. Pixel Camp Cot / Bed beside tent
+    drawPixelSprite(ctx, 'bed', 328, 72, 22, () => {
+      rect(ctx, '#917079', 328, 82, 22, 8);
+    });
 
     let eating;
     let sleeping;
@@ -97,22 +172,38 @@
       if (now < soldier.eatAt + mealTime) eating = soldier;
       else sleeping = soldier;
     }
+
+    // 4. Eating soldier by campfire + pixel stew bowl thought bubble (NO text)
     if (eating) {
-      const color = palette[eating.color] || palette.W;
-      const hand = Math.floor((now - eating.eatAt) / 250) % 2;
-      rect(ctx, color.main, x + 12, 74, 9, 11);
-      rect(ctx, '#ffd2a4', x + 12, 69, 8, 6);
-      rect(ctx, color.dark, x + 11, 67, 10, 3);
-      rect(ctx, '#ffd2a4', x + 21, 76 - hand * 3, 5, 2);
-      rect(ctx, '#f0cf87', x + 26, 78, 6, 3);
-      label(ctx, '吃饭', x + 23, 103, '#f0bf90', 10);
+      const color = getTone(run, eating.color);
+      const chew = Math.floor((now - eating.eatAt) / 220) % 2;
+      const sx = 264;
+      const sy = 72;
+      rect(ctx, color.main, sx + 1, sy + 6, 9, 11);
+      rect(ctx, '#ffd2a4', sx + 1, sy + 1, 8, 6);
+      rect(ctx, color.dark, sx, sy - 1, 10, 3);
+      rect(ctx, '#ffd2a4', sx + 10, sy + 8 - chew * 3, 4, 2);
+      rect(ctx, '#f0cf87', sx + 13, sy + 10, 5, 3);
+      drawThoughtBubble(ctx, sx + 6, sy - 16, 16, 'food', now);
     }
+
+    // 5. Sleeping / resting soldier on camp cot + floating pixel Zzz icon (NO text)
     if (sleeping) {
-      const color = palette[sleeping.color] || palette.W;
-      rect(ctx, '#ffd2a4', x + 40, 76, 8, 5);
-      rect(ctx, color.main, x + 48, 78, 13, 5);
-      label(ctx, 'Z z', x + 54, 70, '#ead8ff', 9);
-      label(ctx, '睡觉', x + 52, 103, '#ded1f4', 10);
+      const color = getTone(run, sleeping.color);
+      const breathe = Math.sin(now / 420) > 0 ? 1 : 0;
+      const bx = 327;
+      const by = 77;
+      rect(ctx, '#ffd2a4', bx + 2, by + 2, 6, 5);
+      rect(ctx, color.main, bx + 8, by + 3 - breathe, 13, 5 + breathe);
+      rect(ctx, color.dark, bx + 1, by + 1, 5, 2);
+
+      // Animated rising pixel Zzz sprite
+      const zPhase = (now % 1600) / 1600;
+      const zAlpha = zPhase < 0.2 ? zPhase / 0.2 : (zPhase > 0.75 ? (1 - zPhase) / 0.25 : 1);
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, zAlpha));
+      drawPixelSprite(ctx, 'sleep', bx + 6 + Math.round(zPhase * 6), by - 20 - Math.round(zPhase * 12), 18);
+      ctx.restore();
     }
   }
 
@@ -129,37 +220,43 @@
     return { x, y, facing: Math.sign(to[0] - from[0]) || 1, stride: fraction < .5 ? 1 : -1 };
   }
 
-  function paintSoldier(ctx, soldier, slot, count, now) {
-    const post = [position(slot, count), 34];
-    const stairs = steps.map(([x, y]) => [mirror(x, soldier.side), y]);
+  function paintSoldier(ctx, soldier, slot, count, now, run) {
+    const postX = position(slot, count);
+    const post = [postX, 34];
+    const door = [postX, 86];
     let pose;
     if (soldier.phase === 'wall') {
-      pose = { x: post[0], y: post[1], facing: post[0] <= fortWidth / 2 ? 1 : -1, stride: 0 };
+      pose = { x: post[0], y: post[1], facing: 1, stride: 0 };
     } else {
       const up = soldier.phase === 'up';
-      const returnEnd = soldier.returnToQueue ? [80 + soldier.column * 100, 112] : [mirror(45, soldier.side), 89];
-      const path = up ? [[80 + soldier.column * 100, 112], ...stairs, post]
-        : [post, ...stairs.reverse(), returnEnd];
+      const queueX = 68 + soldier.column * 112;
+      const returnEnd = soldier.returnToQueue ? [queueX, 112] : [270, 86];
+      const path = up
+        ? [[queueX, 112], door, post]
+        : [post, door, returnEnd];
       pose = walk(path, Math.max(0, Math.min(1, (now - soldier.since) / (up ? climbTime : descentTime))));
     }
     const { x, y, facing, stride } = pose;
     ctx.save();
-    ctx.translate(x, y - 20);
+    ctx.translate(x, y - 22);
     ctx.scale(facing, 1);
-    paintArcher((color, dx, dy, w, h) => rect(ctx, color, (dx - 8) * 1.35, dy * 1.35, w * 1.35, h * 1.35), soldier.color, stride);
+    paintArcher((color, dx, dy, w, h) => rect(ctx, color, (dx - 8) * 1.45, dy * 1.45, w * 1.45, h * 1.45), soldier.color, stride, run);
     ctx.restore();
     if (soldier.phase === 'wall') {
       const badge = archerBadge(soldier);
-      const tone = palette[soldier.color] || palette.W;
-      label(ctx, badge ? `${badge}${soldier.count}` : `${soldier.count}`, x, y - 24, tone.light, 9);
+      const tone = getTone(run, soldier.color);
+      const pill = badge ? `${badge}${soldier.count}` : `${soldier.count}`;
+      rect(ctx, '#3d2817', x - 12, y - 34, 24, 12);
+      rect(ctx, tone.main, x - 11, y - 33, 22, 10);
+      label(ctx, pill, x, y - 28, tone.text || '#fff8ec', 8.5);
     }
   }
 
   function paintGarrison(ctx, run, now) {
     drawMasonry(ctx, run.walls.length, run.sealedSlots);
-    run.camps.forEach((camp, side) => drawCamp(ctx, side, camp, now));
+    drawCamp(ctx, run.camps[1] || [], now, run);
     run.walls.forEach((soldier, slot) => {
-      if (soldier) paintSoldier(ctx, soldier, slot, run.walls.length, now);
+      if (soldier) paintSoldier(ctx, soldier, slot, run.walls.length, now, run);
     });
   }
 
@@ -174,7 +271,7 @@
       const t = Math.max(0, Math.min(1, (now - arrow.start) / (arrow.end - arrow.start)));
       const x = from.x + (to.x - from.x) * t;
       const y = from.y + (to.y - from.y) * t - 52 * t * (1 - t);
-      const tone = palette[arrow.color] || palette.W;
+      const tone = getTone(run, arrow.color);
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(Math.atan2(to.y - from.y - 52 * (1 - 2 * t), to.x - from.x));
@@ -196,7 +293,7 @@
       if (now >= impact.end) continue;
       const { x, y } = target(impact);
       const t = (now - impact.start) / (impact.end - impact.start);
-      const tone = palette[impact.color] || palette.W;
+      const tone = getTone(run, impact.color);
       ctx.save();
       ctx.globalAlpha = Math.max(0, 1 - t);
       const spread = impact.splash ? 14 : (impact.crack ? 6 : 9);

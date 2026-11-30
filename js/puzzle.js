@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const pixelScale = 2;
+  const defaultPixelScale = 2;
   const climbTime = 480;
   const descentTime = 440;
   const flightTime = 155;
@@ -9,27 +9,46 @@
   const mealTime = 1200;
   const impactTime = 180;
   const rotateDuration = 420;
-  const STORAGE_KEY = 'save_princess_completed_v2';
+  const STORAGE_KEY = 'save_princess_completed_v3';
   const levels = [];
   const isModule = typeof module === 'object' && module.exports;
+  const archerTemplate = isModule ? require('./archer-sprite.js') : null;
+
+  const collectionCategories = [
+    { key: 'all', label: '全部', short: '全部' },
+    { key: 'scenery', label: '沿途风景', short: '风景' },
+    { key: 'food', label: '旅途美食', short: '美食' },
+    { key: 'companion', label: '结识伙伴', short: '伙伴' },
+    { key: 'pet', label: '随行萌宠', short: '萌宠' },
+    { key: 'weapon', label: '神兵锻造', short: '武器' },
+    { key: 'technique', label: '箭术功法', short: '功法' },
+    { key: 'encounter', label: '神秘奇遇', short: '奇遇' },
+    { key: 'monster', label: '魔物志', short: '魔物' }
+  ];
 
   const shieldCW = { N: 'E', E: 'S', S: 'W', W: 'N' };
   const shieldCCW = { N: 'W', W: 'S', S: 'E', E: 'N' };
 
   function loadLevels(config) {
     levels.length = 0;
-    levels.push(...config.map((level) => ({
-      ...level,
-      turns: level.turns === null || level.turns === undefined ? Infinity : level.turns,
-      recalls: level.recalls === undefined ? 1 : level.recalls,
-      fogVisible: level.fogVisible || null,
-      lockedTiles: level.lockedTiles || [],
-      guides: level.guides || [],
-      counter: level.counter || null,
-      rawRows: level.rows,
-      rawTileSize: level.tileSize,
-      tileSize: level.tileSize * pixelScale
-    })));
+    levels.push(...config.map((level) => {
+      const scale = level.pixelScale || defaultPixelScale;
+      return {
+        ...level,
+        pixelScale: scale,
+        turns: level.turns === null || level.turns === undefined ? Infinity : level.turns,
+        recalls: level.recalls === undefined ? 1 : level.recalls,
+        fogVisible: level.fogVisible || null,
+        lockedTiles: level.lockedTiles || [],
+        armorGroups: level.armorGroups || [],
+        timerGroups: level.timerGroups || [],
+        guides: level.guides || [],
+        counter: level.counter || null,
+        rawRows: level.rows,
+        rawTileSize: level.tileSize,
+        tileSize: level.tileSize * scale
+      };
+    }));
   }
 
   if (typeof wx !== 'undefined' && wx.getFileSystemManager) {
@@ -54,6 +73,12 @@
     v: { name: '深紫弓手', light: '#d8b4f8', main: '#5f3d7a', dark: '#2c183d', text: '#f5ebff' },
     W: { name: '虹弓手', light: '#fff6d6', main: '#f3b972', dark: '#5b396c', text: '#5b396c' }
   };
+
+  function getTone(runOrLevel, color) {
+    const level = runOrLevel?.level || runOrLevel;
+    if (level && level.palette && level.palette[color]) return level.palette[color];
+    return palette[color] || palette.W;
+  }
 
   function archerBadge(archer) {
     if (!archer) return '';
@@ -100,13 +125,15 @@
   }
 
   function buildCells(level) {
+    const scale = level.pixelScale || defaultPixelScale;
     const armorSet = new Set((level.armored || []).map(([x, y]) => `${x},${y}`));
     const frozenSet = new Set((level.frozen || []).map(([x, y]) => `${x},${y}`));
+    const vineSet = new Set((level.vines || []).map(([x, y]) => `${x},${y}`));
     const shieldMap = new Map((level.shields || []).map(([x, y, dir]) => [`${x},${y}`, dir]));
     const timerMap = new Map((level.timers || []).map(([x, y, steps]) => [`${x},${y}`, steps]));
 
     const rawRows = level.rawRows;
-    const size = rawRows.length * pixelScale;
+    const size = rawRows.length * scale;
     const cells = Array.from({ length: size }, () => Array(size));
 
     for (let ry = 0; ry < rawRows.length; ry++) {
@@ -115,17 +142,18 @@
         const key = `${rx},${ry}`;
         const armored = armorSet.has(key);
         const frozen = frozenSet.has(key);
+        const vine = vineSet.has(key);
         const shield = shieldMap.get(key) || null;
         const timer = timerMap.has(key) ? timerMap.get(key) : null;
 
-        for (let dy = 0; dy < pixelScale; dy++) {
-          for (let dx = 0; dx < pixelScale; dx++) {
-            const x = rx * pixelScale + dx;
-            const y = ry * pixelScale + dy;
+        for (let dy = 0; dy < scale; dy++) {
+          for (let dx = 0; dx < scale; dx++) {
+            const x = rx * scale + dx;
+            const y = ry * scale + dy;
             if (ch === '.' || ch === '-') {
               cells[y][x] = {
                 color: null, detail: false, gap: ch === '.',
-                hp: 0, maxHp: 0, frozen: false, shield: null, timer: null
+                hp: 0, maxHp: 0, frozen: false, vine: false, shield: null, timer: null, armorGroupId: null
               };
             } else {
               const hp = armored ? 2 : 1;
@@ -136,14 +164,27 @@
                 hp,
                 maxHp: hp,
                 frozen,
+                vine,
                 shield,
-                timer
+                timer,
+                armorGroupId: null
               };
             }
           }
         }
       }
     }
+
+    // Link merged armor group cells
+    (level.armorGroups || []).forEach((g) => {
+      for (let dy = 0; dy < g.h; dy++) {
+        for (let dx = 0; dx < g.w; dx++) {
+          const cell = cells[g.y + dy]?.[g.x + dx];
+          if (cell && isPixel(cell)) cell.armorGroupId = g.id;
+        }
+      }
+    });
+
     return cells;
   }
 
@@ -176,11 +217,13 @@
     })));
     const count = cells.flat().filter(isPixel).length;
     const lockedTiles = [...(level.lockedTiles || [])];
+    const armorGroups = (level.armorGroups || []).map((g) => ({ ...g, maxHp: g.hp }));
+    const timerGroups = (level.timerGroups || []).map((g) => ({ ...g }));
     const selected = firstUnlockedTile(lockedTiles, side);
     const whole = side > 1 && lockedTiles.length >= side * side;
 
     return {
-      index, level, cells, queues, lockedTiles,
+      index, level, cells, queues, lockedTiles, armorGroups, timerGroups,
       selected, whole,
       walls: Array(level.slots).fill(null),
       sealedSlots: Array(level.slots).fill(0),
@@ -205,10 +248,74 @@
     };
   }
 
+  function anyWallCanShoot(run) {
+    return run.walls.some((archer) => archer && archer.phase === 'wall' && archer.count > 0 && Boolean(findTarget(run, archer)));
+  }
+
+  function cloneCellsForSim(cells) {
+    return cells.map((row) => row.map((c) => (c ? { ...c } : c)));
+  }
+
+  function canWallShootAfterRotations(run) {
+    const activeArchers = run.walls.filter((a) => a && a.phase === 'wall' && a.count > 0);
+    if (!activeArchers.length || !run.level.canRotate) return false;
+    const size = run.cells.length;
+    const tSize = run.level.tileSize;
+    const side = size / tSize;
+
+    // Helper: check if any active archer can hit a cell in simulated grid
+    const canHitInSim = (simCells) => {
+      const simRun = { ...run, cells: simCells, arrows: [] };
+      return activeArchers.some((a) => Boolean(findTarget(simRun, a)));
+    };
+
+    // 1. Test whole-board 90°, 180°, 270° rotations
+    let sim = cloneCellsForSim(run.cells);
+    for (let k = 0; k < 3; k++) {
+      rotateTile(sim, { x: 0, y: 0 }, size, true);
+      if (canHitInSim(sim)) return true;
+    }
+
+    // 2. If multi-grid, also test rotating each unlocked sub-tile 90°/180°/270°
+    if (side > 1) {
+      for (let t = 0; t < side * side; t++) {
+        if (isTileLocked(run, t)) continue;
+        const ox = (t % side) * tSize;
+        const oy = Math.floor(t / side) * tSize;
+        let tileSim = cloneCellsForSim(run.cells);
+        for (let k = 0; k < 3; k++) {
+          rotateTile(tileSim, { x: ox, y: oy }, tSize, true);
+          if (canHitInSim(tileSim)) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function isGuideConditionMet(run, when) {
+    if (!when) return true;
+    if (run.busy || run.pendingRotate || run.arrows.length > 0) return false;
+    const hasWallArcher = run.walls.some((a) => a && a.phase === 'wall' && a.count > 0);
+    const anyMoving = run.walls.some((a) => a && a.phase !== 'wall');
+    if (when === 'no-target-can-rotate') {
+      if (!hasWallArcher || anyMoving) return false;
+      if (anyWallCanShoot(run)) return false;
+      return run.turns > 0 && canWallShootAfterRotations(run);
+    }
+    if (when === 'stuck-even-after-rotate') {
+      if (!hasWallArcher || anyMoving || run.recalls <= 0) return false;
+      if (anyWallCanShoot(run)) return false;
+      return run.turns <= 0 || !canWallShootAfterRotations(run);
+    }
+    return true;
+  }
+
   function currentGuide(run) {
     if (!run || run.won || run.lost) return null;
     if (!run.level.guides || run.guideIndex >= run.level.guides.length) return null;
-    return run.level.guides[run.guideIndex];
+    const guide = run.level.guides[run.guideIndex];
+    if (!isGuideConditionMet(run, guide.when)) return null;
+    return guide;
   }
 
   function matchGuideAction(expected, actual) {
@@ -267,24 +374,45 @@
     return advanceGuide(run, 'ack');
   }
 
-  function canHitCell(cell, archer, arrows, x, y) {
+  function findArmorGroup(run, id) {
+    if (!id || !run || !run.armorGroups) return null;
+    return run.armorGroups.find((g) => g.id === id) || null;
+  }
+
+  function isGroupAlive(cells, g) {
+    for (let dy = 0; dy < g.h; dy++) {
+      for (let dx = 0; dx < g.w; dx++) {
+        if (isPixel(cells[g.y + dy]?.[g.x + dx])) return true;
+      }
+    }
+    return false;
+  }
+
+  function canHitCell(run, cell, archer, arrows, x, y) {
     if (!isPixel(cell)) return false;
-    if (cell.frozen) return false;
+    if (cell.frozen || cell.vine) return false;
     if (cell.shield && cell.shield !== 'S') return false;
     const isWild = archer.type === 'wild' || archer.color === 'W';
     if (!isWild && cell.color !== archer.color) return false;
+    if (cell.armorGroupId) {
+      const group = findArmorGroup(run, cell.armorGroupId);
+      if (!group || group.hp <= 0) return false;
+      const pendingGroupHits = arrows.filter((a) => run.cells[a.y]?.[a.x]?.armorGroupId === group.id).length;
+      return pendingGroupHits < group.hp;
+    }
     const pendingHits = arrows.filter((a) => a.x === x && a.y === y).length;
     return pendingHits < cell.hp;
   }
 
-  function findTarget(cells, archer, arrows) {
+  function findTarget(run, archer) {
+    const { cells, arrows } = run;
     const isPierce = archer.type === 'pierce';
     let target = null;
     for (let x = 0; x < cells[0].length; x++) {
       for (let y = cells.length - 1; y >= 0; y--) {
         const cell = cells[y][x];
         if (!isPixel(cell)) continue;
-        if (canHitCell(cell, archer, arrows, x, y)) {
+        if (canHitCell(run, cell, archer, arrows, x, y)) {
           if (!target || y > target.y) target = { x, y };
           break;
         }
@@ -294,7 +422,25 @@
     return target;
   }
 
-  function rotateTile(cells, origin, size, clockwise) {
+  function rotateGroupRects(groups, origin, size, clockwise) {
+    if (!groups || !groups.length) return;
+    groups.forEach((g) => {
+      if (g.x >= origin.x && g.x + g.w <= origin.x + size && g.y >= origin.y && g.y + g.h <= origin.y + size) {
+        const lx = g.x - origin.x;
+        const ly = g.y - origin.y;
+        const nextLx = clockwise ? size - (ly + g.h) : ly;
+        const nextLy = clockwise ? lx : size - (lx + g.w);
+        const nextW = g.h;
+        const nextH = g.w;
+        g.x = origin.x + nextLx;
+        g.y = origin.y + nextLy;
+        g.w = nextW;
+        g.h = nextH;
+      }
+    });
+  }
+
+  function rotateTile(cells, origin, size, clockwise, armorGroups, timerGroups) {
     const previous = cells.slice(origin.y, origin.y + size).map((row) => row.slice(origin.x, origin.x + size));
     const map = clockwise ? shieldCW : shieldCCW;
     for (let y = 0; y < size; y++) {
@@ -306,6 +452,8 @@
         cells[origin.y + nextY][origin.x + nextX] = cell;
       }
     }
+    rotateGroupRects(armorGroups, origin, size, clockwise);
+    rotateGroupRects(timerGroups, origin, size, clockwise);
   }
 
   function openSlotIndex(run) {
@@ -323,6 +471,7 @@
   }
 
   function tickTimers(run, now, decrementSeals) {
+    if (run.removed >= run.count || run.won) return;
     if (decrementSeals) {
       for (let i = 0; i < run.sealedSlots.length; i++) {
         if (run.sealedSlots[i] > 0) run.sealedSlots[i]--;
@@ -338,6 +487,12 @@
         }
       }
     }
+    (run.timerGroups || []).forEach((g) => {
+      if (isGroupAlive(run.cells, g)) {
+        g.timer--;
+        if (g.timer <= 0) exploded = true;
+      }
+    });
     if (exploded && !run.won) {
       run.lost = true;
       run.lostAt = now;
@@ -450,7 +605,7 @@
     const x = selected % side;
     const y = Math.floor(selected / side);
     const origin = whole ? { x: 0, y: 0 } : { x: x * level.tileSize, y: y * level.tileSize };
-    rotateTile(cells, origin, whole ? cells.length : level.tileSize, clockwise);
+    rotateTile(cells, origin, whole ? cells.length : level.tileSize, clockwise, run.armorGroups, run.timerGroups);
     if (whole && side > 1) {
       run.selected = clockwise ? x * side + side - 1 - y : (side - 1 - x) * side + y;
       if (run.lockedTiles && run.lockedTiles.length) {
@@ -475,8 +630,26 @@
       if (ny >= 0 && ny < cells.length && nx >= 0 && nx < cells[0].length) {
         const neighbor = cells[ny][nx];
         if (neighbor && neighbor.frozen) neighbor.frozen = false;
+        if (neighbor && neighbor.vine) neighbor.vine = false;
       }
     }
+  }
+
+  function clearCell(run, x, y, impactColor, now, splash) {
+    const cell = run.cells[y]?.[x];
+    if (!cell || !cell.color) return;
+    cell.color = null;
+    cell.detail = false;
+    cell.hp = 0;
+    cell.maxHp = 0;
+    cell.frozen = false;
+    cell.vine = false;
+    cell.shield = null;
+    cell.timer = null;
+    cell.armorGroupId = null;
+    run.removed++;
+    unfreezeNeighbors(run.cells, x, y);
+    run.impacts.push({ x, y, color: impactColor, start: now, end: now + impactTime, splash: Boolean(splash) });
   }
 
   function damageCell(run, x, y, impactColor, now, splash) {
@@ -484,18 +657,25 @@
     const cell = run.cells[y][x];
     if (!isPixel(cell)) return;
     if (splash && cell.frozen) cell.frozen = false;
+    if (cell.armorGroupId) {
+      const group = findArmorGroup(run, cell.armorGroupId);
+      if (group && group.hp > 0) {
+        group.hp--;
+        if (group.hp <= 0) {
+          for (let dy = 0; dy < group.h; dy++) {
+            for (let dx = 0; dx < group.w; dx++) {
+              clearCell(run, group.x + dx, group.y + dy, impactColor, now, true);
+            }
+          }
+        } else {
+          run.impacts.push({ x, y, color: impactColor, start: now, end: now + impactTime, crack: true });
+        }
+        return;
+      }
+    }
     cell.hp--;
     if (cell.hp <= 0) {
-      cell.color = null;
-      cell.detail = false;
-      cell.hp = 0;
-      cell.maxHp = 0;
-      cell.frozen = false;
-      cell.shield = null;
-      cell.timer = null;
-      run.removed++;
-      unfreezeNeighbors(run.cells, x, y);
-      run.impacts.push({ x, y, color: impactColor, start: now, end: now + impactTime, splash: Boolean(splash) });
+      clearCell(run, x, y, impactColor, now, splash);
     } else {
       run.impacts.push({ x, y, color: impactColor, start: now, end: now + impactTime, crack: true });
     }
@@ -512,7 +692,7 @@
         if (mode === 'autoRotate') {
           const side = run.cells.length / run.level.tileSize;
           if (side === 1) {
-            rotateTile(run.cells, { x: 0, y: 0 }, run.cells.length, true);
+            rotateTile(run.cells, { x: 0, y: 0 }, run.cells.length, true, run.armorGroups, run.timerGroups);
           } else {
             const candidates = [];
             for (let t = 0; t < side * side; t++) {
@@ -521,7 +701,7 @@
             const pick = candidates.length ? candidates[idx % candidates.length] : 0;
             const tx = pick % side;
             const ty = Math.floor(pick / side);
-            rotateTile(run.cells, { x: tx * run.level.tileSize, y: ty * run.level.tileSize }, run.level.tileSize, true);
+            rotateTile(run.cells, { x: tx * run.level.tileSize, y: ty * run.level.tileSize }, run.level.tileSize, true, run.armorGroups, run.timerGroups);
           }
           run.banner = { text: '怪物反制：震动旋转了棋盘！', until: now + 2600 };
         } else if (mode === 'sealSlot') {
@@ -562,7 +742,7 @@
   }
 
   function checkDefeat(run, now) {
-    if (run.won || run.lost || run.busy || run.pendingRotate || run.arrows.length > 0) return;
+    if (run.won || run.lost || run.busy || run.pendingRotate || run.arrows.length > 0 || run.removed >= run.count) return;
     if (run.walls.some((w) => w && w.phase !== 'wall')) return;
     const allQueuesEmpty = run.queues.every((q) => q.length === 0);
     const allWallsEmpty = run.walls.every((w) => !w);
@@ -574,7 +754,7 @@
       return;
     }
     if (openSlotIndex(run) === -1 && run.walls.some(Boolean)) {
-      const anyCanShoot = run.walls.some((archer) => archer && archer.phase === 'wall' && archer.count > 0 && findTarget(run.cells, archer, run.arrows));
+      const anyCanShoot = run.walls.some((archer) => archer && archer.phase === 'wall' && archer.count > 0 && findTarget(run, archer));
       if (!anyCanShoot) {
         const canTurnNow = run.level.canRotate && run.turns > 0;
         const canRecallNow = run.recalls > 0 && run.walls.some((w) => w && w.phase === 'wall');
@@ -590,13 +770,14 @@
 
   function advanceBattle(run, now) {
     let changed = false;
+    const guidePaused = Boolean(currentGuide(run));
     for (const arrow of run.arrows.filter((item) => now >= item.end)) {
       landArrow(run, arrow, now);
       run.arrows.splice(run.arrows.indexOf(arrow), 1);
       changed = true;
     }
     run.impacts = run.impacts.filter((impact) => now < impact.end);
-    if (run.banner && now >= run.banner.until) {
+    if (!guidePaused && run.banner && now >= run.banner.until) {
       run.banner = null;
       changed = true;
     }
@@ -610,7 +791,7 @@
         if (archer.returnToQueue && archer.count > 0) {
           run.queues[archer.column].unshift({ color: archer.color, count: archer.count, type: archer.type });
         } else {
-          const camp = run.camps[archer.side];
+          const camp = run.camps[1];
           const previous = camp[camp.length - 1];
           const eatAt = previous ? Math.max(now, previous.eatAt + mealTime) : now;
           camp.push({ color: archer.color, eatAt });
@@ -618,14 +799,15 @@
         run.walls[slot] = null;
         changed = true;
       }
-      if (archer.phase !== 'wall' || run.arrows.some((arrow) => arrow.slot === slot)) continue;
+      if (guidePaused || archer.phase !== 'wall' || run.arrows.some((arrow) => arrow.slot === slot)) continue;
       const colorRemaining = hasRemainingTargetColor(run, archer);
       if (!archer.count || !colorRemaining) {
+        archer.side = 1;
         archer.phase = 'down';
         archer.since = now;
         changed = true;
       } else if (!run.busy && !run.pendingRotate && !run.lost && now >= (archer.nextShotAt || 0)) {
-        const target = findTarget(run.cells, archer, run.arrows);
+        const target = findTarget(run, archer);
         if (target) {
           run.arrows.push({
             ...target, slot, color: archer.color, type: archer.type,
@@ -635,12 +817,12 @@
         }
       }
     }
-    if (!run.won && !run.lost && run.removed === run.count && run.walls.every((wall) => !wall)) {
+    if (!guidePaused && !run.won && !run.lost && run.removed === run.count && run.walls.every((wall) => !wall)) {
       run.won = true;
       run.wonAt = now;
       changed = true;
     }
-    checkDefeat(run, now);
+    if (!guidePaused) checkDefeat(run, now);
     return changed;
   }
 
@@ -714,45 +896,80 @@
   }
 
   function paintLandscape(rect) {
-    const bands = ['#241a38', '#2c2143', '#372849', '#4c3154', '#65405c', '#805067', '#9f6574', '#b37a84'];
-    bands.forEach((color, i) => rect(color, 0, i * 20, 320, 20));
-    let seed = 694;
-    for (let i = 0; i < 39; i++) {
-      seed = (seed * 16807) % 2147483647;
-      const x = seed % 313;
-      const y = Math.floor(seed / 313) % 107;
-      rect(i % 6 === 0 ? '#ecd0ae' : '#b496b1', x, y, i % 6 === 0 ? 2 : 1, 1);
-    }
-    rect('#e9ac95', 245, 35, 20, 35);
-    rect('#e9ac95', 238, 42, 34, 21);
-    rect('#f3c5a2', 241, 42, 28, 13);
-    rect('#f3c5a2', 246, 37, 18, 5);
-    rect('#d6968e', 242, 60, 26, 5);
-    rect('#855c77', 223, 53, 19, 2);
-    rect('#855c77', 269, 57, 14, 2);
+    // 1:1 unstretched sunlit fairy-tale sky & meadow backdrop (designed for 360x506 logical space)
+    const skyBands = [
+      [0, 64, '#7ac7f6'],
+      [64, 66, '#96d6fa'],
+      [130, 70, '#b7e5fd'],
+      [200, 74, '#d6f1ff'],
+      [274, 78, '#eef9ff'],
+      [352, 74, '#f5fae6'],
+      [426, 80, '#d8f0c8']
+    ];
+    skyBands.forEach(([y, h, color]) => rect(color, 0, y, 360, h));
 
-    const hills = [[0, 111, 35, 69], [19, 102, 32, 78], [38, 115, 61, 65], [78, 125, 67, 55], [214, 120, 55, 60], [258, 104, 62, 76]];
-    hills.forEach(([x, y, w, h]) => rect('#5e4568', x, y, w, h));
-    rect('#372d4d', 0, 143, 320, 37);
-    rect('#27233e', 0, 154, 320, 26);
+    // Soft golden sun glow in upper-left/mid sky (away from top-right guard card)
+    rect('#fff5c2', 12, 108, 30, 30);
+    rect('#ffe484', 16, 112, 22, 22);
+    rect('#fffce3', 20, 116, 14, 14);
 
-    const towers = [[9, 105, 30], [42, 120, 23], [259, 115, 24], [285, 99, 28]];
-    towers.forEach(([x, y, w]) => {
-      rect('#2a253f', x, y, w, 180 - y);
-      rect('#413454', x + 3, y + 8, 4, 56);
-      for (let top = x; top < x + w - 2; top += 8) rect('#2a253f', top, y - 5, 5, 6);
-      rect('#775877', x + 10, y + 12, 4, 7);
-      rect('#bc877d', x + 10, y + 14, 2, 4);
+    // Crisp 1:1 fluffy pixel clouds (framing the centered board gently)
+    const clouds = [
+      [8, 168, 42, 12],
+      [308, 136, 44, 12],
+      [304, 248, 48, 14]
+    ];
+    clouds.forEach(([cx, cy, cw, ch]) => {
+      rect('#ffffff', cx, cy + 4, cw, ch - 4);
+      rect('#ffffff', cx + 7, cy, cw - 14, ch - 2);
+      rect('#e6f5ff', cx + 4, cy + ch - 3, cw - 8, 3);
     });
-    rect('#3c304f', 73, 153, 174, 7);
-    for (let x = 77; x < 243; x += 13) rect('#3c304f', x, 150, 7, 3);
-    rect('#241d39', 0, 164, 320, 16);
-    for (let i = 0; i < 22; i++) rect('#3d2f50', (i * 89 + 10) % 319, 166 + (i % 4) * 3, 3, 1);
+
+    // Gentle distant rolling meadow hills (clean, calm backdrop behind lower battlefield)
+    const farHills = [
+      [0, 390, 110, 116], [82, 376, 130, 130], [186, 384, 120, 122], [270, 370, 90, 136]
+    ];
+    farHills.forEach(([x, y, w, h]) => {
+      rect('#a6de9f', x, y + 6, w, h);
+      rect('#b9e8b0', x + 10, y, w - 20, 10);
+    });
+
+    const nearHills = [
+      [0, 420, 128, 86], [108, 410, 144, 96], [234, 416, 126, 90]
+    ];
+    nearHills.forEach(([x, y, w, h]) => {
+      rect('#84cf86', x, y + 5, w, h);
+      rect('#99dc98', x + 8, y, w - 16, 8);
+    });
+
+    // Seamless sunlit grass lawn meeting the watchtower & camp ground (y = 460..506)
+    rect('#6cc273', 0, 460, 360, 46);
+    rect('#5cb565', 0, 484, 360, 22);
+
+    // Subtle meadow wildflowers scattered on the open grass
+    const flowers = ['#ff90ad', '#ffe066', '#ffffff', '#ffb076', '#9ce3ff'];
+    for (let i = 0; i < 18; i++) {
+      const fx = (i * 47 + 14) % 344 + 8;
+      const fy = 464 + (i * 11) % 24;
+      rect(flowers[i % flowers.length], fx, fy, 3, 3);
+      rect('#fff8d6', fx + 1, fy + 1, 1, 1);
+    }
   }
 
-  function paintArcher(rect, color, stride = 0) {
-    const tone = palette[color] || palette.W;
+  function paintArcher(rect, color, stride = 0, runOrLevel = null) {
+    const tone = getTone(runOrLevel, color);
     const { light, main, dark } = tone;
+    if (archerTemplate && archerTemplate.runs) {
+      const s = 16 / archerTemplate.size;
+      const bobY = stride ? -0.8 : 0;
+      const runs = archerTemplate.runs;
+      for (let i = 0; i < runs.length; i++) {
+        const [x, y, w, tok] = runs[i];
+        const fill = tok === '$L' ? light : (tok === '$M' ? main : (tok === '$D' ? dark : tok));
+        rect(fill, x * s, y * s + bobY, w * s + 0.04, s + 0.04);
+      }
+      return;
+    }
     rect(dark, 3, 3, 7, 9);
     rect(main, 4, 2, 5, 3);
     rect(light, 5, 1, 3, 1);
@@ -829,9 +1046,9 @@
   }
 
   const puzzle = {
-    levels, palette, pixelScale, climbTime, descentTime, mealTime, rotateDuration,
+    levels, palette, getTone, collectionCategories, pixelScale: defaultPixelScale, climbTime, descentTime, mealTime, rotateDuration,
     archerBadge, archerTypeLabel, loadCompleted, saveCompleted,
-    createRun, isPixel, isTileLocked,
+    createRun, isPixel, isTileLocked, isGroupAlive,
     currentGuide, isActionAllowed, advanceGuide, acknowledgeGuide,
     canDeploy, deployArcher, canRecall, recallArcher,
     canSelectTile, selectTile, canSetScope, setRotateScope,

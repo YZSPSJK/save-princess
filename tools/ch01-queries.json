@@ -1,0 +1,188 @@
+{
+  "chapter": 1,
+  "slug": "ch01",
+  "name": "第 1 章 · 晨露林地",
+  "brightMode": true,
+  "levels": [
+    {
+      "id": 1,
+      "title": "晨露村口",
+      "category": "scenery",
+      "collectionName": "红顶蘑菇小屋",
+      "gridSize": 16,
+      "boardQueries": ["cottage", "bell mushroom", "chanterelle mushroom"],
+      "monsterQueries": ["bubble slime", "honey slime", "slime jelly"]
+    },
+    {
+      "id": 2,
+      "title": "启程早餐",
+      "category": "food",
+      "collectionName": "平底锅培根煎蛋",
+      "gridSize": 16,
+      "boardQueries": ["bacon and eggs plate", "full breakfast plate", "stack of pancakes"],
+      "monsterQueries": ["vampire bat", "purple bat", "bat"]
+    },
+    {
+      "id": 3,
+      "title": "铁匠铺的赠礼",
+      "category": "weapon",
+      "collectionName": "橡木长弓",
+      "gridSize": 8,
+      "boardQueries": ["wooden bow", "longbow", "archery bow", "bow and arrow"],
+      "monsterQueries": ["blue beetle", "crystal beetle", "beetle monster", "scarab beetle"]
+    },
+    {
+      "id": 4,
+      "title": "老铁匠巴克",
+      "category": "companion",
+      "collectionName": "铁匠大叔·巴克",
+      "gridSize": 9,
+      "boardQueries": ["blacksmith", "dwarf blacksmith", "blacksmith hammer", "anvil hammer"],
+      "monsterQueries": ["squirrel monster", "armored rodent", "brown squirrel", "chipmunk"]
+    },
+    {
+      "id": 5,
+      "title": "独木清溪",
+      "category": "scenery",
+      "collectionName": "花岸独木桥",
+      "gridSize": 16,
+      "boardQueries": ["water lily", "lily pad", "sunflower"],
+      "monsterQueries": ["flower fairy", "plant monster", "moss golem"]
+    },
+    {
+      "id": 6,
+      "title": "松果小偷",
+      "category": "pet",
+      "collectionName": "橡果松鼠·团团",
+      "gridSize": 9,
+      "boardQueries": ["cute squirrel", "squirrel acorn", "red squirrel", "squirrel"],
+      "monsterQueries": ["hedgehog", "spiky hedgehog", "iron hedgehog", "porcupine"]
+    },
+    {
+      "id": 7,
+      "title": "林冠岔道",
+      "category": "monster",
+      "collectionName": "裂岩猫头鹰",
+      "gridSize": 10,
+      "boardQueries": ["owl", "horned owl", "forest owl", "night owl"],
+      "monsterQueries": ["evil owl", "owl monster", "brown owl", "owl"]
+    },
+    {
+      "id": 8,
+      "title": "古碑剑影",
+      "category": "technique",
+      "collectionName": "《疾风连珠箭》",
+      "gridSize": 16,
+      "boardQueries": ["arrow volley symbol", "arrow bundle", "arrow sign"],
+      "monsterQueries": ["crystal golem", "clay golem", "stone golem"]
+    },
+    {
+      "id": 9,
+      "title": "林间烤肉香",
+      "category": "food",
+      "collectionName": "篝火蜜汁烤鸡腿",
+      "gridSize": 16,
+      "boardQueries": ["chicken drumstick", "fried chicken drumstick", "meat on a bone"],
+      "monsterQueries": ["fox kit", "leaf fox", "nine-tailed fox"]
+    },
+    {
+      "id": 10,
+      "title": "月潭奇光",
+      "category": "encounter",
+      "collectionName": "林中许愿月潭",
+      "gridSize": 16,
+      "boardQueries": ["crescent moon", "full moon", "camping lantern"],
+      "monsterQueries": ["water elemental", "bubble slime", "crystal slime"]
+    },
+    {
+      "id": 11,
+      "title": "精灵斥候莉雅",
+      "category": "companion",
+      "collectionName": "精灵斥候·莉雅",
+      "gridSize": 10,
+      "boardQueries": ["elf archer", "green elf", "forest elf", "archer girl"],
+      "monsterQueries": ["poison scorpion", "scorpion monster", "purple scorpion", "scorpion"]
+    },
+    {
+      "id": 12,
+      "title": "沸腾蘑菇浓汤",
+      "category": "food",
+      "collectionName": "彩菇奶油浓汤锅",
+      "gridSize": 10,
+      "boardQueries": ["bowl of mushroom soup", "cooking pot"],
+      "monsterQueries": ["wooden golem", "furnace golem", "fire golem", "treant"]
+    },
+    {
+      "id": 13,
+      "title": "精灵藤弓蜕变",
+      "category": "weapon",
+      "collectionName": "精灵藤弓（升级）",
+      "gridSize": 10,
+      "boardQueries": ["magic bow", "elven bow", "emerald bow", "crystal bow"],
+      "monsterQueries": ["rainbow slime", "king slime", "crown slime", "slime king"]
+    },
+    {
+      "id": 14,
+      "title": "风车山坡",
+      "category": "scenery",
+      "collectionName": "林缘木风车",
+      "gridSize": 10,
+      "boardQueries": ["windmill", "wooden windmill", "farm windmill", "mill"],
+      "monsterQueries": ["floating eye", "eyeball monster", "evil eye", "cyclops eye"]
+    },
+    {
+      "id": 15,
+      "title": "团团的秘密宝库",
+      "category": "pet",
+      "collectionName": "松鼠的坚果小背包",
+      "gridSize": 10,
+      "boardQueries": ["adventurer pack", "backpack", "acorn"],
+      "monsterQueries": ["purple spider", "shadow spider", "forest spider", "spider"]
+    },
+    {
+      "id": 16,
+      "title": "螺旋树屋",
+      "category": "scenery",
+      "collectionName": "精灵螺旋树屋",
+      "gridSize": 12,
+      "boardQueries": ["treehouse", "tree house", "magic tree", "big tree"],
+      "monsterQueries": ["ice fire elemental", "twin spirit", "fire spirit", "ice imp"]
+    },
+    {
+      "id": 17,
+      "title": "林影回旋步",
+      "category": "technique",
+      "collectionName": "《林影回旋步》",
+      "gridSize": 12,
+      "boardQueries": ["spell scroll", "open scroll", "scroll"],
+      "monsterQueries": ["silver knight", "armored knight", "paladin", "metal golem"]
+    },
+    {
+      "id": 18,
+      "title": "毒沼妖花",
+      "category": "monster",
+      "collectionName": "剧毒泥龙",
+      "gridSize": 12,
+      "boardQueries": ["poison dragon", "green dragon", "swamp dragon", "toxic dragon"],
+      "monsterQueries": ["swamp dragon", "green dragon", "wyvern", "dragon"]
+    },
+    {
+      "id": 19,
+      "title": "圣树祈愿钟",
+      "category": "encounter",
+      "collectionName": "古树祈愿风铃",
+      "gridSize": 12,
+      "boardQueries": ["golden bell", "wind chime", "magic bell", "bell"],
+      "monsterQueries": ["dire wolf", "storm wolf", "werewolf"]
+    },
+    {
+      "id": 20,
+      "title": "林冠决战",
+      "category": "monster",
+      "collectionName": "林冠巨怪（第 1 章 Boss）",
+      "gridSize": 12,
+      "boardQueries": ["moss golem", "crystal golem"],
+      "monsterQueries": ["moss golem", "horned demon", "demon lord"]
+    }
+  ]
+}

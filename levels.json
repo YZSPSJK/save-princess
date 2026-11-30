@@ -1,2920 +1,3382 @@
 [
   {
-    "title": "果冻怪",
-    "label": "第 01 关 · 派兵与旋转",
-    "mode": "教学 · 派兵与旋转",
-    "princess": "蘑菇公主",
-    "rows": [
-      "..RRRR..",
-      ".RRRRRR.",
-      "RRGGGGRR",
-      "RGgGGgGR",
-      "RGgGGgGR",
-      "RGGrrGGR",
-      ".RRGGRR.",
-      "..RRRR.."
-    ],
-    "tileSize": 8,
-    "slots": 2,
-    "turns": 4,
-    "recalls": 1,
-    "canRotate": true,
-    "hint": "点每列最前方弓手出战，或长按方块绕中心拖拽旋转调整前排。",
-    "dress": "#e97988",
-    "arrowRange": {
-      "min": 4,
-      "max": 21
+    "id": 0,
+    "chapter": 0,
+    "chapterName": "序章 · 王城启程",
+    "isPrologue": true,
+    "wave": 0,
+    "waveTier": "序",
+    "isPeak": false,
+    "title": "王城演武",
+    "label": "序章 · 核心玩法教学",
+    "mode": "序章 · 派兵 / 旋转 / 召回",
+    "princess": "星辉见习公主",
+    "guardName": "蜂蜜史莱姆",
+    "monsterImage": "assets/monsters/ch00/000.png",
+    "collection": {
+      "category": "encounter",
+      "code": "PRO-00",
+      "name": "王城演武箭靶"
     },
-    "queues": [
-      [
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "G",
-          "count": 5
-        },
-        {
-          "color": "R",
-          "count": 13
-        },
-        {
-          "color": "G",
-          "count": 14
-        },
-        {
-          "color": "R",
-          "count": 9
-        }
-      ],
-      [
-        {
-          "color": "G",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "r",
-          "count": 8
-        },
-        {
-          "color": "R",
-          "count": 21
-        },
-        {
-          "color": "G",
-          "count": 16
-        }
-      ],
-      [
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "G",
-          "count": 21
-        },
-        {
-          "color": "g",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 21
-        }
-      ]
-    ],
-    "guides": [
-      {
-        "action": "deploy:0",
-        "focus": "queue:0",
-        "text": "欢迎来到拯救公主！点击第 1 列最前方的红弓手登楼射击。"
-      },
-      {
-        "action": "turn:any",
-        "focus": "board",
-        "text": "长按怪物方块选中，再绕方块中心顺时针或逆时针拖拽即可旋转（本关限 4 次）！"
-      },
-      {
-        "action": "deploy:1",
-        "focus": "queue:1",
-        "text": "现在点击第 2 列的绿弓手，双箭楼协同更快！"
-      }
-    ]
-  },
-  {
-    "title": "尖耳怪",
-    "label": "第 02 关 · 撤退令教学",
-    "mode": "教学 · 有限召回",
-    "princess": "月牙公主",
-    "rows": [
-      "r......r",
-      "RR....RR",
-      "RRRRRRRR",
-      "RGgGGgGR",
-      "RGGGGGGR",
-      "RGRrrRGR",
-      ".RRRRRR.",
-      "..R..R.."
-    ],
-    "tileSize": 8,
-    "slots": 2,
-    "turns": 4,
+    "intro": "深渊魔王掳走了五位公主！先在王城演武场熟悉派兵、旋转与召回战法。",
+    "story": "演武箭靶在你的精准箭雨下应声碎裂！老骑士长欣慰地点头，亲手为你系上见习弓骑士披风。远方的晨露林地已经亮起晨光，营救五位公主的童话远征，就此启程！",
+    "hint": "按引导熟悉派兵、长按旋转与召回，准备踏上晨露林地！",
+    "dress": "#f08ea2",
+    "pixelScale": 1,
+    "tileSize": 16,
+    "slots": 3,
+    "turns": 6,
     "recalls": 2,
     "canRotate": true,
-    "hint": "撤退令次数有限，谨慎召回箭楼上的弓手。",
-    "dress": "#9983d7",
-    "arrowRange": {
-      "min": 4,
-      "max": 19
-    },
-    "queues": [
-      [
-        {
-          "color": "G",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "r",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 4
-        },
-        {
-          "color": "G",
-          "count": 16
-        }
-      ],
-      [
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 18
-        },
-        {
-          "color": "g",
-          "count": 8
-        },
-        {
-          "color": "R",
-          "count": 18
-        },
-        {
-          "color": "G",
-          "count": 5
-        }
-      ],
-      [
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 5
-        },
-        {
-          "color": "R",
-          "count": 19
-        },
-        {
-          "color": "G",
-          "count": 11
-        }
-      ]
-    ],
-    "guides": [
-      {
-        "action": "deploy:0",
-        "focus": "queue:0",
-        "text": "先派第 1 列绿弓手上楼。外层全是红块，他会先在楼上待命。"
+    "palette": {
+      "A": {
+        "main": "#fcfcfd",
+        "light": "#ffffff",
+        "dark": "#d0d0d1",
+        "text": "#2b1d36"
       },
-      {
-        "action": "recall:0",
-        "focus": "wall:0",
-        "text": "点击 1 号箭楼消耗 1 枚撤退令召回绿弓手（注意撤退令次数有限！）。"
+      "B": {
+        "main": "#b24a59",
+        "light": "#e27a89",
+        "dark": "#861e2d",
+        "text": "#fff8ec"
       },
-      {
-        "action": "deploy:1",
-        "focus": "queue:1",
-        "text": "召回腾出空位后，派第 2 列红弓手清除外层红色方块！"
+      "C": {
+        "main": "#352b37",
+        "light": "#655b67",
+        "dark": "#09000b",
+        "text": "#fff8ec"
       }
-    ]
-  },
-  {
-    "title": "晶壳怪",
-    "label": "第 03 关 · 混色队列",
-    "mode": "策略 · 混色卡位",
-    "princess": "星光公主",
-    "rows": [
-      "..B...B..",
-      ".BBBRBBB.",
-      ".BBBBBBB.",
-      "BBbGBGbBB",
-      "BBBGGGBBB",
-      "RBBGgGBBR",
-      "RBBrRrBBR",
-      ".BBBBBBB.",
-      "..RR.RR.."
-    ],
-    "tileSize": 9,
-    "slots": 2,
-    "turns": 4,
-    "recalls": 1,
-    "canRotate": true,
-    "hint": "观察队列后排颜色，合理安排出兵顺序。",
-    "dress": "#7ba9df",
-    "arrowRange": {
-      "min": 4,
-      "max": 26
     },
+    "rows": [
+      ".....CCCCCC.....",
+      "....CAAAABBC....",
+      "...CAAAAAABBC...",
+      "..CAAABBAAABC...",
+      ".CAAABBBBAAABC..",
+      ".CAABBABBBAABC..",
+      ".CABBAAABBAABC..",
+      "CAABBAAABBAABC..",
+      "CAABBAABBBAABC..",
+      "CAABBBBBBAABCC..",
+      "CAAABBBBAAABCCC.",
+      "CAAABBBAAABBCCC.",
+      ".CAAAAAAABBCCCCC",
+      ".CBAAAAABBC.CCCC",
+      "..CBBBBBBC...CCC",
+      "...CCCCCC......."
+    ],
     "queues": [
       [
         {
-          "color": "R",
-          "count": 12
-        },
-        {
-          "color": "B",
-          "count": 16
-        },
-        {
-          "color": "r",
-          "count": 8
-        },
-        {
-          "color": "b",
-          "count": 8
-        },
-        {
-          "color": "B",
-          "count": 24
-        },
-        {
-          "color": "R",
-          "count": 16
-        }
-      ],
-      [
-        {
-          "color": "B",
-          "count": 20
-        },
-        {
-          "color": "B",
-          "count": 16
-        },
-        {
-          "color": "G",
-          "count": 12
-        },
-        {
-          "color": "B",
-          "count": 18
-        },
-        {
-          "color": "R",
-          "count": 12
-        }
-      ],
-      [
-        {
-          "color": "B",
-          "count": 20
-        },
-        {
-          "color": "B",
-          "count": 24
-        },
-        {
-          "color": "g",
-          "count": 4
-        },
-        {
-          "color": "G",
-          "count": 16
-        },
-        {
-          "color": "B",
-          "count": 26
-        }
-      ]
-    ],
-    "guides": [
-      {
-        "action": "ack",
-        "focus": "queue:0",
-        "text": "从本关起，三列队伍混色交错排列，请先派外层对应颜色的弓手。"
-      },
-      {
-        "action": "deploy:0",
-        "focus": "queue:0",
-        "text": "底排露出红色方块，点击第 1 列红弓手开火！"
-      }
-    ]
-  },
-  {
-    "title": "琥珀卫士",
-    "label": "第 04 关 · 双层护甲",
-    "mode": "新机制 · 护甲方块",
-    "princess": "琥珀公主",
-    "rows": [
-      "..RRRRR..",
-      ".RYYYYYR.",
-      "RYBGGGBYR",
-      "RYBgGgBYR",
-      "RYBGGGBYR",
-      "RYBrrrBYR",
-      ".RYYYYYR.",
-      "..YRRRY..",
-      "..RR.RR.."
-    ],
-    "tileSize": 9,
-    "slots": 2,
-    "turns": 4,
-    "recalls": 1,
-    "canRotate": true,
-    "hint": "带银色边框的护甲块需要同色箭命中 2 次才能清除。",
-    "dress": "#eeb976",
-    "arrowRange": {
-      "min": 4,
-      "max": 29
-    },
-    "queues": [
-      [
-        {
-          "color": "R",
-          "count": 20
-        },
-        {
-          "color": "Y",
-          "count": 16
-        },
-        {
-          "color": "g",
-          "count": 8
-        },
-        {
-          "color": "G",
-          "count": 8
-        },
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "B",
-          "count": 24
-        }
-      ],
-      [
-        {
-          "color": "Y",
-          "count": 20
-        },
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "r",
-          "count": 12
-        },
-        {
-          "color": "B",
-          "count": 8
-        },
-        {
-          "color": "R",
-          "count": 20
-        },
-        {
-          "color": "Y",
+          "color": "C",
           "count": 28
-        }
-      ],
-      [
-        {
-          "color": "R",
-          "count": 16
         },
         {
-          "color": "Y",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "G",
-          "count": 20
-        },
-        {
-          "color": "R",
-          "count": 24
-        }
-      ]
-    ],
-    "armored": [
-      [
-        2,
-        8
-      ],
-      [
-        3,
-        8
-      ],
-      [
-        5,
-        8
-      ],
-      [
-        6,
-        8
-      ],
-      [
-        2,
-        0
-      ],
-      [
-        6,
-        0
-      ],
-      [
-        1,
-        1
-      ],
-      [
-        7,
-        1
-      ]
-    ],
-    "guides": [
-      {
-        "action": "ack",
-        "focus": "board",
-        "text": "【新机制·双层护甲】带银边「2」标记的方块有双层护甲，需要 2 支箭才能击碎！"
-      },
-      {
-        "action": "deploy:0",
-        "focus": "queue:0",
-        "text": "点击第 1 列红弓手，体验先碎甲再清除的双击效果。"
-      }
-    ]
-  },
-  {
-    "title": "霜甲兽",
-    "label": "第 05 关 · 冰冻方块",
-    "mode": "新机制 · 冰冻解封",
-    "princess": "蔷薇公主",
-    "rows": [
-      "..B...B..",
-      ".BBRRRBB.",
-      "BBRYYYRBB",
-      "BRYgGgYRB",
-      "BRYGGGYRB",
-      "BRYyyyYRB",
-      ".BYYYYYB.",
-      "..BRRRB..",
-      "..BB.BB.."
-    ],
-    "tileSize": 9,
-    "slots": 2,
-    "turns": 4,
-    "recalls": 1,
-    "canRotate": true,
-    "hint": "冰冻方块无法被直接射中，清除相邻方块即可解冻。",
-    "dress": "#db7bad",
-    "arrowRange": {
-      "min": 4,
-      "max": 25
-    },
-    "queues": [
-      [
-        {
-          "color": "B",
-          "count": 20
-        },
-        {
-          "color": "Y",
-          "count": 16
-        },
-        {
-          "color": "G",
-          "count": 16
-        },
-        {
-          "color": "B",
-          "count": 11
-        },
-        {
-          "color": "Y",
-          "count": 12
-        }
-      ],
-      [
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "B",
-          "count": 16
-        },
-        {
-          "color": "g",
-          "count": 8
-        },
-        {
-          "color": "B",
+          "color": "A",
           "count": 25
         },
         {
-          "color": "Y",
-          "count": 12
+          "color": "B",
+          "count": 21
         }
       ],
       [
         {
-          "color": "Y",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "y",
-          "count": 12
+          "color": "C",
+          "count": 28
         },
         {
           "color": "B",
-          "count": 24
+          "count": 21
         },
         {
-          "color": "R",
+          "color": "A",
           "count": 24
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 25
+        },
+        {
+          "color": "B",
+          "count": 20
         }
       ]
     ],
-    "frozen": [
-      [
-        3,
-        7
-      ],
-      [
-        4,
-        7
-      ],
-      [
-        5,
-        7
-      ],
-      [
-        2,
-        6
-      ],
-      [
-        6,
-        6
-      ]
-    ],
+    "armorGroups": [],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [],
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": null,
+    "counter": null,
     "guides": [
       {
         "action": "ack",
         "focus": "board",
-        "text": "【新机制·冰冻块】带冰霜纹理的方块无法直接被射中，消除它旁边的方块会自动解冻！"
+        "text": "【序章·王城演武】深渊魔王掳走了五位公主！点击下方弓手射击底排同色方块，开始演武吧！"
       },
       {
         "action": "deploy:0",
         "focus": "queue:0",
-        "text": "先派第 1 列蓝弓手打掉外侧蓝块，帮旁边冰冻的红块解冻。"
+        "text": "点击第 1 列最前方的弓手，登楼自动射击底排同色像素块！"
+      },
+      {
+        "action": "turn:any",
+        "when": "no-target-can-rotate",
+        "focus": "board",
+        "text": "当前朝向已经射不到同色方块了！长按方块选中，绕中心顺/逆时针拖拽 90° 旋转继续射击！"
+      },
+      {
+        "action": "recall:any",
+        "when": "stuck-even-after-rotate",
+        "focus": "wall:stuck",
+        "text": "即便旋转也解决不了当前弓手的目标了！点击箭楼上的待命弓手消耗撤退令将其召回！"
       }
     ]
   },
   {
-    "title": "铁盾魔像",
-    "label": "第 06 关 · 方向护盾",
-    "mode": "新机制 · 方向护盾",
-    "princess": "琉璃公主",
-    "rows": [
-      "..GGGGG..",
-      ".GBBBBBG.",
-      "GBRRRRRBG",
-      "GBRYyYRBG",
-      "GBRRRRRBG",
-      "GBBrrrBBG",
-      ".GBBBBBG.",
-      "..GGBGG..",
-      "..GG.GG.."
-    ],
-    "tileSize": 9,
-    "slots": 2,
-    "turns": 6,
-    "recalls": 1,
-    "canRotate": true,
-    "hint": "带金边方向盾的方块只有开口朝下时才能被射中。",
-    "dress": "#7ec4cf",
-    "arrowRange": {
-      "min": 4,
-      "max": 26
+    "id": 1,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 1,
+    "waveTier": "谷",
+    "isPeak": false,
+    "title": "晨露村口",
+    "label": "第 01 关 · 晨露红铃菇",
+    "mode": "旅途 · 晨露启程",
+    "princess": "林地小公主",
+    "guardName": "气泡史莱姆",
+    "monsterImage": "assets/monsters/ch01/001.png",
+    "collection": {
+      "category": "scenery",
+      "code": "SCE-01",
+      "name": "晨露红铃菇"
     },
+    "intro": "清晨薄雾刚散，一只圆滚滚的气泡史莱姆正趴在村口的红铃菇旁堵住去路。",
+    "story": "你拉响离村后的第一支箭，气泡史莱姆「噗嗤」一声缩成一团滚进了草丛。回头望去，村口巨大的晨露红铃菇在朝阳下闪着鲜亮红光——属于你的拯救公主之旅，正式启程了。",
+    "hint": "清晨薄雾刚散，一只圆滚滚的气泡史莱姆正趴在村口的红铃菇旁堵住去路。",
+    "dress": "#e97988",
+    "pixelScale": 1,
+    "tileSize": 16,
+    "slots": 3,
+    "turns": 6,
+    "recalls": 2,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#efcec3",
+        "light": "#fffef3",
+        "dark": "#c3a297",
+        "text": "#2b1d36"
+      },
+      "B": {
+        "main": "#d73e29",
+        "light": "#ff6e59",
+        "dark": "#ab1200",
+        "text": "#fff8ec"
+      },
+      "C": {
+        "main": "#352a31",
+        "light": "#655a61",
+        "dark": "#090005",
+        "text": "#fff8ec"
+      }
+    },
+    "rows": [
+      "......CCCC......",
+      ".....CAABBC.....",
+      "....CAAABAAC....",
+      "...CBAABBAAAC...",
+      "..CABBBBBBBBBC..",
+      ".CAAABBAAABBABC.",
+      "CAAAABAAAABAAABC",
+      "CBAABBBAABBAAABC",
+      "CBBBBBBBBBBBBBBC",
+      "CBBBBCCCCCCBBBBC",
+      ".CCCCBCBBCBCCCC.",
+      "..CCAACAACABCC..",
+      "...CAACAACABC...",
+      "...CAAAAAAABC...",
+      "....CAAAAABC....",
+      ".....CCCCCC....."
+    ],
     "queues": [
       [
         {
-          "color": "G",
+          "color": "C",
+          "count": 20
+        },
+        {
+          "color": "A",
           "count": 20
         },
         {
           "color": "B",
-          "count": 16
-        },
-        {
-          "color": "y",
-          "count": 4
-        },
-        {
-          "color": "R",
-          "count": 14
-        },
-        {
-          "color": "G",
-          "count": 12
-        },
-        {
-          "color": "Y",
-          "count": 8
+          "count": 20
         }
       ],
       [
+        {
+          "color": "C",
+          "count": 19
+        },
         {
           "color": "B",
           "count": 20
         },
         {
-          "color": "R",
+          "color": "A",
+          "count": 20
+        }
+      ],
+      [
+        {
+          "color": "C",
+          "count": 19
+        },
+        {
+          "color": "A",
+          "count": 20
+        },
+        {
+          "color": "B",
+          "count": 20
+        }
+      ]
+    ],
+    "armorGroups": [],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [],
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": null,
+    "counter": null,
+    "guides": []
+  },
+  {
+    "id": 2,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 1,
+    "waveTier": "稳",
+    "isPeak": false,
+    "title": "启程早餐",
+    "label": "第 02 关 · 培根煎蛋早餐盘",
+    "mode": "旅途 · 早餐补给",
+    "princess": "林地小公主",
+    "guardName": "尖耳蝙蝠",
+    "monsterImage": "assets/monsters/ch01/002.png",
+    "collection": {
+      "category": "food",
+      "code": "FOO-01",
+      "name": "培根煎蛋早餐盘"
+    },
+    "intro": "刚摆好热乎乎的培根煎蛋早餐盘，几只尖耳蝙蝠就被香味吸引了过来。",
+    "story": "赶跑捣乱的蝙蝠后，你趁热咬下一口焦脆的培根与流心太阳蛋，温热的香气顺着喉咙散开。吃饱喝足后，整个人重新充满了踏上远方的勇气。",
+    "hint": "刚摆好热乎乎的培根煎蛋早餐盘，几只尖耳蝙蝠就被香味吸引了过来。",
+    "dress": "#9983d7",
+    "pixelScale": 1,
+    "tileSize": 16,
+    "slots": 2,
+    "turns": 5,
+    "recalls": 2,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#462837",
+        "light": "#765867",
+        "dark": "#1a000b",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#e56432",
+        "light": "#ff9462",
+        "dark": "#b93806",
+        "text": "#fff8ec"
+      },
+      "C": {
+        "main": "#dad7c3",
+        "light": "#fffff3",
+        "dark": "#aeab97",
+        "text": "#2b1d36"
+      },
+      "D": {
+        "main": "#4e74aa",
+        "light": "#7ea4da",
+        "dark": "#22487e",
+        "text": "#fff8ec"
+      }
+    },
+    "rows": [
+      "......AAAAA.....",
+      "...AAAABCBBA....",
+      "..ABBABCCCCBA...",
+      ".ABBBABBCCCBCA..",
+      ".ABBBABBCBCCBCA.",
+      ".ABBBAABBBBBCBCA",
+      "ACABBBDABBBBBACA",
+      "ACABBBADABCCCDCA",
+      "ACCABBBDDCCCCCCA",
+      "ACCABBBACCBCBCCA",
+      "ACCABBBACCBBBCCA",
+      "ACCABBBACCBBBCDA",
+      ".ACCABBABCCCCDA.",
+      "..ACCAACBDDDDA..",
+      "...AACCCCCCCA...",
+      ".....AAAAAAA...."
+    ],
+    "queues": [
+      [
+        {
+          "color": "A",
+          "count": 22
+        },
+        {
+          "color": "B",
+          "count": 22
+        },
+        {
+          "color": "B",
+          "count": 22
+        },
+        {
+          "color": "C",
+          "count": 21
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 22
+        },
+        {
+          "color": "C",
+          "count": 22
+        },
+        {
+          "color": "C",
+          "count": 21
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 22
+        },
+        {
+          "color": "D",
+          "count": 11
+        },
+        {
+          "color": "B",
+          "count": 21
+        }
+      ]
+    ],
+    "armorGroups": [],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [],
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": null,
+    "counter": null,
+    "guides": []
+  },
+  {
+    "id": 3,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 1,
+    "waveTier": "进",
+    "isPeak": false,
+    "title": "铁匠铺的赠礼",
+    "label": "第 03 关 · 橡木长弓",
+    "mode": "旅途 · 色彩博弈",
+    "princess": "林地小公主",
+    "guardName": "晶壳甲虫",
+    "monsterImage": "assets/monsters/ch01/003.png",
+    "collection": {
+      "category": "weapon",
+      "code": "WEA-01",
+      "name": "橡木长弓"
+    },
+    "intro": "村外铁匠铺的后院钻进了啃食木料的晶壳甲虫，老铁匠正急得团团转。",
+    "story": "你帮铁匠铺清除了晶壳甲虫，豪爽的老铁匠哈哈大笑，从墙角取下一张涂满松脂的**橡木长弓**与羽箭递给你：「带着它去救公主吧！」握住微温的弓柄，你感觉箭矢比从前稳了不少。",
+    "hint": "村外铁匠铺的后院钻进了啃食木料的晶壳甲虫，老铁匠正急得团团转。",
+    "dress": "#7ba9df",
+    "pixelScale": 1,
+    "tileSize": 16,
+    "slots": 2,
+    "turns": 5,
+    "recalls": 1,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#372c42",
+        "light": "#675c72",
+        "dark": "#0b0016",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#4289d8",
+        "light": "#72b9ff",
+        "dark": "#165dac",
+        "text": "#fff8ec"
+      },
+      "C": {
+        "main": "#a25220",
+        "light": "#d28250",
+        "dark": "#762600",
+        "text": "#fff8ec"
+      }
+    },
+    "rows": [
+      ".......AA.......",
+      "......ACA.......",
+      ".....ACAB.......",
+      "....ACA..B......",
+      "...ACAA...B.....",
+      "...ACA.....B....",
+      ".AABAA......BA..",
+      "ABBBBBBBBBBBBBA.",
+      "ABBAAAAAAAAAAA..",
+      ".AAACA.....B....",
+      "...ACA....B.....",
+      "...AACA..B......",
+      "....AACAB.......",
+      ".....AACA.......",
+      "......AAA.......",
+      ".......AA......."
+    ],
+    "queues": [
+      [
+        {
+          "color": "A",
+          "count": 18
+        },
+        {
+          "color": "A",
+          "count": 17
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 13
+        },
+        {
+          "color": "B",
+          "count": 12
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 17
+        },
+        {
+          "color": "C",
+          "count": 10
+        }
+      ]
+    ],
+    "armorGroups": [],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [],
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": null,
+    "counter": null,
+    "guides": []
+  },
+  {
+    "id": 4,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 1,
+    "waveTier": "紧",
+    "isPeak": false,
+    "title": "老铁匠巴克",
+    "label": "第 04 关 · 铁匠大叔·巴克",
+    "mode": "新机制 · 合并护甲",
+    "princess": "林地小公主",
+    "guardName": "琥珀花栗鼠",
+    "monsterImage": "assets/monsters/ch01/004.png",
+    "collection": {
+      "category": "companion",
+      "code": "COM-01",
+      "name": "铁匠大叔·巴克"
+    },
+    "intro": "铁匠大叔亲自送你到林口，不料路边跳出披着护甲的淘气琥珀花栗鼠。",
+    "story": "击退花栗鼠后，巴克大叔拍着你的肩膀递来一袋备用箭羽，叮嘱你今后若在旅途中找到精灵木或稀有矿石，随时可以找各地工坊升级武器。目送他挥舞铁锤告别，你知道身后有人为你守着归途。",
+    "hint": "铁匠大叔亲自送你到林口，不料路边跳出披着护甲的淘气琥珀花栗鼠。",
+    "dress": "#eeb976",
+    "pixelScale": 1,
+    "tileSize": 16,
+    "slots": 2,
+    "turns": 5,
+    "recalls": 1,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#372b3a",
+        "light": "#675b6a",
+        "dark": "#0b000e",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#ba4824",
+        "light": "#ea7854",
+        "dark": "#8e1c00",
+        "text": "#fff8ec"
+      },
+      "C": {
+        "main": "#e5b19c",
+        "light": "#ffe1cc",
+        "dark": "#b98570",
+        "text": "#2b1d36"
+      },
+      "D": {
+        "main": "#5d6178",
+        "light": "#8d91a8",
+        "dark": "#31354c",
+        "text": "#fff8ec"
+      }
+    },
+    "rows": [
+      ".A......AAAA....",
+      "ACAAAA.ACCCCA...",
+      "ACDDACACCCCCA...",
+      "ACDAACABBCACCA..",
+      "ACAAADACACACBA..",
+      ".A.ADAABBBBBAA..",
+      "...ADABBAABBBDA.",
+      "...ABABBBBBBBDA.",
+      "..ACCBBBBBBBAADA",
+      "..ACBBABBBBBABCA",
+      "..ABAAABBBBABCCA",
+      "..ABA.ABBBBABCC.",
+      "..ABA.AABBAAAAA.",
+      "..ABA.AAAAAAAA..",
+      "..ABAAAAAAABBA..",
+      "...A.AAAAAAAAA.."
+    ],
+    "queues": [
+      [
+        {
+          "color": "A",
+          "count": 21
+        },
+        {
+          "color": "A",
+          "count": 21
+        },
+        {
+          "color": "D",
+          "count": 9
+        },
+        {
+          "color": "C",
           "count": 14
-        },
-        {
-          "color": "r",
-          "count": 12
-        },
-        {
-          "color": "G",
-          "count": 24
-        },
-        {
-          "color": "B",
-          "count": 24
-        },
-        {
-          "color": "G",
-          "count": 16
         }
       ],
       [
         {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 4
-        },
-        {
-          "color": "G",
-          "count": 12
+          "color": "A",
+          "count": 21
         },
         {
           "color": "B",
-          "count": 24
+          "count": 20
         },
         {
-          "color": "G",
-          "count": 16
+          "color": "A",
+          "count": 21
+        },
+        {
+          "color": "B",
+          "count": 20
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 21
+        },
+        {
+          "color": "C",
+          "count": 15
+        },
+        {
+          "color": "B",
+          "count": 20
         }
       ]
     ],
-    "shields": [
-      [
-        2,
-        8,
-        "E"
-      ],
-      [
-        3,
-        8,
-        "E"
-      ],
-      [
-        5,
-        8,
-        "E"
-      ],
-      [
-        6,
-        8,
-        "E"
-      ],
-      [
-        2,
-        0,
-        "N"
-      ],
-      [
-        6,
-        0,
-        "N"
-      ]
+    "armorGroups": [
+      {
+        "id": "a1",
+        "x": 6,
+        "y": 13,
+        "w": 3,
+        "h": 3,
+        "color": "A",
+        "hp": 14
+      },
+      {
+        "id": "a2",
+        "x": 7,
+        "y": 9,
+        "w": 3,
+        "h": 3,
+        "color": "B",
+        "hp": 14
+      }
     ],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [],
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": null,
+    "counter": null,
     "guides": [
       {
         "action": "ack",
         "focus": "board",
-        "text": "【新机制·方向盾】带金色箭头开口的方块有三面护盾，必须把开口转到朝下（↓）才能击中！"
+        "text": "【新机制·合并护甲块】带银边大号数字的合并大块是护甲区域，同色箭持续命中归零即可整块击碎！"
+      },
+      {
+        "action": "deploy:0",
+        "focus": "queue:0",
+        "text": "点击第 1 列弓手开火，体验击碎合并护甲块的爽感！"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 1,
+    "waveTier": "峰",
+    "isPeak": true,
+    "title": "清溪睡莲",
+    "label": "第 05 关 · 精英波峰",
+    "mode": "第1波峰 · 森林藤蔓",
+    "princess": "林地小公主",
+    "guardName": "淘气花仙子",
+    "monsterImage": "assets/monsters/ch01/005.png",
+    "collection": {
+      "category": "scenery",
+      "code": "SCE-02",
+      "name": "清溪睡莲"
+    },
+    "intro": "清澈溪面上的睡莲丛里飞出一位淘气花仙子，用冰霜和护甲拦住了涉溪之路。",
+    "story": "冰霜在箭雨下消融，淘气花仙子咯咯笑着躲进花瓣深处。清溪水面上的洁白睡莲随波轻摇，几尾银色小鱼受惊跃出水面，在阳光下划出一道亮闪闪的弧线。",
+    "hint": "清澈溪面上的睡莲丛里飞出一位淘气花仙子，用冰霜和护甲拦住了涉溪之路。",
+    "dress": "#db7bad",
+    "pixelScale": 1,
+    "tileSize": 16,
+    "slots": 2,
+    "turns": 4,
+    "recalls": 1,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#322a3b",
+        "light": "#625a6b",
+        "dark": "#06000f",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#d4e7f5",
+        "light": "#ffffff",
+        "dark": "#a8bbc9",
+        "text": "#2b1d36"
+      },
+      "C": {
+        "main": "#5388ad",
+        "light": "#83b8dd",
+        "dark": "#275c81",
+        "text": "#fff8ec"
+      },
+      "D": {
+        "main": "#ee6e32",
+        "light": "#ff9e62",
+        "dark": "#c24206",
+        "text": "#fff8ec"
+      },
+      "E": {
+        "main": "#ffd545",
+        "light": "#ffff75",
+        "dark": "#d3a919",
+        "text": "#2b1d36"
+      }
+    },
+    "rows": [
+      ".........AA.....",
+      ".....A..ABBA....",
+      "....ABA.ABBAA...",
+      "....ABBABBBABA..",
+      ".AAAABBBEBCBBA..",
+      "ABBBACEEDDEBBAA.",
+      "ABBBBEDEDEDECBBA",
+      ".ACBBDDDEDEDBBCA",
+      "..ACBEBDDEDBBCA.",
+      ".AAACBBBEDBBCA..",
+      "ABBCCDCCBDBDCA..",
+      "ACCCCCACCCCCBBA.",
+      ".AAAAACCCACBBBA.",
+      ".....ABBBAACCCA.",
+      ".....ACBA..AAA..",
+      "......AA........"
+    ],
+    "queues": [
+      [
+        {
+          "color": "A",
+          "count": 14
+        },
+        {
+          "color": "B",
+          "count": 15
+        },
+        {
+          "color": "D",
+          "count": 17
+        },
+        {
+          "color": "B",
+          "count": 15
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 14
+        },
+        {
+          "color": "A",
+          "count": 14
+        },
+        {
+          "color": "C",
+          "count": 16
+        },
+        {
+          "color": "C",
+          "count": 16
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 14
+        },
+        {
+          "color": "E",
+          "count": 13
+        },
+        {
+          "color": "B",
+          "count": 15
+        },
+        {
+          "color": "B",
+          "count": 15
+        }
+      ]
+    ],
+    "armorGroups": [
+      {
+        "id": "a1",
+        "x": 9,
+        "y": 1,
+        "w": 2,
+        "h": 3,
+        "color": "B",
+        "hp": 9
+      },
+      {
+        "id": "a2",
+        "x": 1,
+        "y": 5,
+        "w": 3,
+        "h": 2,
+        "color": "B",
+        "hp": 9
+      }
+    ],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [
+      [
+        6,
+        14
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        8,
+        13
+      ]
+    ],
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": null,
+    "counter": null,
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【森林机制·藤蔓缠绕】被翠绿藤蔓缠住的方块无法直接射中，清除相邻方块即可斩断藤蔓！"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 2,
+    "waveTier": "谷",
+    "isPeak": false,
+    "title": "松果小偷",
+    "label": "第 06 关 · 橡果松鼠·团团",
+    "mode": "新机制 · 方向护盾",
+    "princess": "林地小公主",
+    "guardName": "铁盾刺猬",
+    "monsterImage": "assets/monsters/ch01/006.png",
+    "collection": {
+      "category": "pet",
+      "code": "PET-01",
+      "name": "橡果松鼠·团团"
+    },
+    "intro": "灌木丛里传来窸窣声，一只带方向盾的刺猬正欺负一只圆滚滚的小松鼠。",
+    "story": "你旋转角度绕开护盾击退了刺猬。受惊的小松鼠探出圆溜溜的眼睛，犹豫片刻后「嗖」地跳上你的肩头，把最宝贝的橡果塞进你衣领里。你给它取名**团团**，从此旅途多了一位毛茸茸的侦察兵。",
+    "hint": "灌木丛里传来窸窣声，一只带方向盾的刺猬正欺负一只圆滚滚的小松鼠。",
+    "dress": "#7ec4cf",
+    "pixelScale": 1,
+    "tileSize": 16,
+    "slots": 3,
+    "turns": 6,
+    "recalls": 2,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#34293a",
+        "light": "#64596a",
+        "dark": "#08000e",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#cc662c",
+        "light": "#fc965c",
+        "dark": "#a03a00",
+        "text": "#fff8ec"
+      },
+      "C": {
+        "main": "#fedba8",
+        "light": "#ffffd8",
+        "dark": "#d2af7c",
+        "text": "#2b1d36"
+      },
+      "D": {
+        "main": "#733221",
+        "light": "#a36251",
+        "dark": "#470600",
+        "text": "#fff8ec"
+      }
+    },
+    "rows": [
+      ".........AAAA...",
+      "..AA..AAABBBBA..",
+      ".ADAAABDABBBBBA.",
+      ".ADBBBBAABBBCCBA",
+      ".ABBBBBBABBBCACA",
+      ".ACBBCABABBCAABA",
+      "ACABBAACADBCABBA",
+      "ACCAACCCADBCAAA.",
+      ".ACCCCCDBADBCA..",
+      "..ABBBDBBBADBA..",
+      ".ABACABBDBADBA..",
+      ".ADACADABBADBA..",
+      ".AACCCABBBADBA..",
+      ".ADBCCDBBBABA...",
+      ".ADDBBADDDAA....",
+      ".AAAAADDDA......"
+    ],
+    "queues": [
+      [
+        {
+          "color": "A",
+          "count": 27
+        },
+        {
+          "color": "A",
+          "count": 26
+        },
+        {
+          "color": "B",
+          "count": 22
+        }
+      ],
+      [
+        {
+          "color": "D",
+          "count": 25
+        },
+        {
+          "color": "B",
+          "count": 23
+        },
+        {
+          "color": "C",
+          "count": 14
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 26
+        },
+        {
+          "color": "C",
+          "count": 15
+        },
+        {
+          "color": "B",
+          "count": 22
+        }
+      ]
+    ],
+    "armorGroups": [],
+    "timerGroups": [],
+    "shields": [
+      [
+        0,
+        7,
+        "E"
+      ],
+      [
+        1,
+        15,
+        "E"
+      ],
+      [
+        2,
+        15,
+        "E"
+      ],
+      [
+        3,
+        15,
+        "E"
+      ]
+    ],
+    "vines": [],
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": null,
+    "counter": null,
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【新机制·方向护盾】带金色三面护盾的方块只有开口朝下（↓）时才能被击中！"
       },
       {
         "action": "turn:right",
         "focus": "board",
-        "text": "底排绿块的开口目前朝右（→），长按方块选中并顺时针拖拽旋转，让开口朝下！"
-      },
-      {
-        "action": "deploy:0",
-        "focus": "queue:0",
-        "text": "开口已朝下，现在派第 1 列绿弓手击破护盾！"
+        "text": "长按方块选中后顺时针拖拽旋转，让方向盾开口朝下！"
       }
     ]
   },
   {
-    "title": "裂岩兽",
-    "label": "第 07 关 · 四宫格",
+    "id": 7,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 2,
+    "waveTier": "稳",
+    "isPeak": false,
+    "title": "林冠岔道",
+    "label": "第 07 关 · 裂岩猫头鹰",
     "mode": "新机制 · 四宫格旋转",
-    "princess": "晨曦公主",
-    "rows": [
-      ".RR....RR.",
-      "RRRBBBBRRR",
-      "RBBgYYgBBR",
-      "RBBGYYGBBR",
-      "RBBYYYYBBR",
-      "RBYBGGBYBR",
-      ".RBBBBBBBR",
-      "..GGGGGG..",
-      "..RR..RR..",
-      "...R..R..."
-    ],
-    "tileSize": 5,
+    "princess": "林地小公主",
+    "guardName": "裂岩猫头鹰",
+    "monsterImage": "assets/monsters/ch01/007.png",
+    "collection": {
+      "category": "monster",
+      "code": "MON-01",
+      "name": "裂岩猫头鹰"
+    },
+    "intro": "踏入幽深的四宫格林冠区，一只会盘旋袭扰的裂岩猫头鹰俯冲而下！",
+    "story": "面对灵活多变的林冠树影，你学会了分别转动局部子格与外圈整盘，一箭震落了猫头鹰的羽翼。它长鸣一声钻入云层，林冠深处终于透下一束明亮的日光。",
+    "hint": "踏入幽深的四宫格林冠区，一只会盘旋袭扰的裂岩猫头鹰俯冲而下！",
+    "dress": "#e39477",
+    "pixelScale": 1,
+    "tileSize": 8,
     "slots": 2,
     "turns": 6,
     "recalls": 1,
     "canRotate": true,
-    "hint": "四宫格可长按子格拖拽单转，也可长按外圈旋转框拖拽整盘旋转。",
-    "dress": "#e39477",
-    "arrowRange": {
-      "min": 4,
-      "max": 30
+    "palette": {
+      "A": {
+        "main": "#362b3c",
+        "light": "#665b6c",
+        "dark": "#0a0010",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#ecd0aa",
+        "light": "#ffffda",
+        "dark": "#c0a47e",
+        "text": "#2b1d36"
+      },
+      "C": {
+        "main": "#91553b",
+        "light": "#c1856b",
+        "dark": "#65290f",
+        "text": "#fff8ec"
+      }
     },
+    "rows": [
+      "......ACAA......",
+      "..AA.ABCCBA.AA..",
+      "..ABAABCBBAABA..",
+      "..ACBCCCCCCBCA..",
+      "...ACBBCCBBCA...",
+      "..ACBABBBBABCA..",
+      "..ABABABBABABA..",
+      "..ABAAABBAAABA..",
+      "..ABBABCBBABBA..",
+      "...ABBBCCBBBA...",
+      "..ACCAAAAAACCA..",
+      "..ACCBBBBBBCCA..",
+      "..ACABBBBBBACA..",
+      "...AACBBBBCAA...",
+      "....ACCCCCCA....",
+      ".....ACAACA....."
+    ],
     "queues": [
       [
         {
-          "color": "R",
-          "count": 20
+          "color": "A",
+          "count": 17
         },
         {
-          "color": "Y",
-          "count": 28
+          "color": "A",
+          "count": 17
         },
         {
-          "color": "R",
+          "color": "A",
           "count": 16
-        },
-        {
-          "color": "B",
-          "count": 24
-        },
-        {
-          "color": "Y",
-          "count": 12
         }
       ],
       [
         {
-          "color": "G",
-          "count": 20
+          "color": "C",
+          "count": 21
         },
         {
-          "color": "R",
-          "count": 28
-        },
-        {
-          "color": "g",
-          "count": 8
-        },
-        {
-          "color": "G",
+          "color": "C",
           "count": 20
         },
         {
           "color": "B",
-          "count": 12
+          "count": 19
         }
       ],
       [
         {
+          "color": "A",
+          "count": 17
+        },
+        {
           "color": "B",
           "count": 20
         },
         {
-          "color": "R",
-          "count": 16
-        },
-        {
           "color": "B",
-          "count": 24
-        },
-        {
-          "color": "R",
-          "count": 24
-        },
-        {
-          "color": "B",
-          "count": 28
+          "count": 19
         }
       ]
     ],
+    "armorGroups": [],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [],
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": null,
+    "counter": null,
     "guides": [
       {
         "action": "ack",
         "focus": "board",
-        "text": "【新机制·四宫格】棋盘拆分为 2×2 四宫格！长按子方块拖拽可单格旋转，长按外圈旋转框拖拽可整盘旋转。"
+        "text": "【新机制·四宫格】棋盘拆分为 2×2 四宫格！长按子格拖拽可单转，长按外圈旋转框拖拽可整盘旋转。"
       },
       {
         "action": "turn-tile:2",
         "focus": "tile:2",
-        "text": "长按左下角子方块选中，再绕其中心拖拽，单独旋转这一格！"
+        "text": "长按左下角子方块选中，绕其中心拖拽，单独旋转这一格！"
       },
       {
         "action": "turn-whole:any",
         "focus": "outer-ring",
-        "text": "长按棋盘最外圈的旋转框选中，再绕中心拖拽，即可旋转整盘！"
+        "text": "长按最外圈旋转框选中，绕中心拖拽，即可整盘旋转！"
       }
     ]
   },
   {
-    "title": "锁链石傀",
-    "label": "第 08 关 · 锁定宫格",
+    "id": 8,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 2,
+    "waveTier": "进",
+    "isPeak": false,
+    "title": "金箭印记",
+    "label": "第 08 关 · 《疾风连珠箭》",
     "mode": "新机制 · 锁定宫格",
-    "princess": "翡冷公主",
-    "rows": [
-      "..BBBBBB..",
-      ".BYYYYYYB.",
-      "BYRRRRRRYB",
-      "BYRgGGgRYB",
-      "BYRGGGGRYB",
-      "BYRRRRRRYB",
-      ".BYYYYYYB.",
-      "..BBrrBB..",
-      "..BB..BB..",
-      "..YY..YY.."
-    ],
-    "tileSize": 5,
+    "princess": "林地小公主",
+    "guardName": "水晶石傀",
+    "monsterImage": "assets/monsters/ch01/008.png",
+    "collection": {
+      "category": "technique",
+      "code": "TEC-01",
+      "name": "《疾风连珠箭》"
+    },
+    "intro": "团团在古树旁发现一道悬浮的金色箭雨印记，守护它的水晶石傀缓缓苏醒。",
+    "story": "击碎水晶石傀后，空中的金色箭影化作微风拂过你的指尖。你领悟了失传的**《疾风连珠箭》**要诀——搭箭、呼吸、连发一气呵成，出箭节奏变得更加凌厉。",
+    "hint": "团团在古树旁发现一道悬浮的金色箭雨印记，守护它的水晶石傀缓缓苏醒。",
+    "dress": "#88c999",
+    "pixelScale": 1,
+    "tileSize": 8,
     "slots": 2,
-    "turns": 6,
+    "turns": 5,
     "recalls": 1,
     "canRotate": true,
-    "hint": "带锁链的宫格无法单独旋转，只能通过整盘旋转或清理周边来应对。",
-    "dress": "#88c999",
-    "arrowRange": {
-      "min": 4,
-      "max": 32
+    "palette": {
+      "A": {
+        "main": "#322a3c",
+        "light": "#625a6c",
+        "dark": "#060010",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#fb7c26",
+        "light": "#ffac56",
+        "dark": "#cf5000",
+        "text": "#2b1d36"
+      },
+      "C": {
+        "main": "#a81d17",
+        "light": "#d84d47",
+        "dark": "#7c0000",
+        "text": "#fff8ec"
+      },
+      "D": {
+        "main": "#ffd362",
+        "light": "#ffff92",
+        "dark": "#d3a736",
+        "text": "#2b1d36"
+      }
     },
+    "rows": [
+      "................",
+      "......AAAAA.....",
+      "....AACCCCCA....",
+      "...ACBDDDDDBA...",
+      "..ACBDDDDDDDBA..",
+      "..ABDDBBBBBDDBA.",
+      ".ACBDDBCCCBBDBA.",
+      ".ACBDBCAAACBDBA.",
+      ".ACBDBA..ACBDBA.",
+      ".ACBDCA..ACBDBA.",
+      "AACBDCA..ACBDBAA",
+      "ACBBBBCAACBBBBCA",
+      ".ACBBCA..ACBBCA.",
+      "..ABBA....ABBA..",
+      "...AC......AC...",
+      "...AA......AA..."
+    ],
     "queues": [
       [
         {
-          "color": "Y",
-          "count": 20
+          "color": "A",
+          "count": 18
+        },
+        {
+          "color": "B",
+          "count": 17
         },
         {
           "color": "B",
           "count": 16
         },
         {
-          "color": "r",
-          "count": 8
-        },
+          "color": "B",
+          "count": 16
+        }
+      ],
+      [
         {
-          "color": "R",
-          "count": 20
-        },
-        {
-          "color": "Y",
+          "color": "A",
           "count": 18
         },
         {
-          "color": "B",
-          "count": 24
+          "color": "C",
+          "count": 16
+        },
+        {
+          "color": "C",
+          "count": 16
         }
       ],
       [
         {
-          "color": "B",
-          "count": 20
+          "color": "A",
+          "count": 17
         },
         {
-          "color": "Y",
-          "count": 28
+          "color": "D",
+          "count": 14
         },
         {
-          "color": "Y",
-          "count": 18
-        },
-        {
-          "color": "B",
-          "count": 24
-        },
-        {
-          "color": "G",
-          "count": 24
-        }
-      ],
-      [
-        {
-          "color": "R",
-          "count": 20
-        },
-        {
-          "color": "Y",
-          "count": 28
-        },
-        {
-          "color": "g",
-          "count": 8
-        },
-        {
-          "color": "B",
-          "count": 20
-        },
-        {
-          "color": "R",
-          "count": 24
+          "color": "D",
+          "count": 13
         }
       ]
     ],
-    "armored": [
-      [
-        2,
-        9
-      ],
-      [
-        3,
-        9
-      ],
-      [
-        6,
-        9
-      ],
-      [
-        7,
-        9
-      ]
+    "armorGroups": [
+      {
+        "id": "a1",
+        "x": 3,
+        "y": 11,
+        "w": 2,
+        "h": 3,
+        "color": "B",
+        "hp": 9
+      }
     ],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [],
+    "frozen": [],
     "lockedTiles": [
       0,
       3
     ],
+    "fogVisible": null,
+    "counter": null,
     "guides": [
       {
         "action": "ack",
         "focus": "board",
-        "text": "【新机制·锁定宫格】左上与右下宫格被铁链锁定，无法单格旋转！但仍可长按未锁定格单转，或长按外圈旋转框整盘旋转。"
-      },
-      {
-        "action": "deploy:0",
-        "focus": "queue:0",
-        "text": "先派第 1 列金弓手击碎底排护甲黄块。"
+        "text": "【新机制·锁定宫格】带「锁」标记的宫格无法单格旋转，但可通过外圈旋转框整盘旋转！"
       }
     ]
   },
   {
-    "title": "炎核幼龙",
-    "label": "第 09 关 · 爆破弓手",
-    "mode": "新机制 · 爆破溅射",
-    "princess": "赤焰公主",
-    "rows": [
-      "..VV..VV..",
-      ".VVRRRRVV.",
-      "VVRYYYYRVV",
-      "VRYgGGgYRV",
-      "VRYGGGGYRV",
-      "VRYyYYyYRV",
-      ".VRRRRRRV.",
-      "..VVGGVV..",
-      "..VV..VV..",
-      "..RR..RR.."
-    ],
-    "tileSize": 5,
+    "id": 9,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 2,
+    "waveTier": "紧",
+    "isPeak": false,
+    "title": "林间烤肉香",
+    "label": "第 09 关 · 篝火带骨烤肉",
+    "mode": "新机制 · 彩虹弓手",
+    "princess": "林地小公主",
+    "guardName": "赤尾小狐",
+    "monsterImage": "assets/monsters/ch01/009.png",
+    "collection": {
+      "category": "food",
+      "code": "FOO-02",
+      "name": "篝火带骨烤肉"
+    },
+    "intro": "夜幕降临，刚烤得滋滋冒油的带骨烤肉引来了一只馋嘴的赤尾小狐。",
+    "story": "在彩虹弓手的助阵下赶走调皮的小狐，你和团团围着暖洋洋的篝火分食带骨烤肉。香气在林间弥漫，团团吃得腮帮子鼓鼓的，连胡须上都沾了一点蜜汁。",
+    "hint": "夜幕降临，刚烤得滋滋冒油的带骨烤肉引来了一只馋嘴的赤尾小狐。",
+    "dress": "#e97988",
+    "pixelScale": 1,
+    "tileSize": 8,
     "slots": 2,
     "turns": 5,
     "recalls": 1,
     "canRotate": true,
-    "hint": "带「爆」标记的爆破弓手命中后会触发 3×3 范围溅射，无视颜色清块！",
-    "dress": "#f0876e",
-    "arrowRange": {
-      "min": 4,
-      "max": 32
-    },
-    "queues": [
-      [
-        {
-          "color": "R",
-          "count": 8,
-          "type": "bomb"
-        },
-        {
-          "color": "V",
-          "count": 20
-        },
-        {
-          "color": "Y",
-          "count": 16
-        },
-        {
-          "color": "V",
-          "count": 24
-        },
-        {
-          "color": "G",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 12
-        }
-      ],
-      [
-        {
-          "color": "V",
-          "count": 20
-        },
-        {
-          "color": "R",
-          "count": 28
-        },
-        {
-          "color": "g",
-          "count": 8
-        },
-        {
-          "color": "G",
-          "count": 16
-        },
-        {
-          "color": "V",
-          "count": 24
-        },
-        {
-          "color": "R",
-          "count": 24
-        }
-      ],
-      [
-        {
-          "color": "Y",
-          "count": 20
-        },
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "y",
-          "count": 8
-        },
-        {
-          "color": "V",
-          "count": 24
-        },
-        {
-          "color": "Y",
-          "count": 12
-        },
-        {
-          "color": "V",
-          "count": 16
-        }
-      ]
-    ],
-    "armored": [
-      [
-        2,
-        8
-      ],
-      [
-        3,
-        8
-      ],
-      [
-        6,
-        8
-      ],
-      [
-        7,
-        8
-      ]
-    ],
-    "frozen": [
-      [
-        4,
-        7
-      ],
-      [
-        5,
-        7
-      ]
-    ],
-    "guides": [
-      {
-        "action": "ack",
-        "focus": "queue:0",
-        "text": "【新机制·爆破弓手】第 1 列的「爆」字弓手命中后会炸开 3×3 范围，无视颜色并直接破甲解冻！"
+    "palette": {
+      "A": {
+        "main": "#7f2b1d",
+        "light": "#af5b4d",
+        "dark": "#530000",
+        "text": "#fff8ec"
       },
-      {
-        "action": "deploy:0",
-        "focus": "queue:0",
-        "text": "派爆破红弓手上楼，感受爽快的范围轰炸！"
-      }
-    ]
-  },
-  {
-    "title": "迷雾魅影",
-    "label": "第 10 关 · 迷雾队列",
-    "mode": "新机制 · 迷雾队列",
-    "princess": "幽兰公主",
-    "rows": [
-      "..VVVVVV..",
-      ".VBBBBBBV.",
-      "VBGGGGGGVB",
-      "VBGyYYyGVB",
-      "VBGYYYYGVB",
-      "VBGGGGGGVB",
-      ".VBBBBBBV.",
-      "..VRRRRV..",
-      "..VV..VV..",
-      "..BB..BB.."
-    ],
-    "tileSize": 5,
-    "slots": 2,
-    "turns": 5,
-    "recalls": 1,
-    "canRotate": true,
-    "hint": "迷雾笼罩后排队伍，只有每列最前方 1 名弓手可见，派兵后才揭晓下一位。",
-    "dress": "#b993e3",
-    "arrowRange": {
-      "min": 4,
-      "max": 31
-    },
-    "queues": [
-      [
-        {
-          "color": "B",
-          "count": 20
-        },
-        {
-          "color": "Y",
-          "count": 20
-        },
-        {
-          "color": "B",
-          "count": 16
-        },
-        {
-          "color": "V",
-          "count": 24
-        },
-        {
-          "color": "B",
-          "count": 24
-        },
-        {
-          "color": "G",
-          "count": 16
-        }
-      ],
-      [
-        {
-          "color": "V",
-          "count": 20
-        },
-        {
-          "color": "B",
-          "count": 16
-        },
-        {
-          "color": "y",
-          "count": 8
-        },
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "B",
-          "count": 20
-        },
-        {
-          "color": "V",
-          "count": 28
-        }
-      ],
-      [
-        {
-          "color": "G",
-          "count": 20
-        },
-        {
-          "color": "V",
-          "count": 20
-        },
-        {
-          "color": "Y",
-          "count": 4
-        },
-        {
-          "color": "G",
-          "count": 28
-        },
-        {
-          "color": "V",
-          "count": 4
-        }
-      ]
-    ],
-    "frozen": [
-      [
-        3,
-        7
-      ],
-      [
-        4,
-        7
-      ],
-      [
-        5,
-        7
-      ],
-      [
-        6,
-        7
-      ]
-    ],
-    "fogVisible": 1,
-    "guides": [
-      {
-        "action": "ack",
-        "focus": "queue:0",
-        "text": "【新机制·迷雾队列】后排弓手被迷雾遮挡显示为「?」，每派走前排才会揭晓下一位，请留好箭楼余量！"
+      "B": {
+        "main": "#352939",
+        "light": "#655969",
+        "dark": "#09000d",
+        "text": "#fff8ec"
       },
-      {
-        "action": "deploy:0",
-        "focus": "queue:0",
-        "text": "点击第 1 列蓝弓手出发，揭开迷雾后的下一位弓手。"
-      }
-    ]
-  },
-  {
-    "title": "穿云蝎",
-    "label": "第 11 关 · 穿透弓手",
-    "mode": "新机制 · 穿透射击",
-    "princess": "晴空公主",
-    "rows": [
-      "..RR..RR..",
-      ".RRRRRRRR.",
-      "RRBBBBBBBR",
-      "RBYYYYYYBR",
-      "RBYgGGgYBR",
-      "RBYGGGGYBR",
-      "RBYYYYYYBR",
-      ".RBBBBBBBR",
-      "..RRRRRR..",
-      "..RR..RR.."
-    ],
-    "tileSize": 5,
-    "slots": 2,
-    "turns": 5,
-    "recalls": 1,
-    "canRotate": true,
-    "hint": "带「穿」标记的穿透弓手可无视外层异色阻挡，直击该列最前方的同色块！",
-    "dress": "#88b9f2",
-    "arrowRange": {
-      "min": 4,
-      "max": 33
-    },
-    "queues": [
-      [
-        {
-          "color": "Y",
-          "count": 16,
-          "type": "pierce"
-        },
-        {
-          "color": "B",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 24
-        },
-        {
-          "color": "G",
-          "count": 24
-        }
-      ],
-      [
-        {
-          "color": "R",
-          "count": 24
-        },
-        {
-          "color": "Y",
-          "count": 28
-        },
-        {
-          "color": "B",
-          "count": 24
-        },
-        {
-          "color": "R",
-          "count": 24
-        },
-        {
-          "color": "B",
-          "count": 28
-        }
-      ],
-      [
-        {
-          "color": "B",
-          "count": 20
-        },
-        {
-          "color": "R",
-          "count": 28
-        },
-        {
-          "color": "g",
-          "count": 8
-        },
-        {
-          "color": "Y",
-          "count": 20
-        },
-        {
-          "color": "R",
-          "count": 24
-        }
-      ]
-    ],
-    "guides": [
-      {
-        "action": "ack",
-        "focus": "queue:0",
-        "text": "【新机制·穿透弓手】黄色块被红蓝外壳包在里面，但「穿」字穿透弓手可以直接穿透外层狙击同色内芯！"
+      "C": {
+        "main": "#eeab80",
+        "light": "#ffdbb0",
+        "dark": "#c27f54",
+        "text": "#2b1d36"
       },
-      {
-        "action": "deploy:0",
-        "focus": "queue:0",
-        "text": "派第 1 列穿透金弓手上楼，直接隔空点射内层黄块！"
-      }
-    ]
-  },
-  {
-    "title": "熔炉魔偶",
-    "label": "第 12 关 · 倒计时炸弹",
-    "mode": "新机制 · 拆除炸弹",
-    "princess": "金阳公主",
-    "rows": [
-      "..YYYYYY..",
-      ".YRRRRRRY.",
-      "YRBBBBBBRY",
-      "YRBGggGBRY",
-      "YRBGGGGBRY",
-      "YRBBBBBBRY",
-      ".YRRRRRRY.",
-      "..YBBBBY..",
-      "..RR..RR..",
-      "..YY..YY.."
-    ],
-    "tileSize": 5,
-    "slots": 3,
-    "turns": 5,
-    "recalls": 1,
-    "canRotate": true,
-    "hint": "带红色数字的炸弹块在每次派兵或旋转时倒计时 -1，归零即引爆失败！",
-    "dress": "#f5c76e",
-    "arrowRange": {
-      "min": 4,
-      "max": 31
-    },
-    "queues": [
-      [
-        {
-          "color": "Y",
-          "count": 20
-        },
-        {
-          "color": "R",
-          "count": 28
-        },
-        {
-          "color": "g",
-          "count": 8
-        },
-        {
-          "color": "B",
-          "count": 4
-        },
-        {
-          "color": "Y",
-          "count": 24
-        },
-        {
-          "color": "B",
-          "count": 28
-        }
-      ],
-      [
-        {
-          "color": "R",
-          "count": 20
-        },
-        {
-          "color": "Y",
-          "count": 16
-        },
-        {
-          "color": "G",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 24
-        },
-        {
-          "color": "Y",
-          "count": 12
-        }
-      ],
-      [
-        {
-          "color": "B",
-          "count": 20
-        },
-        {
-          "color": "G",
-          "count": 8
-        },
-        {
-          "color": "Y",
-          "count": 24
-        },
-        {
-          "color": "R",
-          "count": 24
-        },
-        {
-          "color": "B",
-          "count": 28
-        }
-      ]
-    ],
-    "timers": [
-      [
-        2,
-        9,
-        8
-      ],
-      [
-        3,
-        9,
-        8
-      ],
-      [
-        6,
-        9,
-        8
-      ],
-      [
-        7,
-        9,
-        8
-      ]
-    ],
-    "guides": [
-      {
-        "action": "ack",
-        "focus": "board",
-        "text": "【新机制·倒计时炸弹】底排带红字的炸弹块每次派兵/旋转会 -1，归零就会爆炸失败！务必优先清除！"
+      "D": {
+        "main": "#cf4c30",
+        "light": "#ff7c60",
+        "dark": "#a32004",
+        "text": "#fff8ec"
       },
-      {
-        "action": "deploy:0",
-        "focus": "queue:0",
-        "text": "立刻派第 1 列金弓手上楼，优先拆除底排炸弹！"
+      "E": {
+        "main": "#f2e7c6",
+        "light": "#fffff6",
+        "dark": "#c6bb9a",
+        "text": "#2b1d36"
       }
-    ]
-  },
-  {
-    "title": "虹彩史莱姆王",
-    "label": "第 13 关 · 彩虹万能弓手",
-    "mode": "新机制 · 万能弓手",
-    "princess": "彩霞公主",
-    "rows": [
-      "..RRBBGG..",
-      ".RRBBBBGG.",
-      "RRVVYYVVGG",
-      "RBVyyyyVBG",
-      "RBVYYYYVBG",
-      "RRVVVVVVGG",
-      ".BBGGGGYY.",
-      "..RRVVBB..",
-      "..GG..YY..",
-      "..RR..BB.."
-    ],
-    "tileSize": 5,
-    "slots": 3,
-    "turns": 5,
-    "recalls": 1,
-    "canRotate": true,
-    "hint": "带「虹」标记的万能弓手可射击任意暴露颜色的方块，是绝佳的救场王牌。",
-    "dress": "#f3a4c8",
-    "arrowRange": {
-      "min": 4,
-      "max": 32
     },
+    "rows": [
+      "....BBBB........",
+      "...BAAAABDEC....",
+      "..BCCCCCABDCD...",
+      ".BCDDDDCAABDD...",
+      "BACDACDCAAAB....",
+      "BACDAADCAAAB....",
+      "BACDDDCAAAAB....",
+      "BADCCCAAADAB....",
+      "BAAAAAAAADAB....",
+      ".BAAAAAAAAAB....",
+      ".BBBBCCAAACEBBB.",
+      "..BBCEDBBBDCEEEB",
+      "...DCCCD..BDCCCB",
+      "...DDDD...BDCBB.",
+      "....DD....BDCB..",
+      "...........BB..."
+    ],
     "queues": [
       [
-        {
-          "color": "W",
-          "count": 20,
-          "type": "wild"
-        },
-        {
-          "color": "V",
-          "count": 20
-        },
-        {
-          "color": "Y",
-          "count": 16
-        },
-        {
-          "color": "G",
-          "count": 12
-        },
-        {
-          "color": "Y",
-          "count": 8
-        },
-        {
-          "color": "V",
-          "count": 16
-        }
-      ],
-      [
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "B",
-          "count": 16
-        },
-        {
-          "color": "Y",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 20
-        },
-        {
-          "color": "G",
-          "count": 28
-        },
-        {
-          "color": "B",
-          "count": 28
-        }
-      ],
-      [
-        {
-          "color": "B",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 28
-        },
-        {
-          "color": "y",
-          "count": 16
-        },
-        {
-          "color": "G",
-          "count": 24
-        },
-        {
-          "color": "V",
-          "count": 28
-        },
-        {
-          "color": "B",
-          "count": 12
-        }
-      ]
-    ],
-    "armored": [
-      [
-        2,
-        9
-      ],
-      [
-        3,
-        9
-      ],
-      [
-        6,
-        9
-      ],
-      [
-        7,
-        9
-      ]
-    ],
-    "guides": [
-      {
-        "action": "ack",
-        "focus": "queue:0",
-        "text": "【新机制·彩虹弓手】第 1 列的「虹」字万能弓手可以攻击任意颜色的最前排方块，帮你打开复杂局面！"
-      },
-      {
-        "action": "deploy:0",
-        "focus": "queue:0",
-        "text": "派出彩虹弓手上楼，体验全色通吃的快感！"
-      }
-    ]
-  },
-  {
-    "title": "旋风魔眼",
-    "label": "第 14 关 · 反制·震转",
-    "mode": "Boss反制 · 自动旋转",
-    "princess": "翠风公主",
-    "rows": [
-      "..GGGGGG..",
-      ".GVVVVVVG.",
-      "GVBBBBBBVG",
-      "GVByYYyBVG",
-      "GVBYYYYBVG",
-      "GVBBBBBBVG",
-      ".GVVVVVVG.",
-      "..GrrrrG..",
-      "..GG..GG..",
-      "..VV..VV.."
-    ],
-    "tileSize": 5,
-    "slots": 3,
-    "turns": 6,
-    "recalls": 1,
-    "canRotate": true,
-    "hint": "清除进度达到 35% 与 70% 时，怪物会反制并自动旋转一个宫格！",
-    "dress": "#87d4ad",
-    "arrowRange": {
-      "min": 4,
-      "max": 31
-    },
-    "queues": [
-      [
-        {
-          "color": "V",
-          "count": 20
-        },
-        {
-          "color": "B",
-          "count": 28
-        },
-        {
-          "color": "Y",
-          "count": 8
-        },
-        {
-          "color": "V",
-          "count": 28
-        },
-        {
-          "color": "G",
-          "count": 16
-        },
-        {
-          "color": "V",
-          "count": 4
-        }
-      ],
-      [
-        {
-          "color": "G",
-          "count": 20
-        },
-        {
-          "color": "B",
-          "count": 16
-        },
-        {
-          "color": "y",
-          "count": 8
-        },
-        {
-          "color": "r",
-          "count": 16
-        },
-        {
-          "color": "V",
-          "count": 28
-        },
-        {
-          "color": "G",
-          "count": 18
-        }
-      ],
-      [
-        {
-          "color": "B",
-          "count": 20
-        },
-        {
-          "color": "Y",
-          "count": 16
-        },
-        {
-          "color": "G",
-          "count": 24
-        },
-        {
-          "color": "V",
-          "count": 16
-        },
-        {
-          "color": "G",
-          "count": 18
-        }
-      ]
-    ],
-    "shields": [
-      [
-        2,
-        9,
-        "S"
-      ],
-      [
-        3,
-        9,
-        "S"
-      ],
-      [
-        6,
-        9,
-        "E"
-      ],
-      [
-        7,
-        9,
-        "E"
-      ]
-    ],
-    "counter": {
-      "type": "autoRotate",
-      "thresholds": [
-        0.35,
-        0.7
-      ]
-    },
-    "guides": [
-      {
-        "action": "ack",
-        "focus": "board",
-        "text": "【新机制·怪物反制】本关怪物每损失 35% 与 70% 方块时会震怒，自动旋转一个宫格打乱你的阵型！"
-      },
-      {
-        "action": "deploy:0",
-        "focus": "queue:0",
-        "text": "先派第 1 列紫弓手开局，留好旋转次数应对怪物的反制！"
-      }
-    ]
-  },
-  {
-    "title": "暗影蛛后",
-    "label": "第 15 关 · 反制·封印",
-    "mode": "Boss反制 · 封印箭楼",
-    "princess": "夜莺公主",
-    "rows": [
-      "V........V",
-      "VV.RRRR.VV",
-      "VVRRRRRRVV",
-      "VRRBBBBBRV",
-      "VRBgYYgBRV",
-      "VRBYYYYBRV",
-      ".VRRRRRRV.",
-      "..VVBBVV..",
-      ".VV....VV.",
-      "V........V"
-    ],
-    "tileSize": 5,
-    "slots": 3,
-    "turns": 6,
-    "recalls": 1,
-    "canRotate": true,
-    "hint": "清除进度达到 35% 与 70% 时，怪物会封印 1 座箭楼 2 回合（派兵 2 次解封）！",
-    "dress": "#9a84cc",
-    "arrowRange": {
-      "min": 4,
-      "max": 28
-    },
-    "queues": [
-      [
-        {
-          "color": "V",
-          "count": 24
-        },
-        {
-          "color": "R",
-          "count": 28
-        },
-        {
-          "color": "V",
-          "count": 24
-        },
-        {
-          "color": "R",
-          "count": 4
-        },
-        {
-          "color": "V",
-          "count": 28
-        }
-      ],
-      [
-        {
-          "color": "R",
-          "count": 20
-        },
-        {
-          "color": "g",
-          "count": 8
-        },
-        {
-          "color": "V",
-          "count": 24
-        },
-        {
-          "color": "B",
-          "count": 24
-        },
-        {
-          "color": "R",
-          "count": 24
-        }
-      ],
-      [
-        {
-          "color": "B",
-          "count": 20
-        },
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "V",
-          "count": 12
-        },
-        {
-          "color": "Y",
-          "count": 24
-        }
-      ]
-    ],
-    "frozen": [
-      [
-        4,
-        6
-      ],
-      [
-        5,
-        6
-      ],
-      [
-        4,
-        7
-      ],
-      [
-        5,
-        7
-      ]
-    ],
-    "counter": {
-      "type": "sealSlot",
-      "thresholds": [
-        0.35,
-        0.7
-      ],
-      "sealDuration": 2
-    },
-    "guides": [
-      {
-        "action": "ack",
-        "focus": "board",
-        "text": "【新机制·封印箭楼】暗影蛛后在 35% 与 70% 进度时会用锁链封印 1 座箭楼，需再派兵 2 次才会解封！"
-      },
-      {
-        "action": "deploy:0",
-        "focus": "queue:0",
-        "text": "派出第 1 列紫弓手，注意不要在封印前把空槽塞满！"
-      }
-    ]
-  },
-  {
-    "title": "冰火双子",
-    "label": "第 16 关 · 九宫格试炼",
-    "mode": "九宫格 · 冰冻+护甲",
-    "princess": "霜羽公主",
-    "rows": [
-      "..RR....BB..",
-      ".RRRR..BBBB.",
-      "RRRRRBBBBBBB",
-      "RRRYYBBYYBBB",
-      "RRyYYBByYYBB",
-      "RRRYYBBYYBBB",
-      "RRGGGGGGGGBB",
-      ".RGGGGGGGGB.",
-      "..RRGGGGGB..",
-      "..RRRRBBBB..",
-      "..RR....BB..",
-      "..RR....BB.."
-    ],
-    "tileSize": 4,
-    "slots": 3,
-    "turns": 7,
-    "recalls": 1,
-    "canRotate": true,
-    "hint": "3×3 九宫格战场！结合爆破弓手与单格旋转破解冰甲阵。",
-    "dress": "#a7c7ed",
-    "arrowRange": {
-      "min": 4,
-      "max": 36
-    },
-    "queues": [
-      [
-        {
-          "color": "R",
-          "count": 10,
-          "type": "bomb"
-        },
-        {
-          "color": "B",
-          "count": 28
-        },
-        {
-          "color": "R",
-          "count": 28
-        },
-        {
-          "color": "Y",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "B",
-          "count": 20
-        },
-        {
-          "color": "R",
-          "count": 24
-        }
-      ],
-      [
-        {
-          "color": "B",
-          "count": 24
-        },
-        {
-          "color": "Y",
-          "count": 20
-        },
-        {
-          "color": "B",
-          "count": 16
-        },
-        {
-          "color": "G",
-          "count": 36
-        },
-        {
-          "color": "R",
-          "count": 30
-        },
-        {
-          "color": "B",
-          "count": 24
-        },
-        {
-          "color": "Y",
-          "count": 12
-        }
-      ],
-      [
-        {
-          "color": "G",
-          "count": 24
-        },
-        {
-          "color": "B",
-          "count": 28
-        },
-        {
-          "color": "y",
-          "count": 8
-        },
-        {
-          "color": "R",
-          "count": 28
-        },
         {
           "color": "W",
           "count": 12,
           "type": "wild"
         },
         {
-          "color": "G",
-          "count": 24
+          "color": "B",
+          "count": 22
         },
         {
+          "color": "D",
+          "count": 16
+        },
+        {
+          "color": "C",
+          "count": 16
+        },
+        {
+          "color": "A",
+          "count": 19
+        }
+      ],
+      [
+        {
+          "color": "D",
+          "count": 16
+        },
+        {
+          "color": "A",
+          "count": 19
+        },
+        {
+          "color": "A",
+          "count": 19
+        }
+      ],
+      [
+        {
           "color": "B",
-          "count": 24
+          "count": 22
+        },
+        {
+          "color": "E",
+          "count": 6
+        },
+        {
+          "color": "C",
+          "count": 16
         }
       ]
     ],
-    "armored": [
-      [
-        2,
-        11
-      ],
-      [
-        3,
-        11
-      ],
-      [
-        8,
-        11
-      ],
-      [
-        9,
-        11
-      ]
+    "armorGroups": [
+      {
+        "id": "a1",
+        "x": 8,
+        "y": 4,
+        "w": 3,
+        "h": 3,
+        "color": "A",
+        "hp": 14
+      },
+      {
+        "id": "a2",
+        "x": 2,
+        "y": 8,
+        "w": 3,
+        "h": 2,
+        "color": "A",
+        "hp": 9
+      }
     ],
-    "frozen": [
+    "timerGroups": [],
+    "shields": [],
+    "vines": [
+      [
+        11,
+        14
+      ],
+      [
+        12,
+        14
+      ],
       [
         4,
-        7
+        13
       ],
       [
         5,
-        7
+        13
       ],
       [
-        6,
-        7
-      ],
-      [
-        7,
-        7
+        10,
+        13
       ]
     ],
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": null,
+    "counter": null,
     "guides": [
       {
         "action": "ack",
-        "focus": "board",
-        "text": "【九宫格升级】欢迎进入 3×3 九宫格战场！灵活使用单格旋转与爆破弓手撕开冰火防线。"
+        "focus": "queue:0",
+        "text": "【新机制·彩虹弓手】第 1 列的「虹」字彩虹弓手可射击任意暴露颜色的方块，是绝佳的救场王牌！"
       },
       {
         "action": "deploy:0",
         "focus": "queue:0",
-        "text": "先派爆破红弓手上楼炸开左翼护甲！"
+        "text": "派出彩虹弓手上楼，体验全色通吃的爽快感！"
       }
     ]
   },
   {
-    "title": "秘银堡垒",
-    "label": "第 17 关 · 铁壁迷阵",
-    "mode": "九宫格 · 锁格+方向盾",
-    "princess": "银月公主",
-    "rows": [
-      "..BBBBBBBB..",
-      ".BYYYYYYYYB.",
-      "BYVVVVVVVVYB",
-      "BYVRRRRRRVYB",
-      "BYVRgGGgRVYB",
-      "BYVRGGGGRVYB",
-      "BYVRRRRRRVYB",
-      "BYVVVVVVVVYB",
-      ".BYYYYYYYYB.",
-      "..BBBBBBBB..",
-      "..BB....BB..",
-      "..YY....YY.."
-    ],
-    "tileSize": 4,
-    "slots": 3,
-    "turns": 7,
+    "id": 10,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 2,
+    "waveTier": "峰",
+    "isPeak": true,
+    "title": "月潭奇光",
+    "label": "第 10 关 · 精英波峰",
+    "mode": "第2波峰 · 藤蔓锁阵",
+    "princess": "林地小公主",
+    "guardName": "迷雾水妖",
+    "monsterImage": "assets/monsters/ch01/010.png",
+    "collection": {
+      "category": "encounter",
+      "code": "ENC-01",
+      "name": "林夜许愿弯月"
+    },
+    "intro": "月色下的林间泛起薄雾，迷雾水妖试图遮蔽这轮发光的许愿弯月。",
+    "story": "迷雾散去后，金灿灿的许愿弯月洒下柔和月辉，一枚温润的露珠轻落在你掌心。传说被弯月祝福的旅人总能逢凶化吉，远方的林冠高塔也传来了微弱回响。",
+    "hint": "月色下的林间泛起薄雾，迷雾水妖试图遮蔽这轮发光的许愿弯月。",
+    "dress": "#9983d7",
+    "pixelScale": 1,
+    "tileSize": 8,
+    "slots": 2,
+    "turns": 4,
     "recalls": 1,
     "canRotate": true,
-    "hint": "中心与下中宫格已锁定，善用穿透弓手和整盘旋转破局！",
-    "dress": "#c2d0eb",
-    "arrowRange": {
-      "min": 4,
-      "max": 36
+    "palette": {
+      "A": {
+        "main": "#ffdb6b",
+        "light": "#ffff9b",
+        "dark": "#d3af3f",
+        "text": "#2b1d36"
+      },
+      "B": {
+        "main": "#332a40",
+        "light": "#635a70",
+        "dark": "#070014",
+        "text": "#fff8ec"
+      },
+      "C": {
+        "main": "#ee8545",
+        "light": "#ffb575",
+        "dark": "#c25919",
+        "text": "#2b1d36"
+      },
+      "D": {
+        "main": "#fdf2b4",
+        "light": "#ffffe4",
+        "dark": "#d1c688",
+        "text": "#2b1d36"
+      }
     },
+    "rows": [
+      ".....BBBBBB.....",
+      "....BAAADDAB....",
+      ".....BBAAADDB...",
+      ".......BAAADDB..",
+      "........BAAADAB.",
+      "........BAAAAAB.",
+      "........BAAAAACB",
+      "........BBAABACB",
+      ".......BCCBBCCCB",
+      "BB.....BDAAAAACB",
+      "BAB...BDAAAAAACB",
+      "BCABBBDAAAAAACB.",
+      ".BCAAAAAAAAACCB.",
+      "..BCCAAAAAACCB..",
+      "...BBCCCCCCBB...",
+      ".....BBBBBB....."
+    ],
     "queues": [
       [
-        {
-          "color": "V",
-          "count": 20,
-          "type": "pierce"
-        },
-        {
-          "color": "B",
-          "count": 28
-        },
-        {
-          "color": "g",
-          "count": 8
-        },
-        {
-          "color": "Y",
-          "count": 28
-        },
         {
           "color": "W",
           "count": 12,
           "type": "wild"
         },
         {
-          "color": "Y",
-          "count": 16
-        },
-        {
-          "color": "V",
-          "count": 28
-        },
-        {
           "color": "B",
-          "count": 24
-        }
-      ],
-      [
-        {
-          "color": "Y",
-          "count": 24
+          "count": 18
         },
         {
-          "color": "V",
-          "count": 20
+          "color": "D",
+          "count": 10
         },
         {
-          "color": "B",
-          "count": 16
-        },
-        {
-          "color": "Y",
-          "count": 16
-        },
-        {
-          "color": "B",
-          "count": 20
-        },
-        {
-          "color": "B",
-          "count": 24
-        },
-        {
-          "color": "R",
-          "count": 36
+          "color": "C",
+          "count": 12
         }
       ],
       [
         {
           "color": "B",
-          "count": 24
+          "count": 18
         },
         {
-          "color": "Y",
-          "count": 28
+          "color": "A",
+          "count": 18
         },
         {
-          "color": "R",
-          "count": 28
+          "color": "A",
+          "count": 18
         },
         {
-          "color": "Y",
-          "count": 16
-        },
-        {
-          "color": "V",
-          "count": 28
-        },
+          "color": "A",
+          "count": 17
+        }
+      ],
+      [
         {
           "color": "B",
-          "count": 24
+          "count": 18
         },
         {
-          "color": "G",
-          "count": 24
+          "color": "C",
+          "count": 12
+        },
+        {
+          "color": "A",
+          "count": 18
         }
       ]
     ],
-    "armored": [
+    "armorGroups": [
+      {
+        "id": "a1",
+        "x": 8,
+        "y": 11,
+        "w": 3,
+        "h": 3,
+        "color": "A",
+        "hp": 14
+      },
+      {
+        "id": "a2",
+        "x": 9,
+        "y": 4,
+        "w": 3,
+        "h": 3,
+        "color": "A",
+        "hp": 14
+      }
+    ],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [
       [
-        2,
-        10
+        5,
+        14
       ],
       [
-        3,
-        10
+        6,
+        14
+      ],
+      [
+        7,
+        14
       ],
       [
         8,
-        10
+        14
       ],
       [
         9,
-        10
+        14
       ]
     ],
-    "shields": [
-      [
-        2,
-        11,
-        "W"
-      ],
-      [
-        3,
-        11,
-        "W"
-      ],
-      [
-        8,
-        11,
-        "W"
-      ],
-      [
-        9,
-        11,
-        "W"
-      ]
-    ],
+    "frozen": [],
     "lockedTiles": [
-      4,
-      7
-    ]
-  },
-  {
-    "title": "剧毒魔龙",
-    "label": "第 18 关 · 毒雾危机",
-    "mode": "九宫格 · 迷雾+炸弹",
-    "princess": "碧玉公主",
-    "rows": [
-      "..G......G..",
-      ".GGG....GGG.",
-      "GGGVBBBBVGGG",
-      "GGGVVYYVVGGG",
-      "GGVVyYYyVVGG",
-      "GGVVYYYYVVGG",
-      "GGGVVVVVVGGG",
-      ".GGVRRRRVGG.",
-      "..GGRRRRG...",
-      "..GGGGGGGG..",
-      "..GG....GG..",
-      "..GG....GG.."
-    ],
-    "tileSize": 4,
-    "slots": 3,
-    "turns": 7,
-    "recalls": 1,
-    "canRotate": true,
-    "hint": "迷雾队列叠加倒计时炸弹，务必先拆除底排绿块上的炸弹！",
-    "dress": "#7bd4a8",
-    "arrowRange": {
-      "min": 4,
-      "max": 36
-    },
-    "queues": [
-      [
-        {
-          "color": "G",
-          "count": 28
-        },
-        {
-          "color": "B",
-          "count": 16
-        },
-        {
-          "color": "G",
-          "count": 24
-        },
-        {
-          "color": "G",
-          "count": 24
-        },
-        {
-          "color": "V",
-          "count": 24
-        },
-        {
-          "color": "G",
-          "count": 28
-        },
-        {
-          "color": "V",
-          "count": 16
-        }
-      ],
-      [
-        {
-          "color": "W",
-          "count": 16,
-          "type": "wild"
-        },
-        {
-          "color": "Y",
-          "count": 16
-        },
-        {
-          "color": "y",
-          "count": 8
-        },
-        {
-          "color": "G",
-          "count": 24
-        },
-        {
-          "color": "W",
-          "count": 12,
-          "type": "wild"
-        },
-        {
-          "color": "R",
-          "count": 32
-        },
-        {
-          "color": "G",
-          "count": 28
-        }
-      ],
-      [
-        {
-          "color": "V",
-          "count": 24
-        },
-        {
-          "color": "G",
-          "count": 36
-        },
-        {
-          "color": "G",
-          "count": 24
-        },
-        {
-          "color": "V",
-          "count": 24
-        },
-        {
-          "color": "G",
-          "count": 12
-        },
-        {
-          "color": "Y",
-          "count": 16
-        }
-      ]
-    ],
-    "frozen": [
-      [
-        4,
-        8
-      ],
-      [
-        5,
-        8
-      ],
-      [
-        6,
-        8
-      ],
-      [
-        7,
-        8
-      ]
-    ],
-    "timers": [
-      [
-        2,
-        11,
-        10
-      ],
-      [
-        3,
-        11,
-        10
-      ],
-      [
-        8,
-        11,
-        10
-      ],
-      [
-        9,
-        11,
-        10
-      ]
+      1
     ],
     "fogVisible": 2,
-    "counter": {
-      "type": "sealSlot",
-      "thresholds": [
-        0.35,
-        0.7
-      ],
-      "sealDuration": 2
-    }
+    "counter": null,
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "queue:0",
+        "text": "【第 2 波精英关·队列迷雾】后排弓手被迷雾遮挡，派走前排才会揭晓，请留好箭楼空位！"
+      }
+    ]
   },
   {
-    "title": "混沌星兽",
-    "label": "第 19 关 · 星穹乱流",
-    "mode": "九宫格 · 综合Boss",
-    "princess": "星澜公主",
-    "rows": [
-      "..VV....VV..",
-      ".VVVRRRRVVV.",
-      "VVRRBBBBRRVV",
-      "VVRBYYYYBRVV",
-      "VRBYgGGgYBRV",
-      "VRBYGGGGYBRV",
-      "VVRBYYYYBRVV",
-      "VVRRBBBBRRVV",
-      ".VVVRRRRVVV.",
-      "..VVBBBBVV..",
-      "..VV....VV..",
-      "..RR....RR.."
-    ],
-    "tileSize": 4,
-    "slots": 3,
-    "turns": 7,
-    "recalls": 1,
-    "canRotate": true,
-    "hint": "中心宫格锁定且 Boss 会触发震转，把握爆破与彩虹弓手的出手时机！",
-    "dress": "#9aa7f5",
-    "arrowRange": {
-      "min": 4,
-      "max": 36
+    "id": 11,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 3,
+    "waveTier": "谷",
+    "isPeak": false,
+    "title": "精灵斥候莉雅",
+    "label": "第 11 关 · 精灵斥候·莉雅",
+    "mode": "旅途 · 森林整备",
+    "princess": "林地小公主",
+    "guardName": "穿云毒蝎",
+    "monsterImage": "assets/monsters/ch01/011.png",
+    "collection": {
+      "category": "companion",
+      "code": "COM-02",
+      "name": "精灵斥候·莉雅"
     },
-    "queues": [
-      [
-        {
-          "color": "R",
-          "count": 12,
-          "type": "bomb"
-        },
-        {
-          "color": "G",
-          "count": 24
-        },
-        {
-          "color": "R",
-          "count": 28
-        },
-        {
-          "color": "V",
-          "count": 24
-        },
-        {
-          "color": "B",
-          "count": 36
-        },
-        {
-          "color": "V",
-          "count": 28
-        },
-        {
-          "color": "R",
-          "count": 24
-        }
-      ],
-      [
-        {
-          "color": "V",
-          "count": 28
-        },
-        {
-          "color": "B",
-          "count": 28
-        },
-        {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "Y",
-          "count": 20
-        },
-        {
-          "color": "V",
-          "count": 28
-        },
-        {
-          "color": "B",
-          "count": 24
-        },
-        {
-          "color": "V",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 24
-        }
-      ],
-      [
-        {
-          "color": "W",
-          "count": 18,
-          "type": "wild"
-        },
-        {
-          "color": "Y",
-          "count": 28
-        },
-        {
-          "color": "g",
-          "count": 8
-        },
-        {
-          "color": "V",
-          "count": 24
-        },
-        {
-          "color": "W",
-          "count": 12,
-          "type": "wild"
-        },
-        {
-          "color": "V",
-          "count": 28
-        },
-        {
-          "color": "R",
-          "count": 24
-        }
-      ]
-    ],
-    "armored": [
-      [
-        2,
-        11
-      ],
-      [
-        3,
-        11
-      ],
-      [
-        8,
-        11
-      ],
-      [
-        9,
-        11
-      ],
-      [
-        4,
-        9
-      ],
-      [
-        7,
-        9
-      ]
-    ],
-    "frozen": [
-      [
-        4,
-        8
-      ],
-      [
-        5,
-        8
-      ],
-      [
-        6,
-        8
-      ],
-      [
-        7,
-        8
-      ]
-    ],
-    "shields": [
-      [
-        2,
-        10,
-        "S"
-      ],
-      [
-        3,
-        10,
-        "S"
-      ],
-      [
-        8,
-        10,
-        "N"
-      ],
-      [
-        9,
-        10,
-        "N"
-      ]
-    ],
-    "lockedTiles": [
-      4
-    ],
-    "counter": {
-      "type": "autoRotate",
-      "thresholds": [
-        0.3,
-        0.65
-      ]
-    }
-  },
-  {
-    "title": "深渊魔王",
-    "label": "第 20 关 · 终极决战",
-    "mode": "终极Boss · 全机制融合",
-    "princess": "女王公主",
-    "rows": [
-      "V..RR..RR..V",
-      "VV.RRRRRR.VV",
-      "VVVRYYYYRVVV",
-      "VVRYYBBYYRVV",
-      "VRYBgGGgBYRV",
-      "VRYBGGGGBYRV",
-      "VVRYYBBYYRVV",
-      "VVVRYYYYRVVV",
-      ".VVRRRRRRVV.",
-      "..VVGGGGVV..",
-      "..BB....BB..",
-      "..RR....RR.."
-    ],
-    "tileSize": 4,
+    "intro": "树梢上落下一支警告箭——精灵斥候莉雅正被潜伏的穿云毒蝎围困！",
+    "story": "你与精灵少女背靠背清除了毒蝎。她轻盈落地向你行礼：「我是林地斥候**莉雅**，晨露公主正被林冠巨怪关在树顶！」有她指引近路，你离林冠高塔又近了一步。",
+    "hint": "树梢上落下一支警告箭——精灵斥候莉雅正被潜伏的穿云毒蝎围困！",
+    "dress": "#7ba9df",
+    "pixelScale": 1,
+    "tileSize": 8,
     "slots": 3,
-    "turns": 8,
+    "turns": 6,
     "recalls": 2,
     "canRotate": true,
-    "hint": "最终决战！合理调度爆破、穿透、彩虹弓手，拆弹破盾拯救女王公主！",
-    "dress": "#ffd17a",
-    "arrowRange": {
-      "min": 4,
-      "max": 36
+    "palette": {
+      "A": {
+        "main": "#372d36",
+        "light": "#675d66",
+        "dark": "#0b010a",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#b82017",
+        "light": "#e85047",
+        "dark": "#8c0000",
+        "text": "#fff8ec"
+      },
+      "C": {
+        "main": "#faa867",
+        "light": "#ffd897",
+        "dark": "#ce7c3b",
+        "text": "#2b1d36"
+      },
+      "D": {
+        "main": "#778392",
+        "light": "#a7b3c2",
+        "dark": "#4b5766",
+        "text": "#fff8ec"
+      }
     },
+    "rows": [
+      "..AAAAAA........",
+      ".ABBBBBBA.......",
+      "ABAABBBBBA......",
+      ".AAABBBBBBAA....",
+      ".ACCBBBBBBABA...",
+      ".AACCCACACABA...",
+      "ABBACCACACAABA..",
+      "ABDAADCCCAAABAA.",
+      "AAABCCDAAAAAAADD",
+      ".ABBCCDBBBBCCADA",
+      "..AAABBDAAAABAA.",
+      "...AABCADAAABA..",
+      "...ABBBBADABA...",
+      "..AABAAABABA....",
+      "..AAAA.AAAA.....",
+      "..AAA...AAA....."
+    ],
     "queues": [
       [
         {
-          "color": "R",
-          "count": 12,
-          "type": "bomb"
+          "color": "A",
+          "count": 24
         },
         {
-          "color": "V",
+          "color": "A",
+          "count": 23
+        },
+        {
+          "color": "D",
+          "count": 10
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 24
+        },
+        {
+          "color": "B",
+          "count": 28
+        },
+        {
+          "color": "B",
+          "count": 28
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 24
+        },
+        {
+          "color": "C",
+          "count": 21
+        }
+      ]
+    ],
+    "armorGroups": [
+      {
+        "id": "a1",
+        "x": 4,
+        "y": 2,
+        "w": 3,
+        "h": 3,
+        "color": "B",
+        "hp": 14
+      }
+    ],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [
+      [
+        2,
+        14
+      ],
+      [
+        3,
+        14
+      ],
+      [
+        4,
+        14
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        9,
+        14
+      ]
+    ],
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": null,
+    "counter": null,
+    "guides": []
+  },
+  {
+    "id": 12,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 3,
+    "waveTier": "稳",
+    "isPeak": false,
+    "title": "沸腾蘑菇浓汤",
+    "label": "第 12 关 · 彩菇奶油浓汤碗",
+    "mode": "新机制 · 倒计时炸弹",
+    "princess": "林地小公主",
+    "guardName": "古木石傀",
+    "monsterImage": "assets/monsters/ch01/012.png",
+    "collection": {
+      "category": "food",
+      "code": "FOO-03",
+      "name": "彩菇奶油浓汤碗"
+    },
+    "intro": "莉雅刚盛好热气腾腾的蘑菇浓汤，失控的古木石傀却带着倒计时炸弹冲进了营地！",
+    "story": "惊险拆除炸弹后，大碗里的蘑菇浓汤刚好温热适口。捧着木碗喝上一口，菌菇的鲜美瞬间驱散了林间的湿寒，莉雅笑着说这是森林精灵招待贵客的最高礼遇。",
+    "hint": "莉雅刚盛好热气腾腾的蘑菇浓汤，失控的古木石傀却带着倒计时炸弹冲进了营地！",
+    "dress": "#eeb976",
+    "pixelScale": 1,
+    "tileSize": 8,
+    "slots": 2,
+    "turns": 5,
+    "recalls": 1,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#352f42",
+        "light": "#655f72",
+        "dark": "#090316",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#bda388",
+        "light": "#edd3b8",
+        "dark": "#91775c",
+        "text": "#2b1d36"
+      },
+      "C": {
+        "main": "#f5e9cc",
+        "light": "#fffffc",
+        "dark": "#c9bda0",
+        "text": "#2b1d36"
+      },
+      "D": {
+        "main": "#a9542b",
+        "light": "#d9845b",
+        "dark": "#7d2800",
+        "text": "#fff8ec"
+      }
+    },
+    "rows": [
+      ".....AAAAA......",
+      "....ABBBBDAA....",
+      "..ADBCBBDDDDAA..",
+      ".ABBDDDDDDDDDDA.",
+      ".ACCBBBBBBBDDBA.",
+      ".ACCCCCCCBBBBBA.",
+      ".ABADDDDDDDDDDA.",
+      "ABABCCCCCDDDBABA",
+      "ABBCDDDCCADACBBA",
+      "ACCCADADCCDCCBAA",
+      "ABCCCCCCCCCCBAAA",
+      ".ABCCCBBBBBAAAA.",
+      "..ABCCBBBBBAAA..",
+      "...ABBBBBBAAA...",
+      "....AAAAAAAA....",
+      ".....AAAAAA....."
+    ],
+    "queues": [
+      [
+        {
+          "color": "A",
+          "count": 22
+        },
+        {
+          "color": "B",
           "count": 18
         },
         {
-          "color": "R",
-          "count": 28
+          "color": "B",
+          "count": 17
         },
         {
           "color": "B",
-          "count": 32
-        },
-        {
-          "color": "V",
-          "count": 24
-        },
-        {
-          "color": "Y",
-          "count": 24
-        },
-        {
-          "color": "V",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 24
+          "count": 17
         }
       ],
       [
         {
-          "color": "B",
-          "count": 16,
-          "type": "pierce"
+          "color": "A",
+          "count": 21
         },
         {
-          "color": "Y",
-          "count": 28
+          "color": "D",
+          "count": 19
         },
         {
-          "color": "R",
-          "count": 16
-        },
-        {
-          "color": "G",
-          "count": 16
-        },
-        {
-          "color": "V",
-          "count": 26
-        },
-        {
-          "color": "G",
-          "count": 16
-        },
-        {
-          "color": "V",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 24
+          "color": "D",
+          "count": 19
         }
       ],
+      [
+        {
+          "color": "A",
+          "count": 21
+        },
+        {
+          "color": "C",
+          "count": 21
+        },
+        {
+          "color": "C",
+          "count": 20
+        }
+      ]
+    ],
+    "armorGroups": [],
+    "timerGroups": [
+      {
+        "id": "t1",
+        "x": 5,
+        "y": 14,
+        "w": 2,
+        "h": 2,
+        "color": "A",
+        "timer": 8
+      }
+    ],
+    "shields": [],
+    "vines": [],
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": null,
+    "counter": null,
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【新机制·倒计时炸弹】带红字倒计时的大块每次派兵或旋转会 -1，归零即引爆失败，务必优先拆除！"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 3,
+    "waveTier": "进",
+    "isPeak": false,
+    "title": "精灵藤弓蜕变",
+    "label": "第 13 关 · 精灵藤弓（升级）",
+    "mode": "策略 · 彩虹破藤",
+    "princess": "林地小公主",
+    "guardName": "史莱姆王",
+    "monsterImage": "assets/monsters/ch01/013.png",
+    "collection": {
+      "category": "weapon",
+      "code": "WEA-02",
+      "name": "精灵藤弓（升级）"
+    },
+    "intro": "莉雅带你找到一处精灵泉眼强化武器，却惊动了头戴王冠的史莱姆王。",
+    "story": "击败史莱姆王后，纯净的精灵灵光流过弓身——橡木长弓正式升级为**精灵藤弓**！拉弦时轻若无物，箭势却带着清冽破风的锋芒。",
+    "hint": "莉雅带你找到一处精灵泉眼强化武器，却惊动了头戴王冠的史莱姆王。",
+    "dress": "#db7bad",
+    "pixelScale": 1,
+    "tileSize": 8,
+    "slots": 2,
+    "turns": 5,
+    "recalls": 1,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#352a3c",
+        "light": "#655a6c",
+        "dark": "#090010",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#59b6dd",
+        "light": "#89e6ff",
+        "dark": "#2d8ab1",
+        "text": "#2b1d36"
+      },
+      "C": {
+        "main": "#bff8f1",
+        "light": "#efffff",
+        "dark": "#93ccc5",
+        "text": "#2b1d36"
+      },
+      "D": {
+        "main": "#664d5e",
+        "light": "#967d8e",
+        "dark": "#3a2132",
+        "text": "#fff8ec"
+      }
+    },
+    "rows": [
+      "......ACA.......",
+      ".....ACCBA......",
+      "....ACBBDA......",
+      "...ACBACA.......",
+      "..ACBAACA.......",
+      "..ACBA.CA.......",
+      "..ABDA.BA.......",
+      "...ADA.BAAAA....",
+      "...ABDDCBBBBA...",
+      "...ABAABAAADBAAA",
+      "..ACDA.BA..ABBBA",
+      "..ABAA.BA...AAA.",
+      "...AADABA.......",
+      "....AADCBA......",
+      ".....ACBDA......",
+      "......ADA......."
+    ],
+    "queues": [
       [
         {
           "color": "W",
-          "count": 20,
+          "count": 12,
           "type": "wild"
         },
         {
-          "color": "Y",
-          "count": 28
+          "color": "A",
+          "count": 20
         },
         {
-          "color": "g",
-          "count": 8
+          "color": "A",
+          "count": 19
         },
         {
-          "color": "R",
-          "count": 16
+          "color": "B",
+          "count": 13
+        }
+      ],
+      [
+        {
+          "color": "D",
+          "count": 11
         },
         {
-          "color": "V",
-          "count": 24
+          "color": "C",
+          "count": 14
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 20
         },
         {
-          "color": "V",
-          "count": 28
-        },
-        {
-          "color": "G",
-          "count": 16
-        },
-        {
-          "color": "R",
-          "count": 24
+          "color": "B",
+          "count": 13
         }
       ]
     ],
-    "armored": [
+    "armorGroups": [],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [
       [
-        2,
-        11
-      ],
-      [
-        3,
-        11
-      ],
-      [
-        8,
-        11
-      ],
-      [
-        9,
-        11
-      ],
-      [
-        4,
-        9
+        6,
+        14
       ],
       [
         7,
-        9
-      ]
-    ],
-    "frozen": [
-      [
-        3,
-        8
-      ],
-      [
-        4,
-        8
-      ],
-      [
-        7,
-        8
+        14
       ],
       [
         8,
-        8
-      ]
-    ],
-    "shields": [
-      [
-        4,
-        9,
-        "S"
+        14
       ],
       [
         5,
-        9,
-        "S"
+        13
       ],
       [
         6,
-        9,
-        "S"
-      ],
-      [
-        7,
-        9,
-        "S"
+        13
       ]
     ],
-    "timers": [
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": null,
+    "counter": null,
+    "guides": []
+  },
+  {
+    "id": 14,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 3,
+    "waveTier": "紧",
+    "isPeak": false,
+    "title": "风车山坡",
+    "label": "第 14 关 · 林缘木风车",
+    "mode": "新机制 · 震转反制",
+    "princess": "林地小公主",
+    "guardName": "旋风魔眼",
+    "monsterImage": "assets/monsters/ch01/014.png",
+    "collection": {
+      "category": "scenery",
+      "code": "SCE-03",
+      "name": "林缘木风车"
+    },
+    "intro": "爬出林冠边缘的风车坡时，狂躁的旋风魔眼卷起了会震转棋盘的乱流。",
+    "story": "风眼平息后，暖木风车重新「吱呀」转动起来。站在坡顶极目远眺，整片晨露林地宛如一块明媚的绒毯，而尽头那棵直插云霄的巨树清晰可见。",
+    "hint": "爬出林冠边缘的风车坡时，狂躁的旋风魔眼卷起了会震转棋盘的乱流。",
+    "dress": "#7ec4cf",
+    "pixelScale": 1,
+    "tileSize": 8,
+    "slots": 2,
+    "turns": 5,
+    "recalls": 1,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#322a37",
+        "light": "#625a67",
+        "dark": "#06000b",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#ecbc64",
+        "light": "#ffec94",
+        "dark": "#c09038",
+        "text": "#2b1d36"
+      },
+      "C": {
+        "main": "#e94b1a",
+        "light": "#ff7b4a",
+        "dark": "#bd1f00",
+        "text": "#fff8ec"
+      },
+      "D": {
+        "main": "#fdf0bc",
+        "light": "#ffffec",
+        "dark": "#d1c490",
+        "text": "#2b1d36"
+      },
+      "E": {
+        "main": "#752d20",
+        "light": "#a55d50",
+        "dark": "#490100",
+        "text": "#fff8ec"
+      }
+    },
+    "rows": [
+      "...AA......A....",
+      "..ABDA....ADA...",
+      "...ABDA..ADBA...",
+      "....ABDAADBA....",
+      ".....AEAEBA.....",
+      ".....AAEAAA.....",
+      "....ADEAEDAA....",
+      "...ADBACABDA....",
+      "..ADBACACABDA...",
+      "..ABAECACCABA...",
+      "...AACBBBBCA....",
+      "...ACCBBBBCCA...",
+      "...ACCBEEBCCA...",
+      "...ACCBEEBCCA...",
+      "...ACCBEEBCCA...",
+      "....AAAAAAAA...."
+    ],
+    "queues": [
       [
-        2,
-        10,
-        12
+        {
+          "color": "A",
+          "count": 20
+        },
+        {
+          "color": "C",
+          "count": 15
+        },
+        {
+          "color": "E",
+          "count": 12
+        }
       ],
       [
-        3,
-        10,
-        12
+        {
+          "color": "A",
+          "count": 20
+        },
+        {
+          "color": "B",
+          "count": 13
+        },
+        {
+          "color": "C",
+          "count": 15
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 20
+        },
+        {
+          "color": "D",
+          "count": 12
+        },
+        {
+          "color": "B",
+          "count": 13
+        }
+      ]
+    ],
+    "armorGroups": [
+      {
+        "id": "a1",
+        "x": 4,
+        "y": 12,
+        "w": 2,
+        "h": 3,
+        "color": "C",
+        "hp": 9
+      },
+      {
+        "id": "a2",
+        "x": 10,
+        "y": 12,
+        "w": 2,
+        "h": 3,
+        "color": "C",
+        "hp": 9
+      }
+    ],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [],
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": null,
+    "counter": {
+      "type": "autoRotate",
+      "thresholds": [
+        0.4,
+        0.75
+      ]
+    },
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【新机制·怪物反制】清除进度达 40% 与 75% 时，守卫怪会发动技能自动震转一个宫格！"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 3,
+    "waveTier": "峰",
+    "isPeak": true,
+    "title": "团团的秘密宝库",
+    "label": "第 15 关 · 精英波峰",
+    "mode": "第3波峰 · 封印危局",
+    "princess": "林地小公主",
+    "guardName": "暗影林蛛",
+    "monsterImage": "assets/monsters/ch01/015.png",
+    "collection": {
+      "category": "pet",
+      "code": "PET-02",
+      "name": "团团的冒险行囊"
+    },
+    "intro": "团团兴奋地拽着你跑到树洞前翻找它的冒险行囊，却发现洞口被暗影林蛛封住了。",
+    "story": "斩断蛛网后，团团钻进树洞拖出它珍藏的**冒险行囊**，大方地把亮晶晶的树蜜糖和备用箭羽全部分给了你，开心地围着你转了好几个圈。",
+    "hint": "团团兴奋地拽着你跑到树洞前翻找它的冒险行囊，却发现洞口被暗影林蛛封住了。",
+    "dress": "#e39477",
+    "pixelScale": 1,
+    "tileSize": 8,
+    "slots": 2,
+    "turns": 4,
+    "recalls": 1,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#462c31",
+        "light": "#765c61",
+        "dark": "#1a0005",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#ab562d",
+        "light": "#db865d",
+        "dark": "#7f2a01",
+        "text": "#fff8ec"
+      },
+      "C": {
+        "main": "#f3ead9",
+        "light": "#ffffff",
+        "dark": "#c7bead",
+        "text": "#2b1d36"
+      },
+      "D": {
+        "main": "#caaf91",
+        "light": "#fadfc1",
+        "dark": "#9e8365",
+        "text": "#2b1d36"
+      }
+    },
+    "rows": [
+      "....AAAAAAAA....",
+      "...ABBBBBBBBA...",
+      "..ABBBBBBBBAAA..",
+      ".ABBBBBBBBAAAAA.",
+      ".ABBBBBBBBAAAAA.",
+      ".ABBBBBBBBAAADA.",
+      ".ABBBAABBBAAADA.",
+      ".AAAAAAAAAADADA.",
+      ".ACAAAAAAACDAAA.",
+      ".ACCABBACCCDDABA",
+      ".ACCABDACCCDDABA",
+      ".ACCAAAACCCDDABA",
+      ".ACCCAACCCCDDAAA",
+      ".ADCCCCCCCCDDA..",
+      "..ADDDDDDDDDA...",
+      "...AAAAAAAAA...."
+    ],
+    "queues": [
+      [
+        {
+          "color": "W",
+          "count": 12,
+          "type": "wild"
+        },
+        {
+          "color": "A",
+          "count": 17
+        },
+        {
+          "color": "C",
+          "count": 13
+        },
+        {
+          "color": "A",
+          "count": 16
+        },
+        {
+          "color": "D",
+          "count": 13
+        },
+        {
+          "color": "B",
+          "count": 14
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 16
+        },
+        {
+          "color": "A",
+          "count": 16
+        },
+        {
+          "color": "D",
+          "count": 13
+        },
+        {
+          "color": "B",
+          "count": 14
+        },
+        {
+          "color": "C",
+          "count": 12
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 16
+        },
+        {
+          "color": "B",
+          "count": 15
+        },
+        {
+          "color": "C",
+          "count": 12
+        },
+        {
+          "color": "A",
+          "count": 16
+        },
+        {
+          "color": "B",
+          "count": 14
+        }
+      ]
+    ],
+    "armorGroups": [
+      {
+        "id": "a1",
+        "x": 8,
+        "y": 11,
+        "w": 3,
+        "h": 3,
+        "color": "C",
+        "hp": 14
+      },
+      {
+        "id": "a2",
+        "x": 2,
+        "y": 4,
+        "w": 3,
+        "h": 3,
+        "color": "B",
+        "hp": 14
+      }
+    ],
+    "timerGroups": [
+      {
+        "id": "t1",
+        "x": 3,
+        "y": 12,
+        "w": 2,
+        "h": 2,
+        "color": "C",
+        "timer": 8
+      }
+    ],
+    "shields": [],
+    "vines": [],
+    "frozen": [],
+    "lockedTiles": [
+      2
+    ],
+    "fogVisible": null,
+    "counter": {
+      "type": "sealSlot",
+      "thresholds": [
+        0.35,
+        0.7
+      ],
+      "sealDuration": 2
+    },
+    "guides": [
+      {
+        "action": "ack",
+        "focus": "board",
+        "text": "【第 3 波精英关·封印箭楼】暗影林蛛达进度阈值时会封印 1 座箭楼 2 回合，留好容错优先拆弹！"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 4,
+    "waveTier": "谷",
+    "isPeak": false,
+    "title": "螺旋树屋",
+    "label": "第 16 关 · 精灵树屋",
+    "mode": "旅途 · 树屋整备",
+    "princess": "林地小公主",
+    "guardName": "炽焰树灵",
+    "monsterImage": "assets/monsters/ch01/016.png",
+    "collection": {
+      "category": "scenery",
+      "code": "SCE-04",
+      "name": "精灵树屋"
+    },
+    "intro": "通往树顶的精灵树屋被炽焰树灵占据，四宫格阵型交错复杂。",
+    "story": "踏过最后一节木阶，精灵树屋的暖黄灯火在晚风中次第亮起。站在高高的观景露台上，微风吹动披风，树顶的魔物咆哮已近在咫尺。",
+    "hint": "通往树顶的精灵树屋被炽焰树灵占据，四宫格阵型交错复杂。",
+    "dress": "#88c999",
+    "pixelScale": 1,
+    "tileSize": 8,
+    "slots": 3,
+    "turns": 6,
+    "recalls": 2,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#372f3b",
+        "light": "#675f6b",
+        "dark": "#0b030f",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#ac3a1b",
+        "light": "#dc6a4b",
+        "dark": "#800e00",
+        "text": "#fff8ec"
+      },
+      "C": {
+        "main": "#5c9d31",
+        "light": "#8ccd61",
+        "dark": "#307105",
+        "text": "#fff8ec"
+      },
+      "D": {
+        "main": "#d4cf48",
+        "light": "#ffff78",
+        "dark": "#a8a31c",
+        "text": "#2b1d36"
+      }
+    },
+    "rows": [
+      ".....AAAAA......",
+      "....ADDCCCAA....",
+      "..ADDDCCCCCAA...",
+      ".ADDDCCCCAAAAA..",
+      "ACCCCCAAAAAACCA.",
+      ".AAAABBBBBACCCCA",
+      "..AAABABDBACCCAA",
+      ".A..ABABDBAAAAA.",
+      "ABABADDDDBAABA..",
+      ".ABBBBBBBBBBBA..",
+      "..AAAAAAAAAAA...",
+      "....ABBAAAAA....",
+      ".....ABBAA.A....",
+      ".....ABBA..A....",
+      "....ABBBBA.A....",
+      "...ABABABAABA..."
+    ],
+    "queues": [
+      [
+        {
+          "color": "W",
+          "count": 12,
+          "type": "wild"
+        },
+        {
+          "color": "A",
+          "count": 23
+        },
+        {
+          "color": "A",
+          "count": 22
+        },
+        {
+          "color": "C",
+          "count": 26
+        }
+      ],
+      [
+        {
+          "color": "B",
+          "count": 22
+        },
+        {
+          "color": "B",
+          "count": 21
+        },
+        {
+          "color": "A",
+          "count": 22
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 23
+        },
+        {
+          "color": "D",
+          "count": 14
+        }
+      ]
+    ],
+    "armorGroups": [
+      {
+        "id": "a1",
+        "x": 6,
+        "y": 12,
+        "w": 2,
+        "h": 3,
+        "color": "B",
+        "hp": 9
+      },
+      {
+        "id": "a2",
+        "x": 8,
+        "y": 10,
+        "w": 2,
+        "h": 3,
+        "color": "A",
+        "hp": 9
+      }
+    ],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [
+      [
+        5,
+        14
       ],
       [
         8,
-        10,
-        12
+        14
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        8,
+        13
+      ]
+    ],
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": null,
+    "counter": null,
+    "guides": []
+  },
+  {
+    "id": 17,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 4,
+    "waveTier": "稳",
+    "isPeak": false,
+    "title": "林影回旋步",
+    "label": "第 17 关 · 《林影回旋步》",
+    "mode": "策略 · 藤蔓锁格",
+    "princess": "林地小公主",
+    "guardName": "秘银骑士",
+    "monsterImage": "assets/monsters/ch01/017.png",
+    "collection": {
+      "category": "technique",
+      "code": "TEC-02",
+      "name": "《林影回旋步》"
+    },
+    "intro": "在树屋顶层，秘银骑士守着一卷记载林地身法的古代卷轴。",
+    "story": "破除护甲与锁格后，你展开卷轴演练起**《林影回旋步》**。身形在落叶间腾挪借力，即便面对多面夹击也能从容寻找破绽。",
+    "hint": "在树屋顶层，秘银骑士守着一卷记载林地身法的古代卷轴。",
+    "dress": "#e97988",
+    "pixelScale": 1,
+    "tileSize": 8,
+    "slots": 2,
+    "turns": 5,
+    "recalls": 1,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#3d2b39",
+        "light": "#6d5b69",
+        "dark": "#11000d",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#e5c891",
+        "light": "#fff8c1",
+        "dark": "#b99c65",
+        "text": "#2b1d36"
+      },
+      "C": {
+        "main": "#d98142",
+        "light": "#ffb172",
+        "dark": "#ad5516",
+        "text": "#2b1d36"
+      },
+      "D": {
+        "main": "#6d4436",
+        "light": "#9d7466",
+        "dark": "#41180a",
+        "text": "#fff8ec"
+      },
+      "E": {
+        "main": "#fef9d4",
+        "light": "#ffffff",
+        "dark": "#d2cda8",
+        "text": "#2b1d36"
+      }
+    },
+    "rows": [
+      "...AAAAAAAAAAA..",
+      "..ACCCDDDDDDDDA.",
+      ".ACDABCBBBBBCBA.",
+      ".ACDABBBCBBBBBA.",
+      ".AAAABBBBECBBBA.",
+      "..AAABBBEEECBCA.",
+      "....ABCEEEECBCA.",
+      "....ABBBEEBBBCA.",
+      "....ABBCBBBBCCA.",
+      "....ABCBBBBBBCA.",
+      "..AAAAAAAAAACCA.",
+      ".ABBBEEEECCCACA.",
+      "ACBCBBBBBAACACA.",
+      "ACCCCCCCCAAAAA..",
+      ".ADDDDDDDAAAA...",
+      "..AAAAAAAAAA...."
+    ],
+    "queues": [
+      [
+        {
+          "color": "A",
+          "count": 21
+        },
+        {
+          "color": "A",
+          "count": 20
+        },
+        {
+          "color": "D",
+          "count": 17
+        },
+        {
+          "color": "C",
+          "count": 19
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 20
+        },
+        {
+          "color": "B",
+          "count": 21
+        },
+        {
+          "color": "E",
+          "count": 14
+        },
+        {
+          "color": "B",
+          "count": 20
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 20
+        },
+        {
+          "color": "C",
+          "count": 19
+        },
+        {
+          "color": "B",
+          "count": 20
+        }
+      ]
+    ],
+    "armorGroups": [
+      {
+        "id": "a1",
+        "x": 9,
+        "y": 13,
+        "w": 3,
+        "h": 3,
+        "color": "A",
+        "hp": 14
+      },
+      {
+        "id": "a2",
+        "x": 5,
+        "y": 3,
+        "w": 3,
+        "h": 3,
+        "color": "B",
+        "hp": 14
+      }
+    ],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [
+      [
+        2,
+        14
+      ],
+      [
+        3,
+        14
+      ],
+      [
+        4,
+        14
+      ],
+      [
+        5,
+        14
+      ],
+      [
+        6,
+        14
+      ]
+    ],
+    "frozen": [],
+    "lockedTiles": [
+      0,
+      2
+    ],
+    "fogVisible": null,
+    "counter": null,
+    "guides": []
+  },
+  {
+    "id": 18,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 4,
+    "waveTier": "进",
+    "isPeak": false,
+    "title": "毒沼泥龙",
+    "label": "第 18 关 · 剧毒泥龙",
+    "mode": "策略 · 迷雾拆弹",
+    "princess": "林地小公主",
+    "guardName": "剧毒泥龙",
+    "monsterImage": "assets/monsters/ch01/018.png",
+    "collection": {
+      "category": "monster",
+      "code": "MON-02",
+      "name": "剧毒泥龙"
+    },
+    "intro": "巨树根部的沼泽翻涌起来，一头凶猛的剧毒泥龙挡住了最后一条上山道！",
+    "story": "剧毒泥龙在箭雨中哀鸣着退回沼泽深处，翻滚的迷雾渐渐散去。你长舒一口气，拍去披风上的露水，前方就是林冠圣树的最后一道门户。",
+    "hint": "巨树根部的沼泽翻涌起来，一头凶猛的剧毒泥龙挡住了最后一条上山道！",
+    "dress": "#9983d7",
+    "pixelScale": 1,
+    "tileSize": 8,
+    "slots": 2,
+    "turns": 4,
+    "recalls": 1,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#3b2a34",
+        "light": "#6b5a64",
+        "dark": "#0f0008",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#ad3b1b",
+        "light": "#dd6b4b",
+        "dark": "#810f00",
+        "text": "#fff8ec"
+      },
+      "C": {
+        "main": "#ef7027",
+        "light": "#ffa057",
+        "dark": "#c34400",
+        "text": "#fff8ec"
+      },
+      "D": {
+        "main": "#f6bd5e",
+        "light": "#ffed8e",
+        "dark": "#ca9132",
+        "text": "#2b1d36"
+      }
+    },
+    "rows": [
+      "....AAAAA.......",
+      "...ABAADA.......",
+      "..ADABDABA......",
+      "..ADDCACCBAA....",
+      ".ACCCBCBCCBA....",
+      ".AACADBABCBAA...",
+      "ADBBCBBABCBABA..",
+      "ACACABAADCAACBA.",
+      "ABCAABADDCABACBA",
+      "AAAA.ACDCCABABBA",
+      ".ABA.ADDCCBAABBA",
+      ".AB..ADDBCCCABBA",
+      "..A..ABCCACBBABA",
+      "....ABABBBABBAA.",
+      "....AABAAABCAA..",
+      ".....AAA.AAAA..."
+    ],
+    "queues": [
+      [
+        {
+          "color": "W",
+          "count": 12,
+          "type": "wild"
+        },
+        {
+          "color": "A",
+          "count": 18
+        },
+        {
+          "color": "B",
+          "count": 17
+        },
+        {
+          "color": "A",
+          "count": 17
+        },
+        {
+          "color": "B",
+          "count": 16
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 17
+        },
+        {
+          "color": "A",
+          "count": 17
+        },
+        {
+          "color": "C",
+          "count": 16
+        },
+        {
+          "color": "C",
+          "count": 16
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 17
+        },
+        {
+          "color": "D",
+          "count": 15
+        },
+        {
+          "color": "B",
+          "count": 16
+        }
+      ]
+    ],
+    "armorGroups": [
+      {
+        "id": "a1",
+        "x": 13,
+        "y": 9,
+        "w": 2,
+        "h": 3,
+        "color": "B",
+        "hp": 9
+      }
+    ],
+    "timerGroups": [
+      {
+        "id": "t1",
+        "x": 11,
+        "y": 12,
+        "w": 2,
+        "h": 2,
+        "color": "B",
+        "timer": 8
+      }
+    ],
+    "shields": [],
+    "vines": [],
+    "frozen": [],
+    "lockedTiles": [],
+    "fogVisible": 2,
+    "counter": null,
+    "guides": []
+  },
+  {
+    "id": 19,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 4,
+    "waveTier": "紧",
+    "isPeak": false,
+    "title": "圣树祈愿风铃",
+    "label": "第 19 关 · 古树祈愿风铃",
+    "mode": "前哨 · 圣树封印",
+    "princess": "林地小公主",
+    "guardName": "暗影巨狼",
+    "monsterImage": "assets/monsters/ch01/019.png",
+    "collection": {
+      "category": "encounter",
+      "code": "ENC-02",
+      "name": "古树祈愿风铃"
+    },
+    "intro": "圣树枝头挂着一座清脆的祈愿风铃，暗影巨狼正试图将其扑碎。",
+    "story": "击退暗影巨狼，天蓝风铃发出清越悠长的鸣响。整片晨露林地的草木仿佛同时回应了铃声，一股温暖的微风托举着你，一跃登上林冠之巅。",
+    "hint": "圣树枝头挂着一座清脆的祈愿风铃，暗影巨狼正试图将其扑碎。",
+    "dress": "#7ba9df",
+    "pixelScale": 1,
+    "tileSize": 8,
+    "slots": 2,
+    "turns": 4,
+    "recalls": 1,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#322b3d",
+        "light": "#625b6d",
+        "dark": "#060011",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#89d2e8",
+        "light": "#b9ffff",
+        "dark": "#5da6bc",
+        "text": "#2b1d36"
+      },
+      "C": {
+        "main": "#396bb8",
+        "light": "#699be8",
+        "dark": "#0d3f8c",
+        "text": "#fff8ec"
+      },
+      "D": {
+        "main": "#6c372f",
+        "light": "#9c675f",
+        "dark": "#400b03",
+        "text": "#fff8ec"
+      }
+    },
+    "rows": [
+      "......ADA.......",
+      ".....ABCCA......",
+      "....ABBCBCA.....",
+      "...ABBBCBBCA....",
+      "...ABBBCBBCA....",
+      "...ABBBDCCCA....",
+      "....AAAAAAA.....",
+      "......ADA.......",
+      "......ADA.......",
+      "......ADA.......",
+      "......ADBA......",
+      "......ABBA......",
+      "......ABBA......",
+      ".......ABBA.....",
+      ".......ACCA.....",
+      "........AAA....."
+    ],
+    "queues": [
+      [
+        {
+          "color": "W",
+          "count": 12,
+          "type": "wild"
+        },
+        {
+          "color": "A",
+          "count": 13
+        },
+        {
+          "color": "D",
+          "count": 6
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 13
+        },
+        {
+          "color": "B",
+          "count": 16
+        },
+        {
+          "color": "B",
+          "count": 15
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 12
+        },
+        {
+          "color": "C",
+          "count": 13
+        }
+      ]
+    ],
+    "armorGroups": [
+      {
+        "id": "a1",
+        "x": 4,
+        "y": 3,
+        "w": 3,
+        "h": 3,
+        "color": "B",
+        "hp": 14
+      },
+      {
+        "id": "a2",
+        "x": 8,
+        "y": 3,
+        "w": 2,
+        "h": 2,
+        "color": "B",
+        "hp": 6
+      }
+    ],
+    "timerGroups": [],
+    "shields": [
+      [
+        3,
+        5,
+        "E"
+      ],
+      [
+        4,
+        6,
+        "E"
+      ],
+      [
+        5,
+        6,
+        "E"
+      ],
+      [
+        6,
+        12,
+        "E"
+      ]
+    ],
+    "vines": [],
+    "frozen": [],
+    "lockedTiles": [
+      3
+    ],
+    "fogVisible": null,
+    "counter": {
+      "type": "autoRotate",
+      "thresholds": [
+        0.35,
+        0.7
+      ]
+    },
+    "guides": []
+  },
+  {
+    "id": 20,
+    "chapter": 1,
+    "chapterName": "晨露林地",
+    "wave": 4,
+    "waveTier": "峰",
+    "isPeak": true,
+    "title": "林冠决战",
+    "label": "第 20 关 · 章末Boss",
+    "mode": "第1章 Boss · 林冠决战",
+    "princess": "晨露公主",
+    "guardName": "林冠巨怪",
+    "monsterImage": "assets/monsters/ch01/020.png",
+    "collection": {
+      "category": "monster",
+      "code": "MON-03",
+      "name": "林冠巨怪（第 1 章 Boss）"
+    },
+    "intro": "晨露公主就在树顶牢笼里！林冠巨怪怒吼着震落满天树叶，最终决战打响！",
+    "story": "最后一箭洞穿发光核心，林冠巨怪轰然崩塌，惊慌逃入密林深处！铁笼应声敞开，**晨露公主**提着裙摆含泪跑来向你道谢，并将「晨露徽记」赠予你。休整一夜后，公主指向南方海岸——下一位公主，正等待你在**雾海群岛**营救！",
+    "hint": "晨露公主就在树顶牢笼里！林冠巨怪怒吼着震落满天树叶，最终决战打响！",
+    "dress": "#eeb976",
+    "pixelScale": 1,
+    "tileSize": 8,
+    "slots": 2,
+    "turns": 4,
+    "recalls": 1,
+    "canRotate": true,
+    "palette": {
+      "A": {
+        "main": "#322a32",
+        "light": "#625a62",
+        "dark": "#060006",
+        "text": "#fff8ec"
+      },
+      "B": {
+        "main": "#769044",
+        "light": "#a6c074",
+        "dark": "#4a6418",
+        "text": "#fff8ec"
+      },
+      "C": {
+        "main": "#384b36",
+        "light": "#687b66",
+        "dark": "#0c1f0a",
+        "text": "#fff8ec"
+      },
+      "D": {
+        "main": "#bfbaa2",
+        "light": "#efead2",
+        "dark": "#938e76",
+        "text": "#2b1d36"
+      },
+      "E": {
+        "main": "#a5ce3a",
+        "light": "#d5fe6a",
+        "dark": "#79a20e",
+        "text": "#2b1d36"
+      }
+    },
+    "rows": [
+      "......AAAA......",
+      ".....AEEEBA.....",
+      "....AEEBBCBA....",
+      "...ABEBDDDCCA...",
+      "...AABCDABCECA..",
+      "..AEAADDAADBEA..",
+      ".ACCECAAADDCBEA.",
+      ".ACCBEBDDDDDCBA.",
+      ".ABCCBDDDBDCDBEA",
+      "ACDACCDDBDBADCBA",
+      "ACBACBBDDBCABDCA",
+      "ABCACCBBBBCACDDA",
+      "ACCACBCAABBAABCA",
+      ".AAABDCAADDBAAA.",
+      "...ACBCAABDCA...",
+      "....AAA..AAA...."
+    ],
+    "queues": [
+      [
+        {
+          "color": "W",
+          "count": 12,
+          "type": "wild"
+        },
+        {
+          "color": "A",
+          "count": 17
+        },
+        {
+          "color": "D",
+          "count": 13
+        },
+        {
+          "color": "B",
+          "count": 13
+        },
+        {
+          "color": "B",
+          "count": 13
+        },
+        {
+          "color": "B",
+          "count": 12
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 17
+        },
+        {
+          "color": "W",
+          "count": 12,
+          "type": "wild"
+        },
+        {
+          "color": "A",
+          "count": 16
+        },
+        {
+          "color": "E",
+          "count": 13
+        },
+        {
+          "color": "C",
+          "count": 13
+        },
+        {
+          "color": "C",
+          "count": 13
+        }
+      ],
+      [
+        {
+          "color": "A",
+          "count": 16
+        },
+        {
+          "color": "C",
+          "count": 14
+        },
+        {
+          "color": "D",
+          "count": 12
+        },
+        {
+          "color": "D",
+          "count": 12
+        }
+      ]
+    ],
+    "armorGroups": [
+      {
+        "id": "a1",
+        "x": 6,
+        "y": 8,
+        "w": 2,
+        "h": 2,
+        "color": "D",
+        "hp": 6
+      },
+      {
+        "id": "a2",
+        "x": 2,
+        "y": 6,
+        "w": 2,
+        "h": 2,
+        "color": "C",
+        "hp": 6
+      },
+      {
+        "id": "a3",
+        "x": 9,
+        "y": 6,
+        "w": 2,
+        "h": 2,
+        "color": "D",
+        "hp": 6
+      }
+    ],
+    "timerGroups": [],
+    "shields": [],
+    "vines": [
+      [
+        4,
+        14
+      ],
+      [
+        5,
+        14
+      ],
+      [
+        6,
+        14
       ],
       [
         9,
+        14
+      ],
+      [
         10,
-        12
+        14
+      ],
+      [
+        11,
+        14
       ]
     ],
+    "frozen": [],
     "lockedTiles": [
-      1,
-      4
+      0
     ],
-    "fogVisible": 2,
+    "fogVisible": null,
     "counter": {
       "type": "mixed",
       "thresholds": [
-        0.3,
-        0.6,
-        0.85
+        0.35,
+        0.7
       ],
       "sealDuration": 2
     },
@@ -2922,7 +3384,7 @@
       {
         "action": "ack",
         "focus": "board",
-        "text": "【终极决战】深渊魔王集齐全部机制并会交替触发「震转」与「封印」！善用三大特殊弓手夺回最终胜利！"
+        "text": "【第 1 章最终决战】林冠巨怪交替触发震转与封印！善用彩虹弓手与旋转破局，救出晨露公主！"
       }
     ]
   }

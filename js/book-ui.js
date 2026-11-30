@@ -1,0 +1,860 @@
+(function () {
+  'use strict';
+
+  const SETTINGS_KEY = 'save_princess_settings_v1';
+
+  const CHAPTERS = [
+    {
+      id: 1,
+      title: '晨露林地',
+      subtitle: '森林藤蔓 · 20 关',
+      princess: '晨露公主 · 艾琳',
+      cover: '#3b8c54',
+      spine: '#235c35',
+      accent: '#f5cb62',
+      light: '#b9f0bd',
+      emblem: 'leaf',
+      unlocked: true,
+      comingSoon: false
+    },
+    {
+      id: 2,
+      title: '雾海群岛',
+      subtitle: '迷雾列阵 · 20 关',
+      princess: '潮汐公主 · 赛琳',
+      cover: '#2f6d91',
+      spine: '#1c4661',
+      accent: '#9ee4ff',
+      light: '#bfeaff',
+      emblem: 'wave',
+      unlocked: false,
+      comingSoon: false,
+      unlockHint: '通关第 1 章《晨露林地》解锁'
+    },
+    {
+      id: 3,
+      title: '琥珀沙海',
+      subtitle: '沙盾锁盘 · 20 关',
+      princess: '日曜公主 · 莎拉',
+      cover: '#c7812c',
+      spine: '#875114',
+      accent: '#ffe38a',
+      light: '#ffebb0',
+      emblem: 'sun',
+      unlocked: false,
+      comingSoon: false,
+      unlockHint: '通关第 2 章《雾海群岛》解锁'
+    },
+    {
+      id: 4,
+      title: '霜火雪峰',
+      subtitle: '冰封定时 · 20 关',
+      princess: '霜雪公主 · 芙蕾',
+      cover: '#548ab8',
+      spine: '#31597d',
+      accent: '#e0f5ff',
+      light: '#ffffff',
+      emblem: 'snow',
+      unlocked: false,
+      comingSoon: false,
+      unlockHint: '通关第 3 章《琥珀沙海》解锁'
+    },
+    {
+      id: 5,
+      title: '暗夜王城',
+      subtitle: '魔王决战 · 20 关',
+      princess: '星辉公主 · 维多利亚',
+      cover: '#5e3c82',
+      spine: '#382052',
+      accent: '#ffd875',
+      light: '#e2c4ff',
+      emblem: 'crown',
+      unlocked: false,
+      comingSoon: false,
+      unlockHint: '通关第 4 章《霜火雪峰》解锁'
+    },
+    {
+      id: 6,
+      title: '敬请期待',
+      subtitle: '更多奇幻大陆',
+      princess: '神秘旅途',
+      cover: '#9e886c',
+      spine: '#6e5b44',
+      accent: '#f0d8a8',
+      light: '#fff4dc',
+      emblem: 'soon',
+      unlocked: false,
+      comingSoon: true,
+      unlockHint: '更多精彩章节正在绘制中，敬请期待！'
+    }
+  ];
+
+  function loadSettings() {
+    const defaults = { bgm: true, sfx: true, vibrate: true };
+    try {
+      let raw = null;
+      if (typeof wx !== 'undefined' && wx.getStorageSync) {
+        raw = wx.getStorageSync(SETTINGS_KEY);
+      } else if (typeof localStorage !== 'undefined') {
+        raw = localStorage.getItem(SETTINGS_KEY);
+      }
+      if (raw) {
+        const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        return { ...defaults, ...parsed };
+      }
+    } catch (_) {}
+    return defaults;
+  }
+
+  function saveSettings(settings) {
+    try {
+      const data = JSON.stringify(settings);
+      if (typeof wx !== 'undefined' && wx.setStorageSync) {
+        wx.setStorageSync(SETTINGS_KEY, data);
+      } else if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(SETTINGS_KEY, data);
+      }
+    } catch (_) {}
+  }
+
+  function getChapterLevels(levels, chapterId) {
+    return levels
+      .map((lvl, index) => ({ lvl, index }))
+      .filter(({ lvl }) => !lvl.isPrologue && (lvl.chapter || 1) === chapterId);
+  }
+
+  function getChapterFrontier(chapterLevels, completed) {
+    for (let i = 0; i < chapterLevels.length; i++) {
+      if (!completed.has(chapterLevels[i].index)) return i;
+    }
+    return chapterLevels.length;
+  }
+
+  function pageVisibility(pageIdx, frontier) {
+    if (pageIdx < frontier) return 'cleared';
+    if (pageIdx === frontier) return 'current';
+    if (pageIdx <= frontier + 2) return 'locked_preview';
+    return 'fog';
+  }
+
+  function drawEmblem(ctx, emblem, cx, cy, accent, light) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    if (emblem === 'leaf') {
+      ctx.fillStyle = light;
+      ctx.beginPath();
+      ctx.moveTo(0, -18);
+      ctx.quadraticCurveTo(18, -6, 0, 18);
+      ctx.quadraticCurveTo(-18, -6, 0, -18);
+      ctx.fill();
+      ctx.strokeStyle = '#235c35';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -12);
+      ctx.lineTo(0, 15);
+      ctx.moveTo(0, -2);
+      ctx.lineTo(7, -8);
+      ctx.moveTo(0, 4);
+      ctx.lineTo(-7, -2);
+      ctx.stroke();
+      ctx.fillStyle = '#fff5b8';
+      ctx.beginPath();
+      ctx.arc(-8, -10, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (emblem === 'wave') {
+      ctx.fillStyle = light;
+      ctx.fillRect(-5, -16, 10, 22);
+      ctx.fillStyle = accent;
+      ctx.fillRect(-7, -18, 14, 5);
+      ctx.fillStyle = '#ffe58a';
+      ctx.fillRect(-3, -13, 6, 5);
+      ctx.strokeStyle = light;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(-16, 10);
+      ctx.quadraticCurveTo(-8, 4, 0, 10);
+      ctx.quadraticCurveTo(8, 16, 16, 10);
+      ctx.stroke();
+    } else if (emblem === 'sun') {
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.arc(0, -6, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = light;
+      ctx.beginPath();
+      ctx.moveTo(-17, 15);
+      ctx.lineTo(0, -2);
+      ctx.lineTo(17, 15);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(135, 81, 20, 0.35)';
+      ctx.beginPath();
+      ctx.moveTo(0, -2);
+      ctx.lineTo(17, 15);
+      ctx.lineTo(4, 15);
+      ctx.closePath();
+      ctx.fill();
+    } else if (emblem === 'snow') {
+      ctx.strokeStyle = light;
+      ctx.lineWidth = 2.5;
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(a) * 16, Math.sin(a) * 16);
+        ctx.stroke();
+      }
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.arc(0, 0, 5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (emblem === 'crown') {
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.moveTo(-16, 10);
+      ctx.lineTo(-14, -8);
+      ctx.lineTo(-6, 1);
+      ctx.lineTo(0, -14);
+      ctx.lineTo(6, 1);
+      ctx.lineTo(14, -8);
+      ctx.lineTo(16, 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#e05875';
+      ctx.fillRect(-3, 2, 6, 5);
+    } else {
+      ctx.fillStyle = light;
+      ctx.font = 'bold 26px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('?', 0, 1);
+    }
+    ctx.restore();
+  }
+
+  function drawChainLine(ctx, x1, y1, x2, y2) {
+    const dist = Math.hypot(x2 - x1, y2 - y1);
+    const links = Math.max(4, Math.floor(dist / 13));
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.save();
+    for (let i = 0; i <= links; i++) {
+      const t = i / links;
+      const lx = x1 + (x2 - x1) * t;
+      const ly = y1 + (y2 - y1) * t;
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.rotate(ang);
+      ctx.fillStyle = 'rgba(20, 14, 28, 0.45)';
+      ctx.fillRect(-6, -3, 12, 8);
+      ctx.strokeStyle = i % 2 === 0 ? '#8c95a6' : '#596173';
+      ctx.lineWidth = 2.6;
+      ctx.strokeRect(-5.5, -3.5, 11, 7);
+      ctx.strokeStyle = '#d4dce8';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-4, -2.5);
+      ctx.lineTo(4, -2.5);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawPadlock(ctx, cx, cy, scale = 1) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    // Shackle
+    ctx.strokeStyle = '#d8b468';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.arc(0, -9, 7, Math.PI, 0);
+    ctx.stroke();
+    // Body shadow
+    ctx.fillStyle = 'rgba(24, 14, 18, 0.45)';
+    ctx.fillRect(-12, -5, 26, 22);
+    // Body
+    ctx.fillStyle = '#c99034';
+    ctx.strokeStyle = '#4f2f0b';
+    ctx.lineWidth = 1.8;
+    ctx.fillRect(-13, -7, 26, 21);
+    ctx.strokeRect(-13, -7, 26, 21);
+    // Highlight bar
+    ctx.fillStyle = '#ffe29c';
+    ctx.fillRect(-11, -5, 22, 3);
+    // Keyhole
+    ctx.fillStyle = '#3b2109';
+    ctx.beginPath();
+    ctx.arc(0, 1, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(-1.5, 2, 3, 6);
+    ctx.restore();
+  }
+
+  function drawHome(api, now) {
+    const { ctx, width, panel, text, button, sprite, paintCrown, paintArcher, paintPrincess, levels, completed, actions } = api;
+    const bob = Math.sin(now / 420) * 2.5;
+
+    // Emblem + Title
+    panel(width / 2 - 30, 32, 60, 60, '#fff7e0', '#d99a38', 2);
+    paintCrown(sprite(width / 2 - 20, 42, 2.5));
+    text('拯救公主', width / 2, 114, 30, '#36200d', 'center', true);
+    panel(58, 134, 244, 22, 'rgba(255, 250, 238, 0.9)', '#d8ae74', 1.2);
+    text('星辉王国 · 童话绘本冒险', width / 2, 145, 11, '#8c5112', 'center', true);
+
+    // Storybook Stage Card
+    panel(24, 170, 312, 144, '#fffaf0', '#cfa26b', 2);
+    panel(34, 180, 292, 98, '#dff2fe', '#a9c9e2', 1.5);
+    panel(35, 246, 290, 31, '#6cc273');
+    panel(35, 262, 290, 15, '#5cb565');
+
+    // Archer & Princess lively vignette
+    paintArcher(sprite(64, 198 + bob, 3.6), 'B', 0, levels[0]);
+    text('✦', width / 2, 216, 18, '#e59a24', 'center', true);
+    paintPrincess(sprite(222, 186 - bob * 0.7, 2.2), levels[0], 0);
+
+    text(`冒险进度：已通关 ${completed.size} / ${levels.length} 关 · 收藏 ${completed.size} 项`, width / 2, 296, 11, '#7c5324', 'center', true);
+
+    // Primary Navigation Buttons
+    panel(34, 336, 292, 228, 'rgba(255, 250, 238, 0.94)', '#d8ae74', 1.5);
+
+    button('开始游戏', 54, 358, 252, 52, actions.openChapters, { selected: true, bypassGuide: true });
+    button(`收藏图鉴  (${completed.size}/${levels.length})`, 54, 424, 252, 46, actions.openCodex, { bypassGuide: true });
+    button('系统设置', 54, 484, 252, 46, actions.openSettings, { bypassGuide: true });
+
+    // Story recap link
+    button('重温王国开场故事 ▶', 86, 586, 188, 30, actions.openIntro, { bypassGuide: true });
+  }
+
+  function drawSettingsModal(api) {
+    const { ctx, width, height, panel, text, button, settings, uiState, actions, ink, muted } = api;
+    ctx.fillStyle = 'rgba(28, 20, 38, 0.58)';
+    ctx.fillRect(0, 0, width, height);
+
+    const mx = 30;
+    const my = 152;
+    const mw = 300;
+    const mh = 358;
+    panel(mx, my, mw, mh, '#fffaf0', '#d99a38', 2.5);
+    panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#ebd1a0', 1);
+    text('系统设置', width / 2, my + 30, 20, '#7d440d', 'center', true);
+
+    const rows = [
+      { key: 'bgm', label: '背景音乐' },
+      { key: 'sfx', label: '战斗音效' },
+      { key: 'vibrate', label: '触感震动' }
+    ];
+    rows.forEach((row, idx) => {
+      const ry = my + 60 + idx * 46;
+      panel(mx + 18, ry, mw - 36, 36, '#f7ebd5', '#d9bd92');
+      text(row.label, mx + 32, ry + 18, 13, ink, 'left', true);
+      const on = Boolean(settings[row.key]);
+      button(on ? '开启' : '关闭', mx + mw - 96, ry + 5, 68, 26, () => actions.toggleSetting(row.key), {
+        selected: on,
+        bypassGuide: true
+      });
+    });
+
+    button('重看开场故事', mx + 24, my + 206, mw - 48, 36, actions.openIntroFromSettings, { bypassGuide: true });
+
+    const resetLabel = uiState.confirmReset ? '再次点击确认清空进度！' : '重置游戏进度';
+    button(resetLabel, mx + 24, my + 250, mw - 48, 34, actions.resetProgress, {
+      selected: uiState.confirmReset,
+      bypassGuide: true
+    });
+
+    button('完成', mx + 72, my + 302, mw - 144, 36, actions.closeSettings, { selected: true, bypassGuide: true });
+    text('设置会自动保存在本地', width / 2, my + 347, 9.5, muted, 'center');
+  }
+
+  function drawBookCover(api, ch, x, y, w, h, now, progressText, shakeOffset) {
+    const { ctx, panel, text, hitAreas, actions } = api;
+    const bx = x + shakeOffset;
+
+    // Soft drop shadow
+    ctx.fillStyle = 'rgba(42, 26, 12, 0.28)';
+    ctx.fillRect(bx + 4, y + 5, w, h);
+
+    // Paper pages edge on right & bottom
+    panel(bx + 4, y + 3, w - 2, h - 2, '#fff9eb', '#cdb793', 1);
+
+    // Book cover base
+    panel(bx, y, w - 4, h - 4, ch.cover, '#3b2412', 1.8);
+    // Spine on left
+    panel(bx, y, 16, h - 4, ch.spine, '#2c190c', 1);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.fillRect(bx + 16, y + 2, 2, h - 8);
+
+    // Gold decorative inner frame
+    const fx = bx + 22;
+    const fy = y + 8;
+    const fw = w - 32;
+    const fh = h - 20;
+    ctx.strokeStyle = ch.accent;
+    ctx.lineWidth = 1.4;
+    if (ch.comingSoon) ctx.setLineDash([4, 3]);
+    ctx.strokeRect(fx, fy, fw, fh);
+    ctx.setLineDash([]);
+
+    // Chapter tag
+    const topTag = ch.comingSoon ? 'FUTURE' : `第 ${ch.id} 章`;
+    text(topTag, fx + fw / 2, y + 22, 10, ch.accent, 'center', true);
+
+    // Emblem medallion
+    ctx.save();
+    ctx.fillStyle = 'rgba(20, 14, 24, 0.25)';
+    ctx.beginPath();
+    ctx.arc(fx + fw / 2, y + 66, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = ch.accent;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
+    drawEmblem(ctx, ch.emblem, fx + fw / 2, y + 66, ch.accent, ch.light);
+
+    // Book title & subtitle
+    text(ch.title, fx + fw / 2, y + 109, 14, '#fffaf0', 'center', true, fw - 6);
+    text(ch.subtitle, fx + fw / 2, y + 127, 9.5, ch.light, 'center', false, fw - 6);
+
+    // Bottom status pill
+    if (ch.unlocked) {
+      const glow = 0.78 + 0.22 * Math.sin(now / 320);
+      ctx.save();
+      ctx.globalAlpha = glow;
+      panel(fx + 6, y + 138, fw - 12, 18, '#ffda82', '#9c5a0e', 1);
+      ctx.restore();
+      text(progressText, fx + fw / 2, y + 147, 9.5, '#472506', 'center', true, fw - 16);
+    } else if (ch.comingSoon) {
+      panel(fx + 6, y + 138, fw - 12, 18, 'rgba(36, 26, 18, 0.35)', ch.accent, 1);
+      text('敬请期待', fx + fw / 2, y + 147, 9.5, '#fff4dc', 'center', true);
+    } else {
+      // Darken locked cover slightly and wrap with iron chains + padlock!
+      ctx.fillStyle = 'rgba(18, 16, 28, 0.34)';
+      ctx.fillRect(bx + 1, y + 1, w - 6, h - 6);
+      drawChainLine(ctx, bx + 4, y + 20, bx + w - 8, y + h - 22);
+      drawChainLine(ctx, bx + w - 8, y + 20, bx + 4, y + h - 22);
+      drawPadlock(ctx, bx + (w - 4) / 2, y + (h - 4) / 2 - 4, 0.95);
+      panel(fx + 4, y + 138, fw - 8, 18, 'rgba(24, 18, 32, 0.82)', '#a699b5', 1);
+      text('锁链封印中', fx + fw / 2, y + 147, 9.5, '#e8dff2', 'center', true);
+    }
+
+    hitAreas.push({
+      x, y, w, h, bypassGuide: true,
+      action: () => actions.selectChapter(ch)
+    });
+  }
+
+  function drawChapterShelf(api, now) {
+    const { width, panel, text, button, levels, completed, uiState, actions } = api;
+
+    // Header
+    panel(10, 6, 340, 38, 'rgba(255, 250, 238, 0.94)', '#d8ae74', 1.5);
+    button('← 首页', 16, 11, 66, 28, actions.openHome, { bypassGuide: true });
+    text('冒险故事书架', width / 2 + 12, 25, 16.5, '#7d440d', 'center', true);
+    text(`${completed.size}/${levels.length}`, 340, 25, 11.5, '#8c5112', 'right', true);
+
+    // Prologue bookmark banner
+    const proDone = completed.has(0);
+    button(`序章 · 王城演武（新兵手记 · 玩法教学）${proDone ? ' ✓' : ''}`, 14, 52, 332, 32, actions.playPrologue, {
+      selected: !proDone,
+      bypassGuide: true
+    });
+
+    // Warm wooden bookshelf container
+    panel(12, 92, 336, 560, 'rgba(255, 248, 234, 0.93)', '#c79b63', 2);
+
+    const cols = 2;
+    const bw = 152;
+    const bh = 166;
+    const gapX = 12;
+    const gapY = 16;
+    const startX = 22;
+    const startY = 104;
+
+    // Wooden shelf ledges behind rows
+    for (let r = 0; r < 3; r++) {
+      const ledgeY = startY + r * (bh + gapY) + bh - 4;
+      panel(16, ledgeY, 328, 10, '#c7935a', '#8c5d2c', 1);
+    }
+
+    CHAPTERS.forEach((ch, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      const x = startX + col * (bw + gapX);
+      const y = startY + row * (bh + gapY);
+
+      let progressText = '点击翻阅 ▶';
+      if (ch.unlocked) {
+        const chLevels = getChapterLevels(levels, ch.id);
+        const doneCount = chLevels.filter(({ index }) => completed.has(index)).length;
+        progressText = `已通 ${doneCount}/${chLevels.length} · 翻阅 ▶`;
+      }
+
+      let shakeOffset = 0;
+      if (uiState.shakeBookId === ch.id && now < uiState.shakeUntil) {
+        const p = (uiState.shakeUntil - now) / 360;
+        shakeOffset = Math.sin(p * Math.PI * 6) * 5 * p;
+      }
+
+      drawBookCover(api, ch, x, y, bw, bh, now, progressText, shakeOffset);
+    });
+
+    // Bottom shelf tip / locked book toast
+    const hasToast = uiState.shelfToast && now < uiState.shelfToastUntil;
+    panel(12, 658, 336, 20, hasToast ? '#ffe9c4' : 'rgba(255, 250, 238, 0.9)', hasToast ? '#d9822b' : '#d9bd92', 1);
+    text(
+      hasToast ? uiState.shelfToast : '选择一本已解锁的故事书，翻开每一关的像素画卷',
+      width / 2, 668, 10.5, hasToast ? '#8c3b08' : '#7c5c38', 'center', hasToast, 324
+    );
+  }
+
+  function drawWarFog(ctx, x, y, size, now) {
+    // Deep mysterious slate-blue mist base
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, size, size);
+    ctx.clip();
+
+    ctx.fillStyle = '#2c384d';
+    ctx.fillRect(x, y, size, size);
+
+    const t = now / 1000;
+    const clouds = [
+      { cx: 0.2, cy: 0.25, r: 0.34, speed: 0.45, color: 'rgba(92, 114, 148, 0.72)' },
+      { cx: 0.75, cy: 0.3, r: 0.38, speed: -0.35, color: 'rgba(116, 138, 173, 0.65)' },
+      { cx: 0.45, cy: 0.68, r: 0.42, speed: 0.3, color: 'rgba(72, 92, 125, 0.78)' },
+      { cx: 0.82, cy: 0.78, r: 0.32, speed: -0.5, color: 'rgba(136, 158, 191, 0.58)' },
+      { cx: 0.18, cy: 0.75, r: 0.3, speed: 0.4, color: 'rgba(105, 128, 163, 0.62)' }
+    ];
+    clouds.forEach((c, idx) => {
+      const ox = Math.sin(t * c.speed + idx * 1.4) * 14;
+      const oy = Math.cos(t * c.speed * 0.8 + idx) * 8;
+      ctx.fillStyle = c.color;
+      ctx.beginPath();
+      ctx.arc(x + c.cx * size + ox, y + c.cy * size + oy, c.r * size, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Subtle swirling fog bands
+    ctx.fillStyle = 'rgba(210, 226, 245, 0.16)';
+    for (let i = 0; i < 4; i++) {
+      const shift = Math.sin(t * 0.7 + i * 1.7) * 18;
+      ctx.fillRect(x - 10 + shift, y + 26 + i * 48, size + 20, 14);
+    }
+
+    // Center mystical question emblem
+    ctx.fillStyle = 'rgba(24, 30, 44, 0.62)';
+    ctx.beginPath();
+    ctx.arc(x + size / 2, y + size / 2 - 6, 30, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(196, 218, 245, 0.65)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#e4f0ff';
+    ctx.font = 'bold 30px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('?', x + size / 2, y + size / 2 - 5);
+
+    ctx.fillStyle = '#c4d8f2';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('战争迷雾笼罩', x + size / 2, y + size / 2 + 40);
+    ctx.restore();
+  }
+
+  function drawBoardPreview(ctx, level, x, y, size, getTone, desaturated = false) {
+    const rows = level.rawRows || level.rows;
+    if (!rows || !rows.length) return;
+    const n = rows.length;
+    const step = size / n;
+    for (let ry = 0; ry < n; ry++) {
+      for (let rx = 0; rx < rows[ry].length; rx++) {
+        const ch = rows[ry][rx];
+        if (ch === '.' || ch === '-') continue;
+        const tone = getTone(level, ch);
+        ctx.fillStyle = tone.main;
+        ctx.fillRect(x + rx * step, y + ry * step, step - 0.3, step - 0.3);
+        ctx.strokeStyle = 'rgba(42, 30, 24, 0.25)';
+        ctx.lineWidth = 0.6;
+        ctx.strokeRect(x + rx * step, y + ry * step, step - 0.3, step - 0.3);
+      }
+    }
+    if (desaturated) {
+      ctx.fillStyle = 'rgba(32, 26, 44, 0.44)';
+      ctx.fillRect(x, y, size, size);
+    }
+  }
+
+  function renderBookPageContent(api, ch, chapterLevels, pageIdx, frontier, now, interactive) {
+    const { ctx, width, panel, text, button, getTone, actions, ink, muted } = api;
+    const entry = chapterLevels[pageIdx];
+    if (!entry) return;
+    const { lvl, index } = entry;
+    const vis = pageVisibility(pageIdx, frontier);
+
+    const px = 28;
+    const py = 62;
+    const pw = 304;
+    const ph = 526;
+
+    // Warm parchment page sheet
+    panel(px, py, pw, ph, '#fffbf0', '#d4b587', 1.5);
+    // Spine inner shadow on left edge
+    const spineGrad = ctx.createLinearGradient(px, 0, px + 22, 0);
+    spineGrad.addColorStop(0, 'rgba(92, 62, 28, 0.22)');
+    spineGrad.addColorStop(1, 'rgba(92, 62, 28, 0)');
+    ctx.fillStyle = spineGrad;
+    ctx.fillRect(px + 1, py + 1, 22, ph - 2);
+
+    // Decorative top & bottom corner accents
+    ctx.strokeStyle = '#e0c292';
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(px + 8, py + 8, pw - 16, ph - 16);
+
+    // Page top header: Level number & status badge
+    const pageTag = `第 ${lvl.id} 关${lvl.isPeak ? (lvl.id === 20 ? ' · BOSS' : ' · 精英') : ''}`;
+    text(pageTag, px + 18, py + 26, 12, lvl.isPeak ? '#c93852' : '#8c5112', 'left', true);
+
+    const badgeMap = {
+      cleared: { label: '★ 已通关', bg: '#dff5e2', border: '#56a868', fg: '#246b37' },
+      current: { label: '当前可挑战', bg: '#ffe39c', border: '#c97812', fg: '#783e06' },
+      locked_preview: { label: '🔒 待解锁', bg: '#eee4d8', border: '#a89684', fg: '#6b5a4d' },
+      fog: { label: '☁ 迷雾中', bg: '#dce6f2', border: '#7b94b0', fg: '#394f69' }
+    };
+    const b = badgeMap[vis];
+    panel(px + pw - 96, py + 15, 80, 22, b.bg, b.border, 1.2);
+    text(b.label, px + pw - 56, py + 26, 10, b.fg, 'center', true);
+
+    // Level title
+    const displayTitle = vis === 'fog' ? '??? · 迷雾深处' : lvl.title;
+    text(displayTitle, width / 2, py + 56, 19, vis === 'fog' ? '#566880' : ink, 'center', true, pw - 36);
+
+    // Main pixel-art board showcase frame (centered, crisp 212x212)
+    const artSize = 212;
+    const artX = Math.round((width - artSize) / 2);
+    const artY = py + 76;
+    panel(artX - 6, artY - 6, artSize + 12, artSize + 12, '#d5e4f2', '#b88d58', 2);
+
+    if (vis === 'fog') {
+      drawWarFog(ctx, artX, artY, artSize, now);
+    } else {
+      drawBoardPreview(ctx, lvl, artX, artY, artSize, getTone, vis === 'locked_preview');
+      if (vis === 'locked_preview') {
+        drawChainLine(ctx, artX + 8, artY + 18, artX + artSize - 8, artY + artSize - 18);
+        drawChainLine(ctx, artX + artSize - 8, artY + 18, artX + 8, artY + artSize - 18);
+        drawPadlock(ctx, artX + artSize / 2, artY + artSize / 2 - 4, 1.25);
+        panel(artX + 26, artY + artSize - 34, artSize - 52, 24, 'rgba(26, 20, 36, 0.86)', '#e5b963', 1.2);
+        text(`通关第 ${lvl.id - 1} 关解锁`, artX + artSize / 2, artY + artSize - 22, 10.5, '#ffebb8', 'center', true);
+      }
+    }
+
+    // Info panel beneath artwork
+    const infoY = artY + artSize + 18;
+    panel(px + 18, infoY, pw - 36, 100, '#f7ebd5', '#d9bd92', 1.2);
+
+    if (vis === 'fog') {
+      text('前方道路被浓密的战争迷雾吞没。', width / 2, infoY + 34, 12, '#4a5c73', 'center', true);
+      text(`当前进度：第 ${Math.min(chapterLevels.length, frontier + 1)} 关`, width / 2, infoY + 58, 11, muted, 'center');
+      text('继续闯关即可逐步驱散迷雾，揭晓像素画卷！', width / 2, infoY + 78, 10.5, '#7c624d', 'center');
+    } else {
+      const side = (lvl.rows?.length || 16) / (lvl.rawTileSize || 16);
+      const gridTag = side > 1 ? '2×2 四宫格旋转' : '单盘像素画';
+      const mechTags = [];
+      if (lvl.vines && lvl.vines.length) mechTags.push('森林藤蔓');
+      if (lvl.armorGroups && lvl.armorGroups.length) mechTags.push('护甲方块');
+      if (lvl.timerGroups && lvl.timerGroups.length) mechTags.push('定时危机');
+      if (lvl.counter) mechTags.push('守卫反制');
+      const mechLine = mechTags.length ? mechTags.join(' · ') : '经典消除解谜';
+
+      text(`守卫：${lvl.guardName || lvl.title}   ·   ${gridTag}`, width / 2, infoY + 22, 11, ink, 'center', true, pw - 52);
+      text(`特色机制：${mechLine}`, width / 2, infoY + 46, 10.5, '#8c5112', 'center', true, pw - 52);
+      const hintLine = vis === 'cleared'
+        ? `★ 已收录图鉴：${lvl.collection?.name || lvl.title}`
+        : (vis === 'locked_preview' ? `可预览画卷轮廓，通关第 ${lvl.id - 1} 关后即可挑战` : (lvl.hint || '点击下方按钮开始解救公主！'));
+      text(hintLine, width / 2, infoY + 74, 10.5, vis === 'cleared' ? '#246b37' : muted, 'center', vis === 'cleared', pw - 52);
+    }
+
+    // Bottom CTA button inside page
+    const btnY = infoY + 114;
+    if (interactive) {
+      if (vis === 'current' || vis === 'cleared') {
+        button(
+          vis === 'cleared' ? '重温本关 →' : '开始挑战 →',
+          px + 42, btnY, pw - 84, 42,
+          () => actions.playLevel(index),
+          { selected: vis === 'current', bypassGuide: true }
+        );
+      } else {
+        button(
+          vis === 'fog' ? '迷雾封锁中' : `需先通关第 ${lvl.id - 1} 关`,
+          px + 42, btnY, pw - 84, 42,
+          () => {},
+          { disabled: true, bypassGuide: true }
+        );
+      }
+    } else {
+      panel(px + 42, btnY, pw - 84, 42, vis === 'current' ? '#ffb946' : '#efe3cd', '#cfa26b', 1.2);
+      text(
+        vis === 'current' ? '开始挑战 →' : (vis === 'cleared' ? '重温本关 →' : (vis === 'fog' ? '迷雾封锁中' : '待解锁')),
+        width / 2, btnY + 21, 12, vis === 'current' ? '#3d2108' : muted, 'center', true
+      );
+    }
+
+    // Page number stamp & swipe hint
+    text(`— 第 ${pageIdx + 1} / ${chapterLevels.length} 页 —`, width / 2, py + ph - 18, 10, muted, 'center', true);
+  }
+
+  function drawPagePeel(api, ch, chapterLevels, topPage, underPage, progress, frontier, now) {
+    const { ctx } = api;
+    const px = 28;
+    const py = 62;
+    const pw = 304;
+    const ph = 526;
+    const p = Math.max(0, Math.min(1, progress));
+
+    // 1. Underneath page rendered 1:1 with zero distortion
+    renderBookPageContent(api, ch, chapterLevels, underPage, frontier, now, false);
+
+    // 2. Top page clipped cleanly at splitX — 1:1 original proportions, zero squashing!
+    const splitX = px + pw * (1 - p);
+    const remainW = Math.max(0, splitX - px);
+    if (remainW > 0.5) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(px, py, remainW, ph);
+      ctx.clip();
+      renderBookPageContent(api, ch, chapterLevels, topPage, frontier, now, false);
+      ctx.restore();
+    }
+
+    // 3. Realistic paper curl strip & soft cast shadow along the peel edge
+    const arc = Math.sin(p * Math.PI);
+    if (arc > 0.015) {
+      const curlW = Math.min(42, 6 + arc * 44);
+      const shadowW = Math.min(44, 8 + arc * 40);
+
+      // Soft cast shadow falling onto the revealed underneath page (right of splitX)
+      const shadowStart = Math.max(px, splitX - 2);
+      const shadowEnd = Math.min(px + pw, splitX + shadowW);
+      if (shadowEnd > shadowStart) {
+        const shadowGrad = ctx.createLinearGradient(shadowStart, 0, shadowEnd, 0);
+        shadowGrad.addColorStop(0, `rgba(42, 26, 10, ${0.34 * arc})`);
+        shadowGrad.addColorStop(0.45, `rgba(42, 26, 10, ${0.14 * arc})`);
+        shadowGrad.addColorStop(1, 'rgba(42, 26, 10, 0)');
+        ctx.fillStyle = shadowGrad;
+        ctx.fillRect(shadowStart, py, shadowEnd - shadowStart, ph);
+      }
+
+      // Curled parchment underside catching warm highlight (left of splitX)
+      const curlLeft = Math.max(px, splitX - curlW);
+      const actualCurlW = splitX - curlLeft;
+      if (actualCurlW > 1) {
+        // Subtle crease shadow just left of the curl on the top page
+        const creaseLeft = Math.max(px, curlLeft - 8);
+        if (curlLeft > creaseLeft) {
+          const creaseGrad = ctx.createLinearGradient(creaseLeft, 0, curlLeft, 0);
+          creaseGrad.addColorStop(0, 'rgba(72, 48, 20, 0)');
+          creaseGrad.addColorStop(1, `rgba(72, 48, 20, ${0.22 * arc})`);
+          ctx.fillStyle = creaseGrad;
+          ctx.fillRect(creaseLeft, py, curlLeft - creaseLeft, ph);
+        }
+
+        // Cylindrical paper-back gradient simulating lifted parchment
+        const curlGrad = ctx.createLinearGradient(curlLeft, 0, splitX, 0);
+        curlGrad.addColorStop(0, '#c8ae82');
+        curlGrad.addColorStop(0.28, '#f7ebd4');
+        curlGrad.addColorStop(0.62, '#fffcf2');
+        curlGrad.addColorStop(0.88, '#e8d4b0');
+        curlGrad.addColorStop(1, '#b69562');
+        ctx.fillStyle = curlGrad;
+        ctx.fillRect(curlLeft, py, actualCurlW, ph);
+
+        // Crisp paper edge highlight & border
+        ctx.strokeStyle = 'rgba(138, 102, 54, 0.72)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(curlLeft + 0.5, py);
+        ctx.lineTo(curlLeft + 0.5, py + ph);
+        ctx.moveTo(splitX - 0.5, py);
+        ctx.lineTo(splitX - 0.5, py + ph);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawBookScreen(api, now) {
+    const { width, panel, text, button, levels, completed, uiState, actions } = api;
+    const ch = CHAPTERS.find((c) => c.id === uiState.bookChapterId) || CHAPTERS[0];
+    const chapterLevels = getChapterLevels(levels, ch.id);
+    if (!chapterLevels.length) return;
+
+    const frontier = getChapterFrontier(chapterLevels, completed);
+    const totalPages = chapterLevels.length;
+    const currentPage = Math.max(0, Math.min(totalPages - 1, uiState.bookPage));
+
+    // Top bar
+    panel(10, 6, 340, 38, 'rgba(255, 250, 238, 0.94)', '#d8ae74', 1.5);
+    button('← 书架', 16, 11, 66, 28, actions.openChapters, { bypassGuide: true });
+    text(`第 ${ch.id} 章 · ${ch.title}`, width / 2 + 4, 25, 14.5, '#7d440d', 'center', true);
+    const targetFrontierPage = Math.min(totalPages - 1, frontier);
+    if (currentPage !== targetFrontierPage) {
+      button('当前关', 284, 11, 58, 28, () => actions.flipToPage(targetFrontierPage), { selected: true, bypassGuide: true });
+    } else {
+      text(`${Math.min(frontier, totalPages)}/${totalPages}`, 338, 25, 11.5, '#8c5112', 'right', true);
+    }
+
+    // Hardcover book shell behind pages (adds real storybook thickness & spine)
+    panel(14, 52, 332, 546, ch.cover, '#2c190c', 2);
+    panel(14, 52, 16, 546, ch.spine, '#221309', 1);
+    // Stacked paper edge layers on right & bottom
+    panel(24, 57, 316, 536, '#efe2c8', '#c9b08a', 1);
+    panel(26, 59, 310, 532, '#f7eedb', '#d4bc96', 1);
+
+    // Interactive drag peel OR animated peel completion
+    const dragPeel = uiState.bookDrag && uiState.bookDrag.active ? uiState.bookDrag : null;
+    const flip = uiState.bookFlip;
+    if (dragPeel) {
+      drawPagePeel(api, ch, chapterLevels, dragPeel.topPage, dragPeel.underPage, dragPeel.progress, frontier, now);
+    } else if (flip) {
+      const rawT = Math.min(1, (now - flip.start) / Math.max(1, flip.duration));
+      // Smooth easeOutCubic for crisp, responsive page settle
+      const ease = 1 - Math.pow(1 - rawT, 3);
+      const progress = flip.fromProgress + (flip.toProgress - flip.fromProgress) * ease;
+      drawPagePeel(api, ch, chapterLevels, flip.topPage, flip.underPage, progress, frontier, now);
+      if (rawT >= 1) {
+        uiState.bookPage = flip.finalPage;
+        uiState.bookFlip = null;
+      }
+    } else {
+      renderBookPageContent(api, ch, chapterLevels, currentPage, frontier, now, true);
+    }
+
+    // Bottom navigation controls: Previous / Page Indicator / Next
+    const canPrev = currentPage > 0;
+    const canNext = currentPage < totalPages - 1;
+    button('◀ 上一页', 14, 610, 96, 36, () => actions.flipPage(-1), { disabled: !canPrev, bypassGuide: true });
+    button('下一页 ▶', 250, 610, 96, 36, () => actions.flipPage(1), { disabled: !canNext, bypassGuide: true });
+
+    panel(118, 612, 124, 32, 'rgba(255, 250, 238, 0.94)', '#cfa26b', 1.2);
+    text(`第 ${currentPage + 1} / ${totalPages} 页`, width / 2, 628, 12, '#7d440d', 'center', true);
+
+    text('左右拖动书页揭开翻阅，或点击按钮切换', width / 2, 662, 10, '#7c624d', 'center');
+  }
+
+  const bookUI = {
+    CHAPTERS,
+    loadSettings,
+    saveSettings,
+    getChapterLevels,
+    getChapterFrontier,
+    pageVisibility,
+    drawHome,
+    drawSettingsModal,
+    drawChapterShelf,
+    drawBookScreen
+  };
+
+  if (typeof module === 'object' && module.exports) module.exports = bookUI;
+  else if (typeof window !== 'undefined') window.BookUI = bookUI;
+}());

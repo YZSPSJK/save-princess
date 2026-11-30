@@ -1,0 +1,2899 @@
+{
+  "chapter": 1,
+  "slug": "ch01",
+  "name": "第 1 章 · 晨露林地",
+  "source": "cfahlgren1/pixel-search (Angais/pixel-art-atlas-1.4m)",
+  "generatedAt": "2026-11-30T07:14:27.434Z",
+  "levels": [
+    {
+      "id": 1,
+      "title": "晨露村口",
+      "category": "scenery",
+      "collectionName": "晨露红铃菇",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/001.png",
+        "selectedCandidate": "001_1.png",
+        "spriteId": 89066,
+        "subject": "bell mushroom",
+        "asymmetry": 0.18,
+        "coverage": 0.7,
+        "colorCount": 4,
+        "rows": [
+          "......AAAA......",
+          ".....ACCBBA.....",
+          "....ACCCBCCA....",
+          "...ADCCBBCCCA...",
+          "..ADBBBBBBBBBA..",
+          ".ACCCBBCCDBBCBA.",
+          "ACCCCBCCCCBCCDBA",
+          "ABCCBBBCCBBCDDBA",
+          "ABBBBBBBBBBBBBBA",
+          "ABBBBAAAAAABBBBA",
+          ".AAAADADDADAAAA.",
+          "..AACCACCACDAA..",
+          "...ACCACCACDA...",
+          "...ACCCCCCCDA...",
+          "....ADDDDDDA....",
+          ".....AAAAAA....."
+        ],
+        "candidates": [
+          {
+            "spriteId": 89066,
+            "subject": "bell mushroom",
+            "query": "bell mushroom",
+            "qualityScore": 275.8,
+            "avgLum": 109,
+            "asymmetry": 0.2,
+            "coverage": 0.7,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "001_1.png"
+          },
+          {
+            "spriteId": 89044,
+            "subject": "bell mushroom",
+            "query": "bell mushroom",
+            "qualityScore": 274.8,
+            "avgLum": 97,
+            "asymmetry": 0.33,
+            "coverage": 0.7,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "001_2.png"
+          },
+          {
+            "spriteId": 89071,
+            "subject": "bell mushroom",
+            "query": "bell mushroom",
+            "qualityScore": 271.3,
+            "avgLum": 102,
+            "asymmetry": 0.33,
+            "coverage": 0.73,
+            "colorCount": 9,
+            "candIndex": 3,
+            "file": "001_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#352a31",
+            "text": "#fff8ec",
+            "count": 58
+          },
+          "B": {
+            "hex": "#d93222",
+            "text": "#fff8ec",
+            "count": 51
+          },
+          "C": {
+            "hex": "#f7d6cb",
+            "text": "#2b1d36",
+            "count": 50
+          },
+          "D": {
+            "hex": "#cb9479",
+            "text": "#2b1d36",
+            "count": 19
+          }
+        },
+        "filled": 178
+      },
+      "monster": {
+        "file": "monsters/001.png",
+        "selectedCandidate": "001_1.png",
+        "spriteId": 155298,
+        "subject": "bubble slime",
+        "candidates": [
+          {
+            "spriteId": 155298,
+            "subject": "bubble slime",
+            "query": "bubble slime",
+            "qualityScore": 292.4,
+            "avgLum": 112,
+            "asymmetry": 0.4,
+            "coverage": 0.69,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "001_1.png"
+          },
+          {
+            "spriteId": 155317,
+            "subject": "bubble slime",
+            "query": "bubble slime",
+            "qualityScore": 292.4,
+            "avgLum": 103,
+            "asymmetry": 0.59,
+            "coverage": 0.71,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "001_2.png"
+          },
+          {
+            "spriteId": 155224,
+            "subject": "bubble slime",
+            "query": "bubble slime",
+            "qualityScore": 289.3,
+            "avgLum": 108,
+            "asymmetry": 0.42,
+            "coverage": 0.68,
+            "colorCount": 8,
+            "candIndex": 3,
+            "file": "001_3.png"
+          }
+        ]
+      },
+      "guardName": "气泡史莱姆",
+      "story": "你拉响离村后的第一支箭，气泡史莱姆「噗嗤」一声缩成一团滚进了草丛。回头望去，村口巨大的晨露红铃菇在朝阳下闪着鲜亮红光——属于你的拯救公主之旅，正式启程了。"
+    },
+    {
+      "id": 2,
+      "title": "启程早餐",
+      "category": "food",
+      "collectionName": "培根煎蛋早餐盘",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/002.png",
+        "selectedCandidate": "002_1.png",
+        "spriteId": 47180,
+        "subject": "bacon and eggs plate",
+        "asymmetry": 0.58,
+        "coverage": 0.8,
+        "colorCount": 5,
+        "rows": [
+          "......AAAAA.....",
+          "...AAAACCCCA....",
+          "..ADDACCCCCCA...",
+          ".ADCDACCCCCCCA..",
+          ".ADCDADCCCCCDBA.",
+          ".ADCDAACCCCCCDBA",
+          "ABADCDEADCDDDABA",
+          "ABADCDAEADBBBEBA",
+          "ABBADCDBEBBBBBBA",
+          "ABBADCDABBCCCBBA",
+          "ABBADCDABCCCDBBA",
+          "ABBADCDABBDDDBEA",
+          ".ABBACDACBBBBEA.",
+          "..ABBAABDEEEEA..",
+          "...AABBBBBBBA...",
+          ".....AAAAAAA...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 47180,
+            "subject": "bacon and eggs plate",
+            "query": "bacon and eggs plate",
+            "qualityScore": 356.9,
+            "avgLum": 119,
+            "asymmetry": 0.71,
+            "coverage": 0.8,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "002_1.png"
+          },
+          {
+            "spriteId": 47316,
+            "subject": "bacon and eggs plate",
+            "query": "bacon and eggs plate",
+            "qualityScore": 356.2,
+            "avgLum": 129,
+            "asymmetry": 0.68,
+            "coverage": 0.57,
+            "colorCount": 9,
+            "candIndex": 2,
+            "file": "002_2.png"
+          },
+          {
+            "spriteId": 47197,
+            "subject": "bacon and eggs plate",
+            "query": "bacon and eggs plate",
+            "qualityScore": 355.8,
+            "avgLum": 110,
+            "asymmetry": 0.77,
+            "coverage": 0.67,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "002_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#462837",
+            "text": "#fff8ec",
+            "count": 66
+          },
+          "B": {
+            "hex": "#cdd8e0",
+            "text": "#2b1d36",
+            "count": 50
+          },
+          "C": {
+            "hex": "#fca74c",
+            "text": "#2b1d36",
+            "count": 46
+          },
+          "D": {
+            "hex": "#d23923",
+            "text": "#fff8ec",
+            "count": 34
+          },
+          "E": {
+            "hex": "#496fa7",
+            "text": "#fff8ec",
+            "count": 10
+          }
+        },
+        "filled": 206
+      },
+      "monster": {
+        "file": "monsters/002.png",
+        "selectedCandidate": "002_1.png",
+        "spriteId": 1329327,
+        "subject": "vampire bat",
+        "candidates": [
+          {
+            "spriteId": 1329327,
+            "subject": "vampire bat",
+            "query": "vampire bat",
+            "qualityScore": 264.1,
+            "avgLum": 70,
+            "asymmetry": 0.24,
+            "coverage": 0.73,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "002_1.png"
+          },
+          {
+            "spriteId": 1329251,
+            "subject": "vampire bat",
+            "query": "vampire bat",
+            "qualityScore": 245.8,
+            "avgLum": 40,
+            "asymmetry": 0.2,
+            "coverage": 0.57,
+            "colorCount": 4,
+            "candIndex": 2,
+            "file": "002_2.png"
+          },
+          {
+            "spriteId": 1329232,
+            "subject": "vampire bat",
+            "query": "vampire bat",
+            "qualityScore": 239.7,
+            "avgLum": 43,
+            "asymmetry": 0.17,
+            "coverage": 0.67,
+            "colorCount": 3,
+            "candIndex": 3,
+            "file": "002_3.png"
+          }
+        ]
+      },
+      "guardName": "尖耳蝙蝠",
+      "story": "赶跑捣乱的蝙蝠后，你趁热咬下一口焦脆的培根与流心太阳蛋，温热的香气顺着喉咙散开。吃饱喝足后，整个人重新充满了踏上远方的勇气。"
+    },
+    {
+      "id": 3,
+      "title": "铁匠铺的赠礼",
+      "category": "weapon",
+      "collectionName": "橡木长弓",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/003.png",
+        "selectedCandidate": "003_1.png",
+        "spriteId": 128931,
+        "subject": "bow and arrow",
+        "asymmetry": 0.75,
+        "coverage": 0.36,
+        "colorCount": 4,
+        "rows": [
+          ".......AA.......",
+          "......ACA.......",
+          ".....ACAB.......",
+          "....ACA..D......",
+          "...ACAA...B.....",
+          "...ACA.....B....",
+          ".AADAA......DA..",
+          "ADDBBBBBBBBBBBA.",
+          "ABBAAAAAAAAAAA..",
+          ".AAACA.....B....",
+          "...ACA....B.....",
+          "...AACA..B......",
+          "....AACAB.......",
+          ".....AACA.......",
+          "......AAA.......",
+          ".......AA......."
+        ],
+        "candidates": [
+          {
+            "spriteId": 128931,
+            "subject": "bow and arrow",
+            "query": "bow and arrow",
+            "qualityScore": 267.7,
+            "avgLum": 56,
+            "asymmetry": 0.83,
+            "coverage": 0.36,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "003_1.png"
+          },
+          {
+            "spriteId": 128946,
+            "subject": "bow and arrow",
+            "query": "bow and arrow",
+            "qualityScore": 262.6,
+            "avgLum": 48,
+            "asymmetry": 0.78,
+            "coverage": 0.47,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "003_2.png"
+          },
+          {
+            "spriteId": 128884,
+            "subject": "bow and arrow",
+            "query": "bow and arrow",
+            "qualityScore": 261.5,
+            "avgLum": 50,
+            "asymmetry": 0.7,
+            "coverage": 0.45,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "003_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#372c42",
+            "text": "#fff8ec",
+            "count": 52
+          },
+          "B": {
+            "hex": "#3474d0",
+            "text": "#fff8ec",
+            "count": 20
+          },
+          "C": {
+            "hex": "#a25220",
+            "text": "#fff8ec",
+            "count": 10
+          },
+          "D": {
+            "hex": "#79ddf7",
+            "text": "#2b1d36",
+            "count": 5
+          }
+        },
+        "filled": 87
+      },
+      "monster": {
+        "file": "monsters/003.png",
+        "selectedCandidate": "003_1.png",
+        "spriteId": 1061347,
+        "subject": "scarab beetle",
+        "candidates": [
+          {
+            "spriteId": 1061347,
+            "subject": "scarab beetle",
+            "query": "scarab beetle",
+            "qualityScore": 224.1,
+            "avgLum": 42,
+            "asymmetry": 0.77,
+            "coverage": 0.56,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "003_1.png"
+          },
+          {
+            "spriteId": 1061231,
+            "subject": "scarab beetle",
+            "query": "scarab beetle",
+            "qualityScore": 221.6,
+            "avgLum": 60,
+            "asymmetry": 0.72,
+            "coverage": 0.69,
+            "colorCount": 9,
+            "candIndex": 2,
+            "file": "003_2.png"
+          },
+          {
+            "spriteId": 1061275,
+            "subject": "scarab beetle",
+            "query": "scarab beetle",
+            "qualityScore": 219.4,
+            "avgLum": 53,
+            "asymmetry": 0.29,
+            "coverage": 0.65,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "003_3.png"
+          }
+        ]
+      },
+      "guardName": "晶壳甲虫",
+      "story": "你帮铁匠铺清除了晶壳甲虫，豪爽的老铁匠哈哈大笑，从墙角取下一张涂满松脂的**橡木长弓**与羽箭递给你：「带着它去救公主吧！」握住微温的弓柄，你感觉箭矢比从前稳了不少。"
+    },
+    {
+      "id": 4,
+      "title": "老铁匠巴克",
+      "category": "companion",
+      "collectionName": "铁匠大叔·巴克",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/004.png",
+        "selectedCandidate": "004_1.png",
+        "spriteId": 388209,
+        "subject": "dwarf blacksmith",
+        "asymmetry": 0.77,
+        "coverage": 0.73,
+        "colorCount": 5,
+        "rows": [
+          ".A......AAAA....",
+          "ADAAAA.ADDDDA...",
+          "ADEEADADDDDDA...",
+          "ADEAADACBDBDDA..",
+          "ADAAAEADADADCA..",
+          ".A.AEAABCCCCBA..",
+          "...AEABCBBCCBEA.",
+          "...ABABBCCBCBEA.",
+          "..ADDCBCCCCBABEA",
+          "..ADCBACCCCBACDA",
+          "..ABAAACCCBACDDA",
+          "..ABA.ABCCBACDD.",
+          "..ABA.AABBABBAA.",
+          "..ABA.AAAAAAAA..",
+          "..ABAAAAAAABBA..",
+          "...A.AAAAAAAAA.."
+        ],
+        "candidates": [
+          {
+            "spriteId": 388209,
+            "subject": "dwarf blacksmith",
+            "query": "dwarf blacksmith",
+            "qualityScore": 260.8,
+            "avgLum": 67,
+            "asymmetry": 0.77,
+            "coverage": 0.73,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "004_1.png"
+          },
+          {
+            "spriteId": 388280,
+            "subject": "dwarf blacksmith",
+            "query": "dwarf blacksmith",
+            "qualityScore": 258.4,
+            "avgLum": 66,
+            "asymmetry": 0.7,
+            "coverage": 0.73,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "004_2.png"
+          },
+          {
+            "spriteId": 388295,
+            "subject": "dwarf blacksmith",
+            "query": "dwarf blacksmith",
+            "qualityScore": 258.1,
+            "avgLum": 61,
+            "asymmetry": 0.83,
+            "coverage": 0.67,
+            "colorCount": 9,
+            "candIndex": 3,
+            "file": "004_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#352b39",
+            "text": "#fff8ec",
+            "count": 93
+          },
+          "B": {
+            "hex": "#812d24",
+            "text": "#fff8ec",
+            "count": 32
+          },
+          "C": {
+            "hex": "#e0622b",
+            "text": "#fff8ec",
+            "count": 30
+          },
+          "D": {
+            "hex": "#e5b19c",
+            "text": "#2b1d36",
+            "count": 29
+          },
+          "E": {
+            "hex": "#5d6178",
+            "text": "#fff8ec",
+            "count": 9
+          }
+        },
+        "filled": 193
+      },
+      "monster": {
+        "file": "monsters/004.png",
+        "selectedCandidate": "004_1.png",
+        "spriteId": 238466,
+        "subject": "chipmunk",
+        "candidates": [
+          {
+            "spriteId": 238466,
+            "subject": "chipmunk",
+            "query": "chipmunk",
+            "qualityScore": 222.2,
+            "avgLum": 90,
+            "asymmetry": 0.83,
+            "coverage": 0.75,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "004_1.png"
+          },
+          {
+            "spriteId": 238435,
+            "subject": "chipmunk",
+            "query": "chipmunk",
+            "qualityScore": 220.1,
+            "avgLum": 101,
+            "asymmetry": 0.82,
+            "coverage": 0.68,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "004_2.png"
+          },
+          {
+            "spriteId": 238498,
+            "subject": "chipmunk",
+            "query": "chipmunk",
+            "qualityScore": 218.7,
+            "avgLum": 98,
+            "asymmetry": 0.65,
+            "coverage": 0.7,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "004_3.png"
+          }
+        ]
+      },
+      "guardName": "琥珀花栗鼠",
+      "story": "击退花栗鼠后，巴克大叔拍着你的肩膀递来一袋备用箭羽，叮嘱你今后若在旅途中找到精灵木或稀有矿石，随时可以找各地工坊升级武器。目送他挥舞铁锤告别，你知道身后有人为你守着归途。"
+    },
+    {
+      "id": 5,
+      "title": "清溪睡莲",
+      "category": "scenery",
+      "collectionName": "清溪睡莲",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/005.png",
+        "selectedCandidate": "005_1.png",
+        "spriteId": 1357922,
+        "subject": "water lily",
+        "asymmetry": 0.75,
+        "coverage": 0.67,
+        "colorCount": 5,
+        "rows": [
+          ".........AA.....",
+          ".....A..ABBA....",
+          "....ABA.ABBAA...",
+          "....ABBABBBABA..",
+          ".AAAABBBEBCBBA..",
+          "ABBBACEEDDEBBAA.",
+          "ABBBBEDEDEDECBBA",
+          ".ACBBDDDEDEDBBCA",
+          "..ACBEBDDEDBBCA.",
+          ".AAACBBBEDBBCA..",
+          "ABBCCDCCBDBDCA..",
+          "ACCCCCACCCCCBBA.",
+          ".AAAAACCCACBBBA.",
+          ".....ABBBAACCCA.",
+          ".....ACBA..AAA..",
+          "......AA........"
+        ],
+        "candidates": [
+          {
+            "spriteId": 1357922,
+            "subject": "water lily",
+            "query": "water lily",
+            "qualityScore": 292.8,
+            "avgLum": 126,
+            "asymmetry": 0.79,
+            "coverage": 0.67,
+            "colorCount": 10,
+            "candIndex": 1,
+            "file": "005_1.png"
+          },
+          {
+            "spriteId": 1358032,
+            "subject": "water lily",
+            "query": "water lily",
+            "qualityScore": 290.6,
+            "avgLum": 140,
+            "asymmetry": 0.16,
+            "coverage": 0.66,
+            "colorCount": 8,
+            "candIndex": 2,
+            "file": "005_2.png"
+          },
+          {
+            "spriteId": 1357938,
+            "subject": "water lily",
+            "query": "water lily",
+            "qualityScore": 288.1,
+            "avgLum": 119,
+            "asymmetry": 0.76,
+            "coverage": 0.59,
+            "colorCount": 9,
+            "candIndex": 3,
+            "file": "005_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#322a3b",
+            "text": "#fff8ec",
+            "count": 56
+          },
+          "B": {
+            "hex": "#d4e7f5",
+            "text": "#2b1d36",
+            "count": 54
+          },
+          "C": {
+            "hex": "#5388ad",
+            "text": "#fff8ec",
+            "count": 32
+          },
+          "D": {
+            "hex": "#ee6e32",
+            "text": "#fff8ec",
+            "count": 17
+          },
+          "E": {
+            "hex": "#ffd545",
+            "text": "#2b1d36",
+            "count": 13
+          }
+        },
+        "filled": 172
+      },
+      "monster": {
+        "file": "monsters/005.png",
+        "selectedCandidate": "005_1.png",
+        "spriteId": 470961,
+        "subject": "flower fairy",
+        "candidates": [
+          {
+            "spriteId": 470961,
+            "subject": "flower fairy",
+            "query": "flower fairy",
+            "qualityScore": 298.2,
+            "avgLum": 139,
+            "asymmetry": 0.8,
+            "coverage": 0.52,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "005_1.png"
+          },
+          {
+            "spriteId": 470993,
+            "subject": "flower fairy",
+            "query": "flower fairy",
+            "qualityScore": 297.5,
+            "avgLum": 129,
+            "asymmetry": 0.66,
+            "coverage": 0.66,
+            "colorCount": 8,
+            "candIndex": 2,
+            "file": "005_2.png"
+          },
+          {
+            "spriteId": 470867,
+            "subject": "flower fairy",
+            "query": "flower fairy",
+            "qualityScore": 296.4,
+            "avgLum": 139,
+            "asymmetry": 0.57,
+            "coverage": 0.55,
+            "colorCount": 8,
+            "candIndex": 3,
+            "file": "005_3.png"
+          }
+        ]
+      },
+      "guardName": "淘气花仙子",
+      "story": "冰霜在箭雨下消融，淘气花仙子咯咯笑着躲进花瓣深处。清溪水面上的洁白睡莲随波轻摇，几尾银色小鱼受惊跃出水面，在阳光下划出一道亮闪闪的弧线。"
+    },
+    {
+      "id": 6,
+      "title": "松果小偷",
+      "category": "pet",
+      "collectionName": "橡果松鼠·团团",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/006.png",
+        "selectedCandidate": "006_1.png",
+        "spriteId": 1183987,
+        "subject": "squirrel",
+        "asymmetry": 0.78,
+        "coverage": 0.72,
+        "colorCount": 4,
+        "rows": [
+          ".........AAAA...",
+          "..AA..AAABBBBA..",
+          ".ADAAABDABBBBBA.",
+          ".ADBBBBAABBBCCBA",
+          ".ABBBBBBABBBCACA",
+          ".ACBBCABABBCAABA",
+          "ACABBAACADBCABBA",
+          "ACCAACCCADBCAAA.",
+          ".ACCCCCDBADBCA..",
+          "..ABBBDBBBADBA..",
+          ".ABACABBDBADBA..",
+          ".ADACADABBADBA..",
+          ".AACCCABBBADBA..",
+          ".ADBCCDBBBABA...",
+          ".ADDBBADDDAA....",
+          ".AAAAADDDA......"
+        ],
+        "candidates": [
+          {
+            "spriteId": 1183987,
+            "subject": "squirrel",
+            "query": "squirrel",
+            "qualityScore": 217.9,
+            "avgLum": 83,
+            "asymmetry": 0.79,
+            "coverage": 0.72,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "006_1.png"
+          },
+          {
+            "spriteId": 1183981,
+            "subject": "squirrel",
+            "query": "squirrel",
+            "qualityScore": 217.3,
+            "avgLum": 77,
+            "asymmetry": 0.67,
+            "coverage": 0.72,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "006_2.png"
+          },
+          {
+            "spriteId": 1183993,
+            "subject": "squirrel",
+            "query": "squirrel",
+            "qualityScore": 215.5,
+            "avgLum": 78,
+            "asymmetry": 0.89,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "006_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#34293a",
+            "text": "#fff8ec",
+            "count": 79
+          },
+          "B": {
+            "hex": "#cc662c",
+            "text": "#fff8ec",
+            "count": 67
+          },
+          "C": {
+            "hex": "#fedba8",
+            "text": "#2b1d36",
+            "count": 29
+          },
+          "D": {
+            "hex": "#733221",
+            "text": "#fff8ec",
+            "count": 25
+          }
+        },
+        "filled": 200
+      },
+      "monster": {
+        "file": "monsters/006.png",
+        "selectedCandidate": "006_1.png",
+        "spriteId": 595861,
+        "subject": "hedgehog",
+        "candidates": [
+          {
+            "spriteId": 595861,
+            "subject": "hedgehog",
+            "query": "hedgehog",
+            "qualityScore": 242.7,
+            "avgLum": 73,
+            "asymmetry": 0.57,
+            "coverage": 0.68,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "006_1.png"
+          },
+          {
+            "spriteId": 595824,
+            "subject": "hedgehog",
+            "query": "hedgehog",
+            "qualityScore": 240.3,
+            "avgLum": 90,
+            "asymmetry": 0.41,
+            "coverage": 0.73,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "006_2.png"
+          },
+          {
+            "spriteId": 595749,
+            "subject": "hedgehog",
+            "query": "hedgehog",
+            "qualityScore": 236,
+            "avgLum": 70,
+            "asymmetry": 0.61,
+            "coverage": 0.71,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "006_3.png"
+          }
+        ]
+      },
+      "guardName": "铁盾刺猬",
+      "story": "你旋转角度绕开护盾击退了刺猬。受惊的小松鼠探出圆溜溜的眼睛，犹豫片刻后「嗖」地跳上你的肩头，把最宝贝的橡果塞进你衣领里。你给它取名**团团**，从此旅途多了一位毛茸茸的侦察兵。"
+    },
+    {
+      "id": 7,
+      "title": "林冠岔道",
+      "category": "monster",
+      "collectionName": "裂岩猫头鹰",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/007.png",
+        "selectedCandidate": "007_1.png",
+        "spriteId": 618430,
+        "subject": "horned owl",
+        "asymmetry": 0.04,
+        "coverage": 0.66,
+        "colorCount": 3,
+        "rows": [
+          "......ACAA......",
+          "..AA.ABCCBA.AA..",
+          "..ABAABCBBAABA..",
+          "..ACBCCCCCCBCA..",
+          "...ACBBCCBBCA...",
+          "..ACBABBBBABCA..",
+          "..ABABABBABABA..",
+          "..ABAAABBAAABA..",
+          "..ABBABCBBABBA..",
+          "...ABBBCCBBBA...",
+          "..ACCAAAAAACCA..",
+          "..ACCBBBBBBCCA..",
+          "..ACABBBBBBACA..",
+          "...AACBBBBCAA...",
+          "....ACCCCCCA....",
+          ".....ACAACA....."
+        ],
+        "candidates": [
+          {
+            "spriteId": 618430,
+            "subject": "horned owl",
+            "query": "horned owl",
+            "qualityScore": 267.2,
+            "avgLum": 102,
+            "asymmetry": 0.3,
+            "coverage": 0.66,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "007_1.png"
+          },
+          {
+            "spriteId": 618444,
+            "subject": "horned owl",
+            "query": "horned owl",
+            "qualityScore": 265.2,
+            "avgLum": 81,
+            "asymmetry": 0.43,
+            "coverage": 0.68,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "007_2.png"
+          },
+          {
+            "spriteId": 618437,
+            "subject": "horned owl",
+            "query": "horned owl",
+            "qualityScore": 264.4,
+            "avgLum": 84,
+            "asymmetry": 0.45,
+            "coverage": 0.64,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "007_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#362b3c",
+            "text": "#fff8ec",
+            "count": 67
+          },
+          "B": {
+            "hex": "#ecd0aa",
+            "text": "#2b1d36",
+            "count": 58
+          },
+          "C": {
+            "hex": "#91553b",
+            "text": "#fff8ec",
+            "count": 41
+          }
+        },
+        "filled": 166
+      },
+      "monster": {
+        "file": "monsters/007.png",
+        "selectedCandidate": "007_1.png",
+        "spriteId": 860132,
+        "subject": "owl",
+        "candidates": [
+          {
+            "spriteId": 860132,
+            "subject": "owl",
+            "query": "owl",
+            "qualityScore": 218.6,
+            "avgLum": 91,
+            "asymmetry": 0.6,
+            "coverage": 0.62,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "007_1.png"
+          },
+          {
+            "spriteId": 860151,
+            "subject": "owl",
+            "query": "owl",
+            "qualityScore": 216,
+            "avgLum": 103,
+            "asymmetry": 0.34,
+            "coverage": 0.56,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "007_2.png"
+          },
+          {
+            "spriteId": 860129,
+            "subject": "owl",
+            "query": "owl",
+            "qualityScore": 215.5,
+            "avgLum": 111,
+            "asymmetry": 0.61,
+            "coverage": 0.78,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "007_3.png"
+          }
+        ]
+      },
+      "guardName": "裂岩猫头鹰",
+      "story": "面对灵活多变的林冠树影，你学会了分别转动局部子格与外圈整盘，一箭震落了猫头鹰的羽翼。它长鸣一声钻入云层，林冠深处终于透下一束明亮的日光。"
+    },
+    {
+      "id": 8,
+      "title": "金箭印记",
+      "category": "technique",
+      "collectionName": "《疾风连珠箭》",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/008.png",
+        "selectedCandidate": "008_1.png",
+        "spriteId": 36847,
+        "subject": "arrow volley symbol",
+        "asymmetry": 0.42,
+        "coverage": 0.62,
+        "colorCount": 5,
+        "rows": [
+          "................",
+          "......AAAAA.....",
+          "....AACCCCCA....",
+          "...ACBDDEEEDA...",
+          "..ACBDDDDDDEDA..",
+          "..ABDDDBBBDDEDA.",
+          ".ACBDDBCCCBBEDA.",
+          ".ACBDBCAAACBDDA.",
+          ".ACBDBA..ACBDDA.",
+          ".ACBDCA..ACBDDA.",
+          "AACBDCA..ACBDBAA",
+          "ACBBBBCAACBBBBCA",
+          ".ACBBCA..ACBBCA.",
+          "..ABBA....ABBA..",
+          "...AC......AC...",
+          "...AA......AA..."
+        ],
+        "candidates": [
+          {
+            "spriteId": 36847,
+            "subject": "arrow volley symbol",
+            "query": "arrow volley symbol",
+            "qualityScore": 315.4,
+            "avgLum": 95,
+            "asymmetry": 0.4,
+            "coverage": 0.62,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "008_1.png"
+          },
+          {
+            "spriteId": 36835,
+            "subject": "arrow volley symbol",
+            "query": "arrow volley symbol",
+            "qualityScore": 308.7,
+            "avgLum": 117,
+            "asymmetry": 0.94,
+            "coverage": 0.49,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "008_2.png"
+          },
+          {
+            "spriteId": 36855,
+            "subject": "arrow volley symbol",
+            "query": "arrow volley symbol",
+            "qualityScore": 305.7,
+            "avgLum": 63,
+            "asymmetry": 0.92,
+            "coverage": 0.64,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "008_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#322a3c",
+            "text": "#fff8ec",
+            "count": 53
+          },
+          "B": {
+            "hex": "#fb741e",
+            "text": "#2b1d36",
+            "count": 37
+          },
+          "C": {
+            "hex": "#a81d17",
+            "text": "#fff8ec",
+            "count": 32
+          },
+          "D": {
+            "hex": "#ffbe47",
+            "text": "#2b1d36",
+            "count": 30
+          },
+          "E": {
+            "hex": "#fdeab5",
+            "text": "#2b1d36",
+            "count": 6
+          }
+        },
+        "filled": 158
+      },
+      "monster": {
+        "file": "monsters/008.png",
+        "selectedCandidate": "008_1.png",
+        "spriteId": 314309,
+        "subject": "crystal golem",
+        "candidates": [
+          {
+            "spriteId": 314309,
+            "subject": "crystal golem",
+            "query": "crystal golem",
+            "qualityScore": 285,
+            "avgLum": 117,
+            "asymmetry": 0.58,
+            "coverage": 0.69,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "008_1.png"
+          },
+          {
+            "spriteId": 314352,
+            "subject": "crystal golem",
+            "query": "crystal golem",
+            "qualityScore": 284.2,
+            "avgLum": 113,
+            "asymmetry": 0.71,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "008_2.png"
+          },
+          {
+            "spriteId": 314357,
+            "subject": "crystal golem",
+            "query": "crystal golem",
+            "qualityScore": 283.8,
+            "avgLum": 114,
+            "asymmetry": 0.49,
+            "coverage": 0.68,
+            "colorCount": 8,
+            "candIndex": 3,
+            "file": "008_3.png"
+          }
+        ]
+      },
+      "guardName": "水晶石傀",
+      "story": "击碎水晶石傀后，空中的金色箭影化作微风拂过你的指尖。你领悟了失传的**《疾风连珠箭》**要诀——搭箭、呼吸、连发一气呵成，出箭节奏变得更加凌厉。"
+    },
+    {
+      "id": 9,
+      "title": "林间烤肉香",
+      "category": "food",
+      "collectionName": "篝火带骨烤肉",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/009.png",
+        "selectedCandidate": "009_1.png",
+        "spriteId": 766152,
+        "subject": "meat on a bone",
+        "asymmetry": 0.81,
+        "coverage": 0.64,
+        "colorCount": 5,
+        "rows": [
+          "....BBBB........",
+          "...BAAAABDEC....",
+          "..BCCCCCABDCD...",
+          ".BCDDDDCAABDD...",
+          "BACDACDCAAAB....",
+          "BACDAADCAAAB....",
+          "BACDDDCAAAAB....",
+          "BADCCCAAADAB....",
+          "BAAAAAAAADAB....",
+          ".BAAAAAAAAAB....",
+          ".BBBBCCAAACEBBB.",
+          "..BBCEDBBBDCEEEB",
+          "...DCCCD..BDCCCB",
+          "...DDDD...BDCBB.",
+          "....DD....BDCB..",
+          "...........BB..."
+        ],
+        "candidates": [
+          {
+            "spriteId": 766152,
+            "subject": "meat on a bone",
+            "query": "meat on a bone",
+            "qualityScore": 325.5,
+            "avgLum": 85,
+            "asymmetry": 0.77,
+            "coverage": 0.64,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "009_1.png"
+          },
+          {
+            "spriteId": 766166,
+            "subject": "meat on a bone",
+            "query": "meat on a bone",
+            "qualityScore": 325,
+            "avgLum": 81,
+            "asymmetry": 0.75,
+            "coverage": 0.69,
+            "colorCount": 9,
+            "candIndex": 2,
+            "file": "009_2.png"
+          },
+          {
+            "spriteId": 766187,
+            "subject": "meat on a bone",
+            "query": "meat on a bone",
+            "qualityScore": 322.4,
+            "avgLum": 78,
+            "asymmetry": 0.87,
+            "coverage": 0.52,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "009_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#7f2b1d",
+            "text": "#fff8ec",
+            "count": 49
+          },
+          "B": {
+            "hex": "#352939",
+            "text": "#fff8ec",
+            "count": 44
+          },
+          "C": {
+            "hex": "#eeab80",
+            "text": "#2b1d36",
+            "count": 32
+          },
+          "D": {
+            "hex": "#cf4c30",
+            "text": "#fff8ec",
+            "count": 32
+          },
+          "E": {
+            "hex": "#f2e7c6",
+            "text": "#2b1d36",
+            "count": 6
+          }
+        },
+        "filled": 163
+      },
+      "monster": {
+        "file": "monsters/009.png",
+        "selectedCandidate": "009_1.png",
+        "spriteId": 486542,
+        "subject": "fox kit",
+        "candidates": [
+          {
+            "spriteId": 486542,
+            "subject": "fox kit",
+            "query": "fox kit",
+            "qualityScore": 282,
+            "avgLum": 91,
+            "asymmetry": 0.66,
+            "coverage": 0.71,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "009_1.png"
+          },
+          {
+            "spriteId": 486573,
+            "subject": "fox kit",
+            "query": "fox kit",
+            "qualityScore": 276.1,
+            "avgLum": 86,
+            "asymmetry": 0.67,
+            "coverage": 0.67,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "009_2.png"
+          },
+          {
+            "spriteId": 486583,
+            "subject": "fox kit",
+            "query": "fox kit",
+            "qualityScore": 275.9,
+            "avgLum": 79,
+            "asymmetry": 0.7,
+            "coverage": 0.68,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "009_3.png"
+          }
+        ]
+      },
+      "guardName": "赤尾小狐",
+      "story": "在彩虹弓手的助阵下赶走调皮的小狐，你和团团围着暖洋洋的篝火分食带骨烤肉。香气在林间弥漫，团团吃得腮帮子鼓鼓的，连胡须上都沾了一点蜜汁。"
+    },
+    {
+      "id": 10,
+      "title": "月潭奇光",
+      "category": "encounter",
+      "collectionName": "林夜许愿弯月",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/010.png",
+        "selectedCandidate": "010_1.png",
+        "spriteId": 301549,
+        "subject": "crescent moon",
+        "asymmetry": 0.71,
+        "coverage": 0.58,
+        "colorCount": 5,
+        "rows": [
+          ".....BBBBBB.....",
+          "....BAAADDAB....",
+          ".....BBAAADDB...",
+          ".......BAAADDB..",
+          "........BAAADAB.",
+          "........BAAAAAB.",
+          "........BAAAAACB",
+          "........BBAABACB",
+          ".......BEEBBEECB",
+          "BB.....BDAAAAACB",
+          "BAB...BDAAAAAACB",
+          "BCABBBDAAAAAACB.",
+          ".BCAAAAAAAAACCB.",
+          "..BCCAAAAAACCB..",
+          "...BBCCCCCCBB...",
+          ".....BBBBBB....."
+        ],
+        "candidates": [
+          {
+            "spriteId": 301549,
+            "subject": "crescent moon",
+            "query": "crescent moon",
+            "qualityScore": 287.1,
+            "avgLum": 132,
+            "asymmetry": 0.67,
+            "coverage": 0.58,
+            "colorCount": 3,
+            "candIndex": 1,
+            "file": "010_1.png"
+          },
+          {
+            "spriteId": 301539,
+            "subject": "crescent moon",
+            "query": "crescent moon",
+            "qualityScore": 286.7,
+            "avgLum": 131,
+            "asymmetry": 0.61,
+            "coverage": 0.62,
+            "colorCount": 3,
+            "candIndex": 2,
+            "file": "010_2.png"
+          },
+          {
+            "spriteId": 301530,
+            "subject": "crescent moon",
+            "query": "crescent moon",
+            "qualityScore": 286.1,
+            "avgLum": 128,
+            "asymmetry": 0.58,
+            "coverage": 0.67,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "010_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#ffdb6b",
+            "text": "#2b1d36",
+            "count": 61
+          },
+          "B": {
+            "hex": "#332a40",
+            "text": "#fff8ec",
+            "count": 54
+          },
+          "C": {
+            "hex": "#ec8c3b",
+            "text": "#2b1d36",
+            "count": 20
+          },
+          "D": {
+            "hex": "#fdf2b4",
+            "text": "#2b1d36",
+            "count": 10
+          },
+          "E": {
+            "hex": "#f85e76",
+            "text": "#fff8ec",
+            "count": 4
+          }
+        },
+        "filled": 149
+      },
+      "monster": {
+        "file": "monsters/010.png",
+        "selectedCandidate": "010_1.png",
+        "spriteId": 1356939,
+        "subject": "water elemental",
+        "candidates": [
+          {
+            "spriteId": 1356939,
+            "subject": "water elemental",
+            "query": "water elemental",
+            "qualityScore": 290.9,
+            "avgLum": 111,
+            "asymmetry": 0.78,
+            "coverage": 0.63,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "010_1.png"
+          },
+          {
+            "spriteId": 1356924,
+            "subject": "water elemental",
+            "query": "water elemental",
+            "qualityScore": 290.8,
+            "avgLum": 111,
+            "asymmetry": 0.59,
+            "coverage": 0.72,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "010_2.png"
+          },
+          {
+            "spriteId": 1356849,
+            "subject": "water elemental",
+            "query": "water elemental",
+            "qualityScore": 288.9,
+            "avgLum": 103,
+            "asymmetry": 0.66,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "010_3.png"
+          }
+        ]
+      },
+      "guardName": "迷雾水妖",
+      "story": "迷雾散去后，金灿灿的许愿弯月洒下柔和月辉，一枚温润的露珠轻落在你掌心。传说被弯月祝福的旅人总能逢凶化吉，远方的林冠高塔也传来了微弱回响。"
+    },
+    {
+      "id": 11,
+      "title": "精灵斥候莉雅",
+      "category": "companion",
+      "collectionName": "精灵斥候·莉雅",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/011.png",
+        "selectedCandidate": "011_1.png",
+        "spriteId": 406254,
+        "subject": "elf archer",
+        "asymmetry": 0.82,
+        "coverage": 0.67,
+        "colorCount": 5,
+        "rows": [
+          "..AAAAAA........",
+          ".ABBBBBBA.......",
+          "ABAABBBBBA......",
+          ".AAABBBBBBAA....",
+          ".ACDBBBBBBABA...",
+          ".AACDCACACABA...",
+          "ADBADCACACAABA..",
+          "ABEAAEDDDAAABAA.",
+          "AAABCCEAAAAAAAEE",
+          ".ABBDDEBBBBDCAEA",
+          "..AAABBEAAAABAA.",
+          "...AABCAEAAABA..",
+          "...ABBBBAEABA...",
+          "..AABAAABABA....",
+          "..AAAA.AAAA.....",
+          "..AAA...AAA....."
+        ],
+        "candidates": [
+          {
+            "spriteId": 406254,
+            "subject": "elf archer",
+            "query": "elf archer",
+            "qualityScore": 271.6,
+            "avgLum": 57,
+            "asymmetry": 0.86,
+            "coverage": 0.67,
+            "colorCount": 8,
+            "candIndex": 1,
+            "file": "011_1.png"
+          },
+          {
+            "spriteId": 406083,
+            "subject": "elf archer",
+            "query": "elf archer",
+            "qualityScore": 270.8,
+            "avgLum": 68,
+            "asymmetry": 0.75,
+            "coverage": 0.67,
+            "colorCount": 8,
+            "candIndex": 2,
+            "file": "011_2.png"
+          },
+          {
+            "spriteId": 406237,
+            "subject": "elf archer",
+            "query": "elf archer",
+            "qualityScore": 268.9,
+            "avgLum": 59,
+            "asymmetry": 0.62,
+            "coverage": 0.64,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "011_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#372d36",
+            "text": "#fff8ec",
+            "count": 95
+          },
+          "B": {
+            "hex": "#b72017",
+            "text": "#fff8ec",
+            "count": 50
+          },
+          "C": {
+            "hex": "#ffc886",
+            "text": "#2b1d36",
+            "count": 12
+          },
+          "D": {
+            "hex": "#f2783c",
+            "text": "#2b1d36",
+            "count": 10
+          },
+          "E": {
+            "hex": "#778392",
+            "text": "#fff8ec",
+            "count": 10
+          }
+        },
+        "filled": 177
+      },
+      "monster": {
+        "file": "monsters/011.png",
+        "selectedCandidate": "011_1.png",
+        "spriteId": 1064863,
+        "subject": "scorpion",
+        "candidates": [
+          {
+            "spriteId": 1064863,
+            "subject": "scorpion",
+            "query": "scorpion",
+            "qualityScore": 214.6,
+            "avgLum": 96,
+            "asymmetry": 0.75,
+            "coverage": 0.55,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "011_1.png"
+          },
+          {
+            "spriteId": 1064943,
+            "subject": "scorpion",
+            "query": "scorpion",
+            "qualityScore": 205.3,
+            "avgLum": 69,
+            "asymmetry": 0.62,
+            "coverage": 0.62,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "011_2.png"
+          },
+          {
+            "spriteId": 1064911,
+            "subject": "scorpion",
+            "query": "scorpion",
+            "qualityScore": 200,
+            "avgLum": 64,
+            "asymmetry": 0.36,
+            "coverage": 0.62,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "011_3.png"
+          }
+        ]
+      },
+      "guardName": "穿云毒蝎",
+      "story": "你与精灵少女背靠背清除了毒蝎。她轻盈落地向你行礼：「我是林地斥候**莉雅**，晨露公主正被林冠巨怪关在树顶！」有她指引近路，你离林冠高塔又近了一步。"
+    },
+    {
+      "id": 12,
+      "title": "沸腾蘑菇浓汤",
+      "category": "food",
+      "collectionName": "彩菇奶油浓汤碗",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/012.png",
+        "selectedCandidate": "012_1.png",
+        "spriteId": 134735,
+        "subject": "bowl of mushroom soup",
+        "asymmetry": 0.43,
+        "coverage": 0.75,
+        "colorCount": 5,
+        "rows": [
+          ".....AAAAA......",
+          "....ADDDDCAA....",
+          "..ACDBDDCCCCAA..",
+          ".ADDCCCCCCCCCCA.",
+          ".ABBDDDDDDDCCDA.",
+          ".ABBBBBBBDDDDDA.",
+          ".AEACCCCCCCCCCA.",
+          "AEADBBBBBCCCDAEA",
+          "AEDBCCCBBACABDEA",
+          "ABBBACACBBCBBEAA",
+          "AEBBBBBBBBBBEAAA",
+          ".AEBBBEEEEEAAAA.",
+          "..AEBBEEEEEAAA..",
+          "...AEEEEEEAAA...",
+          "....AAAAAAAA....",
+          ".....AAAAAA....."
+        ],
+        "candidates": [
+          {
+            "spriteId": 134735,
+            "subject": "bowl of mushroom soup",
+            "query": "bowl of mushroom soup",
+            "qualityScore": 353.9,
+            "avgLum": 119,
+            "asymmetry": 0.42,
+            "coverage": 0.75,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "012_1.png"
+          },
+          {
+            "spriteId": 134753,
+            "subject": "bowl of mushroom soup",
+            "query": "bowl of mushroom soup",
+            "qualityScore": 349.2,
+            "avgLum": 105,
+            "asymmetry": 0.36,
+            "coverage": 0.66,
+            "colorCount": 8,
+            "candIndex": 2,
+            "file": "012_2.png"
+          },
+          {
+            "spriteId": 134858,
+            "subject": "bowl of mushroom soup",
+            "query": "bowl of mushroom soup",
+            "qualityScore": 346,
+            "avgLum": 96,
+            "asymmetry": 0.53,
+            "coverage": 0.63,
+            "colorCount": 9,
+            "candIndex": 3,
+            "file": "012_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#352f42",
+            "text": "#fff8ec",
+            "count": 64
+          },
+          "B": {
+            "hex": "#f5e9cc",
+            "text": "#2b1d36",
+            "count": 41
+          },
+          "C": {
+            "hex": "#a9542b",
+            "text": "#fff8ec",
+            "count": 38
+          },
+          "D": {
+            "hex": "#f0ab58",
+            "text": "#2b1d36",
+            "count": 26
+          },
+          "E": {
+            "hex": "#8c9db7",
+            "text": "#2b1d36",
+            "count": 26
+          }
+        },
+        "filled": 195
+      },
+      "monster": {
+        "file": "monsters/012.png",
+        "selectedCandidate": "012_1.png",
+        "spriteId": 1394139,
+        "subject": "wooden golem",
+        "candidates": [
+          {
+            "spriteId": 1394139,
+            "subject": "wooden golem",
+            "query": "wooden golem",
+            "qualityScore": 267,
+            "avgLum": 66,
+            "asymmetry": 0.42,
+            "coverage": 0.64,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "012_1.png"
+          },
+          {
+            "spriteId": 1394145,
+            "subject": "wooden golem",
+            "query": "wooden golem",
+            "qualityScore": 263.3,
+            "avgLum": 68,
+            "asymmetry": 0.46,
+            "coverage": 0.69,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "012_2.png"
+          },
+          {
+            "spriteId": 1394114,
+            "subject": "wooden golem",
+            "query": "wooden golem",
+            "qualityScore": 261,
+            "avgLum": 51,
+            "asymmetry": 0.38,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "012_3.png"
+          }
+        ]
+      },
+      "guardName": "古木石傀",
+      "story": "惊险拆除炸弹后，大碗里的蘑菇浓汤刚好温热适口。捧着木碗喝上一口，菌菇的鲜美瞬间驱散了林间的湿寒，莉雅笑着说这是森林精灵招待贵客的最高礼遇。"
+    },
+    {
+      "id": 13,
+      "title": "精灵藤弓蜕变",
+      "category": "weapon",
+      "collectionName": "精灵藤弓（升级）",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/013.png",
+        "selectedCandidate": "013_1.png",
+        "spriteId": 409301,
+        "subject": "elven bow",
+        "asymmetry": 0.92,
+        "coverage": 0.45,
+        "colorCount": 5,
+        "rows": [
+          "......ACA.......",
+          ".....ACCBA......",
+          "....ACBBDA......",
+          "...ACBACA.......",
+          "..ACBAACA.......",
+          "..ACBA.CA.......",
+          "..ABEA.BA.......",
+          "...ADA.BAAAA....",
+          "...ABDDCBBBBA...",
+          "...ABAABAAADBAAA",
+          "..ACEA.BA..ABBBA",
+          "..ABAA.BA...AAA.",
+          "...AAEABA.......",
+          "....AAECBA......",
+          ".....ACBDA......",
+          "......ADA......."
+        ],
+        "candidates": [
+          {
+            "spriteId": 409301,
+            "subject": "elven bow",
+            "query": "elven bow",
+            "qualityScore": 264.4,
+            "avgLum": 79,
+            "asymmetry": 0.93,
+            "coverage": 0.45,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "013_1.png"
+          },
+          {
+            "spriteId": 409266,
+            "subject": "elven bow",
+            "query": "elven bow",
+            "qualityScore": 260.7,
+            "avgLum": 83,
+            "asymmetry": 1,
+            "coverage": 0.34,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "013_2.png"
+          },
+          {
+            "spriteId": 409308,
+            "subject": "elven bow",
+            "query": "elven bow",
+            "qualityScore": 257.8,
+            "avgLum": 66,
+            "asymmetry": 0.83,
+            "coverage": 0.37,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "013_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#352a3c",
+            "text": "#fff8ec",
+            "count": 59
+          },
+          "B": {
+            "hex": "#59b6dd",
+            "text": "#2b1d36",
+            "count": 26
+          },
+          "C": {
+            "hex": "#bff8f1",
+            "text": "#2b1d36",
+            "count": 14
+          },
+          "D": {
+            "hex": "#344083",
+            "text": "#fff8ec",
+            "count": 7
+          },
+          "E": {
+            "hex": "#c36c23",
+            "text": "#fff8ec",
+            "count": 4
+          }
+        },
+        "filled": 110
+      },
+      "monster": {
+        "file": "monsters/013.png",
+        "selectedCandidate": "013_1.png",
+        "spriteId": 678455,
+        "subject": "king slime",
+        "candidates": [
+          {
+            "spriteId": 678455,
+            "subject": "king slime",
+            "query": "king slime",
+            "qualityScore": 278.1,
+            "avgLum": 97,
+            "asymmetry": 0.46,
+            "coverage": 0.68,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "013_1.png"
+          },
+          {
+            "spriteId": 678575,
+            "subject": "king slime",
+            "query": "king slime",
+            "qualityScore": 274,
+            "avgLum": 95,
+            "asymmetry": 0.43,
+            "coverage": 0.7,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "013_2.png"
+          },
+          {
+            "spriteId": 678495,
+            "subject": "king slime",
+            "query": "king slime",
+            "qualityScore": 271.4,
+            "avgLum": 92,
+            "asymmetry": 0.5,
+            "coverage": 0.7,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "013_3.png"
+          }
+        ]
+      },
+      "guardName": "史莱姆王",
+      "story": "击败史莱姆王后，纯净的精灵灵光流过弓身——橡木长弓正式升级为**精灵藤弓**！拉弦时轻若无物，箭势却带着清冽破风的锋芒。"
+    },
+    {
+      "id": 14,
+      "title": "风车山坡",
+      "category": "scenery",
+      "collectionName": "林缘木风车",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/014.png",
+        "selectedCandidate": "014_1.png",
+        "spriteId": 1377609,
+        "subject": "windmill",
+        "asymmetry": 0.37,
+        "coverage": 0.47,
+        "colorCount": 5,
+        "rows": [
+          "...AA......A....",
+          "..ABDA....ADA...",
+          "...ABDA..ADBA...",
+          "....ABDAADBA....",
+          ".....AEAEBA.....",
+          ".....AAEAAA.....",
+          "....ADEAEDAA....",
+          "...ADBACABDA....",
+          "..ADBACACABDA...",
+          "..ABAECACCABA...",
+          "...AACBBBBCA....",
+          "...ACCBBBBCCA...",
+          "...ACCBEEBCCA...",
+          "...ACCBEEBCCA...",
+          "...ACCBEEBCCA...",
+          "....AAAAAAAA...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 1377609,
+            "subject": "windmill",
+            "query": "windmill",
+            "qualityScore": 242,
+            "avgLum": 85,
+            "asymmetry": 0.62,
+            "coverage": 0.47,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "014_1.png"
+          },
+          {
+            "spriteId": 1377664,
+            "subject": "windmill",
+            "query": "windmill",
+            "qualityScore": 237.8,
+            "avgLum": 79,
+            "asymmetry": 0.71,
+            "coverage": 0.5,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "014_2.png"
+          },
+          {
+            "spriteId": 1377555,
+            "subject": "windmill",
+            "query": "windmill",
+            "qualityScore": 237.4,
+            "avgLum": 66,
+            "asymmetry": 0.64,
+            "coverage": 0.49,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "014_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#322a37",
+            "text": "#fff8ec",
+            "count": 60
+          },
+          "B": {
+            "hex": "#ecbc64",
+            "text": "#2b1d36",
+            "count": 26
+          },
+          "C": {
+            "hex": "#e94b1a",
+            "text": "#fff8ec",
+            "count": 24
+          },
+          "D": {
+            "hex": "#fdf0bc",
+            "text": "#2b1d36",
+            "count": 12
+          },
+          "E": {
+            "hex": "#752d20",
+            "text": "#fff8ec",
+            "count": 12
+          }
+        },
+        "filled": 134
+      },
+      "monster": {
+        "file": "monsters/014.png",
+        "selectedCandidate": "014_1.png",
+        "spriteId": 466633,
+        "subject": "floating eye",
+        "candidates": [
+          {
+            "spriteId": 466633,
+            "subject": "floating eye",
+            "query": "floating eye",
+            "qualityScore": 292.5,
+            "avgLum": 132,
+            "asymmetry": 0.6,
+            "coverage": 0.7,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "014_1.png"
+          },
+          {
+            "spriteId": 466474,
+            "subject": "floating eye",
+            "query": "floating eye",
+            "qualityScore": 282.4,
+            "avgLum": 122,
+            "asymmetry": 0.3,
+            "coverage": 0.74,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "014_2.png"
+          },
+          {
+            "spriteId": 466651,
+            "subject": "floating eye",
+            "query": "floating eye",
+            "qualityScore": 277.7,
+            "avgLum": 124,
+            "asymmetry": 0.33,
+            "coverage": 0.72,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "014_3.png"
+          }
+        ]
+      },
+      "guardName": "旋风魔眼",
+      "story": "风眼平息后，暖木风车重新「吱呀」转动起来。站在坡顶极目远眺，整片晨露林地宛如一块明媚的绒毯，而尽头那棵直插云霄的巨树清晰可见。"
+    },
+    {
+      "id": 15,
+      "title": "团团的秘密宝库",
+      "category": "pet",
+      "collectionName": "团团的冒险行囊",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/015.png",
+        "selectedCandidate": "015_1.png",
+        "spriteId": 4834,
+        "subject": "adventurer pack",
+        "asymmetry": 0.56,
+        "coverage": 0.76,
+        "colorCount": 5,
+        "rows": [
+          "....AAAAAAAA....",
+          "...ABBBBBBBBA...",
+          "..ABBBBBBBBAAA..",
+          ".ABBBBBBBBAAAAA.",
+          ".ABBBBBBBBAAAAA.",
+          ".ABBBBBBBBAAADA.",
+          ".ABBBAABBBAAADA.",
+          ".AAAAAAAAAADADA.",
+          ".ACAAAAAAACDAAA.",
+          ".ACCAEEACCCDDABA",
+          ".ACCAEEACCCDDABA",
+          ".ACCAAAACCCDDABA",
+          ".ACCCAACCCCDDAAA",
+          ".ADCCCCCCCCDDA..",
+          "..ADDDDDDDDDA...",
+          "...AAAAAAAAA...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 4834,
+            "subject": "adventurer pack",
+            "query": "adventurer pack",
+            "qualityScore": 276.5,
+            "avgLum": 95,
+            "asymmetry": 0.55,
+            "coverage": 0.76,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "015_1.png"
+          },
+          {
+            "spriteId": 4856,
+            "subject": "adventurer pack",
+            "query": "adventurer pack",
+            "qualityScore": 273.3,
+            "avgLum": 100,
+            "asymmetry": 0.49,
+            "coverage": 0.75,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "015_2.png"
+          },
+          {
+            "spriteId": 4781,
+            "subject": "adventurer pack",
+            "query": "adventurer pack",
+            "qualityScore": 270.6,
+            "avgLum": 57,
+            "asymmetry": 0.76,
+            "coverage": 0.64,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "015_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#462c31",
+            "text": "#fff8ec",
+            "count": 97
+          },
+          "B": {
+            "hex": "#b25525",
+            "text": "#fff8ec",
+            "count": 49
+          },
+          "C": {
+            "hex": "#f3ead9",
+            "text": "#2b1d36",
+            "count": 32
+          },
+          "D": {
+            "hex": "#caaf91",
+            "text": "#2b1d36",
+            "count": 25
+          },
+          "E": {
+            "hex": "#586384",
+            "text": "#fff8ec",
+            "count": 4
+          }
+        },
+        "filled": 207
+      },
+      "monster": {
+        "file": "monsters/015.png",
+        "selectedCandidate": "015_1.png",
+        "spriteId": 1164467,
+        "subject": "spider",
+        "candidates": [
+          {
+            "spriteId": 1164467,
+            "subject": "spider",
+            "query": "spider",
+            "qualityScore": 180.4,
+            "avgLum": 48,
+            "asymmetry": 0.17,
+            "coverage": 0.56,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "015_1.png"
+          },
+          {
+            "spriteId": 1164402,
+            "subject": "spider",
+            "query": "spider",
+            "qualityScore": 174.4,
+            "avgLum": 31,
+            "asymmetry": 0.3,
+            "coverage": 0.73,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "015_2.png"
+          },
+          {
+            "spriteId": 1164428,
+            "subject": "spider",
+            "query": "spider",
+            "qualityScore": 171.7,
+            "avgLum": 28,
+            "asymmetry": 0.45,
+            "coverage": 0.56,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "015_3.png"
+          }
+        ]
+      },
+      "guardName": "暗影林蛛",
+      "story": "斩断蛛网后，团团钻进树洞拖出它珍藏的**冒险行囊**，大方地把亮晶晶的树蜜糖和备用箭羽全部分给了你，开心地围着你转了好几个圈。"
+    },
+    {
+      "id": 16,
+      "title": "螺旋树屋",
+      "category": "scenery",
+      "collectionName": "精灵树屋",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/016.png",
+        "selectedCandidate": "016_1.png",
+        "spriteId": 1305082,
+        "subject": "treehouse",
+        "asymmetry": 0.62,
+        "coverage": 0.65,
+        "colorCount": 5,
+        "rows": [
+          ".....AAAAA......",
+          "....ADDCCCAA....",
+          "..ADDDCCCCCAA...",
+          ".ADDDCCCCAAAAA..",
+          "ACCCCCAAAAAACCA.",
+          ".AAAABEEEEACCCCA",
+          "..AAAEABDEACCCAA",
+          ".A..AEABDEAAAAA.",
+          "AEAEADDDDEAABA..",
+          ".ABBBBBBBBBBBA..",
+          "..AAAAAAAAAAA...",
+          "....ABBAAAAA....",
+          ".....AEBAA.A....",
+          ".....AEBA..A....",
+          "....ABBBBA.A....",
+          "...ABABABAABA..."
+        ],
+        "candidates": [
+          {
+            "spriteId": 1305082,
+            "subject": "treehouse",
+            "query": "treehouse",
+            "qualityScore": 239.9,
+            "avgLum": 64,
+            "asymmetry": 0.64,
+            "coverage": 0.65,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "016_1.png"
+          },
+          {
+            "spriteId": 1305042,
+            "subject": "treehouse",
+            "query": "treehouse",
+            "qualityScore": 239.5,
+            "avgLum": 67,
+            "asymmetry": 0.84,
+            "coverage": 0.63,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "016_2.png"
+          },
+          {
+            "spriteId": 1305065,
+            "subject": "treehouse",
+            "query": "treehouse",
+            "qualityScore": 234.8,
+            "avgLum": 62,
+            "asymmetry": 0.48,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "016_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#372f3b",
+            "text": "#fff8ec",
+            "count": 87
+          },
+          "B": {
+            "hex": "#90301a",
+            "text": "#fff8ec",
+            "count": 27
+          },
+          "C": {
+            "hex": "#5c9d31",
+            "text": "#fff8ec",
+            "count": 26
+          },
+          "D": {
+            "hex": "#d4cf48",
+            "text": "#2b1d36",
+            "count": 14
+          },
+          "E": {
+            "hex": "#e54f1c",
+            "text": "#fff8ec",
+            "count": 13
+          }
+        },
+        "filled": 167
+      },
+      "monster": {
+        "file": "monsters/016.png",
+        "selectedCandidate": "016_1.png",
+        "spriteId": 448773,
+        "subject": "fire spirit",
+        "candidates": [
+          {
+            "spriteId": 448773,
+            "subject": "fire spirit",
+            "query": "fire spirit",
+            "qualityScore": 270,
+            "avgLum": 96,
+            "asymmetry": 0.41,
+            "coverage": 0.61,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "016_1.png"
+          },
+          {
+            "spriteId": 448906,
+            "subject": "fire spirit",
+            "query": "fire spirit",
+            "qualityScore": 269.6,
+            "avgLum": 102,
+            "asymmetry": 0.51,
+            "coverage": 0.65,
+            "colorCount": 4,
+            "candIndex": 2,
+            "file": "016_2.png"
+          },
+          {
+            "spriteId": 448873,
+            "subject": "fire spirit",
+            "query": "fire spirit",
+            "qualityScore": 269,
+            "avgLum": 114,
+            "asymmetry": 0.26,
+            "coverage": 0.63,
+            "colorCount": 3,
+            "candIndex": 3,
+            "file": "016_3.png"
+          }
+        ]
+      },
+      "guardName": "炽焰树灵",
+      "story": "踏过最后一节木阶，精灵树屋的暖黄灯火在晚风中次第亮起。站在高高的观景露台上，微风吹动披风，树顶的魔物咆哮已近在咫尺。"
+    },
+    {
+      "id": 17,
+      "title": "林影回旋步",
+      "category": "technique",
+      "collectionName": "《林影回旋步》",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/017.png",
+        "selectedCandidate": "017_1.png",
+        "spriteId": 1162449,
+        "subject": "spell scroll",
+        "asymmetry": 0.7,
+        "coverage": 0.76,
+        "colorCount": 5,
+        "rows": [
+          "...AAAAAAAAAAA..",
+          "..ACCCDDDDDDDDA.",
+          ".ACDABCBBBBBCBA.",
+          ".ACDABBBCBBBBBA.",
+          ".AAAABBBBECBBBA.",
+          "..AAABBBEEECBCA.",
+          "....ABCEEEECBCA.",
+          "....ABBBEEBBBCA.",
+          "....ABBCBBBBCCA.",
+          "....ABCBBBBBBCA.",
+          "..AAAAAAAAAACCA.",
+          ".ABBBEEEECCCACA.",
+          "ACBCBBBBBAACACA.",
+          "ACCCCCCCCAAAAA..",
+          ".ADDDDDDDAAAA...",
+          "..AAAAAAAAAA...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 1162449,
+            "subject": "spell scroll",
+            "query": "spell scroll",
+            "qualityScore": 281.7,
+            "avgLum": 112,
+            "asymmetry": 0.58,
+            "coverage": 0.76,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "017_1.png"
+          },
+          {
+            "spriteId": 1162484,
+            "subject": "spell scroll",
+            "query": "spell scroll",
+            "qualityScore": 277.4,
+            "avgLum": 107,
+            "asymmetry": 0.48,
+            "coverage": 0.73,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "017_2.png"
+          },
+          {
+            "spriteId": 1162414,
+            "subject": "spell scroll",
+            "query": "spell scroll",
+            "qualityScore": 277.3,
+            "avgLum": 102,
+            "asymmetry": 0.53,
+            "coverage": 0.75,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "017_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#3d2b39",
+            "text": "#fff8ec",
+            "count": 76
+          },
+          "B": {
+            "hex": "#e5c891",
+            "text": "#2b1d36",
+            "count": 56
+          },
+          "C": {
+            "hex": "#d98142",
+            "text": "#2b1d36",
+            "count": 38
+          },
+          "D": {
+            "hex": "#6d4436",
+            "text": "#fff8ec",
+            "count": 17
+          },
+          "E": {
+            "hex": "#fef9d4",
+            "text": "#2b1d36",
+            "count": 14
+          }
+        },
+        "filled": 201
+      },
+      "monster": {
+        "file": "monsters/017.png",
+        "selectedCandidate": "017_1.png",
+        "spriteId": 33685,
+        "subject": "armored knight",
+        "candidates": [
+          {
+            "spriteId": 33685,
+            "subject": "armored knight",
+            "query": "armored knight",
+            "qualityScore": 256.3,
+            "avgLum": 63,
+            "asymmetry": 0.81,
+            "coverage": 0.69,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "017_1.png"
+          },
+          {
+            "spriteId": 33558,
+            "subject": "armored knight",
+            "query": "armored knight",
+            "qualityScore": 254.3,
+            "avgLum": 51,
+            "asymmetry": 0.71,
+            "coverage": 0.66,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "017_2.png"
+          },
+          {
+            "spriteId": 33579,
+            "subject": "armored knight",
+            "query": "armored knight",
+            "qualityScore": 253.1,
+            "avgLum": 53,
+            "asymmetry": 0.85,
+            "coverage": 0.59,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "017_3.png"
+          }
+        ]
+      },
+      "guardName": "秘银骑士",
+      "story": "破除护甲与锁格后，你展开卷轴演练起**《林影回旋步》**。身形在落叶间腾挪借力，即便面对多面夹击也能从容寻找破绽。"
+    },
+    {
+      "id": 18,
+      "title": "毒沼泥龙",
+      "category": "monster",
+      "collectionName": "剧毒泥龙",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/018.png",
+        "selectedCandidate": "018_1.png",
+        "spriteId": 1235075,
+        "subject": "swamp dragon",
+        "asymmetry": 0.77,
+        "coverage": 0.69,
+        "colorCount": 5,
+        "rows": [
+          "....AAAAA.......",
+          "...AEAADA.......",
+          "..ADABDABA......",
+          "..ADDCACCBAA....",
+          ".ACCCBCBCCBA....",
+          ".AACADBABCBAA...",
+          "ADBBCBBABCBABA..",
+          "ACACAEAADCAACBA.",
+          "ABCAAEADDCABACBA",
+          "AAAA.ACDCCABABBA",
+          ".AEA.ADDCCBAABBA",
+          ".AE..ADDBCCCABBA",
+          "..A..ABCCACBBABA",
+          "....ABABBBABBAA.",
+          "....AABAAABCAA..",
+          ".....AAA.AAAA..."
+        ],
+        "candidates": [
+          {
+            "spriteId": 1235075,
+            "subject": "swamp dragon",
+            "query": "swamp dragon",
+            "qualityScore": 254.7,
+            "avgLum": 68,
+            "asymmetry": 0.69,
+            "coverage": 0.69,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "018_1.png"
+          },
+          {
+            "spriteId": 1235187,
+            "subject": "swamp dragon",
+            "query": "swamp dragon",
+            "qualityScore": 246.2,
+            "avgLum": 49,
+            "asymmetry": 0.7,
+            "coverage": 0.68,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "018_2.png"
+          },
+          {
+            "spriteId": 1235162,
+            "subject": "swamp dragon",
+            "query": "swamp dragon",
+            "qualityScore": 245.7,
+            "avgLum": 53,
+            "asymmetry": 0.63,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "018_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#3b2a34",
+            "text": "#fff8ec",
+            "count": 86
+          },
+          "B": {
+            "hex": "#b1341a",
+            "text": "#fff8ec",
+            "count": 41
+          },
+          "C": {
+            "hex": "#ef7027",
+            "text": "#fff8ec",
+            "count": 32
+          },
+          "D": {
+            "hex": "#f6bd5e",
+            "text": "#2b1d36",
+            "count": 15
+          },
+          "E": {
+            "hex": "#897028",
+            "text": "#fff8ec",
+            "count": 5
+          }
+        },
+        "filled": 179
+      },
+      "monster": {
+        "file": "monsters/018.png",
+        "selectedCandidate": "018_1.png",
+        "spriteId": 1235075,
+        "subject": "swamp dragon",
+        "candidates": [
+          {
+            "spriteId": 1235075,
+            "subject": "swamp dragon",
+            "query": "swamp dragon",
+            "qualityScore": 275.6,
+            "avgLum": 68,
+            "asymmetry": 0.79,
+            "coverage": 0.68,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "018_1.png"
+          },
+          {
+            "spriteId": 1235187,
+            "subject": "swamp dragon",
+            "query": "swamp dragon",
+            "qualityScore": 267,
+            "avgLum": 49,
+            "asymmetry": 0.78,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "018_2.png"
+          },
+          {
+            "spriteId": 1235162,
+            "subject": "swamp dragon",
+            "query": "swamp dragon",
+            "qualityScore": 263.5,
+            "avgLum": 53,
+            "asymmetry": 0.65,
+            "coverage": 0.65,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "018_3.png"
+          }
+        ]
+      },
+      "guardName": "剧毒泥龙",
+      "story": "剧毒泥龙在箭雨中哀鸣着退回沼泽深处，翻滚的迷雾渐渐散去。你长舒一口气，拍去披风上的露水，前方就是林冠圣树的最后一道门户。"
+    },
+    {
+      "id": 19,
+      "title": "圣树祈愿风铃",
+      "category": "encounter",
+      "collectionName": "古树祈愿风铃",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/019.png",
+        "selectedCandidate": "019_1.png",
+        "spriteId": 1375475,
+        "subject": "wind chime",
+        "asymmetry": 0.78,
+        "coverage": 0.33,
+        "colorCount": 4,
+        "rows": [
+          "......ADA.......",
+          ".....ABCCA......",
+          "....ABBCBCA.....",
+          "...ABBBCBBCA....",
+          "...ABBBCBBCA....",
+          "...ABBBDCCCA....",
+          "....AAAAAAA.....",
+          "......ADA.......",
+          "......ADA.......",
+          "......ADA.......",
+          "......ADBA......",
+          "......ABBA......",
+          "......ABBA......",
+          ".......ABBA.....",
+          ".......ACCA.....",
+          "........AAA....."
+        ],
+        "candidates": [
+          {
+            "spriteId": 1375475,
+            "subject": "wind chime",
+            "query": "wind chime",
+            "qualityScore": 266.6,
+            "avgLum": 81,
+            "asymmetry": 0.87,
+            "coverage": 0.33,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "019_1.png"
+          },
+          {
+            "spriteId": 1375449,
+            "subject": "wind chime",
+            "query": "wind chime",
+            "qualityScore": 264.8,
+            "avgLum": 103,
+            "asymmetry": 0.77,
+            "coverage": 0.47,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "019_2.png"
+          },
+          {
+            "spriteId": 1375410,
+            "subject": "wind chime",
+            "query": "wind chime",
+            "qualityScore": 261.4,
+            "avgLum": 89,
+            "asymmetry": 0.87,
+            "coverage": 0.34,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "019_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#322b3d",
+            "text": "#fff8ec",
+            "count": 38
+          },
+          "B": {
+            "hex": "#89d2e8",
+            "text": "#2b1d36",
+            "count": 24
+          },
+          "C": {
+            "hex": "#396bb8",
+            "text": "#fff8ec",
+            "count": 13
+          },
+          "D": {
+            "hex": "#6c372f",
+            "text": "#fff8ec",
+            "count": 6
+          }
+        },
+        "filled": 81
+      },
+      "monster": {
+        "file": "monsters/019.png",
+        "selectedCandidate": "019_1.png",
+        "spriteId": 352476,
+        "subject": "dire wolf",
+        "candidates": [
+          {
+            "spriteId": 352476,
+            "subject": "dire wolf",
+            "query": "dire wolf",
+            "qualityScore": 267.5,
+            "avgLum": 57,
+            "asymmetry": 0.74,
+            "coverage": 0.66,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "019_1.png"
+          },
+          {
+            "spriteId": 352386,
+            "subject": "dire wolf",
+            "query": "dire wolf",
+            "qualityScore": 267.3,
+            "avgLum": 60,
+            "asymmetry": 0.82,
+            "coverage": 0.57,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "019_2.png"
+          },
+          {
+            "spriteId": 352494,
+            "subject": "dire wolf",
+            "query": "dire wolf",
+            "qualityScore": 249.6,
+            "avgLum": 43,
+            "asymmetry": 0.54,
+            "coverage": 0.64,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "019_3.png"
+          }
+        ]
+      },
+      "guardName": "暗影巨狼",
+      "story": "击退暗影巨狼，天蓝风铃发出清越悠长的鸣响。整片晨露林地的草木仿佛同时回应了铃声，一股温暖的微风托举着你，一跃登上林冠之巅。"
+    },
+    {
+      "id": 20,
+      "title": "林冠决战",
+      "category": "monster",
+      "collectionName": "林冠巨怪（第 1 章 Boss）",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/020.png",
+        "selectedCandidate": "020_1.png",
+        "spriteId": 801130,
+        "subject": "moss golem",
+        "asymmetry": 0.53,
+        "coverage": 0.72,
+        "colorCount": 5,
+        "rows": [
+          "......AAAA......",
+          ".....AEEEBA.....",
+          "....AEEBBCBA....",
+          "...ABEBDDDCCA...",
+          "...AABCDABCECA..",
+          "..AEAADDAADBEA..",
+          ".ACCECAAADDCBEA.",
+          ".ACCBEBDDDDDCBA.",
+          ".ABCCBDDDBDCDBEA",
+          "ACDACCDDBDBADCBA",
+          "ACBACBBDDBCABDCA",
+          "ABCACCBBBBCACDDA",
+          "ACCACBCAABBAABCA",
+          ".AAABDCAADDBAAA.",
+          "...ACBCAABDCA...",
+          "....AAA..AAA...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 801130,
+            "subject": "moss golem",
+            "query": "moss golem",
+            "qualityScore": 272.5,
+            "avgLum": 82,
+            "asymmetry": 0.53,
+            "coverage": 0.72,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "020_1.png"
+          },
+          {
+            "spriteId": 801222,
+            "subject": "moss golem",
+            "query": "moss golem",
+            "qualityScore": 269,
+            "avgLum": 69,
+            "asymmetry": 0.51,
+            "coverage": 0.73,
+            "colorCount": 8,
+            "candIndex": 2,
+            "file": "020_2.png"
+          },
+          {
+            "spriteId": 801094,
+            "subject": "moss golem",
+            "query": "moss golem",
+            "qualityScore": 266.8,
+            "avgLum": 54,
+            "asymmetry": 0.68,
+            "coverage": 0.67,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "020_3.png"
+          }
+        ],
+        "palette": {
+          "A": {
+            "hex": "#322a32",
+            "text": "#fff8ec",
+            "count": 66
+          },
+          "B": {
+            "hex": "#769044",
+            "text": "#fff8ec",
+            "count": 38
+          },
+          "C": {
+            "hex": "#384b36",
+            "text": "#fff8ec",
+            "count": 38
+          },
+          "D": {
+            "hex": "#bfbaa2",
+            "text": "#2b1d36",
+            "count": 33
+          },
+          "E": {
+            "hex": "#a5ce3a",
+            "text": "#2b1d36",
+            "count": 13
+          }
+        },
+        "filled": 188
+      },
+      "monster": {
+        "file": "monsters/020.png",
+        "selectedCandidate": "020_1.png",
+        "spriteId": 801130,
+        "subject": "moss golem",
+        "candidates": [
+          {
+            "spriteId": 801130,
+            "subject": "moss golem",
+            "query": "moss golem",
+            "qualityScore": 273.7,
+            "avgLum": 82,
+            "asymmetry": 0.65,
+            "coverage": 0.7,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "020_1.png"
+          },
+          {
+            "spriteId": 801222,
+            "subject": "moss golem",
+            "query": "moss golem",
+            "qualityScore": 269.7,
+            "avgLum": 69,
+            "asymmetry": 0.58,
+            "coverage": 0.68,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "020_2.png"
+          },
+          {
+            "spriteId": 801094,
+            "subject": "moss golem",
+            "query": "moss golem",
+            "qualityScore": 267.7,
+            "avgLum": 54,
+            "asymmetry": 0.76,
+            "coverage": 0.67,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "020_3.png"
+          }
+        ]
+      },
+      "guardName": "林冠巨怪",
+      "story": "最后一箭洞穿发光核心，林冠巨怪轰然崩塌，惊慌逃入密林深处！铁笼应声敞开，**晨露公主**提着裙摆含泪跑来向你道谢，并将「晨露徽记」赠予你。休整一夜后，公主指向南方海岸——下一位公主，正等待你在**雾海群岛**营救！"
+    }
+  ]
+}
