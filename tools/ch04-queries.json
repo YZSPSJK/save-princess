@@ -1,0 +1,188 @@
+{
+  "chapter": 4,
+  "slug": "ch04",
+  "name": "第 4 章 · 霜火雪峰",
+  "brightMode": true,
+  "levels": [
+    {
+      "id": 61,
+      "title": "雪松初雪",
+      "category": "scenery",
+      "collectionName": "落雪松树与雪人",
+      "gridSize": 16,
+      "boardQueries": ["pine tree", "snowman", "snow globe"],
+      "monsterQueries": ["yeti", "snow golem"]
+    },
+    {
+      "id": 62,
+      "title": "温泉拉面馆",
+      "category": "food",
+      "collectionName": "温泉豚骨叉烧拉面",
+      "gridSize": 16,
+      "boardQueries": ["bowl of ramen", "bowl of miso soup"],
+      "monsterQueries": ["ice slime", "crystal slime"]
+    },
+    {
+      "id": 63,
+      "title": "温泉厨娘梅子",
+      "category": "companion",
+      "collectionName": "温泉厨娘·梅子",
+      "gridSize": 16,
+      "boardQueries": ["chef", "chef hat", "cooking cauldron"],
+      "monsterQueries": ["ice mage", "ghost bird"]
+    },
+    {
+      "id": 64,
+      "title": "雪球小猫头鹰",
+      "category": "pet",
+      "collectionName": "雪球幼枭·绒绒",
+      "gridSize": 16,
+      "boardQueries": ["barn owl", "owl wizard", "burrowing owl"],
+      "monsterQueries": ["porcupine", "arctic fox"]
+    },
+    {
+      "id": 65,
+      "title": "极光冰湖",
+      "category": "scenery",
+      "collectionName": "翡翠极光冰山",
+      "gridSize": 16,
+      "boardQueries": ["iceberg", "snowflake", "snow globe"],
+      "monsterQueries": ["ice golem", "snow elf"]
+    },
+    {
+      "id": 66,
+      "title": "矮人大师铜须",
+      "category": "companion",
+      "collectionName": "矮人铁匠·铜须",
+      "gridSize": 16,
+      "boardQueries": ["dwarf blacksmith", "dwarf king", "dwarf"],
+      "monsterQueries": ["bomb goblin", "lava slime", "goblin brute"]
+    },
+    {
+      "id": 67,
+      "title": "霜火双弦弓",
+      "category": "weapon",
+      "collectionName": "霜火双弦弓",
+      "gridSize": 16,
+      "boardQueries": ["dwarf crossbowman", "double crossbow", "bow and arrow"],
+      "monsterQueries": ["metal golem", "ice golem"]
+    },
+    {
+      "id": 68,
+      "title": "爆炎裂冰斩",
+      "category": "technique",
+      "collectionName": "《爆炎裂冰斩》",
+      "gridSize": 16,
+      "boardQueries": ["fire bomb", "icicle", "spell scroll"],
+      "monsterQueries": ["magma golem", "fire slime"]
+    },
+    {
+      "id": 69,
+      "title": "火山熔岩瀑布",
+      "category": "scenery",
+      "collectionName": "赤金熔岩篝火",
+      "gridSize": 16,
+      "boardQueries": ["bonfire", "smelting furnace", "campfire"],
+      "monsterQueries": ["baby dragon", "fire demon"]
+    },
+    {
+      "id": 70,
+      "title": "热可可棉花糖",
+      "category": "food",
+      "collectionName": "雪顶棉花糖热可可",
+      "gridSize": 16,
+      "boardQueries": ["mug of cocoa", "marshmallow", "coffee pot"],
+      "monsterQueries": ["snow elf", "snow golem"]
+    },
+    {
+      "id": 71,
+      "title": "水晶共振洞",
+      "category": "encounter",
+      "collectionName": "七彩共鸣晶簇",
+      "gridSize": 16,
+      "boardQueries": ["crystal cluster", "crystal chunk", "crystal apple"],
+      "monsterQueries": ["giant scorpion", "crystal golem"]
+    },
+    {
+      "id": 72,
+      "title": "霜狼首领",
+      "category": "monster",
+      "collectionName": "白银霜狼王",
+      "gridSize": 16,
+      "boardQueries": ["arctic wolf", "wolf", "dire wolf"],
+      "monsterQueries": ["arctic wolf", "dire wolf"]
+    },
+    {
+      "id": 73,
+      "title": "绒绒的暖羽窝",
+      "category": "pet",
+      "collectionName": "绒绒的毛线小红帽",
+      "gridSize": 16,
+      "boardQueries": ["beanie", "bobble hat", "snow boot"],
+      "monsterQueries": ["yeti", "snowman"]
+    },
+    {
+      "id": 74,
+      "title": "龙息神弓",
+      "category": "weapon",
+      "collectionName": "龙息神弓（升级）",
+      "gridSize": 16,
+      "boardQueries": ["dragon amulet", "quiver of arrows", "crossbow"],
+      "monsterQueries": ["clockwork dragon", "magma golem"]
+    },
+    {
+      "id": 75,
+      "title": "双极共鸣心法",
+      "category": "technique",
+      "collectionName": "《双极共鸣心法》",
+      "gridSize": 16,
+      "boardQueries": ["snowflake ornament", "fire mage", "rune amulet"],
+      "monsterQueries": ["fire mage", "ice mage"]
+    },
+    {
+      "id": 76,
+      "title": "冰川吊桥",
+      "category": "scenery",
+      "collectionName": "云海冰链吊桥",
+      "gridSize": 16,
+      "boardQueries": ["bridge segment", "drawbridge", "icicle ornament"],
+      "monsterQueries": ["griffin"]
+    },
+    {
+      "id": 77,
+      "title": "古龙遗诗碑",
+      "category": "encounter",
+      "collectionName": "冰封古龙诗碑",
+      "gridSize": 16,
+      "boardQueries": ["rune tablet", "holed rune stone", "clay tablet"],
+      "monsterQueries": ["ice golem", "snow golem"]
+    },
+    {
+      "id": 78,
+      "title": "雪峰芝士火锅",
+      "category": "food",
+      "collectionName": "融化金黄芝士锅",
+      "gridSize": 16,
+      "boardQueries": ["cheese board", "cheese pizza", "cooking pot"],
+      "monsterQueries": ["crystal dragon", "cloud dragon"]
+    },
+    {
+      "id": 79,
+      "title": "熔岩守门巨像",
+      "category": "monster",
+      "collectionName": "霜火守门巨像",
+      "gridSize": 16,
+      "boardQueries": ["magma golem", "ice golem"],
+      "monsterQueries": ["magma golem", "fire demon"]
+    },
+    {
+      "id": 80,
+      "title": "霜火决战",
+      "category": "monster",
+      "collectionName": "冰火双头龙（第 4 章 Boss）",
+      "gridSize": 16,
+      "boardQueries": ["dragon", "crystal dragon", "two-headed serpent"],
+      "monsterQueries": ["dragon", "crystal dragon"]
+    }
+  ]
+}

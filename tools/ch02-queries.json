@@ -1,0 +1,188 @@
+{
+  "chapter": 2,
+  "slug": "ch02",
+  "name": "第 2 章 · 雾海群岛",
+  "brightMode": true,
+  "levels": [
+    {
+      "id": 21,
+      "title": "白帆港湾",
+      "category": "scenery",
+      "collectionName": "日出白帆小船",
+      "gridSize": 16,
+      "boardQueries": ["sailboat", "toy sailboat"],
+      "monsterQueries": ["crab", "fiddler crab", "coconut crab"]
+    },
+    {
+      "id": 22,
+      "title": "老船长铁锚",
+      "category": "companion",
+      "collectionName": "老船长·铁锚",
+      "gridSize": 16,
+      "boardQueries": ["pirate captain", "chibi pirate", "pirate"],
+      "monsterQueries": ["ghost fish", "skeleton fish", "anglerfish"]
+    },
+    {
+      "id": 23,
+      "title": "甲板烤鱼串",
+      "category": "food",
+      "collectionName": "海盐炭烤银鱼串",
+      "gridSize": 16,
+      "boardQueries": ["satay skewer", "yakitori skewer", "kebab skewer"],
+      "monsterQueries": ["seagull", "ghost bird"]
+    },
+    {
+      "id": 24,
+      "title": "海风短弩",
+      "category": "weapon",
+      "collectionName": "海风短弩",
+      "gridSize": 16,
+      "boardQueries": ["crossbow", "double crossbow"],
+      "monsterQueries": ["sea urchin", "starfish"]
+    },
+    {
+      "id": 25,
+      "title": "漂流瓶的密信",
+      "category": "encounter",
+      "collectionName": "发光漂流玻璃瓶",
+      "gridSize": 16,
+      "boardQueries": ["message in a bottle", "potion bottle"],
+      "monsterQueries": ["shark man", "anglerfish", "blue tang fish"]
+    },
+    {
+      "id": 26,
+      "title": "夜海小灯笼",
+      "category": "pet",
+      "collectionName": "发光水母·泡泡",
+      "gridSize": 16,
+      "boardQueries": ["jellyfish", "sky jellyfish", "box jellyfish"],
+      "monsterQueries": ["eel", "sea snake"]
+    },
+    {
+      "id": 27,
+      "title": "迷雾灯塔",
+      "category": "scenery",
+      "collectionName": "悬崖红白灯塔",
+      "gridSize": 16,
+      "boardQueries": ["lighthouse", "lighthouse lamp"],
+      "monsterQueries": ["lantern monster", "ghost jellyfish"]
+    },
+    {
+      "id": 28,
+      "title": "踏浪破甲诀",
+      "category": "technique",
+      "collectionName": "《踏浪破甲诀》",
+      "gridSize": 16,
+      "boardQueries": ["spell scroll", "open scroll", "sealed scroll"],
+      "monsterQueries": ["hermit crab", "spider crab"]
+    },
+    {
+      "id": 29,
+      "title": "人鱼歌者塞壬",
+      "category": "companion",
+      "collectionName": "人鱼歌者·塞壬",
+      "gridSize": 16,
+      "boardQueries": ["mermaid princess", "mermaid", "siren mermaid"],
+      "monsterQueries": ["seaweed strand", "sea anemone", "coral snake"]
+    },
+    {
+      "id": 30,
+      "title": "椰奶海鲜浓汤",
+      "category": "food",
+      "collectionName": "椰壳海鲜浓汤",
+      "gridSize": 16,
+      "boardQueries": ["coconut drink", "coconut half", "bowl of chicken soup"],
+      "monsterQueries": ["crystal golem", "crystal turtle"]
+    },
+    {
+      "id": 31,
+      "title": "珊瑚连弩",
+      "category": "weapon",
+      "collectionName": "珊瑚连弩（升级）",
+      "gridSize": 16,
+      "boardQueries": ["double crossbow", "assassin's crossbow", "crossbow"],
+      "monsterQueries": ["reef shark", "hammerhead shark", "great white shark"]
+    },
+    {
+      "id": 32,
+      "title": "沉船断桅",
+      "category": "scenery",
+      "collectionName": "幽蓝古帆船",
+      "gridSize": 16,
+      "boardQueries": ["pirate ship", "ship figurehead"],
+      "monsterQueries": ["skeleton captain", "ghost"]
+    },
+    {
+      "id": 33,
+      "title": "深海珍珠贝",
+      "category": "encounter",
+      "collectionName": "彩虹巨珍珠贝",
+      "gridSize": 16,
+      "boardQueries": ["clam shell", "pearl", "conch shell"],
+      "monsterQueries": ["sea serpent", "sea snake"]
+    },
+    {
+      "id": 34,
+      "title": "海盗章鱼哨兵",
+      "category": "monster",
+      "collectionName": "独眼章鱼哨兵",
+      "gridSize": 16,
+      "boardQueries": ["octopus", "dumbo octopus", "plush octopus"],
+      "monsterQueries": ["octopus", "giant squid", "squid"]
+    },
+    {
+      "id": 35,
+      "title": "泡泡的荧光舞",
+      "category": "pet",
+      "collectionName": "星光水母泡泡",
+      "gridSize": 16,
+      "boardQueries": ["sky jellyfish", "starfish", "bubble coral"],
+      "monsterQueries": ["box jellyfish", "ghost jellyfish"]
+    },
+    {
+      "id": 36,
+      "title": "漩涡巨礁",
+      "category": "scenery",
+      "collectionName": "双环海旋涡",
+      "gridSize": 16,
+      "boardQueries": ["whirlpool", "brain coral", "pillar coral"],
+      "monsterQueries": ["tentacle monster", "manta ray"]
+    },
+    {
+      "id": 37,
+      "title": "潮声听风术",
+      "category": "technique",
+      "collectionName": "《潮声听风术》",
+      "gridSize": 16,
+      "boardQueries": ["conch shell", "rolled scroll", "compass rose"],
+      "monsterQueries": ["sea turtle", "dragon turtle", "crystal turtle"]
+    },
+    {
+      "id": 38,
+      "title": "海岛芒果布丁",
+      "category": "food",
+      "collectionName": "焦糖海岛芒果布丁",
+      "gridSize": 16,
+      "boardQueries": ["pudding cup", "mango lassi", "mango"],
+      "monsterQueries": ["pufferfish", "blobfish"]
+    },
+    {
+      "id": 39,
+      "title": "海妖巨锚",
+      "category": "monster",
+      "collectionName": "深渊锚链魔",
+      "gridSize": 16,
+      "boardQueries": ["anchor"],
+      "monsterQueries": ["kraken tentacle", "vampire squid", "skeleton captain"]
+    },
+    {
+      "id": 40,
+      "title": "深海决战",
+      "category": "monster",
+      "collectionName": "深海章鱼王（第 2 章 Boss）",
+      "gridSize": 16,
+      "boardQueries": ["kraken", "giant squid"],
+      "monsterQueries": ["kraken", "octopus"]
+    }
+  ]
+}

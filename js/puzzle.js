@@ -837,7 +837,11 @@
   }
 
   function battleStatus(run) {
-    if (run.won) return `${run.level.princess}获救！`;
+    if (run.won) {
+      return run.level.princess
+        ? `${run.level.princess}获救！`
+        : `收集成功 · ${run.level.collection?.name || run.level.title}！`;
+    }
     if (run.lost) return run.lostReason || '挑战失败，请重开本关。';
     if (run.banner) return run.banner.text;
     const guide = currentGuide(run);
@@ -895,8 +899,139 @@
     rect('#fff1be', 4, 10, 8, 1);
   }
 
-  function paintLandscape(rect) {
-    // 1:1 unstretched sunlit fairy-tale sky & meadow backdrop (designed for 360x506 logical space)
+  function paintLandscape(rect, chapter = 1) {
+    // 5-Chapter themed 1:1 sunlit fairy-tale backdrops (360x506 logical space)
+    if (chapter === 2) {
+      // Chapter 2: Mist Islands — bright ocean sky, distant lighthouse, turquoise waves & golden beach
+      const bands = [
+        [0, 68, '#66bef2'], [68, 72, '#88d2fa'], [140, 74, '#b5e5fd'],
+        [214, 78, '#dcf4ff'], [292, 82, '#eef9ff'], [374, 132, '#84d6e8']
+      ];
+      bands.forEach(([y, h, c]) => rect(c, 0, y, 360, h));
+      rect('#fff7cc', 14, 110, 28, 28);
+      rect('#ffe27a', 18, 114, 20, 20);
+      // Soft sea mist clouds
+      [[8, 166, 52, 12], [296, 134, 52, 12], [286, 250, 62, 14]].forEach(([cx, cy, cw, ch]) => {
+        rect('#ffffff', cx, cy + 3, cw, ch - 3);
+        rect('#ffffff', cx + 8, cy, cw - 16, ch - 2);
+      });
+      // Distant island & tiny red-white lighthouse
+      rect('#7fc4a8', 274, 344, 76, 40);
+      rect('#ffffff', 308, 306, 12, 38);
+      rect('#e86868', 308, 314, 12, 8);
+      rect('#e86868', 308, 330, 12, 8);
+      rect('#ffe784', 310, 300, 8, 6);
+      // Ocean waves
+      rect('#49b6d6', 0, 380, 360, 82);
+      rect('#67cae3', 0, 396, 360, 14);
+      for (let i = 0; i < 12; i++) {
+        rect('#e6fbff', (i * 33 + 6) % 344, 392 + (i % 3) * 18, 16, 3);
+      }
+      // Warm sandy beach & shells meeting watchtowers
+      rect('#f0d08e', 0, 456, 360, 50);
+      rect('#e3be76', 0, 482, 360, 24);
+      for (let i = 0; i < 14; i++) {
+        rect(i % 2 === 0 ? '#fff6e0' : '#ffab91', (i * 51 + 12) % 344 + 6, 466 + (i * 9) % 24, 3, 3);
+      }
+      return;
+    }
+
+    if (chapter === 3) {
+      // Chapter 3: Amber Desert — warm golden sky, pyramids, amber dunes & desert cacti
+      const bands = [
+        [0, 66, '#f7b267'], [66, 70, '#f9c784'], [136, 74, '#fcd9a4'],
+        [210, 78, '#fee9c3'], [288, 92, '#fff3d6'], [380, 126, '#f2cc8f']
+      ];
+      bands.forEach(([y, h, c]) => rect(c, 0, y, 360, h));
+      // Radiant desert sun
+      rect('#fff4ba', 12, 108, 32, 32);
+      rect('#ffd859', 16, 112, 24, 24);
+      rect('#fffce3', 21, 117, 14, 14);
+      // Distant stepped pyramids
+      const drawPy = (px, py, size) => {
+        for (let r = 0; r < size; r += 4) {
+          rect('#deb066', px - r, py + r, r * 2 + 4, 4);
+          rect('#c9974c', px + 2, py + r, r + 2, 4);
+        }
+      };
+      drawPy(62, 338, 48);
+      drawPy(304, 348, 42);
+      // Rolling amber sand dunes
+      [[0, 396, 150, 90], [116, 384, 156, 102], [238, 392, 122, 94]].forEach(([x, y, w, h]) => {
+        rect('#e8b86d', x, y + 6, w, h);
+        rect('#f5cf8b', x + 12, y, w - 24, 10);
+      });
+      // Warm desert floor & tiny cacti
+      rect('#dfa85c', 0, 458, 360, 48);
+      rect('#cf9548', 0, 484, 360, 22);
+      [24, 324].forEach((cx) => {
+        rect('#58a85c', cx, 434, 6, 26);
+        rect('#58a85c', cx - 5, 442, 5, 4);
+        rect('#58a85c', cx + 6, 446, 5, 4);
+        rect('#ff8fa3', cx + 1, 431, 4, 3);
+      });
+      return;
+    }
+
+    if (chapter === 4) {
+      // Chapter 4: Frostfire Peaks — crisp aurora sky, snow peaks, subtle volcano glow & snowy meadow
+      const bands = [
+        [0, 64, '#5fa8e6'], [64, 68, '#82c2f2'], [132, 74, '#b0dcf7'],
+        [206, 80, '#d8f0fc'], [286, 94, '#ecf8ff'], [380, 126, '#d9eef7']
+      ];
+      bands.forEach(([y, h, c]) => rect(c, 0, y, 360, h));
+      // Soft emerald-pink aurora ribbons
+      rect('#9cf5d6', 24, 114, 96, 8);
+      rect('#c6b8ff', 228, 126, 110, 8);
+      rect('#b4f7e4', 250, 134, 86, 6);
+      // Distant snowy mountain peaks & warm ember glow on far right
+      const drawPeak = (px, py, size, col, cap) => {
+        for (let r = 0; r < size; r += 4) {
+          rect(r < 16 ? cap : col, px - r, py + r, r * 2 + 4, 4);
+        }
+      };
+      drawPeak(52, 336, 56, '#9ec3de', '#ffffff');
+      drawPeak(180, 344, 48, '#b2d2e8', '#ffffff');
+      drawPeak(312, 332, 56, '#9e8da8', '#ffb380');
+      // Snow hills & crisp snow ground
+      rect('#e6f4fc', 0, 412, 360, 50);
+      rect('#d2e9f7', 0, 458, 360, 48);
+      rect('#bedcf0', 0, 484, 360, 22);
+      // Sparkling snowflakes & tiny pine trees
+      for (let i = 0; i < 16; i++) {
+        rect('#ffffff', (i * 49 + 15) % 344 + 8, 146 + (i * 37) % 310, 3, 3);
+      }
+      return;
+    }
+
+    if (chapter === 5) {
+      // Chapter 5: Night Citadel — luminous starlit royal twilight, crescent moon & castle spires (never muddy!)
+      const bands = [
+        [0, 68, '#323a78'], [68, 74, '#444c94'], [142, 78, '#5a60ad'],
+        [220, 82, '#7673bd'], [302, 86, '#9486cc'], [388, 118, '#665b9c']
+      ];
+      bands.forEach(([y, h, c]) => rect(c, 0, y, 360, h));
+      // Glowing crescent moon & twinkling stars
+      rect('#fff5c0', 18, 112, 22, 22);
+      rect('#444c94', 26, 110, 16, 16);
+      for (let i = 0; i < 20; i++) {
+        rect(i % 2 === 0 ? '#fff9d6' : '#c9e8ff', (i * 53 + 11) % 344 + 8, 108 + (i * 29) % 210, 2, 2);
+      }
+      // Royal castle spire silhouettes in background
+      [[18, 344, 34, 82], [296, 334, 44, 92], [312, 314, 14, 24]].forEach(([x, y, w, h]) => {
+        rect('#453d73', x, y, w, h);
+        rect('#ffe49c', x + 10, y + 14, 6, 10);
+      });
+      // Starlight courtyard meadow
+      rect('#555b94', 0, 458, 360, 48);
+      rect('#464a7d', 0, 484, 360, 22);
+      for (let i = 0; i < 16; i++) {
+        rect(i % 2 === 0 ? '#ffe794' : '#d2c2ff', (i * 47 + 16) % 344 + 8, 464 + (i * 11) % 24, 3, 3);
+      }
+      return;
+    }
+
+    // Default (Prologue & Chapter 1: Morning Woods) — bright sunlit sky & meadow
     const skyBands = [
       [0, 64, '#7ac7f6'],
       [64, 66, '#96d6fa'],
@@ -908,12 +1043,10 @@
     ];
     skyBands.forEach(([y, h, color]) => rect(color, 0, y, 360, h));
 
-    // Soft golden sun glow in upper-left/mid sky (away from top-right guard card)
     rect('#fff5c2', 12, 108, 30, 30);
     rect('#ffe484', 16, 112, 22, 22);
     rect('#fffce3', 20, 116, 14, 14);
 
-    // Crisp 1:1 fluffy pixel clouds (framing the centered board gently)
     const clouds = [
       [8, 168, 42, 12],
       [308, 136, 44, 12],
@@ -925,7 +1058,6 @@
       rect('#e6f5ff', cx + 4, cy + ch - 3, cw - 8, 3);
     });
 
-    // Gentle distant rolling meadow hills (clean, calm backdrop behind lower battlefield)
     const farHills = [
       [0, 390, 110, 116], [82, 376, 130, 130], [186, 384, 120, 122], [270, 370, 90, 136]
     ];
@@ -942,11 +1074,9 @@
       rect('#99dc98', x + 8, y, w - 16, 8);
     });
 
-    // Seamless sunlit grass lawn meeting the watchtower & camp ground (y = 460..506)
     rect('#6cc273', 0, 460, 360, 46);
     rect('#5cb565', 0, 484, 360, 22);
 
-    // Subtle meadow wildflowers scattered on the open grass
     const flowers = ['#ff90ad', '#ffe066', '#ffffff', '#ffb076', '#9ce3ff'];
     for (let i = 0; i < 18; i++) {
       const fx = (i * 47 + 14) % 344 + 8;
@@ -1045,6 +1175,42 @@
     }
   }
 
+  function previewRotateHits(run, whole, tileIndex, clockwise) {
+    const activeWalls = run.walls.filter((w) => w && w.phase === 'wall' && w.count > 0);
+    const size = run.cells.length;
+    const tSize = run.level.tileSize;
+    const side = size / tSize;
+    const sim = cloneCellsForSim(run.cells);
+    const tx = tileIndex % side;
+    const ty = Math.floor(tileIndex / side);
+    const origin = (whole || side === 1) ? { x: 0, y: 0 } : { x: tx * tSize, y: ty * tSize };
+    rotateTile(sim, origin, (whole || side === 1) ? size : tSize, clockwise);
+
+    // Count exposed bottom cells that match either current wall archers or ready queue heads
+    const matchColors = new Set();
+    let hasWild = false;
+    const candidates = activeWalls.length
+      ? activeWalls
+      : run.queues.map((q) => q[0]).filter(Boolean);
+    candidates.forEach((a) => {
+      if (a.type === 'wild' || a.color === 'W') hasWild = true;
+      else matchColors.add(a.color);
+    });
+
+    let hits = 0;
+    for (let x = 0; x < size; x++) {
+      for (let y = size - 1; y >= 0; y--) {
+        const c = sim[y][x];
+        if (!isPixel(c)) continue;
+        if (c.frozen || c.vine) break;
+        if (c.shield && c.shield !== 'S') break;
+        if (hasWild || matchColors.has(c.color)) hits++;
+        break;
+      }
+    }
+    return hits;
+  }
+
   const puzzle = {
     levels, palette, getTone, collectionCategories, pixelScale: defaultPixelScale, climbTime, descentTime, mealTime, rotateDuration,
     archerBadge, archerTypeLabel, loadCompleted, saveCompleted,
@@ -1053,7 +1219,7 @@
     canDeploy, deployArcher, canRecall, recallArcher,
     canSelectTile, selectTile, canSetScope, setRotateScope,
     canStartGestureRotate, beginGestureRotate,
-    canRotate, rotateBoard, advanceBattle, battleAnimating, battleStatus,
+    canRotate, rotateBoard, previewRotateHits, advanceBattle, battleAnimating, battleStatus,
     paintCrown, paintLandscape, paintArcher, paintPrincess,
     paintMonsterSprite, princessHelpLines, princessThanksLines
   };

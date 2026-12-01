@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>第 2 章 · 雾海群岛 · 素材挑选与量化预览</title>
+<style>
+  body { margin: 0; padding: 24px; background: #1d172c; color: #fff2dc; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+  h1 { margin: 0 0 6px; color: #ffda93; }
+  .sub { color: #bbaac8; margin-bottom: 20px; font-size: 13px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+  .card { background: #2a2040; border: 1px solid #594673; border-radius: 12px; padding: 14px; }
+  .card header { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .num { background: #ffda93; color: #2b1d36; font-weight: 900; padding: 4px 8px; border-radius: 6px; font-size: 13px; }
+  .card h3 { margin: 0; font-size: 15px; }
+  .card h3 em { font-style: normal; color: #ffda93; }
+  .card small { color: #bbaac8; font-size: 11px; }
+  .main-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; align-items: start; }
+  .box { background: #1f1731; border: 1px solid #44355a; border-radius: 8px; padding: 8px; text-align: center; }
+  .box label { display: block; font-size: 11px; color: #d6c2e4; margin-bottom: 6px; }
+  img { image-rendering: pixelated; }
+  img.big { width: 80px; height: 80px; background: repeating-conic-gradient(#2c2342 0% 25%, #231b36 0% 50%) 50% / 12px 12px; border-radius: 6px; }
+  .cap { font-size: 10px; color: #a996b8; margin-top: 4px; word-break: break-word; }
+  .grid { width: 80px; height: 80px; margin: 0 auto; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 1px; background: #191326; padding: 2px; border-radius: 4px; }
+  .grid span { display: block; aspect-ratio: 1; }
+  .c-dot { background: #211a31; }
+  .c-R{background:rgb(238,130,111);}
+.c-r{background:rgb(142,53,74);}
+.c-G{background:rgb(145,211,162);}
+.c-g{background:rgb(49,93,79);}
+.c-B{background:rgb(143,182,237);}
+.c-b{background:rgb(61,81,140);}
+.c-Y{background:rgb(238,198,114);}
+.c-y{background:rgb(139,96,54);}
+.c-V{background:rgb(194,148,222);}
+.c-v{background:rgb(95,61,122);}
+  details { margin-top: 10px; font-size: 12px; color: #d6c2e4; }
+  summary { cursor: pointer; color: #ffda93; }
+  .cand-group { margin-top: 8px; }
+  .cands { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+  .cands figure { margin: 0; padding: 4px; background: #1c152c; border: 1px solid #45365b; border-radius: 6px; text-align: center; width: 76px; }
+  .cands figure.picked { border-color: #ffda93; box-shadow: 0 0 0 1px #ffda93; }
+  .cands img { width: 48px; height: 48px; }
+  .cands figcaption { font-size: 9px; color: #bbaac8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>
+</head>
+<body>
+  <h1>第 2 章 · 雾海群岛 · 自动检索像素素材与 10 色量化预览</h1>
+  <p class="sub">数据来源：cfahlgren1/pixel-search (Angais/pixel-art-atlas-1.4m，原生 16×16 透明背景)。如对某关默认选中图不满意，可从下方候选图中复制对应 PNG 覆盖 boards/ 或 monsters/。</p>
+  <div class="cards">
+      <section class="card">
+        <header>
+          <span class="num">021</span>
+          <div>
+            <h3>白帆港湾 · <em>日出白帆小船</em></h3>
+            <small>分类：scenery · 网格：16×16 · 非对称度：52%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/021.png" alt="">
+            <div class="cap">toy sailboat</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-r"></span><span class="c-G"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-r"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-B"></span><span class="c-v"></span><span class="c-r"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-B"></span><span class="c-v"></span><span class="c-r"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-r"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-B"></span><span class="c-B"></span><span class="c-b"></span><span class="c-v"></span><span class="c-r"></span><span class="c-G"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-G"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-b"></span><span class="c-B"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/021.png" alt="">
+            <div class="cap">fiddler crab</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/021_1.png" alt="toy sailboat">
+         <figcaption>#1 toy sailboat</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/021_2.png" alt="toy sailboat">
+         <figcaption>#2 toy sailboat</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/021_3.png" alt="toy sailboat">
+         <figcaption>#3 toy sailboat</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/021_1.png" alt="fiddler crab">
+         <figcaption>#1 fiddler crab</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/021_2.png" alt="fiddler crab">
+         <figcaption>#2 fiddler crab</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/021_3.png" alt="fiddler crab">
+         <figcaption>#3 fiddler crab</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">022</span>
+          <div>
+            <h3>老船长铁锚 · <em>老船长·铁锚</em></h3>
+            <small>分类：companion · 网格：16×16 · 非对称度：64%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/022.png" alt="">
+            <div class="cap">pirate captain</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-r"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-y"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-r"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/022.png" alt="">
+            <div class="cap">ghost fish</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/022_1.png" alt="pirate captain">
+         <figcaption>#1 pirate captain</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/022_2.png" alt="pirate captain">
+         <figcaption>#2 pirate captain</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/022_3.png" alt="pirate captain">
+         <figcaption>#3 pirate captain</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/022_1.png" alt="ghost fish">
+         <figcaption>#1 ghost fish</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/022_2.png" alt="ghost fish">
+         <figcaption>#2 ghost fish</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/022_3.png" alt="ghost fish">
+         <figcaption>#3 ghost fish</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">023</span>
+          <div>
+            <h3>甲板烤鱼串 · <em>海盐炭烤银鱼串</em></h3>
+            <small>分类：food · 网格：16×16 · 非对称度：75%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/023.png" alt="">
+            <div class="cap">satay skewer</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-r"></span><span class="c-R"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-r"></span><span class="c-R"></span><span class="c-y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-R"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-r"></span><span class="c-R"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-y"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/023.png" alt="">
+            <div class="cap">ghost bird</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/023_1.png" alt="satay skewer">
+         <figcaption>#1 satay skewer</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/023_2.png" alt="satay skewer">
+         <figcaption>#2 satay skewer</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/023_3.png" alt="satay skewer">
+         <figcaption>#3 satay skewer</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/023_1.png" alt="ghost bird">
+         <figcaption>#1 ghost bird</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/023_2.png" alt="ghost bird">
+         <figcaption>#2 ghost bird</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/023_3.png" alt="ghost bird">
+         <figcaption>#3 ghost bird</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">024</span>
+          <div>
+            <h3>海风短弩 · <em>海风短弩</em></h3>
+            <small>分类：weapon · 网格：16×16 · 非对称度：74%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/024.png" alt="">
+            <div class="cap">double crossbow</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-r"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/024.png" alt="">
+            <div class="cap">sea urchin</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/024_1.png" alt="double crossbow">
+         <figcaption>#1 double crossbow</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/024_2.png" alt="double crossbow">
+         <figcaption>#2 double crossbow</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/024_3.png" alt="double crossbow">
+         <figcaption>#3 double crossbow</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/024_1.png" alt="sea urchin">
+         <figcaption>#1 sea urchin</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/024_2.png" alt="sea urchin">
+         <figcaption>#2 sea urchin</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/024_3.png" alt="sea urchin">
+         <figcaption>#3 sea urchin</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">025</span>
+          <div>
+            <h3>漂流瓶的密信 · <em>发光漂流玻璃瓶</em></h3>
+            <small>分类：encounter · 网格：16×16 · 非对称度：82%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/025.png" alt="">
+            <div class="cap">message in a bottle</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-y"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-B"></span><span class="c-y"></span><span class="c-B"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-B"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-B"></span><span class="c-v"></span><span class="c-y"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-G"></span><span class="c-b"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-B"></span><span class="c-B"></span><span class="c-G"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-B"></span><span class="c-b"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-B"></span><span class="c-G"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-b"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-B"></span><span class="c-b"></span><span class="c-B"></span><span class="c-Y"></span><span class="c-B"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-b"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-B"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-b"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-G"></span><span class="c-B"></span><span class="c-b"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-b"></span><span class="c-B"></span><span class="c-B"></span><span class="c-b"></span><span class="c-b"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-B"></span><span class="c-b"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/025.png" alt="">
+            <div class="cap">blue tang fish</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/025_1.png" alt="message in a bottle">
+         <figcaption>#1 message in a bottle</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/025_2.png" alt="message in a bottle">
+         <figcaption>#2 message in a bottle</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/025_3.png" alt="message in a bottle">
+         <figcaption>#3 message in a bottle</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/025_1.png" alt="blue tang fish">
+         <figcaption>#1 blue tang fish</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/025_2.png" alt="blue tang fish">
+         <figcaption>#2 blue tang fish</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/025_3.png" alt="shark man">
+         <figcaption>#3 shark man</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">026</span>
+          <div>
+            <h3>夜海小灯笼 · <em>发光水母·泡泡</em></h3>
+            <small>分类：pet · 网格：16×16 · 非对称度：56%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/026.png" alt="">
+            <div class="cap">sky jellyfish</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-b"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-G"></span><span class="c-b"></span><span class="c-G"></span><span class="c-G"></span><span class="c-b"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-b"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-B"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-B"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-B"></span><span class="c-G"></span><span class="c-b"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-b"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-B"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-v"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-V"></span><span class="c-V"></span><span class="c-v"></span><span class="c-v"></span><span class="c-V"></span><span class="c-V"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-V"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/026.png" alt="">
+            <div class="cap">sea snake</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/026_1.png" alt="sky jellyfish">
+         <figcaption>#1 sky jellyfish</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/026_2.png" alt="sky jellyfish">
+         <figcaption>#2 sky jellyfish</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/026_3.png" alt="sky jellyfish">
+         <figcaption>#3 sky jellyfish</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/026_1.png" alt="sea snake">
+         <figcaption>#1 sea snake</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/026_2.png" alt="sea snake">
+         <figcaption>#2 sea snake</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/026_3.png" alt="sea snake">
+         <figcaption>#3 sea snake</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">027</span>
+          <div>
+            <h3>迷雾灯塔 · <em>悬崖红白灯塔</em></h3>
+            <small>分类：scenery · 网格：16×16 · 非对称度：69%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/027.png" alt="">
+            <div class="cap">lighthouse lamp</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-y"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-V"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/027.png" alt="">
+            <div class="cap">lantern monster</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/027_1.png" alt="lighthouse lamp">
+         <figcaption>#1 lighthouse lamp</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/027_2.png" alt="lighthouse lamp">
+         <figcaption>#2 lighthouse lamp</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/027_3.png" alt="lighthouse lamp">
+         <figcaption>#3 lighthouse lamp</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/027_1.png" alt="lantern monster">
+         <figcaption>#1 lantern monster</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/027_2.png" alt="lantern monster">
+         <figcaption>#2 lantern monster</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/027_3.png" alt="lantern monster">
+         <figcaption>#3 lantern monster</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">028</span>
+          <div>
+            <h3>踏浪破甲诀 · <em>《踏浪破甲诀》</em></h3>
+            <small>分类：technique · 网格：16×16 · 非对称度：59%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/028.png" alt="">
+            <div class="cap">spell scroll</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-y"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/028.png" alt="">
+            <div class="cap">hermit crab</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/028_1.png" alt="spell scroll">
+         <figcaption>#1 spell scroll</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/028_2.png" alt="spell scroll">
+         <figcaption>#2 spell scroll</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/028_3.png" alt="spell scroll">
+         <figcaption>#3 spell scroll</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/028_1.png" alt="hermit crab">
+         <figcaption>#1 hermit crab</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/028_2.png" alt="hermit crab">
+         <figcaption>#2 hermit crab</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/028_3.png" alt="hermit crab">
+         <figcaption>#3 hermit crab</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">029</span>
+          <div>
+            <h3>人鱼歌者塞壬 · <em>人鱼歌者·塞壬</em></h3>
+            <small>分类：companion · 网格：16×16 · 非对称度：71%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/029.png" alt="">
+            <div class="cap">mermaid princess</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-B"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-b"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-b"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-y"></span><span class="c-V"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-G"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-g"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-g"></span><span class="c-v"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-v"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-g"></span><span class="c-g"></span><span class="c-g"></span><span class="c-g"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/029.png" alt="">
+            <div class="cap">seaweed strand</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/029_1.png" alt="mermaid princess">
+         <figcaption>#1 mermaid princess</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/029_2.png" alt="mermaid princess">
+         <figcaption>#2 mermaid princess</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/029_3.png" alt="mermaid princess">
+         <figcaption>#3 mermaid princess</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/029_1.png" alt="seaweed strand">
+         <figcaption>#1 seaweed strand</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/029_2.png" alt="seaweed strand">
+         <figcaption>#2 seaweed strand</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/029_3.png" alt="seaweed strand">
+         <figcaption>#3 seaweed strand</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">030</span>
+          <div>
+            <h3>椰奶海鲜浓汤 · <em>椰壳海鲜浓汤</em></h3>
+            <small>分类：food · 网格：16×16 · 非对称度：48%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/030.png" alt="">
+            <div class="cap">bowl of chicken soup</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-B"></span><span class="c-G"></span><span class="c-G"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-b"></span><span class="c-b"></span><span class="c-y"></span><span class="c-y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-G"></span><span class="c-G"></span><span class="c-v"></span><span class="c-v"></span><span class="c-b"></span><span class="c-y"></span><span class="c-G"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-g"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-G"></span><span class="c-v"></span><span class="c-v"></span><span class="c-b"></span><span class="c-Y"></span><span class="c-g"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-g"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-b"></span><span class="c-v"></span><span class="c-v"></span><span class="c-G"></span><span class="c-b"></span><span class="c-b"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-v"></span><span class="c-v"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-B"></span><span class="c-b"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-B"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/030.png" alt="">
+            <div class="cap">crystal golem</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/030_1.png" alt="bowl of chicken soup">
+         <figcaption>#1 bowl of chicken soup</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/030_2.png" alt="bowl of chicken soup">
+         <figcaption>#2 bowl of chicken soup</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/030_3.png" alt="bowl of chicken soup">
+         <figcaption>#3 bowl of chicken soup</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/030_1.png" alt="crystal golem">
+         <figcaption>#1 crystal golem</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/030_2.png" alt="crystal golem">
+         <figcaption>#2 crystal golem</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/030_3.png" alt="crystal golem">
+         <figcaption>#3 crystal golem</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">031</span>
+          <div>
+            <h3>珊瑚连弩 · <em>珊瑚连弩（升级）</em></h3>
+            <small>分类：weapon · 网格：16×16 · 非对称度：74%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/031.png" alt="">
+            <div class="cap">double crossbow</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-r"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/031.png" alt="">
+            <div class="cap">great white shark</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/031_1.png" alt="double crossbow">
+         <figcaption>#1 double crossbow</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/031_2.png" alt="double crossbow">
+         <figcaption>#2 double crossbow</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/031_3.png" alt="double crossbow">
+         <figcaption>#3 double crossbow</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/031_1.png" alt="great white shark">
+         <figcaption>#1 great white shark</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/031_2.png" alt="great white shark">
+         <figcaption>#2 great white shark</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/031_3.png" alt="great white shark">
+         <figcaption>#3 great white shark</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">032</span>
+          <div>
+            <h3>沉船断桅 · <em>幽蓝古帆船</em></h3>
+            <small>分类：scenery · 网格：16×16 · 非对称度：65%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/032.png" alt="">
+            <div class="cap">pirate ship</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-y"></span><span class="c-y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/032.png" alt="">
+            <div class="cap">skeleton captain</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/032_1.png" alt="pirate ship">
+         <figcaption>#1 pirate ship</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/032_2.png" alt="pirate ship">
+         <figcaption>#2 pirate ship</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/032_3.png" alt="pirate ship">
+         <figcaption>#3 pirate ship</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/032_1.png" alt="skeleton captain">
+         <figcaption>#1 skeleton captain</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/032_2.png" alt="skeleton captain">
+         <figcaption>#2 skeleton captain</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/032_3.png" alt="skeleton captain">
+         <figcaption>#3 skeleton captain</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">033</span>
+          <div>
+            <h3>深海珍珠贝 · <em>彩虹巨珍珠贝</em></h3>
+            <small>分类：encounter · 网格：16×16 · 非对称度：31%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/033.png" alt="">
+            <div class="cap">clam shell</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-V"></span><span class="c-Y"></span><span class="c-y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-V"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-Y"></span><span class="c-y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-V"></span><span class="c-y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-y"></span><span class="c-y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/033.png" alt="">
+            <div class="cap">sea serpent</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/033_1.png" alt="clam shell">
+         <figcaption>#1 clam shell</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/033_2.png" alt="clam shell">
+         <figcaption>#2 clam shell</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/033_3.png" alt="clam shell">
+         <figcaption>#3 clam shell</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/033_1.png" alt="sea serpent">
+         <figcaption>#1 sea serpent</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/033_2.png" alt="sea serpent">
+         <figcaption>#2 sea serpent</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/033_3.png" alt="sea serpent">
+         <figcaption>#3 sea serpent</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">034</span>
+          <div>
+            <h3>海盗章鱼哨兵 · <em>独眼章鱼哨兵</em></h3>
+            <small>分类：monster · 网格：16×16 · 非对称度：39%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/034.png" alt="">
+            <div class="cap">dumbo octopus</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-G"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-G"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-Y"></span><span class="c-G"></span><span class="c-B"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-G"></span><span class="c-G"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-Y"></span><span class="c-G"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-G"></span><span class="c-G"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-r"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-R"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/034.png" alt="">
+            <div class="cap">giant squid</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/034_1.png" alt="dumbo octopus">
+         <figcaption>#1 dumbo octopus</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/034_2.png" alt="dumbo octopus">
+         <figcaption>#2 dumbo octopus</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/034_3.png" alt="dumbo octopus">
+         <figcaption>#3 dumbo octopus</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/034_1.png" alt="giant squid">
+         <figcaption>#1 giant squid</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/034_2.png" alt="giant squid">
+         <figcaption>#2 giant squid</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/034_3.png" alt="giant squid">
+         <figcaption>#3 giant squid</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">035</span>
+          <div>
+            <h3>泡泡的荧光舞 · <em>星光水母泡泡</em></h3>
+            <small>分类：pet · 网格：16×16 · 非对称度：56%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/035.png" alt="">
+            <div class="cap">sky jellyfish</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-b"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-Y"></span><span class="c-G"></span><span class="c-b"></span><span class="c-G"></span><span class="c-G"></span><span class="c-b"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-b"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-B"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-B"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-G"></span><span class="c-G"></span><span class="c-B"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-B"></span><span class="c-G"></span><span class="c-b"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-b"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-B"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-v"></span><span class="c-G"></span><span class="c-B"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-V"></span><span class="c-V"></span><span class="c-v"></span><span class="c-v"></span><span class="c-V"></span><span class="c-V"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-V"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/035.png" alt="">
+            <div class="cap">box jellyfish</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/035_1.png" alt="sky jellyfish">
+         <figcaption>#1 sky jellyfish</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/035_2.png" alt="sky jellyfish">
+         <figcaption>#2 sky jellyfish</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/035_3.png" alt="sky jellyfish">
+         <figcaption>#3 sky jellyfish</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/035_1.png" alt="box jellyfish">
+         <figcaption>#1 box jellyfish</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/035_2.png" alt="box jellyfish">
+         <figcaption>#2 box jellyfish</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/035_3.png" alt="box jellyfish">
+         <figcaption>#3 box jellyfish</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">036</span>
+          <div>
+            <h3>漩涡巨礁 · <em>双环海旋涡</em></h3>
+            <small>分类：scenery · 网格：16×16 · 非对称度：57%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/036.png" alt="">
+            <div class="cap">brain coral</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-G"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-B"></span><span class="c-B"></span><span class="c-y"></span><span class="c-B"></span><span class="c-G"></span><span class="c-V"></span><span class="c-G"></span><span class="c-G"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-b"></span><span class="c-B"></span><span class="c-y"></span><span class="c-B"></span><span class="c-B"></span><span class="c-y"></span><span class="c-B"></span><span class="c-G"></span><span class="c-G"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-G"></span><span class="c-B"></span><span class="c-b"></span><span class="c-G"></span><span class="c-y"></span><span class="c-b"></span><span class="c-B"></span><span class="c-b"></span><span class="c-y"></span><span class="c-B"></span><span class="c-G"></span><span class="c-y"></span><span class="c-G"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-B"></span><span class="c-B"></span><span class="c-b"></span><span class="c-B"></span><span class="c-b"></span><span class="c-G"></span><span class="c-B"></span><span class="c-b"></span><span class="c-y"></span><span class="c-B"></span><span class="c-B"></span><span class="c-y"></span><span class="c-B"></span><span class="c-G"></span><span class="c-v"></span><span class="c-v"></span><span class="c-B"></span><span class="c-v"></span><span class="c-B"></span><span class="c-b"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-b"></span><span class="c-B"></span><span class="c-B"></span><span class="c-y"></span><span class="c-V"></span><span class="c-B"></span><span class="c-G"></span><span class="c-v"></span><span class="c-v"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-v"></span><span class="c-G"></span><span class="c-G"></span><span class="c-b"></span><span class="c-b"></span><span class="c-V"></span><span class="c-B"></span><span class="c-B"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-b"></span><span class="c-b"></span><span class="c-b"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-B"></span><span class="c-b"></span><span class="c-B"></span><span class="c-b"></span><span class="c-b"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-b"></span><span class="c-B"></span><span class="c-v"></span><span class="c-b"></span><span class="c-b"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-b"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-R"></span><span class="c-r"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/036.png" alt="">
+            <div class="cap">tentacle monster</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/036_1.png" alt="brain coral">
+         <figcaption>#1 brain coral</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/036_2.png" alt="brain coral">
+         <figcaption>#2 brain coral</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/036_3.png" alt="brain coral">
+         <figcaption>#3 brain coral</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/036_1.png" alt="tentacle monster">
+         <figcaption>#1 tentacle monster</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/036_2.png" alt="tentacle monster">
+         <figcaption>#2 tentacle monster</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/036_3.png" alt="tentacle monster">
+         <figcaption>#3 tentacle monster</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">037</span>
+          <div>
+            <h3>潮声听风术 · <em>《潮声听风术》</em></h3>
+            <small>分类：technique · 网格：16×16 · 非对称度：76%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/037.png" alt="">
+            <div class="cap">conch shell</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-R"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-V"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-R"></span><span class="c-y"></span><span class="c-y"></span><span class="c-y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-V"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-R"></span><span class="c-V"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-r"></span><span class="c-r"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-r"></span><span class="c-r"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-R"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/037.png" alt="">
+            <div class="cap">sea turtle</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/037_1.png" alt="conch shell">
+         <figcaption>#1 conch shell</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/037_2.png" alt="conch shell">
+         <figcaption>#2 conch shell</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/037_3.png" alt="conch shell">
+         <figcaption>#3 conch shell</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/037_1.png" alt="sea turtle">
+         <figcaption>#1 sea turtle</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/037_2.png" alt="sea turtle">
+         <figcaption>#2 sea turtle</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/037_3.png" alt="sea turtle">
+         <figcaption>#3 sea turtle</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">038</span>
+          <div>
+            <h3>海岛芒果布丁 · <em>焦糖海岛芒果布丁</em></h3>
+            <small>分类：food · 网格：16×16 · 非对称度：2%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/038.png" alt="">
+            <div class="cap">pudding cup</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-y"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-y"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/038.png" alt="">
+            <div class="cap">pufferfish</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/038_1.png" alt="pudding cup">
+         <figcaption>#1 pudding cup</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/038_2.png" alt="pudding cup">
+         <figcaption>#2 pudding cup</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/038_3.png" alt="pudding cup">
+         <figcaption>#3 pudding cup</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/038_1.png" alt="pufferfish">
+         <figcaption>#1 pufferfish</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/038_2.png" alt="pufferfish">
+         <figcaption>#2 pufferfish</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/038_3.png" alt="pufferfish">
+         <figcaption>#3 pufferfish</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">039</span>
+          <div>
+            <h3>海妖巨锚 · <em>深渊锚链魔</em></h3>
+            <small>分类：monster · 网格：16×16 · 非对称度：40%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/039.png" alt="">
+            <div class="cap">anchor</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/039.png" alt="">
+            <div class="cap">kraken tentacle</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/039_1.png" alt="anchor">
+         <figcaption>#1 anchor</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/039_2.png" alt="anchor">
+         <figcaption>#2 anchor</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/039_3.png" alt="anchor">
+         <figcaption>#3 anchor</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/039_1.png" alt="kraken tentacle">
+         <figcaption>#1 kraken tentacle</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/039_2.png" alt="kraken tentacle">
+         <figcaption>#2 kraken tentacle</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/039_3.png" alt="kraken tentacle">
+         <figcaption>#3 kraken tentacle</figcaption>
+       </figure></div></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <header>
+          <span class="num">040</span>
+          <div>
+            <h3>深海决战 · <em>深海章鱼王（第 2 章 Boss）</em></h3>
+            <small>分类：monster · 网格：16×16 · 非对称度：79%</small>
+          </div>
+        </header>
+        <div class="main-row">
+          <div class="box">
+            <label>已选主体 (16×16)</label>
+            <img class="big" src="boards/040.png" alt="">
+            <div class="cap">giant squid</div>
+          </div>
+          <div class="box">
+            <label>量化 10 色棋盘 (16×16)</label>
+            <div class="grid" style="--n:16"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-V"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-R"></span><span class="c-r"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-y"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-r"></span><span class="c-R"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-V"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-V"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-r"></span><span class="c-v"></span><span class="c-r"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-r"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-V"></span><span class="c-r"></span><span class="c-y"></span><span class="c-v"></span><span class="c-R"></span><span class="c-Y"></span><span class="c-R"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-R"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-y"></span><span class="c-Y"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-r"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-v"></span><span class="c-v"></span><span class="c-dot"></span><span class="c-dot"></span></div>
+          </div>
+          <div class="box">
+            <label>已选守卫怪 (16×16)</label>
+            <img class="big" src="monsters/040.png" alt="">
+            <div class="cap">kraken</div>
+          </div>
+        </div>
+        <details>
+          <summary>查看备选候选图（主体 3 张 / 怪物 3 张）</summary>
+          <div class="cand-group"><b>主体候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/boards/040_1.png" alt="giant squid">
+         <figcaption>#1 giant squid</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/040_2.png" alt="giant squid">
+         <figcaption>#2 giant squid</figcaption>
+       </figure><figure class="">
+         <img src="candidates/boards/040_3.png" alt="giant squid">
+         <figcaption>#3 giant squid</figcaption>
+       </figure></div></div>
+          <div class="cand-group"><b>守卫候选：</b><div class="cands"><figure class="picked">
+         <img src="candidates/monsters/040_1.png" alt="kraken">
+         <figcaption>#1 kraken</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/040_2.png" alt="kraken">
+         <figcaption>#2 kraken</figcaption>
+       </figure><figure class="">
+         <img src="candidates/monsters/040_3.png" alt="kraken">
+         <figcaption>#3 kraken</figcaption>
+       </figure></div></div>
+        </details>
+      </section></div>
+</body>
+</html>

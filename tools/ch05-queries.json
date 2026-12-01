@@ -1,0 +1,188 @@
+{
+  "chapter": 5,
+  "slug": "ch05",
+  "name": "第 5 章 · 暗夜王城",
+  "brightMode": true,
+  "levels": [
+    {
+      "id": 81,
+      "title": "王城断桥",
+      "category": "scenery",
+      "collectionName": "月下护城王门",
+      "gridSize": 16,
+      "boardQueries": ["castle gate", "drawbridge", "castle"],
+      "monsterQueries": ["skeleton", "skeleton archer"]
+    },
+    {
+      "id": 82,
+      "title": "老骑士长雷恩",
+      "category": "companion",
+      "collectionName": "老骑士长·雷恩",
+      "gridSize": 16,
+      "boardQueries": ["armored knight", "chibi knight", "knight captain"],
+      "monsterQueries": ["black-armored knight", "dark knight armor"]
+    },
+    {
+      "id": 83,
+      "title": "骑士团热炖肉",
+      "category": "food",
+      "collectionName": "壁炉红酒炖牛肉",
+      "gridSize": 16,
+      "boardQueries": ["bowl of beef stew", "pot roast", "bowl of mystery stew"],
+      "monsterQueries": ["ghost", "eyeball monster"]
+    },
+    {
+      "id": 84,
+      "title": "歪斜古钟楼",
+      "category": "scenery",
+      "collectionName": "星辉大钟楼",
+      "gridSize": 16,
+      "boardQueries": ["castle tower", "alarm clock", "wizard tower"],
+      "monsterQueries": ["clockwork automaton", "clockwork golem"]
+    },
+    {
+      "id": 85,
+      "title": "星尘小幼龙",
+      "category": "pet",
+      "collectionName": "星尘幼龙·闪闪",
+      "gridSize": 16,
+      "boardQueries": ["baby dragon", "cloud dragon"],
+      "monsterQueries": ["shadow hound", "werewolf"]
+    },
+    {
+      "id": 86,
+      "title": "大法师菲奥娜",
+      "category": "companion",
+      "collectionName": "星语大法师·菲奥娜",
+      "gridSize": 16,
+      "boardQueries": ["archmage", "elf mage", "chibi witch"],
+      "monsterQueries": ["mimic chest", "locked grimoire"]
+    },
+    {
+      "id": 87,
+      "title": "皇家图书馆密卷",
+      "category": "encounter",
+      "collectionName": "悬浮星辉古书",
+      "gridSize": 16,
+      "boardQueries": ["spellbook", "grimoire", "alchemy book"],
+      "monsterQueries": ["floating skull", "ghost"]
+    },
+    {
+      "id": 88,
+      "title": "星陨万箭诀",
+      "category": "technique",
+      "collectionName": "《星陨万箭诀》",
+      "gridSize": 16,
+      "boardQueries": ["jar of stardust", "arrow volley symbol", "morning star"],
+      "monsterQueries": ["skeleton axeman", "bone dragon"]
+    },
+    {
+      "id": 89,
+      "title": "暗夜皇家茶点",
+      "category": "food",
+      "collectionName": "三层皇冠草莓蛋糕",
+      "gridSize": 16,
+      "boardQueries": ["birthday cake", "slice of strawberry shortcake", "strawberry cupcake"],
+      "monsterQueries": ["mimic pot", "mimic jar"]
+    },
+    {
+      "id": 90,
+      "title": "星辉破晓弓",
+      "category": "weapon",
+      "collectionName": "星辉破晓弓（终极锻造）",
+      "gridSize": 16,
+      "boardQueries": ["chibi archer", "archer captain", "bow and arrow"],
+      "monsterQueries": ["demon warrior", "horned demon"]
+    },
+    {
+      "id": 91,
+      "title": "玫瑰玻璃花窗",
+      "category": "scenery",
+      "collectionName": "彩绘圣光玫瑰窗",
+      "gridSize": 16,
+      "boardQueries": ["arched window", "diamond-pane window", "rose"],
+      "monsterQueries": ["ghost", "eyeball slime"]
+    },
+    {
+      "id": 92,
+      "title": "深渊蛛后",
+      "category": "monster",
+      "collectionName": "暗影蛛后",
+      "gridSize": 16,
+      "boardQueries": ["giant spider", "black widow spider", "spider"],
+      "monsterQueries": ["giant spider", "black widow spider"]
+    },
+    {
+      "id": 93,
+      "title": "闪闪的星光翼",
+      "category": "pet",
+      "collectionName": "星尘幼龙展翼",
+      "gridSize": 16,
+      "boardQueries": ["cloud dragon", "crystal dragon", "baby dragon"],
+      "monsterQueries": ["tentacle monster", "shadow hound"]
+    },
+    {
+      "id": 94,
+      "title": "破晓圣光阵",
+      "category": "technique",
+      "collectionName": "《破晓圣光阵》",
+      "gridSize": 16,
+      "boardQueries": ["crown on a cushion", "crown", "rune amulet"],
+      "monsterQueries": ["battle mage", "demon"]
+    },
+    {
+      "id": 95,
+      "title": "旧王冠的记忆",
+      "category": "encounter",
+      "collectionName": "微光骑士誓言剑",
+      "gridSize": 16,
+      "boardQueries": ["broadsword", "arming sword", "bastard sword"],
+      "monsterQueries": ["bone wyvern", "bone dragon"]
+    },
+    {
+      "id": 96,
+      "title": "星辉王室晚宴",
+      "category": "food",
+      "collectionName": "黄金烤禽与浆果塔",
+      "gridSize": 16,
+      "boardQueries": ["roast dinner plate", "whole turkey", "fruit tart"],
+      "monsterQueries": ["pirate cook", "goblin king"]
+    },
+    {
+      "id": 97,
+      "title": "星辰长廊",
+      "category": "scenery",
+      "collectionName": "穹顶星辉城堡",
+      "gridSize": 16,
+      "boardQueries": ["castle keep", "castle", "castle battlement"],
+      "monsterQueries": ["winged eyeball", "tentacled eye"]
+    },
+    {
+      "id": 98,
+      "title": "破晓箭匣",
+      "category": "weapon",
+      "collectionName": "星辉破晓箭匣（终极武装）",
+      "gridSize": 16,
+      "boardQueries": ["quiver of arrows", "quiver"],
+      "monsterQueries": ["demon knight", "black-armored knight"]
+    },
+    {
+      "id": 99,
+      "title": "暗夜魔将",
+      "category": "monster",
+      "collectionName": "深渊魔龙卫",
+      "gridSize": 16,
+      "boardQueries": ["bone dragon", "demon knight"],
+      "monsterQueries": ["demon knight", "bone dragon"]
+    },
+    {
+      "id": 100,
+      "title": "破晓终战",
+      "category": "monster",
+      "collectionName": "深渊魔王（最终 Boss）",
+      "gridSize": 16,
+      "boardQueries": ["demon lord", "horned demon"],
+      "monsterQueries": ["demon lord", "demon"]
+    }
+  ]
+}

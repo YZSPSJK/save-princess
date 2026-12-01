@@ -1,0 +1,2329 @@
+{
+  "chapter": 4,
+  "slug": "ch04",
+  "name": "第 4 章 · 霜火雪峰",
+  "source": "cfahlgren1/pixel-search (Angais/pixel-art-atlas-1.4m)",
+  "generatedAt": "2026-12-01T06:52:35.347Z",
+  "levels": [
+    {
+      "id": 61,
+      "title": "雪松初雪",
+      "category": "scenery",
+      "collectionName": "落雪松树与雪人",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/061.png",
+        "selectedCandidate": "061_1.png",
+        "spriteId": 915894,
+        "subject": "pine tree",
+        "asymmetry": 0.65,
+        "coverage": 0.47,
+        "colorCount": 7,
+        "rows": [
+          ".......v........",
+          "......vRv.......",
+          ".....vYRyv......",
+          "....vYygyyv.....",
+          "....Yygrvggv....",
+          "...vggvrvvgv....",
+          "....vvvRyvvv....",
+          "...vYygRryggv...",
+          "..vYygvRrggggv..",
+          "..vgggvRrvggv...",
+          "...vvvvYrvvvv...",
+          "......vYrv......",
+          ".....yvRrvg.....",
+          "....yGvRrvgg....",
+          "...GGGGRvGggg...",
+          "....yGgGgggg...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 915894,
+            "subject": "pine tree",
+            "query": "pine tree",
+            "qualityScore": 272.8,
+            "avgLum": 72,
+            "asymmetry": 0.65,
+            "coverage": 0.47,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "061_1.png"
+          },
+          {
+            "spriteId": 915953,
+            "subject": "pine tree",
+            "query": "pine tree",
+            "qualityScore": 267.6,
+            "avgLum": 89,
+            "asymmetry": 0.35,
+            "coverage": 0.46,
+            "colorCount": 8,
+            "candIndex": 2,
+            "file": "061_2.png"
+          },
+          {
+            "spriteId": 915805,
+            "subject": "pine tree",
+            "query": "pine tree",
+            "qualityScore": 260.9,
+            "avgLum": 46,
+            "asymmetry": 0.69,
+            "coverage": 0.52,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "061_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/061.png",
+        "selectedCandidate": "061_1.png",
+        "spriteId": 1141669,
+        "subject": "snow golem",
+        "candidates": [
+          {
+            "spriteId": 1141669,
+            "subject": "snow golem",
+            "query": "snow golem",
+            "qualityScore": 279.9,
+            "avgLum": 153,
+            "asymmetry": 0.46,
+            "coverage": 0.73,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "061_1.png"
+          },
+          {
+            "spriteId": 1141651,
+            "subject": "snow golem",
+            "query": "snow golem",
+            "qualityScore": 279.5,
+            "avgLum": 157,
+            "asymmetry": 0.3,
+            "coverage": 0.65,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "061_2.png"
+          },
+          {
+            "spriteId": 1141632,
+            "subject": "snow golem",
+            "query": "snow golem",
+            "qualityScore": 278.6,
+            "avgLum": 143,
+            "asymmetry": 0.52,
+            "coverage": 0.63,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "061_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 62,
+      "title": "温泉拉面馆",
+      "category": "food",
+      "collectionName": "温泉豚骨叉烧拉面",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/062.png",
+        "selectedCandidate": "062_1.png",
+        "spriteId": 134352,
+        "subject": "bowl of miso soup",
+        "asymmetry": 0.46,
+        "coverage": 0.73,
+        "colorCount": 8,
+        "rows": [
+          "....vvvvvvvv....",
+          "...vrrrrrrrrv...",
+          "..vrvvvvvvvrrrv.",
+          ".vrvygGRGYYvvrrv",
+          "vrvRYGggRYGRYvrv",
+          "vrRYyYRggRRYRRrv",
+          "vvrRyRYYYYgRRrvv",
+          "vvvrrrRYYRRrrvvv",
+          ".vvvvrrrrrrvvvv.",
+          "..vvvvvvvvvvvv..",
+          "...vvvvvvvvvvv..",
+          "....vvvvvvGGGGv.",
+          ".....vvvvGrvvvGv",
+          "........vBrvvvBv",
+          ".........vBBBBv.",
+          "..........vvvv.."
+        ],
+        "candidates": [
+          {
+            "spriteId": 134352,
+            "subject": "bowl of miso soup",
+            "query": "bowl of miso soup",
+            "qualityScore": 322.3,
+            "avgLum": 71,
+            "asymmetry": 0.46,
+            "coverage": 0.73,
+            "colorCount": 8,
+            "candIndex": 1,
+            "file": "062_1.png"
+          },
+          {
+            "spriteId": 134362,
+            "subject": "bowl of miso soup",
+            "query": "bowl of miso soup",
+            "qualityScore": 315.9,
+            "avgLum": 64,
+            "asymmetry": 0.29,
+            "coverage": 0.64,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "062_2.png"
+          },
+          {
+            "spriteId": 134390,
+            "subject": "bowl of miso soup",
+            "query": "bowl of miso soup",
+            "qualityScore": 315.8,
+            "avgLum": 70,
+            "asymmetry": 0.23,
+            "coverage": 0.71,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "062_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/062.png",
+        "selectedCandidate": "062_1.png",
+        "spriteId": 637948,
+        "subject": "ice slime",
+        "candidates": [
+          {
+            "spriteId": 637948,
+            "subject": "ice slime",
+            "query": "ice slime",
+            "qualityScore": 295.4,
+            "avgLum": 144,
+            "asymmetry": 0.56,
+            "coverage": 0.78,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "062_1.png"
+          },
+          {
+            "spriteId": 637904,
+            "subject": "ice slime",
+            "query": "ice slime",
+            "qualityScore": 294.7,
+            "avgLum": 140,
+            "asymmetry": 0.36,
+            "coverage": 0.71,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "062_2.png"
+          },
+          {
+            "spriteId": 637944,
+            "subject": "ice slime",
+            "query": "ice slime",
+            "qualityScore": 294.4,
+            "avgLum": 141,
+            "asymmetry": 0.46,
+            "coverage": 0.78,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "062_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 63,
+      "title": "温泉厨娘梅子",
+      "category": "companion",
+      "collectionName": "温泉厨娘·梅子",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/063.png",
+        "selectedCandidate": "063_1.png",
+        "spriteId": 224986,
+        "subject": "chef hat",
+        "asymmetry": 0.47,
+        "coverage": 0.7,
+        "colorCount": 8,
+        "rows": [
+          "....vvvv........",
+          "...vYYYYv.......",
+          "..vYYYYYYvvvvv..",
+          ".vYYYYYYYVYYYYv.",
+          "vBYYYYYYYVYYYYyv",
+          "vBYYYYYYYYYYYYyv",
+          "vBBYYYBBYYYYYbyv",
+          "vBBBBBvvBBBBbbv.",
+          ".vvvvvYBvvvvvv..",
+          "...vBGYYBBByv...",
+          "...vBGYYGYBbv...",
+          "...vBGYYGYBbv...",
+          "...vrGrYYrGrv...",
+          "...vBrYrGYrVv...",
+          "...vbGrGrGBbv...",
+          "....vvvvvvvv...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 224986,
+            "subject": "chef hat",
+            "query": "chef hat",
+            "qualityScore": 279.6,
+            "avgLum": 144,
+            "asymmetry": 0.47,
+            "coverage": 0.7,
+            "colorCount": 8,
+            "candIndex": 1,
+            "file": "063_1.png"
+          },
+          {
+            "spriteId": 225011,
+            "subject": "chef hat",
+            "query": "chef hat",
+            "qualityScore": 279,
+            "avgLum": 150,
+            "asymmetry": 0.32,
+            "coverage": 0.72,
+            "colorCount": 4,
+            "candIndex": 2,
+            "file": "063_2.png"
+          },
+          {
+            "spriteId": 224992,
+            "subject": "chef hat",
+            "query": "chef hat",
+            "qualityScore": 278.7,
+            "avgLum": 149,
+            "asymmetry": 0.34,
+            "coverage": 0.71,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "063_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/063.png",
+        "selectedCandidate": "063_1.png",
+        "spriteId": 636610,
+        "subject": "ice mage",
+        "candidates": [
+          {
+            "spriteId": 636610,
+            "subject": "ice mage",
+            "query": "ice mage",
+            "qualityScore": 287.3,
+            "avgLum": 134,
+            "asymmetry": 0.47,
+            "coverage": 0.58,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "063_1.png"
+          },
+          {
+            "spriteId": 636559,
+            "subject": "ice mage",
+            "query": "ice mage",
+            "qualityScore": 286.8,
+            "avgLum": 114,
+            "asymmetry": 0.76,
+            "coverage": 0.63,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "063_2.png"
+          },
+          {
+            "spriteId": 636620,
+            "subject": "ice mage",
+            "query": "ice mage",
+            "qualityScore": 285.8,
+            "avgLum": 104,
+            "asymmetry": 0.46,
+            "coverage": 0.51,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "063_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 64,
+      "title": "雪球小猫头鹰",
+      "category": "pet",
+      "collectionName": "雪球幼枭·绒绒",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/064.png",
+        "selectedCandidate": "064_1.png",
+        "spriteId": 67236,
+        "subject": "barn owl",
+        "asymmetry": 0.67,
+        "coverage": 0.68,
+        "colorCount": 7,
+        "rows": [
+          "....vvvvvv......",
+          "...vRRYYRRv.....",
+          "..vRYYRRYYRv....",
+          ".vRYYYYYYYYRv...",
+          ".vYYvbYYvbYYv...",
+          ".vYYvvYYvvYYv...",
+          ".vYYYYRRYYYYv...",
+          "..vYYYrYYYYYYv..",
+          "..vRYYYYYYYYYYv.",
+          "..vyYRRRRYYYyYv.",
+          "..vyYVYYYRYyYYv.",
+          "...vVYYYYrRYyVv.",
+          "....vVYYYYvyYyv.",
+          ".....vVVVVVvrrv.",
+          "....vyyvvyyvvv..",
+          "....vvvvvvvv...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 67236,
+            "subject": "barn owl",
+            "query": "barn owl",
+            "qualityScore": 292.8,
+            "avgLum": 130,
+            "asymmetry": 0.67,
+            "coverage": 0.68,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "064_1.png"
+          },
+          {
+            "spriteId": 67273,
+            "subject": "barn owl",
+            "query": "barn owl",
+            "qualityScore": 291.4,
+            "avgLum": 125,
+            "asymmetry": 0.68,
+            "coverage": 0.7,
+            "colorCount": 8,
+            "candIndex": 2,
+            "file": "064_2.png"
+          },
+          {
+            "spriteId": 67227,
+            "subject": "barn owl",
+            "query": "barn owl",
+            "qualityScore": 291,
+            "avgLum": 124,
+            "asymmetry": 0.64,
+            "coverage": 0.73,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "064_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/064.png",
+        "selectedCandidate": "064_1.png",
+        "spriteId": 29673,
+        "subject": "arctic fox",
+        "candidates": [
+          {
+            "spriteId": 29673,
+            "subject": "arctic fox",
+            "query": "arctic fox",
+            "qualityScore": 281,
+            "avgLum": 129,
+            "asymmetry": 0.88,
+            "coverage": 0.71,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "064_1.png"
+          },
+          {
+            "spriteId": 29684,
+            "subject": "arctic fox",
+            "query": "arctic fox",
+            "qualityScore": 280.6,
+            "avgLum": 141,
+            "asymmetry": 0.62,
+            "coverage": 0.7,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "064_2.png"
+          },
+          {
+            "spriteId": 29690,
+            "subject": "arctic fox",
+            "query": "arctic fox",
+            "qualityScore": 275,
+            "avgLum": 134,
+            "asymmetry": 0.61,
+            "coverage": 0.71,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "064_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 65,
+      "title": "极光冰湖",
+      "category": "scenery",
+      "collectionName": "翡翠极光冰山",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/065.png",
+        "selectedCandidate": "065_1.png",
+        "spriteId": 1141421,
+        "subject": "snow globe",
+        "asymmetry": 0.42,
+        "coverage": 0.77,
+        "colorCount": 7,
+        "rows": [
+          ".....vvvvvv.....",
+          "....vBBBBGBv....",
+          "...vBYYBBBBbv...",
+          "..vBYYBBBBBBbv..",
+          ".vBYYBBBBYBBbbv.",
+          "vBBYBBBBGBBBBbbv",
+          "vBBBBBBBBBBYBbbv",
+          "vBBBBBYBGBBBBbbv",
+          "vBBBBBBBBBbGbbbv",
+          ".vGYYGGYGGYGGbv.",
+          ".vBGGGGGGGGBBbv.",
+          "..vBBBBBBBBBbv..",
+          "...vvvvvvvvvv...",
+          "..vyYYyyyyrvvv..",
+          "..vyyyyyyyrvvv..",
+          "...vvvvvvvvvv..."
+        ],
+        "candidates": [
+          {
+            "spriteId": 1141421,
+            "subject": "snow globe",
+            "query": "snow globe",
+            "qualityScore": 270.8,
+            "avgLum": 127,
+            "asymmetry": 0.42,
+            "coverage": 0.77,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "065_1.png"
+          },
+          {
+            "spriteId": 1141393,
+            "subject": "snow globe",
+            "query": "snow globe",
+            "qualityScore": 267.8,
+            "avgLum": 108,
+            "asymmetry": 0.6,
+            "coverage": 0.73,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "065_2.png"
+          },
+          {
+            "spriteId": 1141338,
+            "subject": "snow globe",
+            "query": "snow globe",
+            "qualityScore": 267,
+            "avgLum": 114,
+            "asymmetry": 0.45,
+            "coverage": 0.73,
+            "colorCount": 8,
+            "candIndex": 3,
+            "file": "065_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/065.png",
+        "selectedCandidate": "065_1.png",
+        "spriteId": 636404,
+        "subject": "ice golem",
+        "candidates": [
+          {
+            "spriteId": 636404,
+            "subject": "ice golem",
+            "query": "ice golem",
+            "qualityScore": 289.7,
+            "avgLum": 117,
+            "asymmetry": 0.37,
+            "coverage": 0.69,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "065_1.png"
+          },
+          {
+            "spriteId": 636368,
+            "subject": "ice golem",
+            "query": "ice golem",
+            "qualityScore": 287.6,
+            "avgLum": 138,
+            "asymmetry": 0.56,
+            "coverage": 0.67,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "065_2.png"
+          },
+          {
+            "spriteId": 636374,
+            "subject": "ice golem",
+            "query": "ice golem",
+            "qualityScore": 287.4,
+            "avgLum": 136,
+            "asymmetry": 0.34,
+            "coverage": 0.69,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "065_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 66,
+      "title": "矮人大师铜须",
+      "category": "companion",
+      "collectionName": "矮人铁匠·铜须",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/066.png",
+        "selectedCandidate": "066_3.png",
+        "spriteId": 388337,
+        "subject": "dwarf blacksmith",
+        "asymmetry": 0.64,
+        "coverage": 0.74,
+        "colorCount": 9,
+        "rows": [
+          ".v......vvvv....",
+          "vYvvvv.vYYYYv...",
+          "vGybvBvYYYYYv...",
+          "vByvvBvRrYvYYv..",
+          "vBvvvvvYvYvYyv..",
+          ".v.vbvvrRRRrrv..",
+          "...vbvrRvvRyrbv.",
+          "...vrvrrRRryrbv.",
+          "..vYYRrRRRRrvvbv",
+          "..vYRrvRRRRrvRYv",
+          "..vrvvvryyrvRYYv",
+          "..vrv.vryyrvRRR.",
+          "..vrv.vvrrvvvvv.",
+          "..vrv.vvvvvvvv..",
+          "..vrvvvvvvvrrv..",
+          "...v.vvvvvvvvv.."
+        ],
+        "candidates": [
+          {
+            "spriteId": 388209,
+            "subject": "dwarf blacksmith",
+            "query": "dwarf blacksmith",
+            "qualityScore": 271,
+            "avgLum": 67,
+            "asymmetry": 0.78,
+            "coverage": 0.75,
+            "colorCount": 8,
+            "candIndex": 1,
+            "file": "066_1.png"
+          },
+          {
+            "spriteId": 388295,
+            "subject": "dwarf blacksmith",
+            "query": "dwarf blacksmith",
+            "qualityScore": 268.6,
+            "avgLum": 61,
+            "asymmetry": 0.88,
+            "coverage": 0.73,
+            "colorCount": 9,
+            "candIndex": 2,
+            "file": "066_2.png"
+          },
+          {
+            "spriteId": 388337,
+            "subject": "dwarf blacksmith",
+            "query": "dwarf blacksmith",
+            "qualityScore": 268.3,
+            "avgLum": 64,
+            "asymmetry": 0.64,
+            "coverage": 0.74,
+            "colorCount": 9,
+            "candIndex": 3,
+            "file": "066_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/066.png",
+        "selectedCandidate": "066_1.png",
+        "spriteId": 118974,
+        "subject": "bomb goblin",
+        "candidates": [
+          {
+            "spriteId": 118974,
+            "subject": "bomb goblin",
+            "query": "bomb goblin",
+            "qualityScore": 291.5,
+            "avgLum": 101,
+            "asymmetry": 0.62,
+            "coverage": 0.6,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "066_1.png"
+          },
+          {
+            "spriteId": 118925,
+            "subject": "bomb goblin",
+            "query": "bomb goblin",
+            "qualityScore": 280.5,
+            "avgLum": 104,
+            "asymmetry": 0.47,
+            "coverage": 0.58,
+            "colorCount": 4,
+            "candIndex": 2,
+            "file": "066_2.png"
+          },
+          {
+            "spriteId": 119023,
+            "subject": "bomb goblin",
+            "query": "bomb goblin",
+            "qualityScore": 276.6,
+            "avgLum": 72,
+            "asymmetry": 0.82,
+            "coverage": 0.62,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "066_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 67,
+      "title": "霜火双弦弓",
+      "category": "weapon",
+      "collectionName": "霜火双弦弓",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/067.png",
+        "selectedCandidate": "067_3.png",
+        "spriteId": 128884,
+        "subject": "bow and arrow",
+        "asymmetry": 0.7,
+        "coverage": 0.4,
+        "colorCount": 7,
+        "rows": [
+          ".......vv.......",
+          "......vyv.......",
+          ".....vyvb.......",
+          "....vyv..B......",
+          "...vyrv...b.....",
+          "...vrv.....b....",
+          ".vvGvv......Gv..",
+          "vGGbbbbbbbbbbbv.",
+          "vbbbvvvvvvvvvv..",
+          ".vvbyv.....b....",
+          "...vyv....b.....",
+          "...vvyv..b......",
+          "....vvyvb.......",
+          ".....vvrv.......",
+          "......vvv.......",
+          ".......vv......."
+        ],
+        "candidates": [
+          {
+            "spriteId": 128931,
+            "subject": "bow and arrow",
+            "query": "bow and arrow",
+            "qualityScore": 277,
+            "avgLum": 56,
+            "asymmetry": 0.76,
+            "coverage": 0.34,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "067_1.png"
+          },
+          {
+            "spriteId": 128977,
+            "subject": "bow and arrow",
+            "query": "bow and arrow",
+            "qualityScore": 271.9,
+            "avgLum": 52,
+            "asymmetry": 0.82,
+            "coverage": 0.44,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "067_2.png"
+          },
+          {
+            "spriteId": 128884,
+            "subject": "bow and arrow",
+            "query": "bow and arrow",
+            "qualityScore": 271.5,
+            "avgLum": 50,
+            "asymmetry": 0.7,
+            "coverage": 0.4,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "067_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/067.png",
+        "selectedCandidate": "067_1.png",
+        "spriteId": 777094,
+        "subject": "metal golem",
+        "candidates": [
+          {
+            "spriteId": 777094,
+            "subject": "metal golem",
+            "query": "metal golem",
+            "qualityScore": 271.6,
+            "avgLum": 65,
+            "asymmetry": 0.62,
+            "coverage": 0.7,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "067_1.png"
+          },
+          {
+            "spriteId": 777077,
+            "subject": "metal golem",
+            "query": "metal golem",
+            "qualityScore": 263.7,
+            "avgLum": 62,
+            "asymmetry": 0.33,
+            "coverage": 0.69,
+            "colorCount": 8,
+            "candIndex": 2,
+            "file": "067_2.png"
+          },
+          {
+            "spriteId": 777044,
+            "subject": "metal golem",
+            "query": "metal golem",
+            "qualityScore": 260.3,
+            "avgLum": 71,
+            "asymmetry": 0.58,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "067_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 68,
+      "title": "爆炎裂冰斩",
+      "category": "technique",
+      "collectionName": "《爆炎裂冰斩》",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/068.png",
+        "selectedCandidate": "068_1.png",
+        "spriteId": 444045,
+        "subject": "fire bomb",
+        "asymmetry": 0.66,
+        "coverage": 0.61,
+        "colorCount": 6,
+        "rows": [
+          "........vvvv....",
+          ".......vyyyyv...",
+          "......vyvvvvyv..",
+          ".....vvrv..vvrv.",
+          "....vBbbbbv.vvv.",
+          "....vbbbbbv.....",
+          "...vbvbbbvvv....",
+          "..vbbbbbbbbbv...",
+          ".vbbGGbbbbbvbv..",
+          ".vbGGBbbbbbvbv..",
+          ".vbGGbbbbbvvbv..",
+          ".vbbbbbbbbvvbv..",
+          ".vbbbbbbvvvbbv..",
+          "..vbbbbvvvbbv...",
+          "...vbbbbbbbv....",
+          "....vvvvvvv....."
+        ],
+        "candidates": [
+          {
+            "spriteId": 444045,
+            "subject": "fire bomb",
+            "query": "fire bomb",
+            "qualityScore": 272.8,
+            "avgLum": 58,
+            "asymmetry": 0.66,
+            "coverage": 0.61,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "068_1.png"
+          },
+          {
+            "spriteId": 444125,
+            "subject": "fire bomb",
+            "query": "fire bomb",
+            "qualityScore": 267.5,
+            "avgLum": 66,
+            "asymmetry": 0.72,
+            "coverage": 0.6,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "068_2.png"
+          },
+          {
+            "spriteId": 444102,
+            "subject": "fire bomb",
+            "query": "fire bomb",
+            "qualityScore": 264.6,
+            "avgLum": 63,
+            "asymmetry": 0.25,
+            "coverage": 0.53,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "068_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/068.png",
+        "selectedCandidate": "068_1.png",
+        "spriteId": 745886,
+        "subject": "magma golem",
+        "candidates": [
+          {
+            "spriteId": 745886,
+            "subject": "magma golem",
+            "query": "magma golem",
+            "qualityScore": 256.3,
+            "avgLum": 58,
+            "asymmetry": 0.32,
+            "coverage": 0.7,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "068_1.png"
+          },
+          {
+            "spriteId": 745872,
+            "subject": "magma golem",
+            "query": "magma golem",
+            "qualityScore": 252,
+            "avgLum": 58,
+            "asymmetry": 0.37,
+            "coverage": 0.68,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "068_2.png"
+          },
+          {
+            "spriteId": 745830,
+            "subject": "magma golem",
+            "query": "magma golem",
+            "qualityScore": 251.9,
+            "avgLum": 47,
+            "asymmetry": 0.18,
+            "coverage": 0.64,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "068_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 69,
+      "title": "火山熔岩瀑布",
+      "category": "scenery",
+      "collectionName": "赤金熔岩篝火",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/069.png",
+        "selectedCandidate": "069_1.png",
+        "spriteId": 1135173,
+        "subject": "smelting furnace",
+        "asymmetry": 0.31,
+        "coverage": 0.66,
+        "colorCount": 7,
+        "rows": [
+          ".....ggggg......",
+          "....gyybvvg.....",
+          "....gvvvvvg.....",
+          "....gvvvvvg.....",
+          "...gyybvbvvg....",
+          "..gyyvvvvvvvg...",
+          "..gyvvvvvvvvvg..",
+          ".gyvvvvvvvvvvvg.",
+          ".gbvvvrrrrgvvvg.",
+          ".gvvvrrRRrrgvvg.",
+          ".gvvvrRRYRrgvvg.",
+          ".gvvvRRYYRrgvvg.",
+          ".gvvvvvvvvvvvvg.",
+          ".gvvgggggggvvvg.",
+          ".gvvg......gvvg.",
+          ".ggg........ggg."
+        ],
+        "candidates": [
+          {
+            "spriteId": 1135173,
+            "subject": "smelting furnace",
+            "query": "smelting furnace",
+            "qualityScore": 233.7,
+            "avgLum": 39,
+            "asymmetry": 0.31,
+            "coverage": 0.66,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "069_1.png"
+          },
+          {
+            "spriteId": 1135252,
+            "subject": "smelting furnace",
+            "query": "smelting furnace",
+            "qualityScore": 233.3,
+            "avgLum": 33,
+            "asymmetry": 0.33,
+            "coverage": 0.63,
+            "colorCount": 8,
+            "candIndex": 2,
+            "file": "069_2.png"
+          },
+          {
+            "spriteId": 1135115,
+            "subject": "smelting furnace",
+            "query": "smelting furnace",
+            "qualityScore": 230.3,
+            "avgLum": 33,
+            "asymmetry": 0.14,
+            "coverage": 0.65,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "069_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/069.png",
+        "selectedCandidate": "069_1.png",
+        "spriteId": 46062,
+        "subject": "baby dragon",
+        "candidates": [
+          {
+            "spriteId": 46062,
+            "subject": "baby dragon",
+            "query": "baby dragon",
+            "qualityScore": 292,
+            "avgLum": 105,
+            "asymmetry": 0.84,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "069_1.png"
+          },
+          {
+            "spriteId": 46053,
+            "subject": "baby dragon",
+            "query": "baby dragon",
+            "qualityScore": 289.4,
+            "avgLum": 110,
+            "asymmetry": 0.76,
+            "coverage": 0.64,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "069_2.png"
+          },
+          {
+            "spriteId": 46050,
+            "subject": "baby dragon",
+            "query": "baby dragon",
+            "qualityScore": 287.9,
+            "avgLum": 98,
+            "asymmetry": 0.35,
+            "coverage": 0.72,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "069_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 70,
+      "title": "热可可棉花糖",
+      "category": "food",
+      "collectionName": "雪顶棉花糖热可可",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/070.png",
+        "selectedCandidate": "070_1.png",
+        "spriteId": 807671,
+        "subject": "mug of cocoa",
+        "asymmetry": 0.61,
+        "coverage": 0.62,
+        "colorCount": 4,
+        "rows": [
+          "........Y.......",
+          "..Y....YYY...Y..",
+          ".YYY....Y...YYY.",
+          "..Y.........YY..",
+          "...vvvvvvvv..Y..",
+          "..vYYYYYYYYv....",
+          ".vYrvvvvvvvYvv..",
+          ".vYvrrrrrrvYYYv.",
+          ".vYYvvvvvvYRRRYv",
+          ".vYYYYYYYYRRvvRv",
+          ".vYYYYYYYYRRvvRv",
+          ".vYYYYYYYYRRRRv.",
+          ".vYYYYYYYYRRvv..",
+          "..vYYYYYYRRv....",
+          "...vRRRRRRv.....",
+          "....vvvvvv......"
+        ],
+        "candidates": [
+          {
+            "spriteId": 807671,
+            "subject": "mug of cocoa",
+            "query": "mug of cocoa",
+            "qualityScore": 322.2,
+            "avgLum": 127,
+            "asymmetry": 0.61,
+            "coverage": 0.62,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "070_1.png"
+          },
+          {
+            "spriteId": 807678,
+            "subject": "mug of cocoa",
+            "query": "mug of cocoa",
+            "qualityScore": 320.3,
+            "avgLum": 109,
+            "asymmetry": 0.72,
+            "coverage": 0.72,
+            "colorCount": 4,
+            "candIndex": 2,
+            "file": "070_2.png"
+          },
+          {
+            "spriteId": 807672,
+            "subject": "mug of cocoa",
+            "query": "mug of cocoa",
+            "qualityScore": 318.7,
+            "avgLum": 109,
+            "asymmetry": 0.62,
+            "coverage": 0.67,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "070_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/070.png",
+        "selectedCandidate": "070_1.png",
+        "spriteId": 1141185,
+        "subject": "snow elf",
+        "candidates": [
+          {
+            "spriteId": 1141185,
+            "subject": "snow elf",
+            "query": "snow elf",
+            "qualityScore": 283.5,
+            "avgLum": 121,
+            "asymmetry": 0.6,
+            "coverage": 0.76,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "070_1.png"
+          },
+          {
+            "spriteId": 1141197,
+            "subject": "snow elf",
+            "query": "snow elf",
+            "qualityScore": 282,
+            "avgLum": 100,
+            "asymmetry": 0.81,
+            "coverage": 0.53,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "070_2.png"
+          },
+          {
+            "spriteId": 1141222,
+            "subject": "snow elf",
+            "query": "snow elf",
+            "qualityScore": 278.7,
+            "avgLum": 95,
+            "asymmetry": 0.48,
+            "coverage": 0.53,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "070_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 71,
+      "title": "水晶共振洞",
+      "category": "encounter",
+      "collectionName": "七彩共鸣晶簇",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/071.png",
+        "selectedCandidate": "071_1.png",
+        "spriteId": 313035,
+        "subject": "crystal cluster",
+        "asymmetry": 0.73,
+        "coverage": 0.68,
+        "colorCount": 6,
+        "rows": [
+          ".......vv.......",
+          "......vYGv......",
+          ".....vYGYBv.....",
+          "....vYYGYBBv....",
+          "....vYYGYBBvvv..",
+          "..vvvGGYBbbvYGv.",
+          ".vYGvGGGBbbYYYGv",
+          "vYYYGBGYBbBGYBBv",
+          "vYYGBbGYBbBGBbv.",
+          "vGGYbbBYBbYGBbv.",
+          ".vGBbbYGBYBGBv..",
+          ".vGBbYGBGBBYGBv.",
+          ".vVYGBbBYbGYBbv.",
+          "..vBYBbYBbGBbv..",
+          "...vBbBBBbbvv...",
+          "....vvvvvvvv...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 313035,
+            "subject": "crystal cluster",
+            "query": "crystal cluster",
+            "qualityScore": 294.9,
+            "avgLum": 142,
+            "asymmetry": 0.73,
+            "coverage": 0.68,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "071_1.png"
+          },
+          {
+            "spriteId": 313056,
+            "subject": "crystal cluster",
+            "query": "crystal cluster",
+            "qualityScore": 287.5,
+            "avgLum": 125,
+            "asymmetry": 0.74,
+            "coverage": 0.64,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "071_2.png"
+          },
+          {
+            "spriteId": 313045,
+            "subject": "crystal cluster",
+            "query": "crystal cluster",
+            "qualityScore": 287.2,
+            "avgLum": 111,
+            "asymmetry": 0.85,
+            "coverage": 0.68,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "071_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/071.png",
+        "selectedCandidate": "071_1.png",
+        "spriteId": 520621,
+        "subject": "giant scorpion",
+        "candidates": [
+          {
+            "spriteId": 520621,
+            "subject": "giant scorpion",
+            "query": "giant scorpion",
+            "qualityScore": 265.9,
+            "avgLum": 62,
+            "asymmetry": 0.72,
+            "coverage": 0.6,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "071_1.png"
+          },
+          {
+            "spriteId": 520507,
+            "subject": "giant scorpion",
+            "query": "giant scorpion",
+            "qualityScore": 252.8,
+            "avgLum": 58,
+            "asymmetry": 0.71,
+            "coverage": 0.53,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "071_2.png"
+          },
+          {
+            "spriteId": 520602,
+            "subject": "giant scorpion",
+            "query": "giant scorpion",
+            "qualityScore": 242.6,
+            "avgLum": 35,
+            "asymmetry": 0.65,
+            "coverage": 0.53,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "071_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 72,
+      "title": "霜狼首领",
+      "category": "monster",
+      "collectionName": "白银霜狼王",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/072.png",
+        "selectedCandidate": "072_1.png",
+        "spriteId": 29929,
+        "subject": "arctic wolf",
+        "asymmetry": 0.72,
+        "coverage": 0.67,
+        "colorCount": 7,
+        "rows": [
+          ".....vvvv.......",
+          "...vvYYRYvv.....",
+          "..vBBGRRRBBv....",
+          "..vbBBBBBbbv....",
+          "..vbBBBBBBbv....",
+          "..vBYBBBYBBv....",
+          ".vBYvBBBvYBBv...",
+          ".vYVYYvYYVYGv.v.",
+          "..vYYYvYYYGv.vYv",
+          "...vBBBBBBv.vYYv",
+          "...vYGGGGYVvBBYv",
+          "...vGYYYYBBBVBBv",
+          "...vBGYGBBBBbBv.",
+          "..vbBBvBBbBBvv..",
+          "..vbbBvVBvBBv...",
+          "...vvvvvvvvv...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 29929,
+            "subject": "arctic wolf",
+            "query": "arctic wolf",
+            "qualityScore": 288.7,
+            "avgLum": 135,
+            "asymmetry": 0.72,
+            "coverage": 0.67,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "072_1.png"
+          },
+          {
+            "spriteId": 29914,
+            "subject": "arctic wolf",
+            "query": "arctic wolf",
+            "qualityScore": 288.3,
+            "avgLum": 132,
+            "asymmetry": 0.81,
+            "coverage": 0.68,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "072_2.png"
+          },
+          {
+            "spriteId": 29921,
+            "subject": "arctic wolf",
+            "query": "arctic wolf",
+            "qualityScore": 286.6,
+            "avgLum": 134,
+            "asymmetry": 0.59,
+            "coverage": 0.73,
+            "colorCount": 8,
+            "candIndex": 3,
+            "file": "072_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/072.png",
+        "selectedCandidate": "072_1.png",
+        "spriteId": 29929,
+        "subject": "arctic wolf",
+        "candidates": [
+          {
+            "spriteId": 29929,
+            "subject": "arctic wolf",
+            "query": "arctic wolf",
+            "qualityScore": 288,
+            "avgLum": 135,
+            "asymmetry": 0.64,
+            "coverage": 0.64,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "072_1.png"
+          },
+          {
+            "spriteId": 29921,
+            "subject": "arctic wolf",
+            "query": "arctic wolf",
+            "qualityScore": 286.6,
+            "avgLum": 134,
+            "asymmetry": 0.59,
+            "coverage": 0.72,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "072_2.png"
+          },
+          {
+            "spriteId": 29914,
+            "subject": "arctic wolf",
+            "query": "arctic wolf",
+            "qualityScore": 286.2,
+            "avgLum": 132,
+            "asymmetry": 0.85,
+            "coverage": 0.63,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "072_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 73,
+      "title": "绒绒的暖羽窝",
+      "category": "pet",
+      "collectionName": "绒绒的毛线小红帽",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/073.png",
+        "selectedCandidate": "073_1.png",
+        "spriteId": 116690,
+        "subject": "bobble hat",
+        "asymmetry": 0.15,
+        "coverage": 0.76,
+        "colorCount": 5,
+        "rows": [
+          "......vvvv......",
+          ".....vYYYRv.....",
+          "....vYYYYYyv....",
+          "....vYYYYYyv....",
+          "...vYyyyyyyyv...",
+          "..vYYYYYYYYYRv..",
+          ".vYYYYYYYYYYYRv.",
+          "vYYYYYYYYYYYYYyv",
+          "vYYYYYYYYYYYYYYv",
+          "vYYYYYYYYYYYYYYv",
+          "vYYYyrvyyyvYYYYv",
+          "vYYyyvvyyyvyyYYv",
+          "vYyyyvvyyyvyyYYv",
+          ".vRyyrvyyyvyyRv.",
+          "..vRRRRRRRRRRv..",
+          "...vvvvvvvvvv..."
+        ],
+        "candidates": [
+          {
+            "spriteId": 116690,
+            "subject": "bobble hat",
+            "query": "bobble hat",
+            "qualityScore": 284.5,
+            "avgLum": 133,
+            "asymmetry": 0.15,
+            "coverage": 0.76,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "073_1.png"
+          },
+          {
+            "spriteId": 116678,
+            "subject": "bobble hat",
+            "query": "bobble hat",
+            "qualityScore": 277.8,
+            "avgLum": 113,
+            "asymmetry": 0.3,
+            "coverage": 0.71,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "073_2.png"
+          },
+          {
+            "spriteId": 116667,
+            "subject": "bobble hat",
+            "query": "bobble hat",
+            "qualityScore": 273.7,
+            "avgLum": 134,
+            "asymmetry": 0.37,
+            "coverage": 0.64,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "073_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/073.png",
+        "selectedCandidate": "073_1.png",
+        "spriteId": 1403834,
+        "subject": "yeti",
+        "candidates": [
+          {
+            "spriteId": 1403834,
+            "subject": "yeti",
+            "query": "yeti",
+            "qualityScore": 257.7,
+            "avgLum": 132,
+            "asymmetry": 0.59,
+            "coverage": 0.66,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "073_1.png"
+          },
+          {
+            "spriteId": 1403806,
+            "subject": "yeti",
+            "query": "yeti",
+            "qualityScore": 256.8,
+            "avgLum": 136,
+            "asymmetry": 0.49,
+            "coverage": 0.67,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "073_2.png"
+          },
+          {
+            "spriteId": 1403876,
+            "subject": "yeti",
+            "query": "yeti",
+            "qualityScore": 254.8,
+            "avgLum": 143,
+            "asymmetry": 0.22,
+            "coverage": 0.73,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "073_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 74,
+      "title": "龙息神弓",
+      "category": "weapon",
+      "collectionName": "龙息神弓（升级）",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/074.png",
+        "selectedCandidate": "074_1.png",
+        "spriteId": 979897,
+        "subject": "quiver of arrows",
+        "asymmetry": 0.55,
+        "coverage": 0.38,
+        "colorCount": 8,
+        "rows": [
+          ".....vvvvv......",
+          "....vYvYvYv.....",
+          "....vYrYrYv.....",
+          "....vBrBrBv.....",
+          ".....vrvrv......",
+          "....vbBBBbv.....",
+          "....vrrrrrv.....",
+          "....vrrYRrv.....",
+          ".....vrrrrv.....",
+          ".....vrBvrv.....",
+          ".....vrrrrv.....",
+          ".....vrYRrv.....",
+          ".....vrrrrv.....",
+          ".....vrGvrv.....",
+          ".....vggrbv.....",
+          "......vvvv......"
+        ],
+        "candidates": [
+          {
+            "spriteId": 979897,
+            "subject": "quiver of arrows",
+            "query": "quiver of arrows",
+            "qualityScore": 298.9,
+            "avgLum": 70,
+            "asymmetry": 0.55,
+            "coverage": 0.38,
+            "colorCount": 8,
+            "candIndex": 1,
+            "file": "074_1.png"
+          },
+          {
+            "spriteId": 979942,
+            "subject": "quiver of arrows",
+            "query": "quiver of arrows",
+            "qualityScore": 285.6,
+            "avgLum": 54,
+            "asymmetry": 0.88,
+            "coverage": 0.5,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "074_2.png"
+          },
+          {
+            "spriteId": 979903,
+            "subject": "quiver of arrows",
+            "query": "quiver of arrows",
+            "qualityScore": 280.6,
+            "avgLum": 52,
+            "asymmetry": 0.83,
+            "coverage": 0.49,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "074_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/074.png",
+        "selectedCandidate": "074_1.png",
+        "spriteId": 256149,
+        "subject": "clockwork dragon",
+        "candidates": [
+          {
+            "spriteId": 256149,
+            "subject": "clockwork dragon",
+            "query": "clockwork dragon",
+            "qualityScore": 286.5,
+            "avgLum": 107,
+            "asymmetry": 0.7,
+            "coverage": 0.6,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "074_1.png"
+          },
+          {
+            "spriteId": 256195,
+            "subject": "clockwork dragon",
+            "query": "clockwork dragon",
+            "qualityScore": 265.5,
+            "avgLum": 55,
+            "asymmetry": 0.69,
+            "coverage": 0.68,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "074_2.png"
+          },
+          {
+            "spriteId": 256134,
+            "subject": "clockwork dragon",
+            "query": "clockwork dragon",
+            "qualityScore": 263.3,
+            "avgLum": 64,
+            "asymmetry": 0.33,
+            "coverage": 0.64,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "074_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 75,
+      "title": "双极共鸣心法",
+      "category": "technique",
+      "collectionName": "《双极共鸣心法》",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/075.png",
+        "selectedCandidate": "075_1.png",
+        "spriteId": 1143680,
+        "subject": "snowflake ornament",
+        "asymmetry": 0.41,
+        "coverage": 0.52,
+        "colorCount": 8,
+        "rows": [
+          "......vvvv......",
+          ".....vYYRrv.....",
+          ".....vYRRrv.....",
+          ".....vRRRvv.....",
+          "....vvvYGbvv....",
+          "...vYvBYGbvYv...",
+          "..vYYBvBbvBGBv..",
+          "..vGGYvYBvGGbv..",
+          "...vvBYYGGbvv...",
+          "...vBBYGGGbbv...",
+          "..vYYGvGVvGYYv..",
+          "..vGGbvBVvbGBv..",
+          "...vVvYYGVvVv...",
+          "....vvBGGbvv....",
+          "......vBbv......",
+          ".......vv......."
+        ],
+        "candidates": [
+          {
+            "spriteId": 1143680,
+            "subject": "snowflake ornament",
+            "query": "snowflake ornament",
+            "qualityScore": 279.3,
+            "avgLum": 115,
+            "asymmetry": 0.41,
+            "coverage": 0.52,
+            "colorCount": 8,
+            "candIndex": 1,
+            "file": "075_1.png"
+          },
+          {
+            "spriteId": 1143655,
+            "subject": "snowflake ornament",
+            "query": "snowflake ornament",
+            "qualityScore": 276.7,
+            "avgLum": 105,
+            "asymmetry": 0.31,
+            "coverage": 0.57,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "075_2.png"
+          },
+          {
+            "spriteId": 1143731,
+            "subject": "snowflake ornament",
+            "query": "snowflake ornament",
+            "qualityScore": 276.3,
+            "avgLum": 108,
+            "asymmetry": 0.38,
+            "coverage": 0.57,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "075_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/075.png",
+        "selectedCandidate": "075_1.png",
+        "spriteId": 446684,
+        "subject": "fire mage",
+        "candidates": [
+          {
+            "spriteId": 446684,
+            "subject": "fire mage",
+            "query": "fire mage",
+            "qualityScore": 289.1,
+            "avgLum": 98,
+            "asymmetry": 0.5,
+            "coverage": 0.62,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "075_1.png"
+          },
+          {
+            "spriteId": 446711,
+            "subject": "fire mage",
+            "query": "fire mage",
+            "qualityScore": 282.7,
+            "avgLum": 146,
+            "asymmetry": 0.56,
+            "coverage": 0.65,
+            "colorCount": 4,
+            "candIndex": 2,
+            "file": "075_2.png"
+          },
+          {
+            "spriteId": 446687,
+            "subject": "fire mage",
+            "query": "fire mage",
+            "qualityScore": 274.9,
+            "avgLum": 133,
+            "asymmetry": 0.56,
+            "coverage": 0.43,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "075_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 76,
+      "title": "冰川吊桥",
+      "category": "scenery",
+      "collectionName": "云海冰链吊桥",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/076.png",
+        "selectedCandidate": "076_1.png",
+        "spriteId": 149708,
+        "subject": "bridge segment",
+        "asymmetry": 0.08,
+        "coverage": 0.47,
+        "colorCount": 7,
+        "rows": [
+          "................",
+          "................",
+          ".....v....v.....",
+          "....vYv..vYv....",
+          "..v.vrBBBBrv.v..",
+          ".vYvBRbbbbrBvYv.",
+          ".vRBvRvvvvrvBrv.",
+          ".vRvvrYYYYRvvrv.",
+          ".vRvYYyyyyYYvRv.",
+          ".vRYyrvvvvryYRv.",
+          "vYYyvv....vvyYYv",
+          "vyyv........vyyv",
+          "vbbv........vbbv",
+          ".vv..........vv.",
+          "................",
+          "................"
+        ],
+        "candidates": [
+          {
+            "spriteId": 149708,
+            "subject": "bridge segment",
+            "query": "bridge segment",
+            "qualityScore": 271.4,
+            "avgLum": 80,
+            "asymmetry": 0.08,
+            "coverage": 0.47,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "076_1.png"
+          },
+          {
+            "spriteId": 149739,
+            "subject": "bridge segment",
+            "query": "bridge segment",
+            "qualityScore": 261.6,
+            "avgLum": 52,
+            "asymmetry": 0.14,
+            "coverage": 0.6,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "076_2.png"
+          },
+          {
+            "spriteId": 149647,
+            "subject": "bridge segment",
+            "query": "bridge segment",
+            "qualityScore": 260.5,
+            "avgLum": 60,
+            "asymmetry": 0.6,
+            "coverage": 0.45,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "076_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/076.png",
+        "selectedCandidate": "076_1.png",
+        "spriteId": 556758,
+        "subject": "griffin",
+        "candidates": [
+          {
+            "spriteId": 556758,
+            "subject": "griffin",
+            "query": "griffin",
+            "qualityScore": 256.5,
+            "avgLum": 121,
+            "asymmetry": 0.85,
+            "coverage": 0.68,
+            "colorCount": 8,
+            "candIndex": 1,
+            "file": "076_1.png"
+          },
+          {
+            "spriteId": 556786,
+            "subject": "griffin",
+            "query": "griffin",
+            "qualityScore": 250.2,
+            "avgLum": 116,
+            "asymmetry": 0.69,
+            "coverage": 0.74,
+            "colorCount": 4,
+            "candIndex": 2,
+            "file": "076_2.png"
+          },
+          {
+            "spriteId": 556737,
+            "subject": "griffin",
+            "query": "griffin",
+            "qualityScore": 234.7,
+            "avgLum": 71,
+            "asymmetry": 0.3,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "076_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 77,
+      "title": "古龙遗诗碑",
+      "category": "encounter",
+      "collectionName": "冰封古龙诗碑",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/077.png",
+        "selectedCandidate": "077_1.png",
+        "spriteId": 608742,
+        "subject": "holed rune stone",
+        "asymmetry": 0.56,
+        "coverage": 0.73,
+        "colorCount": 6,
+        "rows": [
+          "......gggg......",
+          ".....gYYYBg.....",
+          "....gYYYYYbg....",
+          "...gYYBgYYYbg...",
+          "...gYYgggYYbg...",
+          "..gYYYggGgYYbg..",
+          "..gYYYggYYgYbg..",
+          ".gYYYYgggYYYBvg.",
+          "gYYYYYggYgYYYBvg",
+          "gYYYYYggYYYYYBvg",
+          "gYYYGYggYYYYBBvg",
+          "gYYGGYggYYYBBbvg",
+          ".gYYYYggYYBBbvg.",
+          ".gbYYYYYYBBbvg..",
+          "..gbbbbbbvvvg...",
+          "...ggggggggg...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 608742,
+            "subject": "holed rune stone",
+            "query": "holed rune stone",
+            "qualityScore": 291.9,
+            "avgLum": 125,
+            "asymmetry": 0.56,
+            "coverage": 0.73,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "077_1.png"
+          },
+          {
+            "spriteId": 608756,
+            "subject": "holed rune stone",
+            "query": "holed rune stone",
+            "qualityScore": 288.2,
+            "avgLum": 76,
+            "asymmetry": 0.53,
+            "coverage": 0.68,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "077_2.png"
+          },
+          {
+            "spriteId": 608740,
+            "subject": "holed rune stone",
+            "query": "holed rune stone",
+            "qualityScore": 285.8,
+            "avgLum": 71,
+            "asymmetry": 0.57,
+            "coverage": 0.72,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "077_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/077.png",
+        "selectedCandidate": "077_1.png",
+        "spriteId": 636404,
+        "subject": "ice golem",
+        "candidates": [
+          {
+            "spriteId": 636404,
+            "subject": "ice golem",
+            "query": "ice golem",
+            "qualityScore": 289.7,
+            "avgLum": 117,
+            "asymmetry": 0.37,
+            "coverage": 0.69,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "077_1.png"
+          },
+          {
+            "spriteId": 636368,
+            "subject": "ice golem",
+            "query": "ice golem",
+            "qualityScore": 287.6,
+            "avgLum": 138,
+            "asymmetry": 0.56,
+            "coverage": 0.67,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "077_2.png"
+          },
+          {
+            "spriteId": 636374,
+            "subject": "ice golem",
+            "query": "ice golem",
+            "qualityScore": 287.4,
+            "avgLum": 136,
+            "asymmetry": 0.34,
+            "coverage": 0.69,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "077_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 78,
+      "title": "雪峰芝士火锅",
+      "category": "food",
+      "collectionName": "融化金黄芝士锅",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/078.png",
+        "selectedCandidate": "078_1.png",
+        "spriteId": 223352,
+        "subject": "cheese board",
+        "asymmetry": 0.74,
+        "coverage": 0.72,
+        "colorCount": 5,
+        "rows": [
+          ".......vvv......",
+          "......vYYRv.....",
+          ".....vYYYYRvv...",
+          "....vYyYYYYYRvv.",
+          "...vYYyYYYYYYYRv",
+          "..vYYYYYYYYRRRrv",
+          ".vYYYYYyRRRrRRrv",
+          "vYYYRRryRRYyYRrv",
+          "vYRRRRYRrrRYYyrv",
+          "vYRrrRRRrYRRRRrv",
+          "vYRrRYYYYYYRRrrv",
+          "vyYYYRRYYyyrrrrv",
+          "vYRYRRRrrrvvvvv.",
+          "vYRRrrrvvv......",
+          "vrrrvvv.........",
+          ".vvv............"
+        ],
+        "candidates": [
+          {
+            "spriteId": 223352,
+            "subject": "cheese board",
+            "query": "cheese board",
+            "qualityScore": 301.4,
+            "avgLum": 122,
+            "asymmetry": 0.74,
+            "coverage": 0.72,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "078_1.png"
+          },
+          {
+            "spriteId": 223471,
+            "subject": "cheese board",
+            "query": "cheese board",
+            "qualityScore": 300.7,
+            "avgLum": 136,
+            "asymmetry": 0.76,
+            "coverage": 0.58,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "078_2.png"
+          },
+          {
+            "spriteId": 223285,
+            "subject": "cheese board",
+            "query": "cheese board",
+            "qualityScore": 299.9,
+            "avgLum": 131,
+            "asymmetry": 0.6,
+            "coverage": 0.65,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "078_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/078.png",
+        "selectedCandidate": "078_1.png",
+        "spriteId": 313218,
+        "subject": "crystal dragon",
+        "candidates": [
+          {
+            "spriteId": 313218,
+            "subject": "crystal dragon",
+            "query": "crystal dragon",
+            "qualityScore": 288.2,
+            "avgLum": 112,
+            "asymmetry": 0.72,
+            "coverage": 0.72,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "078_1.png"
+          },
+          {
+            "spriteId": 313281,
+            "subject": "crystal dragon",
+            "query": "crystal dragon",
+            "qualityScore": 284.3,
+            "avgLum": 108,
+            "asymmetry": 0.9,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "078_2.png"
+          },
+          {
+            "spriteId": 313331,
+            "subject": "crystal dragon",
+            "query": "crystal dragon",
+            "qualityScore": 284.1,
+            "avgLum": 105,
+            "asymmetry": 0.78,
+            "coverage": 0.72,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "078_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 79,
+      "title": "熔岩守门巨像",
+      "category": "monster",
+      "collectionName": "霜火守门巨像",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/079.png",
+        "selectedCandidate": "079_1.png",
+        "spriteId": 745886,
+        "subject": "magma golem",
+        "asymmetry": 0.26,
+        "coverage": 0.7,
+        "colorCount": 4,
+        "rows": [
+          ".....R.R.R......",
+          ".....RYRvY......",
+          ".....vYYYR......",
+          "....vvvvvvv.....",
+          "...vvvvvvvvvv...",
+          "..vvvvRvvRvvvv..",
+          ".vvvrvvvvvvrrvv.",
+          ".vvrrrvvvvrrvrv.",
+          "vrvvrRvvrrRvvRrv",
+          "vRrvvRrrrRYvrRRv",
+          "vRYvvvRRYRrvvrYv",
+          "vrRrvvrYYrvvrRrv",
+          "vvvvvrvvvvrvvvrv",
+          ".vvvvRrvvrRvvvv.",
+          "....vYRvvRYv....",
+          "....vvvvvvvv...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 745886,
+            "subject": "magma golem",
+            "query": "magma golem",
+            "qualityScore": 255.7,
+            "avgLum": 58,
+            "asymmetry": 0.26,
+            "coverage": 0.7,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "079_1.png"
+          },
+          {
+            "spriteId": 745830,
+            "subject": "magma golem",
+            "query": "magma golem",
+            "qualityScore": 251.5,
+            "avgLum": 47,
+            "asymmetry": 0.14,
+            "coverage": 0.68,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "079_2.png"
+          },
+          {
+            "spriteId": 745872,
+            "subject": "magma golem",
+            "query": "magma golem",
+            "qualityScore": 250.5,
+            "avgLum": 58,
+            "asymmetry": 0.22,
+            "coverage": 0.7,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "079_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/079.png",
+        "selectedCandidate": "079_1.png",
+        "spriteId": 745886,
+        "subject": "magma golem",
+        "candidates": [
+          {
+            "spriteId": 745886,
+            "subject": "magma golem",
+            "query": "magma golem",
+            "qualityScore": 256.3,
+            "avgLum": 58,
+            "asymmetry": 0.32,
+            "coverage": 0.7,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "079_1.png"
+          },
+          {
+            "spriteId": 745872,
+            "subject": "magma golem",
+            "query": "magma golem",
+            "qualityScore": 252,
+            "avgLum": 58,
+            "asymmetry": 0.37,
+            "coverage": 0.68,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "079_2.png"
+          },
+          {
+            "spriteId": 745830,
+            "subject": "magma golem",
+            "query": "magma golem",
+            "qualityScore": 251.9,
+            "avgLum": 47,
+            "asymmetry": 0.18,
+            "coverage": 0.64,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "079_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 80,
+      "title": "霜火决战",
+      "category": "monster",
+      "collectionName": "冰火双头龙（第 4 章 Boss）",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/080.png",
+        "selectedCandidate": "080_1.png",
+        "spriteId": 313218,
+        "subject": "crystal dragon",
+        "asymmetry": 0.74,
+        "coverage": 0.73,
+        "colorCount": 8,
+        "rows": [
+          ".....vv.vv......",
+          "....vYBvYGv.....",
+          "...vYBbYGbv.....",
+          "..vYGYYGBbvvv...",
+          "..vGYBBBbvvYYBv.",
+          "..vGBYvBbvYGbBBv",
+          ".vYYBvvBbvBbBbv.",
+          ".vBBBBBbvBbbbv..",
+          "..vvvbbBBbvvvYv.",
+          "....vYYBBBBbvGb.",
+          "..vvbGBYBbGBBbv.",
+          ".vYYGbbGBvBBvv..",
+          "vYYRbyvBbYbbYYv.",
+          "vYRRYYYYYrYYRvv.",
+          ".vvvYYYYRvYRvv..",
+          "....vvvvvvvvv..."
+        ],
+        "candidates": [
+          {
+            "spriteId": 313218,
+            "subject": "crystal dragon",
+            "query": "crystal dragon",
+            "qualityScore": 278.4,
+            "avgLum": 112,
+            "asymmetry": 0.74,
+            "coverage": 0.73,
+            "colorCount": 8,
+            "candIndex": 1,
+            "file": "080_1.png"
+          },
+          {
+            "spriteId": 313331,
+            "subject": "crystal dragon",
+            "query": "crystal dragon",
+            "qualityScore": 274,
+            "avgLum": 105,
+            "asymmetry": 0.76,
+            "coverage": 0.73,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "080_2.png"
+          },
+          {
+            "spriteId": 313293,
+            "subject": "crystal dragon",
+            "query": "crystal dragon",
+            "qualityScore": 273.7,
+            "avgLum": 110,
+            "asymmetry": 0.8,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "080_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/080.png",
+        "selectedCandidate": "080_1.png",
+        "spriteId": 313218,
+        "subject": "crystal dragon",
+        "candidates": [
+          {
+            "spriteId": 313218,
+            "subject": "crystal dragon",
+            "query": "crystal dragon",
+            "qualityScore": 278.2,
+            "avgLum": 112,
+            "asymmetry": 0.72,
+            "coverage": 0.72,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "080_1.png"
+          },
+          {
+            "spriteId": 313281,
+            "subject": "crystal dragon",
+            "query": "crystal dragon",
+            "qualityScore": 274.3,
+            "avgLum": 108,
+            "asymmetry": 0.9,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "080_2.png"
+          },
+          {
+            "spriteId": 313331,
+            "subject": "crystal dragon",
+            "query": "crystal dragon",
+            "qualityScore": 274.1,
+            "avgLum": 105,
+            "asymmetry": 0.78,
+            "coverage": 0.72,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "080_3.png"
+          }
+        ]
+      }
+    }
+  ]
+}

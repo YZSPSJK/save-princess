@@ -28,17 +28,17 @@
 | SCE-02 | **清溪睡莲** | [第 005 关 · 《清溪睡莲》](./chapters/chapter-01-morning-woods.md) | 第 1 章 · 晨露林地 | 淘气花仙子 |
 | SCE-03 | **林缘木风车** | [第 014 关 · 《风车山坡》](./chapters/chapter-01-morning-woods.md) | 第 1 章 · 晨露林地 | 旋风魔眼 |
 | SCE-04 | **精灵树屋** | [第 016 关 · 《螺旋树屋》](./chapters/chapter-01-morning-woods.md) | 第 1 章 · 晨露林地 | 炽焰树灵 |
-| SCE-05 | **日出木栈码头** | [第 021 关 · 《白帆港湾》](./chapters/chapter-02-mist-islands.md) | 第 2 章 · 雾海群岛 | 钳壳沙蟹 |
+| SCE-05 | **日出白帆小船** | [第 021 关 · 《白帆港湾》](./chapters/chapter-02-mist-islands.md) | 第 2 章 · 雾海群岛 | 钳壳沙蟹 |
 | SCE-06 | **悬崖红白灯塔** | [第 027 关 · 《迷雾灯塔》](./chapters/chapter-02-mist-islands.md) | 第 2 章 · 雾海群岛 | 雾灵提灯怪 |
 | SCE-07 | **幽蓝古沉船** | [第 032 关 · 《沉船断桅》](./chapters/chapter-02-mist-islands.md) | 第 2 章 · 雾海群岛 | 幽灵水手 |
-| SCE-08 | **双环海旋涡** | [第 036 关 · 《漩涡巨礁》](./chapters/chapter-02-mist-islands.md) | 第 2 章 · 雾海群岛 | 旋涡海魔 |
+| SCE-08 | **彩纹珊瑚巨礁** | [第 036 关 · 《漩涡巨礁》](./chapters/chapter-02-mist-islands.md) | 第 2 章 · 雾海群岛 | 旋涡海魔 |
 | SCE-09 | **月牙沙漠绿洲** | [第 041 关 · 《绿洲初见》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 沙丘甲虫 |
 | SCE-10 | **红花仙人掌坡** | [第 046 关 · 《仙人掌花海》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 荆棘沙傀 |
 | SCE-11 | **落日古方尖碑** | [第 054 关 · 《倾斜方尖碑》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 沙尘魔眼 |
 | SCE-12 | **满月黄金金字塔** | [第 057 关 · 《星夜金字塔》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 月影毒蝎王 |
 | SCE-13 | **落雪歪枝古松** | [第 061 关 · 《雪松初雪》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 霜甲雪怪 |
-| SCE-14 | **翡翠极光冰湖** | [第 065 关 · 《极光冰湖》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 极光冰灵 |
-| SCE-15 | **赤金熔岩飞瀑** | [第 069 关 · 《火山熔岩瀑布》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 炎核幼龙 |
+| SCE-14 | **极光雪景水晶球** | [第 065 关 · 《极光水晶球》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 极光冰灵 |
+| SCE-15 | **赤金矮人熔炉** | [第 069 关 · 《矮人熔岩火炉》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 炎核幼龙 |
 | SCE-16 | **云海冰链吊桥** | [第 076 关 · 《冰川吊桥》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 寒风狮鹫 |
 | SCE-17 | **月下护城断桥** | [第 081 关 · 《王城断桥》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 暗影骷髅兵 |
 | SCE-18 | **星辉大钟楼** | [第 084 关 · 《歪斜古钟楼》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 齿轮发条魔 |
@@ -55,16 +55,16 @@
 | FOO-02 | **篝火带骨烤肉** | [第 009 关 · 《林间烤肉香》](./chapters/chapter-01-morning-woods.md) | 第 1 章 · 晨露林地 | 赤尾小狐 |
 | FOO-03 | **彩菇奶油浓汤碗** | [第 012 关 · 《沸腾蘑菇浓汤》](./chapters/chapter-01-morning-woods.md) | 第 1 章 · 晨露林地 | 古木石傀 |
 | FOO-04 | **海盐炭烤银鱼串** | [第 023 关 · 《甲板烤鱼串》](./chapters/chapter-02-mist-islands.md) | 第 2 章 · 雾海群岛 | 海盗海鸥怪 |
-| FOO-05 | **椰壳海鲜浓汤** | [第 030 关 · 《椰奶海鲜浓汤》](./chapters/chapter-02-mist-islands.md) | 第 2 章 · 雾海群岛 | 盐晶魔像 |
+| FOO-05 | **海岛金汤浓羹** | [第 030 关 · 《椰奶海鲜浓汤》](./chapters/chapter-02-mist-islands.md) | 第 2 章 · 雾海群岛 | 盐晶魔像 |
 | FOO-06 | **焦糖海岛芒果布丁** | [第 038 关 · 《海岛芒果布丁》](./chapters/chapter-02-mist-islands.md) | 第 2 章 · 雾海群岛 | 剧毒河豚怪 |
-| FOO-07 | **芝麻蜜酱烤馕** | [第 043 关 · 《炭炉香料烤馕》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 赤沙蜥蜴 |
-| FOO-08 | **冰镇蜜枣坚果饮** | [第 050 关 · 《绿洲甜枣奶昔》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 烈焰沙蛇 |
+| FOO-07 | **蜂蜜香料烤面包** | [第 043 关 · 《炭炉香料烤馕》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 赤沙蜥蜴 |
+| FOO-08 | **冰镇草莓蜜枣奶昔** | [第 050 关 · 《绿洲甜枣奶昔》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 烈焰沙蛇 |
 | FOO-09 | **石榴籽炙烤肉串** | [第 056 关 · 《红石榴烤肉串》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 火焰沙狼 |
-| FOO-10 | **温泉豚骨叉烧拉面** | [第 062 关 · 《温泉拉面馆》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 贪吃冰史莱姆 |
+| FOO-10 | **温泉味噌暖汤** | [第 062 关 · 《温泉暖汤馆》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 贪吃冰史莱姆 |
 | FOO-11 | **雪顶棉花糖热可可** | [第 070 关 · 《热可可棉花糖》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 霜雾雪妖 |
-| FOO-12 | **融化金黄芝士锅** | [第 078 关 · 《雪峰芝士火锅》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 剧毒冰龙 |
+| FOO-12 | **暖炉金黄芝士盘** | [第 078 关 · 《雪峰芝士火锅》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 剧毒冰龙 |
 | FOO-13 | **壁炉红酒炖牛肉** | [第 083 关 · 《骑士团热炖肉》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 暗巷蝙蝠群 |
-| FOO-14 | **三层皇冠草莓蛋糕** | [第 089 关 · 《暗夜皇家茶点》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 贪婪餐具魔 |
+| FOO-14 | **皇家草莓奶油蛋糕** | [第 089 关 · 《暗夜皇家茶点》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 贪婪餐具魔 |
 | FOO-15 | **黄金烤鹅与浆果塔** | [第 096 关 · 《星辉王室晚宴》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 贪食恶魔厨师 |
 
 ## 三、结识伙伴（companion）
@@ -82,7 +82,7 @@
 | COM-07 | **温泉厨娘·梅子** | [第 063 关 · 《温泉厨娘梅子》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 寒风冰蝙蝠 |
 | COM-08 | **矮人铁匠·铜须** | [第 066 关 · 《矮人大师铜须》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 熔岩地精 |
 | COM-09 | **老骑士长·雷恩** | [第 082 关 · 《老骑士长雷恩》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 黑铁重甲卫 |
-| COM-10 | **宫廷大法师·艾琳** | [第 086 关 · 《大法师艾琳》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 禁咒书魔 |
+| COM-10 | **宫廷大法师·菲奥娜** | [第 086 关 · 《大法师菲奥娜》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 禁咒书魔 |
 
 ## 四、随行萌宠（pet）
 
@@ -95,7 +95,7 @@
 | PET-03 | **发光水母·泡泡** | [第 026 关 · 《夜海小灯笼》](./chapters/chapter-02-mist-islands.md) | 第 2 章 · 雾海群岛 | 电鳗怪 |
 | PET-04 | **水母星光泡泡** | [第 035 关 · 《泡泡的荧光舞》](./chapters/chapter-02-mist-islands.md) | 第 2 章 · 雾海群岛 | 暗影水母群 |
 | PET-05 | **耳廓沙狐·琥珀** | [第 045 关 · 《大耳朵小沙狐》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 沙暴毒蜂 |
-| PET-06 | **琥珀的黄金骨头** | [第 053 关 · 《沙狐寻宝记》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 流沙木乃伊 |
+| PET-06 | **琥珀的金币宝袋** | [第 053 关 · 《沙狐寻宝记》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 流沙木乃伊 |
 | PET-07 | **雪球幼枭·绒绒** | [第 064 关 · 《雪球小猫头鹰》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 冰刺豪猪 |
 | PET-08 | **绒绒的毛线小红帽** | [第 073 关 · 《绒绒的暖羽窝》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 暴雪雪人 |
 | PET-09 | **星尘幼龙·闪闪** | [第 085 关 · 《星尘小幼龙》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 暗影锁链狗 |
@@ -112,7 +112,7 @@
 | WEA-03 | **海风短弩** | [第 024 关 · 《海风短弩》](./chapters/chapter-02-mist-islands.md) | 第 2 章 · 雾海群岛 | 礁石海胆 |
 | WEA-04 | **珊瑚连弩（升级）** | [第 031 关 · 《珊瑚连弩》](./chapters/chapter-02-mist-islands.md) | 第 2 章 · 雾海群岛 | 珊瑚锯齿鲨 |
 | WEA-05 | **曜石战弓** | [第 044 关 · 《曜石战弓》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 石像守卫 |
-| WEA-06 | **烈日金弓（升级）** | [第 052 关 · 《烈日金弓》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 熔金甲虫王 |
+| WEA-06 | **烈日黄金币塔** | [第 052 关 · 《烈日金库》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 熔金甲虫王 |
 | WEA-07 | **霜火双弦弓** | [第 067 关 · 《霜火双弦弓》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 寒铁傀儡 |
 | WEA-08 | **龙息神弓（升级）** | [第 074 关 · 《龙息神弓》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 熔炉魔偶 |
 | WEA-09 | **星辉破晓弓（终极锻造）** | [第 090 关 · 《星辉破晓弓》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 暗渊铸魂魔 |
@@ -132,8 +132,8 @@
 | TEC-06 | **《流沙借力诀》** | [第 055 关 · 《流沙借力诀》](./chapters/chapter-03-amber-desert.md) | 第 3 章 · 琥珀沙海 | 胡狼石卫 |
 | TEC-07 | **《爆炎裂冰斩》** | [第 068 关 · 《爆炎裂冰斩》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 冰壳熔岩兽 |
 | TEC-08 | **《双极共鸣心法》** | [第 075 关 · 《双极共鸣心法》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 冰火双子护卫 |
-| TEC-09 | **《星陨万箭诀》** | [第 088 关 · 《星陨万箭诀》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 星骸骑士 |
-| TEC-10 | **《破晓圣光阵》** | [第 094 关 · 《破晓圣光阵》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 暗夜大祭司 |
+| TEC-09 | **星辉星尘瓶** | [第 088 关 · 《星陨万箭诀》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 星骸骑士 |
+| TEC-10 | **丝绒圣光王冠** | [第 094 关 · 《破晓圣光阵》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 暗夜大祭司 |
 
 ## 七、神秘奇遇（encounter）
 
@@ -170,7 +170,7 @@
 | MON-10 | **白银霜狼王** | [第 072 关 · 《霜狼首领》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 白银霜狼王 |
 | MON-11 | **霜火守门巨像** | [第 079 关 · 《熔岩守门巨像》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 霜火守门巨像 |
 | MON-12 | **冰火双头龙（第 4 章 Boss）** | [第 080 关 · 《霜火决战》](./chapters/chapter-04-frostfire-peaks.md) | 第 4 章 · 霜火雪峰 | 冰火双头龙 |
-| MON-13 | **暗影蛛后** | [第 092 关 · 《深渊蛛后》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 暗影蛛后 |
+| MON-13 | **晶紫彩蛛后** | [第 092 关 · 《晶紫蛛后》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 晶紫彩蛛后 |
 | MON-14 | **深渊魔龙卫** | [第 099 关 · 《暗夜魔将》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 深渊魔龙卫 |
 | MON-15 | **深渊魔王（最终 Boss）** | [第 100 关 · 《破晓终战》](./chapters/chapter-05-night-citadel.md) | 第 5 章 · 暗夜王城 | 深渊魔王 |
 

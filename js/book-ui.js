@@ -123,6 +123,14 @@
       .filter(({ lvl }) => !lvl.isPrologue && (lvl.chapter || 1) === chapterId);
   }
 
+  function isChapterUnlocked(ch, levels, completed) {
+    if (!ch || ch.comingSoon) return false;
+    if (ch.id === 1) return true;
+    const prevLevels = getChapterLevels(levels, ch.id - 1);
+    if (!prevLevels.length) return false;
+    return prevLevels.every(({ index }) => completed.has(index));
+  }
+
   function getChapterFrontier(chapterLevels, completed) {
     for (let i = 0; i < chapterLevels.length; i++) {
       if (!completed.has(chapterLevels[i].index)) return i;
@@ -322,8 +330,14 @@
     button(`收藏图鉴  (${completed.size}/${levels.length})`, 54, 424, 252, 46, actions.openCodex, { bypassGuide: true });
     button('系统设置', 54, 484, 252, 46, actions.openSettings, { bypassGuide: true });
 
-    // Story recap link
-    button('重温王国开场故事 ▶', 86, 586, 188, 30, actions.openIntro, { bypassGuide: true });
+    // Story recap & Finale replay links
+    const finaleCleared = completed.has(levels.length - 1);
+    if (finaleCleared) {
+      button('重温开场故事', 28, 586, 146, 30, actions.openIntro, { bypassGuide: true });
+      button('★ 重温凯旋大结局', 184, 586, 148, 30, actions.openFinale, { selected: true, bypassGuide: true });
+    } else {
+      button('重温王国开场故事 ▶', 86, 586, 188, 30, actions.openIntro, { bypassGuide: true });
+    }
   }
 
   function drawSettingsModal(api) {
@@ -367,7 +381,7 @@
     text('设置会自动保存在本地', width / 2, my + 347, 9.5, muted, 'center');
   }
 
-  function drawBookCover(api, ch, x, y, w, h, now, progressText, shakeOffset) {
+  function drawBookCover(api, ch, unlocked, x, y, w, h, now, progressText, shakeOffset) {
     const { ctx, panel, text, hitAreas, actions } = api;
     const bx = x + shakeOffset;
 
@@ -417,7 +431,7 @@
     text(ch.subtitle, fx + fw / 2, y + 127, 9.5, ch.light, 'center', false, fw - 6);
 
     // Bottom status pill
-    if (ch.unlocked) {
+    if (unlocked) {
       const glow = 0.78 + 0.22 * Math.sin(now / 320);
       ctx.save();
       ctx.globalAlpha = glow;
@@ -440,7 +454,7 @@
 
     hitAreas.push({
       x, y, w, h, bypassGuide: true,
-      action: () => actions.selectChapter(ch)
+      action: () => actions.selectChapter(ch, unlocked)
     });
   }
 
@@ -482,12 +496,13 @@
       const row = Math.floor(idx / cols);
       const x = startX + col * (bw + gapX);
       const y = startY + row * (bh + gapY);
+      const unlocked = isChapterUnlocked(ch, levels, completed);
 
       let progressText = '点击翻阅 ▶';
-      if (ch.unlocked) {
+      if (unlocked) {
         const chLevels = getChapterLevels(levels, ch.id);
         const doneCount = chLevels.filter(({ index }) => completed.has(index)).length;
-        progressText = `已通 ${doneCount}/${chLevels.length} · 翻阅 ▶`;
+        progressText = doneCount >= chLevels.length ? `★ 已全通 · 翻阅` : `已通 ${doneCount}/${chLevels.length} · 翻阅`;
       }
 
       let shakeOffset = 0;
@@ -496,7 +511,7 @@
         shakeOffset = Math.sin(p * Math.PI * 6) * 5 * p;
       }
 
-      drawBookCover(api, ch, x, y, bw, bh, now, progressText, shakeOffset);
+      drawBookCover(api, ch, unlocked, x, y, bw, bh, now, progressText, shakeOffset);
     });
 
     // Bottom shelf tip / locked book toast
@@ -613,7 +628,7 @@
     ctx.strokeRect(px + 8, py + 8, pw - 16, ph - 16);
 
     // Page top header: Level number & status badge
-    const pageTag = `第 ${lvl.id} 关${lvl.isPeak ? (lvl.id === 20 ? ' · BOSS' : ' · 精英') : ''}`;
+    const pageTag = `第 ${lvl.id} 关${lvl.isPeak ? (lvl.isChapterBoss ? (lvl.isFinaleBoss ? ' · 最终BOSS' : ' · 章末BOSS') : ' · 精英') : ''}`;
     text(pageTag, px + 18, py + 26, 12, lvl.isPeak ? '#c93852' : '#8c5112', 'left', true);
 
     const badgeMap = {
@@ -662,10 +677,14 @@
       const gridTag = side > 1 ? '2×2 四宫格旋转' : '单盘像素画';
       const mechTags = [];
       if (lvl.vines && lvl.vines.length) mechTags.push('森林藤蔓');
-      if (lvl.armorGroups && lvl.armorGroups.length) mechTags.push('护甲方块');
+      if (lvl.fogVisible) mechTags.push('潮汐迷雾');
+      if (lvl.shields && lvl.shields.length) mechTags.push('方向护盾');
+      if (lvl.lockedTiles && lvl.lockedTiles.length) mechTags.push('锁定宫格');
+      if (lvl.frozen && lvl.frozen.length) mechTags.push('冰封方块');
+      if (lvl.armorGroups && lvl.armorGroups.length) mechTags.push('合并护甲');
       if (lvl.timerGroups && lvl.timerGroups.length) mechTags.push('定时危机');
       if (lvl.counter) mechTags.push('守卫反制');
-      const mechLine = mechTags.length ? mechTags.join(' · ') : '经典消除解谜';
+      const mechLine = mechTags.length ? mechTags.slice(0, 4).join(' · ') : '经典消除解谜';
 
       text(`守卫：${lvl.guardName || lvl.title}   ·   ${gridTag}`, width / 2, infoY + 22, 11, ink, 'center', true, pw - 52);
       text(`特色机制：${mechLine}`, width / 2, infoY + 46, 10.5, '#8c5112', 'center', true, pw - 52);
@@ -842,17 +861,241 @@
     text('左右拖动书页揭开翻阅，或点击按钮切换', width / 2, 662, 10, '#7c624d', 'center');
   }
 
+  function lerpColor(c1, c2, t) {
+    const k = Math.max(0, Math.min(1, t));
+    const r = Math.round(c1[0] + (c2[0] - c1[0]) * k);
+    const g = Math.round(c1[1] + (c2[1] - c1[1]) * k);
+    const b = Math.round(c1[2] + (c2[2] - c1[2]) * k);
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function drawFinaleScreen(api, now) {
+    const { ctx, width, height, panel, text, button, sprite, paintCrown, paintArcher, paintPrincess, levels, completed, uiState, actions, ink, muted } = api;
+    const elapsed = Math.max(0, now - (uiState.finaleStart || now));
+    const dawn = Math.min(1, elapsed / 2000);
+    const easeDawn = 1 - Math.pow(1 - dawn, 3);
+
+    // 1. Animated Night-to-Golden-Dawn Sky Backdrop
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, 350);
+    skyGrad.addColorStop(0, lerpColor([26, 26, 72], [96, 186, 245], easeDawn));
+    skyGrad.addColorStop(0.55, lerpColor([58, 42, 108], [255, 206, 146], easeDawn));
+    skyGrad.addColorStop(1, lerpColor([92, 58, 128], [255, 242, 198], easeDawn));
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, width, 360);
+
+    // Twinkling stars fading softly as dawn breaks
+    const starAlpha = Math.max(0.18, 1 - easeDawn * 0.78);
+    ctx.save();
+    for (let i = 0; i < 24; i++) {
+      const sx = (i * 53 + 17) % (width - 20) + 10;
+      const sy = (i * 29 + 14) % 150 + 12;
+      const blink = 0.45 + 0.55 * Math.sin(now / 260 + i * 1.3);
+      ctx.globalAlpha = starAlpha * blink;
+      ctx.fillStyle = '#fff9d6';
+      ctx.fillRect(sx, sy, i % 3 === 0 ? 3 : 2, i % 3 === 0 ? 3 : 2);
+    }
+    ctx.restore();
+
+    // Rising golden dawn sun & gentle rotating light rays
+    const sunY = 232 - easeDawn * 96;
+    ctx.save();
+    ctx.translate(width / 2, sunY);
+    const rayCount = 12;
+    ctx.rotate(now / 7000);
+    for (let i = 0; i < rayCount; i++) {
+      ctx.rotate((Math.PI * 2) / rayCount);
+      ctx.fillStyle = `rgba(255, 238, 168, ${0.14 * easeDawn})`;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-14, -190);
+      ctx.lineTo(14, -190);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(255, 244, 186, 0.35)';
+    ctx.beginPath();
+    ctx.arc(width / 2, sunY, 44, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffe27a';
+    ctx.beginPath();
+    ctx.arc(width / 2, sunY, 28, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#fffbe0';
+    ctx.beginPath();
+    ctx.arc(width / 2, sunY, 18, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 2. Celebratory Pixel Fireworks (after 1.4s, continuous loop)
+    if (elapsed > 1400) {
+      const bursts = [
+        { cx: 74, cy: 88, period: 2200, offset: 0, color: '#ff8da6', core: '#fff2a8' },
+        { cx: 286, cy: 96, period: 2400, offset: 700, color: '#8ae8ff', core: '#ffffff' },
+        { cx: 180, cy: 66, period: 2600, offset: 1400, color: '#ffe066', core: '#fffbe6' },
+        { cx: 118, cy: 132, period: 2100, offset: 1100, color: '#c7a4ff', core: '#ffe9f8' }
+      ];
+      ctx.save();
+      bursts.forEach((b) => {
+        const localT = ((elapsed - 1400 + b.offset) % b.period) / b.period;
+        if (localT < 0.72) {
+          const p = localT / 0.72;
+          const easeP = 1 - Math.pow(1 - p, 2);
+          const alpha = p > 0.65 ? (1 - p) / 0.35 : 1;
+          ctx.globalAlpha = Math.max(0, alpha);
+          const rays = 10;
+          for (let r = 0; r < rays; r++) {
+            const ang = (r * Math.PI * 2) / rays + (b.offset * 0.01);
+            const dist = 6 + easeP * 38;
+            const fx = b.cx + Math.cos(ang) * dist;
+            const fy = b.cy + Math.sin(ang) * dist + p * p * 14;
+            ctx.fillStyle = r % 2 === 0 ? b.color : b.core;
+            ctx.fillRect(fx - 2, fy - 2, 4, 4);
+          }
+        }
+      });
+      ctx.restore();
+    }
+
+    // 3. Starlight Kingdom Castle Silhouette + Sunlit Meadow Stage
+    const castleColor = lerpColor([46, 38, 86], [238, 224, 206], easeDawn);
+    const roofColor = lerpColor([72, 54, 118], [94, 148, 214], easeDawn);
+    // Side towers & central keep
+    panel(88, 178, 34, 86, castleColor, '#8f7b66', 1);
+    panel(238, 178, 34, 86, castleColor, '#8f7b66', 1);
+    panel(126, 152, 108, 112, castleColor, '#8f7b66', 1.2);
+    // Pointed fairy-tale roofs
+    const drawRoof = (rx, ry, rw, rh) => {
+      ctx.fillStyle = roofColor;
+      ctx.beginPath();
+      ctx.moveTo(rx - 4, ry);
+      ctx.lineTo(rx + rw / 2, ry - rh);
+      ctx.lineTo(rx + rw + 4, ry);
+      ctx.closePath();
+      ctx.fill();
+    };
+    drawRoof(88, 178, 34, 28);
+    drawRoof(238, 178, 34, 28);
+    drawRoof(142, 152, 76, 40);
+    // Golden castle gate & glowing windows
+    panel(164, 214, 32, 48, '#ffd47a', '#9c621b', 1.5);
+    panel(144, 176, 14, 18, '#fff2b0', '#9c7d52');
+    panel(202, 176, 14, 18, '#fff2b0', '#9c7d52');
+
+    // Rolling meadow hills & flower field
+    panel(0, 248, width, 112, '#6cc273');
+    panel(0, 294, width, 66, '#5cb565');
+    const flowers = ['#ff90ad', '#ffe066', '#ffffff', '#9ce3ff', '#ffb076'];
+    for (let i = 0; i < 22; i++) {
+      const fx = (i * 41 + 12) % 344 + 8;
+      const fy = 264 + (i * 19) % 82;
+      ctx.fillStyle = flowers[i % flowers.length];
+      ctx.fillRect(fx, fy, 3, 3);
+    }
+
+    // 4. Five Rescued Princesses + Hero Archer Gathering Choreography
+    const gather = Math.max(0, Math.min(1, (elapsed - 850) / 1300));
+    const easeG = 1 - Math.pow(1 - gather, 3);
+    const fivePrincesses = [
+      { name: '艾琳', dress: '#6ec47f', targetX: 46, targetY: 256, startX: -30, idx: 0 },
+      { name: '赛琳', dress: '#6db5e8', targetX: 106, targetY: 244, startX: -20, idx: 1 },
+      { name: '维多利亚', dress: '#b88ae6', targetX: 180, targetY: 234, startX: 180, idx: 4 },
+      { name: '莎拉', dress: '#f2b866', targetX: 254, targetY: 244, startX: 380, idx: 2 },
+      { name: '芙蕾', dress: '#8ad8f0', targetX: 314, targetY: 256, startX: 390, idx: 3 }
+    ];
+
+    fivePrincesses.forEach((p, i) => {
+      const px = p.startX + (p.targetX - p.startX) * easeG;
+      const hop = gather < 1
+        ? -Math.abs(Math.sin(gather * Math.PI * 5 + i)) * 8
+        : -Math.abs(Math.sin(now / 360 + i * 0.9)) * 4;
+      const py = p.targetY + hop;
+      const pScale = i === 2 ? 1.65 : 1.48;
+      const pw = 30 * pScale;
+      const ph = 34 * pScale;
+      paintPrincess(sprite(px - pw / 2, py - ph / 2, pScale), { dress: p.dress }, p.idx);
+    });
+
+    // Hero Chibi Archer standing proudly in front center beneath floating golden crown
+    const heroHop = -Math.abs(Math.sin(now / 300)) * 3.5;
+    paintArcher(sprite(width / 2 - 26, 286 + heroHop, 3.3), 'W', 0, levels[0]);
+    const crownBob = Math.sin(now / 260) * 3;
+    paintCrown(sprite(width / 2 - 14, 174 + crownBob, 1.8));
+
+    // Rotating thank-you toast from the 5 princesses
+    if (elapsed > 2000) {
+      const cheers = [
+        '晨露公主：晨露林地又响起了鸟鸣！',
+        '潮汐公主：雾海放晴啦，谢谢你骑士！',
+        '日曜公主：琥珀沙海永远铭记你的箭术！',
+        '霜雪公主：霜火雪峰为你点亮极光！',
+        '星辉公主：欢迎凯旋，星辉王国的英雄！'
+      ];
+      const cheerIdx = Math.floor((elapsed - 2000) / 2600) % cheers.length;
+      panel(44, 24, 272, 26, 'rgba(255, 250, 238, 0.94)', '#d99a38', 1.5);
+      text(cheers[cheerIdx], width / 2, 37, 11, '#7d440d', 'center', true, 256);
+    }
+
+    // 5. Golden Fairy-Tale Epilogue Scroll & Victory Certificate
+    const scrollAlpha = Math.max(0, Math.min(1, (elapsed - 1900) / 750));
+    panel(0, 356, width, height - 356, '#f7efd9');
+    panel(0, 356, width, 4, '#c79b63');
+
+    ctx.save();
+    ctx.globalAlpha = scrollAlpha;
+    const mx = 16;
+    const my = 368;
+    const mw = 328;
+    const mh = 304;
+    panel(mx, my, mw, mh, '#fffaf0', '#d99a38', 2.5);
+    panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#ecd3a4', 1);
+
+    text('★ 星辉王国 · 破晓凯旋 ★', width / 2, my + 28, 18, '#a6570c', 'center', true);
+    panel(mx + 22, my + 46, mw - 44, 24, '#ffefc8', '#d9a44b', 1);
+    text(`全旅途通关 ${completed.size} / ${levels.length} 关 · 收藏图鉴 ${completed.size} 项`, width / 2, my + 58, 10.5, '#6e3f0d', 'center', true);
+
+    panel(mx + 16, my + 78, mw - 32, 134, '#f7ebd5', '#d9bd92', 1.2);
+    const epilogueLines = [
+      '跨越晨露林地、雾海群岛、琥珀沙海、',
+      '霜火雪峰与暗夜王城，你以百战之弓击溃了',
+      '深渊魔王，成功救出了全部五位公主！',
+      '星辉皇冠重归王城穹顶，阳光洒满大地。',
+      '这本收录风景、美食、伙伴与奇遇的童话书，',
+      '将永远传唱勇敢弓骑士的名字！'
+    ];
+    epilogueLines.forEach((line, li) => {
+      const lineReveal = Math.max(0, Math.min(1, (elapsed - 2200 - li * 260) / 360));
+      ctx.save();
+      ctx.globalAlpha = scrollAlpha * lineReveal;
+      text(line, width / 2, my + 95 + li * 20, 11.2, ink, 'center', li === 5, mw - 44);
+      ctx.restore();
+    });
+    ctx.restore();
+
+    if (scrollAlpha >= 0.45) {
+      button('查看完整图鉴', mx + 16, my + 224, (mw - 42) / 2, 34, actions.openCodex, { selected: true, bypassGuide: true });
+      button('重播凯旋动画', mx + 26 + (mw - 42) / 2, my + 224, (mw - 42) / 2, 34, actions.replayFinale, { bypassGuide: true });
+      button('返回首页', mx + 72, my + 264, mw - 144, 30, actions.openHome, { bypassGuide: true });
+    } else {
+      text('破晓降临，正在展开凯旋画卷…', width / 2, my + 250, 11, muted, 'center');
+    }
+  }
+
   const bookUI = {
     CHAPTERS,
     loadSettings,
     saveSettings,
     getChapterLevels,
+    isChapterUnlocked,
     getChapterFrontier,
     pageVisibility,
     drawHome,
     drawSettingsModal,
     drawChapterShelf,
-    drawBookScreen
+    drawBookScreen,
+    drawFinaleScreen
   };
 
   if (typeof module === 'object' && module.exports) module.exports = bookUI;

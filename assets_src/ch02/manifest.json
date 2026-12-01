@@ -1,0 +1,2329 @@
+{
+  "chapter": 2,
+  "slug": "ch02",
+  "name": "第 2 章 · 雾海群岛",
+  "source": "cfahlgren1/pixel-search (Angais/pixel-art-atlas-1.4m)",
+  "generatedAt": "2026-12-01T06:51:45.255Z",
+  "levels": [
+    {
+      "id": 21,
+      "title": "白帆港湾",
+      "category": "scenery",
+      "collectionName": "日出白帆小船",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/021.png",
+        "selectedCandidate": "021_1.png",
+        "spriteId": 1295329,
+        "subject": "toy sailboat",
+        "asymmetry": 0.52,
+        "coverage": 0.69,
+        "colorCount": 6,
+        "rows": [
+          ".......vvvv.....",
+          "......vrrrrvvv..",
+          "......vrvvrrrrv.",
+          ".....vBrGvvvvv..",
+          "....vYvrGYv.....",
+          "...vYBvrGYYv....",
+          "..vYYBvrGYYv....",
+          "..vYGBvrGYYYv...",
+          ".vYBBbvrGBBBBv..",
+          ".vvvvvvrvvvvvv..",
+          "vYGbbbrrrrbbbbv.",
+          "vGYYYYYYYYYYYYYv",
+          "vbBGGGGGGGGGGGbv",
+          ".vbbbbbbbbbbbbv.",
+          "..vbbbbbbbbbbv..",
+          "...vvvvvvvvvv..."
+        ],
+        "candidates": [
+          {
+            "spriteId": 1295329,
+            "subject": "toy sailboat",
+            "query": "toy sailboat",
+            "qualityScore": 272.4,
+            "avgLum": 110,
+            "asymmetry": 0.52,
+            "coverage": 0.69,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "021_1.png"
+          },
+          {
+            "spriteId": 1295349,
+            "subject": "toy sailboat",
+            "query": "toy sailboat",
+            "qualityScore": 271.7,
+            "avgLum": 89,
+            "asymmetry": 0.47,
+            "coverage": 0.6,
+            "colorCount": 4,
+            "candIndex": 2,
+            "file": "021_2.png"
+          },
+          {
+            "spriteId": 1295308,
+            "subject": "toy sailboat",
+            "query": "toy sailboat",
+            "qualityScore": 267.9,
+            "avgLum": 90,
+            "asymmetry": 0.36,
+            "coverage": 0.64,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "021_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/021.png",
+        "selectedCandidate": "021_1.png",
+        "spriteId": 438523,
+        "subject": "fiddler crab",
+        "candidates": [
+          {
+            "spriteId": 438523,
+            "subject": "fiddler crab",
+            "query": "fiddler crab",
+            "qualityScore": 267.2,
+            "avgLum": 90,
+            "asymmetry": 0.5,
+            "coverage": 0.52,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "021_1.png"
+          },
+          {
+            "spriteId": 438500,
+            "subject": "fiddler crab",
+            "query": "fiddler crab",
+            "qualityScore": 263,
+            "avgLum": 76,
+            "asymmetry": 0.63,
+            "coverage": 0.62,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "021_2.png"
+          },
+          {
+            "spriteId": 438503,
+            "subject": "fiddler crab",
+            "query": "fiddler crab",
+            "qualityScore": 257.9,
+            "avgLum": 66,
+            "asymmetry": 0.53,
+            "coverage": 0.63,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "021_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "title": "老船长铁锚",
+      "category": "companion",
+      "collectionName": "老船长·铁锚",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/022.png",
+        "selectedCandidate": "022_1.png",
+        "spriteId": 921299,
+        "subject": "pirate captain",
+        "asymmetry": 0.64,
+        "coverage": 0.62,
+        "colorCount": 6,
+        "rows": [
+          "......vvvvv.....",
+          ".....vRYvYYv....",
+          "....vRrrYrrYv...",
+          "...vYrrrrrrrYv..",
+          "....vvrvrvrvv...",
+          ".vBv.vYvYvYv....",
+          "vBvv.vrvvrvv....",
+          "vBv.vrvvvvvrv...",
+          ".vBvrrvvvvrrrv..",
+          ".vvyrvrvyrrvrrv.",
+          "..vvvvrrrYrvrRv.",
+          "...vvvvRYvvvRYv.",
+          ".....vrvvvrvvv..",
+          ".....vvvvvvv....",
+          "....vvvvvvvvv...",
+          "....vvvv.vvvv..."
+        ],
+        "candidates": [
+          {
+            "spriteId": 921299,
+            "subject": "pirate captain",
+            "query": "pirate captain",
+            "qualityScore": 257.3,
+            "avgLum": 47,
+            "asymmetry": 0.64,
+            "coverage": 0.62,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "022_1.png"
+          },
+          {
+            "spriteId": 921262,
+            "subject": "pirate captain",
+            "query": "pirate captain",
+            "qualityScore": 255.7,
+            "avgLum": 60,
+            "asymmetry": 0.85,
+            "coverage": 0.59,
+            "colorCount": 9,
+            "candIndex": 2,
+            "file": "022_2.png"
+          },
+          {
+            "spriteId": 921292,
+            "subject": "pirate captain",
+            "query": "pirate captain",
+            "qualityScore": 251.5,
+            "avgLum": 56,
+            "asymmetry": 0.16,
+            "coverage": 0.75,
+            "colorCount": 8,
+            "candIndex": 3,
+            "file": "022_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/022.png",
+        "selectedCandidate": "022_1.png",
+        "spriteId": 517318,
+        "subject": "ghost fish",
+        "candidates": [
+          {
+            "spriteId": 517318,
+            "subject": "ghost fish",
+            "query": "ghost fish",
+            "qualityScore": 284.8,
+            "avgLum": 115,
+            "asymmetry": 0.59,
+            "coverage": 0.68,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "022_1.png"
+          },
+          {
+            "spriteId": 517204,
+            "subject": "ghost fish",
+            "query": "ghost fish",
+            "qualityScore": 283,
+            "avgLum": 131,
+            "asymmetry": 0.63,
+            "coverage": 0.54,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "022_2.png"
+          },
+          {
+            "spriteId": 517275,
+            "subject": "ghost fish",
+            "query": "ghost fish",
+            "qualityScore": 282.6,
+            "avgLum": 126,
+            "asymmetry": 0.71,
+            "coverage": 0.61,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "022_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "title": "甲板烤鱼串",
+      "category": "food",
+      "collectionName": "海盐炭烤银鱼串",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/023.png",
+        "selectedCandidate": "023_1.png",
+        "spriteId": 1055610,
+        "subject": "satay skewer",
+        "asymmetry": 0.75,
+        "coverage": 0.37,
+        "colorCount": 5,
+        "rows": [
+          "......vvv.......",
+          ".....vYYYv......",
+          "....vYYYRYv.....",
+          "...vYYYRYRYv....",
+          "...vRYRYRYyv....",
+          "...vyrRrrrv.....",
+          "....vRrRyrv.....",
+          "....vrRrrrrv....",
+          "....vyrRrrv.....",
+          "....vyyrrrv.....",
+          "....vrrrrrv.....",
+          ".....vvyvv......",
+          "......vYv.......",
+          "......vYv.......",
+          "......vRv.......",
+          "......vrv......."
+        ],
+        "candidates": [
+          {
+            "spriteId": 1055610,
+            "subject": "satay skewer",
+            "query": "satay skewer",
+            "qualityScore": 279,
+            "avgLum": 83,
+            "asymmetry": 0.75,
+            "coverage": 0.37,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "023_1.png"
+          },
+          {
+            "spriteId": 1055690,
+            "subject": "satay skewer",
+            "query": "satay skewer",
+            "qualityScore": 278.5,
+            "avgLum": 66,
+            "asymmetry": 0.95,
+            "coverage": 0.4,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "023_2.png"
+          },
+          {
+            "spriteId": 1055704,
+            "subject": "satay skewer",
+            "query": "satay skewer",
+            "qualityScore": 276.7,
+            "avgLum": 76,
+            "asymmetry": 0.96,
+            "coverage": 0.38,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "023_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/023.png",
+        "selectedCandidate": "023_1.png",
+        "spriteId": 516340,
+        "subject": "ghost bird",
+        "candidates": [
+          {
+            "spriteId": 516340,
+            "subject": "ghost bird",
+            "query": "ghost bird",
+            "qualityScore": 282.1,
+            "avgLum": 147,
+            "asymmetry": 0.63,
+            "coverage": 0.66,
+            "colorCount": 8,
+            "candIndex": 1,
+            "file": "023_1.png"
+          },
+          {
+            "spriteId": 516289,
+            "subject": "ghost bird",
+            "query": "ghost bird",
+            "qualityScore": 280.3,
+            "avgLum": 133,
+            "asymmetry": 0.69,
+            "coverage": 0.62,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "023_2.png"
+          },
+          {
+            "spriteId": 516335,
+            "subject": "ghost bird",
+            "query": "ghost bird",
+            "qualityScore": 280,
+            "avgLum": 146,
+            "asymmetry": 0.29,
+            "coverage": 0.66,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "023_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "title": "海风短弩",
+      "category": "weapon",
+      "collectionName": "海风短弩",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/024.png",
+        "selectedCandidate": "024_1.png",
+        "spriteId": 363253,
+        "subject": "double crossbow",
+        "asymmetry": 0.74,
+        "coverage": 0.56,
+        "colorCount": 5,
+        "rows": [
+          "..........vv....",
+          ".........vrrv...",
+          ".........vrrv...",
+          "........vrrYrv..",
+          ".......vrrrYrv..",
+          ".......vrYYYrrv.",
+          ".......vYvvrYrv.",
+          ".vrrrrrrvrrvYRv.",
+          "vyvvvvvvrrrvRv..",
+          "vryv..rrrvvrv...",
+          "vvyyvyvyvvvvrv..",
+          ".vvvyvyvvv.vvrv.",
+          "..vyyyryyyyyyvv.",
+          "..vryrvvvvvvvv..",
+          "..vvvvvvvvvvv...",
+          "...vvv.........."
+        ],
+        "candidates": [
+          {
+            "spriteId": 363253,
+            "subject": "double crossbow",
+            "query": "double crossbow",
+            "qualityScore": 257,
+            "avgLum": 54,
+            "asymmetry": 0.74,
+            "coverage": 0.56,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "024_1.png"
+          },
+          {
+            "spriteId": 363171,
+            "subject": "double crossbow",
+            "query": "double crossbow",
+            "qualityScore": 245.1,
+            "avgLum": 49,
+            "asymmetry": 0.77,
+            "coverage": 0.56,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "024_2.png"
+          },
+          {
+            "spriteId": 363202,
+            "subject": "double crossbow",
+            "query": "double crossbow",
+            "qualityScore": 232.3,
+            "avgLum": 32,
+            "asymmetry": 0.16,
+            "coverage": 0.48,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "024_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/024.png",
+        "selectedCandidate": "024_1.png",
+        "spriteId": 1073006,
+        "subject": "sea urchin",
+        "candidates": [
+          {
+            "spriteId": 1073006,
+            "subject": "sea urchin",
+            "query": "sea urchin",
+            "qualityScore": 243.5,
+            "avgLum": 46,
+            "asymmetry": 0.35,
+            "coverage": 0.65,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "024_1.png"
+          },
+          {
+            "spriteId": 1073081,
+            "subject": "sea urchin",
+            "query": "sea urchin",
+            "qualityScore": 243.5,
+            "avgLum": 47,
+            "asymmetry": 0.4,
+            "coverage": 0.67,
+            "colorCount": 4,
+            "candIndex": 2,
+            "file": "024_2.png"
+          },
+          {
+            "spriteId": 1073025,
+            "subject": "sea urchin",
+            "query": "sea urchin",
+            "qualityScore": 226.8,
+            "avgLum": 35,
+            "asymmetry": 0.37,
+            "coverage": 0.68,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "024_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "title": "漂流瓶的密信",
+      "category": "encounter",
+      "collectionName": "发光漂流玻璃瓶",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/025.png",
+        "selectedCandidate": "025_1.png",
+        "spriteId": 775636,
+        "subject": "message in a bottle",
+        "asymmetry": 0.82,
+        "coverage": 0.59,
+        "colorCount": 7,
+        "rows": [
+          "..vvv...........",
+          ".vRyBv..........",
+          "vRRvBv..........",
+          "vvvByBvvvv...B..",
+          "vBBvyBBBBBv..Gb.",
+          ".vvBBGBBBBBv.Bb.",
+          "...vBGYBBBBBv...",
+          "...vBGYBBBBBBv..",
+          "...vBBGBBBBBbBv.",
+          "...vBBbBYBbbbbBv",
+          "....vBbBBBBbbbBv",
+          "...B.vBbBBBbbbBv",
+          "..GBb.vBbBBbbBv.",
+          "..Bb...vBbbbBv..",
+          "........vBBBv...",
+          ".........vvv...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 775636,
+            "subject": "message in a bottle",
+            "query": "message in a bottle",
+            "qualityScore": 356.7,
+            "avgLum": 110,
+            "asymmetry": 0.82,
+            "coverage": 0.59,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "025_1.png"
+          },
+          {
+            "spriteId": 775662,
+            "subject": "message in a bottle",
+            "query": "message in a bottle",
+            "qualityScore": 348.7,
+            "avgLum": 108,
+            "asymmetry": 0.57,
+            "coverage": 0.52,
+            "colorCount": 9,
+            "candIndex": 2,
+            "file": "025_2.png"
+          },
+          {
+            "spriteId": 775658,
+            "subject": "message in a bottle",
+            "query": "message in a bottle",
+            "qualityScore": 347,
+            "avgLum": 98,
+            "asymmetry": 0.86,
+            "coverage": 0.45,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "025_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/025.png",
+        "selectedCandidate": "025_1.png",
+        "spriteId": 112380,
+        "subject": "blue tang fish",
+        "candidates": [
+          {
+            "spriteId": 112380,
+            "subject": "blue tang fish",
+            "query": "blue tang fish",
+            "qualityScore": 285,
+            "avgLum": 73,
+            "asymmetry": 0.69,
+            "coverage": 0.66,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "025_1.png"
+          },
+          {
+            "spriteId": 112382,
+            "subject": "blue tang fish",
+            "query": "blue tang fish",
+            "qualityScore": 280.4,
+            "avgLum": 68,
+            "asymmetry": 0.65,
+            "coverage": 0.7,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "025_2.png"
+          },
+          {
+            "spriteId": 1086920,
+            "subject": "shark man",
+            "query": "shark man",
+            "qualityScore": 277.9,
+            "avgLum": 91,
+            "asymmetry": 0.84,
+            "coverage": 0.61,
+            "colorCount": 8,
+            "candIndex": 3,
+            "file": "025_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "title": "夜海小灯笼",
+      "category": "pet",
+      "collectionName": "发光水母·泡泡",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/026.png",
+        "selectedCandidate": "026_1.png",
+        "spriteId": 1122542,
+        "subject": "sky jellyfish",
+        "asymmetry": 0.56,
+        "coverage": 0.69,
+        "colorCount": 6,
+        "rows": [
+          ".....vvvvvv.....",
+          "....vGGGGGBv....",
+          "...vGYYGGGGBv...",
+          "..vGYYbGGGGGBv..",
+          ".vGGYGbGGbGGGBv.",
+          ".vGGGbGGGGGBGBv.",
+          ".vGGGGGBBGGBBbv.",
+          ".vBGGBbbbbBGbBv.",
+          "..vbbbvvvvvbbv..",
+          "...vbvvbvbvvv...",
+          "...vBvvBvBvbvv..",
+          "..vGBvGBvvBvBBv.",
+          ".vGBvvGBvvvBvbv.",
+          ".vVVvvVVv.vBvv..",
+          "..vbv.vbv.vVv...",
+          "...v...v...v...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 1122542,
+            "subject": "sky jellyfish",
+            "query": "sky jellyfish",
+            "qualityScore": 271.3,
+            "avgLum": 113,
+            "asymmetry": 0.56,
+            "coverage": 0.69,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "026_1.png"
+          },
+          {
+            "spriteId": 1122531,
+            "subject": "sky jellyfish",
+            "query": "sky jellyfish",
+            "qualityScore": 270,
+            "avgLum": 97,
+            "asymmetry": 0.28,
+            "coverage": 0.73,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "026_2.png"
+          },
+          {
+            "spriteId": 1122538,
+            "subject": "sky jellyfish",
+            "query": "sky jellyfish",
+            "qualityScore": 269.3,
+            "avgLum": 101,
+            "asymmetry": 0.35,
+            "coverage": 0.73,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "026_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/026.png",
+        "selectedCandidate": "026_1.png",
+        "spriteId": 1072582,
+        "subject": "sea snake",
+        "candidates": [
+          {
+            "spriteId": 1072582,
+            "subject": "sea snake",
+            "query": "sea snake",
+            "qualityScore": 264.8,
+            "avgLum": 79,
+            "asymmetry": 0.76,
+            "coverage": 0.66,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "026_1.png"
+          },
+          {
+            "spriteId": 1072553,
+            "subject": "sea snake",
+            "query": "sea snake",
+            "qualityScore": 260.7,
+            "avgLum": 65,
+            "asymmetry": 0.72,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "026_2.png"
+          },
+          {
+            "spriteId": 1072467,
+            "subject": "sea snake",
+            "query": "sea snake",
+            "qualityScore": 253,
+            "avgLum": 63,
+            "asymmetry": 0.61,
+            "coverage": 0.64,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "026_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "title": "迷雾灯塔",
+      "category": "scenery",
+      "collectionName": "悬崖红白灯塔",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/027.png",
+        "selectedCandidate": "027_1.png",
+        "spriteId": 717874,
+        "subject": "lighthouse lamp",
+        "asymmetry": 0.69,
+        "coverage": 0.45,
+        "colorCount": 6,
+        "rows": [
+          ".......vv.......",
+          "......vRv.......",
+          ".....vYYYv......",
+          "....vRYRyrv.....",
+          "....vYYYYYv.....",
+          "....vYYYYYv.....",
+          "....vYYYYYv.....",
+          "...vvyvvvvvv....",
+          "...vYYYYYRrv....",
+          "....vryrrrv.....",
+          "....vrVvvvv.....",
+          "....vYYYRrrv....",
+          "...vYYYvRvrv....",
+          "...vYYYvRvrv....",
+          "..vYYYYYYRrrv...",
+          "...vvvvvvvvv...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 717874,
+            "subject": "lighthouse lamp",
+            "query": "lighthouse lamp",
+            "qualityScore": 272.1,
+            "avgLum": 103,
+            "asymmetry": 0.69,
+            "coverage": 0.45,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "027_1.png"
+          },
+          {
+            "spriteId": 717949,
+            "subject": "lighthouse lamp",
+            "query": "lighthouse lamp",
+            "qualityScore": 263,
+            "avgLum": 105,
+            "asymmetry": 0.14,
+            "coverage": 0.62,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "027_2.png"
+          },
+          {
+            "spriteId": 717930,
+            "subject": "lighthouse lamp",
+            "query": "lighthouse lamp",
+            "qualityScore": 250.4,
+            "avgLum": 59,
+            "asymmetry": 0.37,
+            "coverage": 0.52,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "027_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/027.png",
+        "selectedCandidate": "027_1.png",
+        "spriteId": 696557,
+        "subject": "lantern monster",
+        "candidates": [
+          {
+            "spriteId": 696557,
+            "subject": "lantern monster",
+            "query": "lantern monster",
+            "qualityScore": 277.7,
+            "avgLum": 94,
+            "asymmetry": 0.28,
+            "coverage": 0.56,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "027_1.png"
+          },
+          {
+            "spriteId": 696501,
+            "subject": "lantern monster",
+            "query": "lantern monster",
+            "qualityScore": 272.5,
+            "avgLum": 90,
+            "asymmetry": 0.59,
+            "coverage": 0.47,
+            "colorCount": 4,
+            "candIndex": 2,
+            "file": "027_2.png"
+          },
+          {
+            "spriteId": 696566,
+            "subject": "lantern monster",
+            "query": "lantern monster",
+            "qualityScore": 262.9,
+            "avgLum": 74,
+            "asymmetry": 0.21,
+            "coverage": 0.55,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "027_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "title": "踏浪破甲诀",
+      "category": "technique",
+      "collectionName": "《踏浪破甲诀》",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/028.png",
+        "selectedCandidate": "028_2.png",
+        "spriteId": 1162461,
+        "subject": "spell scroll",
+        "asymmetry": 0.87,
+        "coverage": 0.59,
+        "colorCount": 5,
+        "rows": [
+          "...vvvvvvvvvvv..",
+          "..vyRRyrrrrryvv.",
+          ".vyrvYRYYYYYRYv.",
+          ".vyrvYYYRYYYYYv.",
+          ".vvvvYYYYYRYYYv.",
+          "..vvvYYYYYYRYRv.",
+          "....vYRYYYYRYRv.",
+          "....vYYYYYYYYRv.",
+          "....vYYRYYYYRRv.",
+          "....vYRYYYYYYRv.",
+          "..vvvvvvvvvvRRv.",
+          ".vYYYYYYYyyyvRv.",
+          "vRYRYYYYYvvyvRv.",
+          "vRRRRRRRRvvvvv..",
+          ".vvvvvvvvvvvv...",
+          "..vvvvvvvvvv...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 1162449,
+            "subject": "spell scroll",
+            "query": "spell scroll",
+            "qualityScore": 281.8,
+            "avgLum": 112,
+            "asymmetry": 0.59,
+            "coverage": 0.79,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "028_1.png"
+          },
+          {
+            "spriteId": 1162461,
+            "subject": "spell scroll",
+            "query": "spell scroll",
+            "qualityScore": 278.7,
+            "avgLum": 101,
+            "asymmetry": 0.87,
+            "coverage": 0.59,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "028_2.png"
+          },
+          {
+            "spriteId": 1162484,
+            "subject": "spell scroll",
+            "query": "spell scroll",
+            "qualityScore": 278.2,
+            "avgLum": 107,
+            "asymmetry": 0.57,
+            "coverage": 0.75,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "028_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/028.png",
+        "selectedCandidate": "028_1.png",
+        "spriteId": 599019,
+        "subject": "hermit crab",
+        "candidates": [
+          {
+            "spriteId": 599019,
+            "subject": "hermit crab",
+            "query": "hermit crab",
+            "qualityScore": 282.1,
+            "avgLum": 91,
+            "asymmetry": 0.7,
+            "coverage": 0.67,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "028_1.png"
+          },
+          {
+            "spriteId": 598959,
+            "subject": "hermit crab",
+            "query": "hermit crab",
+            "qualityScore": 280.6,
+            "avgLum": 85,
+            "asymmetry": 0.81,
+            "coverage": 0.7,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "028_2.png"
+          },
+          {
+            "spriteId": 598992,
+            "subject": "hermit crab",
+            "query": "hermit crab",
+            "qualityScore": 279.7,
+            "avgLum": 87,
+            "asymmetry": 0.71,
+            "coverage": 0.64,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "028_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "title": "人鱼歌者塞壬",
+      "category": "companion",
+      "collectionName": "人鱼歌者·塞壬",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/029.png",
+        "selectedCandidate": "029_1.png",
+        "spriteId": 774736,
+        "subject": "mermaid princess",
+        "asymmetry": 0.71,
+        "coverage": 0.55,
+        "colorCount": 9,
+        "rows": [
+          "......vYv.......",
+          ".....vYBYv......",
+          "....vYYYYYv.....",
+          "...vYRRRYYYv....",
+          "...vYRYYRRYv....",
+          "...vRbYYbYRv....",
+          "....vYYYYRRYvv..",
+          "...vRRRRRRRYvYv.",
+          "..vRRvyVvYRRYYv.",
+          "...vRRYYRYRRRv..",
+          "....vGYYGRYRv...",
+          "...vGGGGgvvvv...",
+          "...vGGGgvvGGGv..",
+          "...vGGGvvGGGv...",
+          "....vvvggggv....",
+          ".......vvvv....."
+        ],
+        "candidates": [
+          {
+            "spriteId": 774736,
+            "subject": "mermaid princess",
+            "query": "mermaid princess",
+            "qualityScore": 293.3,
+            "avgLum": 116,
+            "asymmetry": 0.71,
+            "coverage": 0.55,
+            "colorCount": 9,
+            "candIndex": 1,
+            "file": "029_1.png"
+          },
+          {
+            "spriteId": 774800,
+            "subject": "mermaid princess",
+            "query": "mermaid princess",
+            "qualityScore": 289.2,
+            "avgLum": 106,
+            "asymmetry": 0.64,
+            "coverage": 0.61,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "029_2.png"
+          },
+          {
+            "spriteId": 774864,
+            "subject": "mermaid princess",
+            "query": "mermaid princess",
+            "qualityScore": 287.8,
+            "avgLum": 92,
+            "asymmetry": 0.83,
+            "coverage": 0.6,
+            "colorCount": 8,
+            "candIndex": 3,
+            "file": "029_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/029.png",
+        "selectedCandidate": "029_1.png",
+        "spriteId": 1075705,
+        "subject": "seaweed strand",
+        "candidates": [
+          {
+            "spriteId": 1075705,
+            "subject": "seaweed strand",
+            "query": "seaweed strand",
+            "qualityScore": 274.9,
+            "avgLum": 78,
+            "asymmetry": 0.89,
+            "coverage": 0.43,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "029_1.png"
+          },
+          {
+            "spriteId": 1075700,
+            "subject": "seaweed strand",
+            "query": "seaweed strand",
+            "qualityScore": 274.4,
+            "avgLum": 69,
+            "asymmetry": 0.72,
+            "coverage": 0.38,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "029_2.png"
+          },
+          {
+            "spriteId": 1075693,
+            "subject": "seaweed strand",
+            "query": "seaweed strand",
+            "qualityScore": 273,
+            "avgLum": 74,
+            "asymmetry": 0.85,
+            "coverage": 0.55,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "029_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "title": "椰奶海鲜浓汤",
+      "category": "food",
+      "collectionName": "椰壳海鲜浓汤",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/030.png",
+        "selectedCandidate": "030_1.png",
+        "spriteId": 131474,
+        "subject": "bowl of chicken soup",
+        "asymmetry": 0.48,
+        "coverage": 0.64,
+        "colorCount": 8,
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "....vvvvvvvv....",
+          "..vvbbbbbGGGvv..",
+          ".vbbbbYYYRRBGGv.",
+          "vbbyyYYYYYRRYGGv",
+          "vbyGRYYYYYRgYYGv",
+          "vbYgGYYYYRgYRYbv",
+          "vGbbYRYYRyRRbbbv",
+          "vGYYbbbbbbbbbbbv",
+          ".vGYYGGGGGBBbbv.",
+          "..vGYGGGGGBBbv..",
+          "...vBBBBBbbbv...",
+          "....vbbbbbbv....",
+          ".....vvvvvv....."
+        ],
+        "candidates": [
+          {
+            "spriteId": 131474,
+            "subject": "bowl of chicken soup",
+            "query": "bowl of chicken soup",
+            "qualityScore": 338.4,
+            "avgLum": 124,
+            "asymmetry": 0.48,
+            "coverage": 0.64,
+            "colorCount": 8,
+            "candIndex": 1,
+            "file": "030_1.png"
+          },
+          {
+            "spriteId": 131529,
+            "subject": "bowl of chicken soup",
+            "query": "bowl of chicken soup",
+            "qualityScore": 337.8,
+            "avgLum": 128,
+            "asymmetry": 0.32,
+            "coverage": 0.59,
+            "colorCount": 9,
+            "candIndex": 2,
+            "file": "030_2.png"
+          },
+          {
+            "spriteId": 131485,
+            "subject": "bowl of chicken soup",
+            "query": "bowl of chicken soup",
+            "qualityScore": 337.1,
+            "avgLum": 123,
+            "asymmetry": 0.35,
+            "coverage": 0.64,
+            "colorCount": 8,
+            "candIndex": 3,
+            "file": "030_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/030.png",
+        "selectedCandidate": "030_1.png",
+        "spriteId": 314309,
+        "subject": "crystal golem",
+        "candidates": [
+          {
+            "spriteId": 314309,
+            "subject": "crystal golem",
+            "query": "crystal golem",
+            "qualityScore": 285,
+            "avgLum": 117,
+            "asymmetry": 0.58,
+            "coverage": 0.69,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "030_1.png"
+          },
+          {
+            "spriteId": 314352,
+            "subject": "crystal golem",
+            "query": "crystal golem",
+            "qualityScore": 284.2,
+            "avgLum": 113,
+            "asymmetry": 0.71,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "030_2.png"
+          },
+          {
+            "spriteId": 314357,
+            "subject": "crystal golem",
+            "query": "crystal golem",
+            "qualityScore": 283.8,
+            "avgLum": 114,
+            "asymmetry": 0.49,
+            "coverage": 0.68,
+            "colorCount": 8,
+            "candIndex": 3,
+            "file": "030_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "title": "珊瑚连弩",
+      "category": "weapon",
+      "collectionName": "珊瑚连弩（升级）",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/031.png",
+        "selectedCandidate": "031_2.png",
+        "spriteId": 363171,
+        "subject": "double crossbow",
+        "asymmetry": 0.77,
+        "coverage": 0.56,
+        "colorCount": 6,
+        "rows": [
+          "..........vv....",
+          ".........vrrv...",
+          ".........vrrv...",
+          "........vrrYrv..",
+          ".......vrrrYrv..",
+          ".......vrYYYrrv.",
+          ".......vYvvrYrv.",
+          ".vrrrrrrvrrvYRv.",
+          "vyvvvvvvrrrvRv..",
+          "vryv..rrrvvrv...",
+          "vvyyvyvyvvvvrv..",
+          ".vvvyvyvvv.vvrv.",
+          "..vyyyryyyyyyvv.",
+          "..vryrvvvvvvvv..",
+          "..vvvvvvvvvvv...",
+          "...vvv.........."
+        ],
+        "candidates": [
+          {
+            "spriteId": 363253,
+            "subject": "double crossbow",
+            "query": "double crossbow",
+            "qualityScore": 267,
+            "avgLum": 54,
+            "asymmetry": 0.74,
+            "coverage": 0.56,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "031_1.png"
+          },
+          {
+            "spriteId": 363171,
+            "subject": "double crossbow",
+            "query": "double crossbow",
+            "qualityScore": 255.1,
+            "avgLum": 49,
+            "asymmetry": 0.77,
+            "coverage": 0.56,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "031_2.png"
+          },
+          {
+            "spriteId": 363202,
+            "subject": "double crossbow",
+            "query": "double crossbow",
+            "qualityScore": 242.3,
+            "avgLum": 32,
+            "asymmetry": 0.16,
+            "coverage": 0.48,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "031_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/031.png",
+        "selectedCandidate": "031_1.png",
+        "spriteId": 552417,
+        "subject": "great white shark",
+        "candidates": [
+          {
+            "spriteId": 552417,
+            "subject": "great white shark",
+            "query": "great white shark",
+            "qualityScore": 290.3,
+            "avgLum": 88,
+            "asymmetry": 0.7,
+            "coverage": 0.62,
+            "colorCount": 7,
+            "candIndex": 1,
+            "file": "031_1.png"
+          },
+          {
+            "spriteId": 552440,
+            "subject": "great white shark",
+            "query": "great white shark",
+            "qualityScore": 287,
+            "avgLum": 83,
+            "asymmetry": 0.69,
+            "coverage": 0.67,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "031_2.png"
+          },
+          {
+            "spriteId": 552425,
+            "subject": "great white shark",
+            "query": "great white shark",
+            "qualityScore": 283.3,
+            "avgLum": 74,
+            "asymmetry": 0.79,
+            "coverage": 0.46,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "031_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "title": "沉船断桅",
+      "category": "scenery",
+      "collectionName": "幽蓝古帆船",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/032.png",
+        "selectedCandidate": "032_1.png",
+        "spriteId": 923299,
+        "subject": "pirate ship",
+        "asymmetry": 0.65,
+        "coverage": 0.65,
+        "colorCount": 6,
+        "rows": [
+          ".......vvvv.....",
+          "......vyYYv.....",
+          "......vvvvv.....",
+          ".....vYYYYYv....",
+          ".....vYYYYvvvvv.",
+          "....vRRRvYvvYYv.",
+          "...vYYYYYvvYYRv.",
+          "...vYYYYYvvYYRv.",
+          "...vYYYYYvvvvvvv",
+          "vvvvvBBBBBvYYYYv",
+          ".vrRvvvvvvvryyrv",
+          "..vRYYYvvvyYYYv.",
+          "..vryYYYYYYYYRv.",
+          "...vvyRvRRRRRvv.",
+          "....vvvvvvvvvv..",
+          ".....vvvvvvvv..."
+        ],
+        "candidates": [
+          {
+            "spriteId": 923299,
+            "subject": "pirate ship",
+            "query": "pirate ship",
+            "qualityScore": 278,
+            "avgLum": 95,
+            "asymmetry": 0.65,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "032_1.png"
+          },
+          {
+            "spriteId": 923355,
+            "subject": "pirate ship",
+            "query": "pirate ship",
+            "qualityScore": 268.2,
+            "avgLum": 64,
+            "asymmetry": 0.51,
+            "coverage": 0.62,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "032_2.png"
+          },
+          {
+            "spriteId": 923318,
+            "subject": "pirate ship",
+            "query": "pirate ship",
+            "qualityScore": 266.3,
+            "avgLum": 74,
+            "asymmetry": 0.61,
+            "coverage": 0.64,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "032_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/032.png",
+        "selectedCandidate": "032_1.png",
+        "spriteId": 1113315,
+        "subject": "skeleton captain",
+        "candidates": [
+          {
+            "spriteId": 1113315,
+            "subject": "skeleton captain",
+            "query": "skeleton captain",
+            "qualityScore": 270.7,
+            "avgLum": 84,
+            "asymmetry": 0.41,
+            "coverage": 0.66,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "032_1.png"
+          },
+          {
+            "spriteId": 1113329,
+            "subject": "skeleton captain",
+            "query": "skeleton captain",
+            "qualityScore": 267.6,
+            "avgLum": 78,
+            "asymmetry": 0.82,
+            "coverage": 0.52,
+            "colorCount": 4,
+            "candIndex": 2,
+            "file": "032_2.png"
+          },
+          {
+            "spriteId": 1113243,
+            "subject": "skeleton captain",
+            "query": "skeleton captain",
+            "qualityScore": 260.7,
+            "avgLum": 68,
+            "asymmetry": 0.43,
+            "coverage": 0.53,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "032_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "title": "深海珍珠贝",
+      "category": "encounter",
+      "collectionName": "彩虹巨珍珠贝",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/033.png",
+        "selectedCandidate": "033_1.png",
+        "spriteId": 248742,
+        "subject": "clam shell",
+        "asymmetry": 0.31,
+        "coverage": 0.68,
+        "colorCount": 6,
+        "rows": [
+          "................",
+          "......vvvv......",
+          "....vvYYYYvv....",
+          "...vYYYYRYRyv...",
+          "..vYYYYYYYYYyv..",
+          ".vYYYYYYYYYYYrv.",
+          "vYYYYYYYYYYVYyrv",
+          "vYYYYYYVYYyyYyrv",
+          "vvyYYYVyYYYYyyrv",
+          "vyvyyYYYYYyyyyvv",
+          ".vYvvyyyyyyyvvv.",
+          ".vyYvvvvvvvvyvv.",
+          "..vyYYvvvvYyvv..",
+          "...vyyYYYYyvv...",
+          "....vvyyyyvv....",
+          "......vvvv......"
+        ],
+        "candidates": [
+          {
+            "spriteId": 248742,
+            "subject": "clam shell",
+            "query": "clam shell",
+            "qualityScore": 287.2,
+            "avgLum": 114,
+            "asymmetry": 0.31,
+            "coverage": 0.68,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "033_1.png"
+          },
+          {
+            "spriteId": 248795,
+            "subject": "clam shell",
+            "query": "clam shell",
+            "qualityScore": 285.1,
+            "avgLum": 109,
+            "asymmetry": 0.61,
+            "coverage": 0.69,
+            "colorCount": 8,
+            "candIndex": 2,
+            "file": "033_2.png"
+          },
+          {
+            "spriteId": 248760,
+            "subject": "clam shell",
+            "query": "clam shell",
+            "qualityScore": 283.8,
+            "avgLum": 117,
+            "asymmetry": 0.54,
+            "coverage": 0.64,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "033_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/033.png",
+        "selectedCandidate": "033_1.png",
+        "spriteId": 1072021,
+        "subject": "sea serpent",
+        "candidates": [
+          {
+            "spriteId": 1072021,
+            "subject": "sea serpent",
+            "query": "sea serpent",
+            "qualityScore": 284.9,
+            "avgLum": 97,
+            "asymmetry": 0.73,
+            "coverage": 0.69,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "033_1.png"
+          },
+          {
+            "spriteId": 1072108,
+            "subject": "sea serpent",
+            "query": "sea serpent",
+            "qualityScore": 279.7,
+            "avgLum": 74,
+            "asymmetry": 0.77,
+            "coverage": 0.67,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "033_2.png"
+          },
+          {
+            "spriteId": 1072060,
+            "subject": "sea serpent",
+            "query": "sea serpent",
+            "qualityScore": 278.4,
+            "avgLum": 83,
+            "asymmetry": 0.72,
+            "coverage": 0.71,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "033_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "title": "海盗章鱼哨兵",
+      "category": "monster",
+      "collectionName": "独眼章鱼哨兵",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/034.png",
+        "selectedCandidate": "034_1.png",
+        "spriteId": 384144,
+        "subject": "dumbo octopus",
+        "asymmetry": 0.39,
+        "coverage": 0.68,
+        "colorCount": 6,
+        "rows": [
+          "..G.............",
+          ".YYG............",
+          ".YGB..vvvv...GG.",
+          ".GGB.vRRRrv..YG.",
+          "....vRYRRRrv.GG.",
+          "...vRYRRRRRrv...",
+          "...vRRRRRRRrv...",
+          ".vvvRvvRRvvrvvv.",
+          "vRRvRRvRRvRRvRRv",
+          "vYrvvRRvvRrvvRYv",
+          "vYRRrRRRRRrrrrYv",
+          ".vYYRRrrrRvRYYv.",
+          ".vvvvrrvYRrvvv..",
+          ".vRRRrYvYRRRRv..",
+          "..vYYRv.vRYYYv..",
+          "...vvv...vvvv..."
+        ],
+        "candidates": [
+          {
+            "spriteId": 384144,
+            "subject": "dumbo octopus",
+            "query": "dumbo octopus",
+            "qualityScore": 275,
+            "avgLum": 107,
+            "asymmetry": 0.39,
+            "coverage": 0.68,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "034_1.png"
+          },
+          {
+            "spriteId": 384154,
+            "subject": "dumbo octopus",
+            "query": "dumbo octopus",
+            "qualityScore": 273.3,
+            "avgLum": 89,
+            "asymmetry": 0.42,
+            "coverage": 0.7,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "034_2.png"
+          },
+          {
+            "spriteId": 384164,
+            "subject": "dumbo octopus",
+            "query": "dumbo octopus",
+            "qualityScore": 269.3,
+            "avgLum": 86,
+            "asymmetry": 0.37,
+            "coverage": 0.78,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "034_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/034.png",
+        "selectedCandidate": "034_1.png",
+        "spriteId": 520935,
+        "subject": "giant squid",
+        "candidates": [
+          {
+            "spriteId": 520935,
+            "subject": "giant squid",
+            "query": "giant squid",
+            "qualityScore": 265.4,
+            "avgLum": 74,
+            "asymmetry": 0.76,
+            "coverage": 0.65,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "034_1.png"
+          },
+          {
+            "spriteId": 520933,
+            "subject": "giant squid",
+            "query": "giant squid",
+            "qualityScore": 264.9,
+            "avgLum": 79,
+            "asymmetry": 0.78,
+            "coverage": 0.65,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "034_2.png"
+          },
+          {
+            "spriteId": 520943,
+            "subject": "giant squid",
+            "query": "giant squid",
+            "qualityScore": 262.9,
+            "avgLum": 77,
+            "asymmetry": 0.63,
+            "coverage": 0.59,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "034_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "title": "泡泡的荧光舞",
+      "category": "pet",
+      "collectionName": "星光水母泡泡",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/035.png",
+        "selectedCandidate": "035_2.png",
+        "spriteId": 1122531,
+        "subject": "sky jellyfish",
+        "asymmetry": 0.28,
+        "coverage": 0.73,
+        "colorCount": 7,
+        "rows": [
+          ".....vvvvvv.....",
+          "....vGGGGGBv....",
+          "...vGYYGGGGBv...",
+          "..vGYYbGGGGGBv..",
+          ".vGGYGbGGbGGGBv.",
+          ".vGGGbGGGGGBGBv.",
+          ".vGGGGGBBGGBBbv.",
+          ".vBGGBbbbbBGbBv.",
+          "..vbbbvvvvvbbv..",
+          "...vbvvbvbvvv...",
+          "...vBvvBvBvbvv..",
+          "..vGBvGBvvBvBBv.",
+          ".vGBvvGBvvvBvbv.",
+          ".vVVvvVVv.vBvv..",
+          "..vbv.vbv.vVv...",
+          "...v...v...v...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 1122542,
+            "subject": "sky jellyfish",
+            "query": "sky jellyfish",
+            "qualityScore": 281.3,
+            "avgLum": 113,
+            "asymmetry": 0.56,
+            "coverage": 0.69,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "035_1.png"
+          },
+          {
+            "spriteId": 1122531,
+            "subject": "sky jellyfish",
+            "query": "sky jellyfish",
+            "qualityScore": 280,
+            "avgLum": 97,
+            "asymmetry": 0.28,
+            "coverage": 0.73,
+            "colorCount": 7,
+            "candIndex": 2,
+            "file": "035_2.png"
+          },
+          {
+            "spriteId": 1122538,
+            "subject": "sky jellyfish",
+            "query": "sky jellyfish",
+            "qualityScore": 279.3,
+            "avgLum": 101,
+            "asymmetry": 0.35,
+            "coverage": 0.73,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "035_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/035.png",
+        "selectedCandidate": "035_1.png",
+        "spriteId": 139972,
+        "subject": "box jellyfish",
+        "candidates": [
+          {
+            "spriteId": 139972,
+            "subject": "box jellyfish",
+            "query": "box jellyfish",
+            "qualityScore": 269.9,
+            "avgLum": 80,
+            "asymmetry": 0.28,
+            "coverage": 0.71,
+            "colorCount": 8,
+            "candIndex": 1,
+            "file": "035_1.png"
+          },
+          {
+            "spriteId": 139952,
+            "subject": "box jellyfish",
+            "query": "box jellyfish",
+            "qualityScore": 268.7,
+            "avgLum": 69,
+            "asymmetry": 0.38,
+            "coverage": 0.7,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "035_2.png"
+          },
+          {
+            "spriteId": 140022,
+            "subject": "box jellyfish",
+            "query": "box jellyfish",
+            "qualityScore": 268,
+            "avgLum": 77,
+            "asymmetry": 0.34,
+            "coverage": 0.63,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "035_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "title": "漩涡巨礁",
+      "category": "scenery",
+      "collectionName": "双环海旋涡",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/036.png",
+        "selectedCandidate": "036_1.png",
+        "spriteId": 144559,
+        "subject": "brain coral",
+        "asymmetry": 0.57,
+        "coverage": 0.68,
+        "colorCount": 8,
+        "rows": [
+          ".....vvvv.......",
+          "....vGGGGvvv....",
+          "..vvBByBGVGGv...",
+          ".vGGbByBByBGGv..",
+          "vGBbGybBbyBGyGv.",
+          "vBBbBbGBbyBByBGv",
+          "vBvBbBBBbBByVBGv",
+          "vbbbBBBvGGbbVBBv",
+          ".vvbbbBBBBbBbbv.",
+          "..vvvbvbBvbbvv..",
+          "....vvrvbvvv....",
+          "....vrrrrRvv....",
+          "...vrrrRRRRRv...",
+          "...vvrRrRRRrv...",
+          "....vvrrrrrv....",
+          ".....vvvvvv....."
+        ],
+        "candidates": [
+          {
+            "spriteId": 144559,
+            "subject": "brain coral",
+            "query": "brain coral",
+            "qualityScore": 276.2,
+            "avgLum": 103,
+            "asymmetry": 0.57,
+            "coverage": 0.68,
+            "colorCount": 8,
+            "candIndex": 1,
+            "file": "036_1.png"
+          },
+          {
+            "spriteId": 144626,
+            "subject": "brain coral",
+            "query": "brain coral",
+            "qualityScore": 275.4,
+            "avgLum": 104,
+            "asymmetry": 0.72,
+            "coverage": 0.67,
+            "colorCount": 8,
+            "candIndex": 2,
+            "file": "036_2.png"
+          },
+          {
+            "spriteId": 144532,
+            "subject": "brain coral",
+            "query": "brain coral",
+            "qualityScore": 274,
+            "avgLum": 91,
+            "asymmetry": 0.52,
+            "coverage": 0.71,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "036_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/036.png",
+        "selectedCandidate": "036_1.png",
+        "spriteId": 1266055,
+        "subject": "tentacle monster",
+        "candidates": [
+          {
+            "spriteId": 1266055,
+            "subject": "tentacle monster",
+            "query": "tentacle monster",
+            "qualityScore": 265.2,
+            "avgLum": 63,
+            "asymmetry": 0.18,
+            "coverage": 0.66,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "036_1.png"
+          },
+          {
+            "spriteId": 1266110,
+            "subject": "tentacle monster",
+            "query": "tentacle monster",
+            "qualityScore": 265,
+            "avgLum": 69,
+            "asymmetry": 0.46,
+            "coverage": 0.63,
+            "colorCount": 3,
+            "candIndex": 2,
+            "file": "036_2.png"
+          },
+          {
+            "spriteId": 1266132,
+            "subject": "tentacle monster",
+            "query": "tentacle monster",
+            "qualityScore": 261.6,
+            "avgLum": 49,
+            "asymmetry": 0.47,
+            "coverage": 0.67,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "036_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "title": "潮声听风术",
+      "category": "technique",
+      "collectionName": "《潮声听风术》",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/037.png",
+        "selectedCandidate": "037_1.png",
+        "spriteId": 278699,
+        "subject": "conch shell",
+        "asymmetry": 0.76,
+        "coverage": 0.52,
+        "colorCount": 6,
+        "rows": [
+          ".......vv.......",
+          "......vYYv......",
+          "......RRrv......",
+          ".....VYYYYv.....",
+          "....vyRyyyrv....",
+          "...vYYYYYYRv....",
+          "..vYYYYYYRRVv...",
+          ".vYYYYYYYRrRVv..",
+          ".vYYYYYYRrRRRYv.",
+          ".vRYYYRRrrRRRYv.",
+          "..vYYYRRrrRRRYv.",
+          "...vRYYRrRRRYv..",
+          "....vYYRrRRYv...",
+          ".....vYRrRYv....",
+          ".....vYRrvv.....",
+          "......vvv......."
+        ],
+        "candidates": [
+          {
+            "spriteId": 278699,
+            "subject": "conch shell",
+            "query": "conch shell",
+            "qualityScore": 298.6,
+            "avgLum": 134,
+            "asymmetry": 0.76,
+            "coverage": 0.52,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "037_1.png"
+          },
+          {
+            "spriteId": 278671,
+            "subject": "conch shell",
+            "query": "conch shell",
+            "qualityScore": 298,
+            "avgLum": 127,
+            "asymmetry": 0.76,
+            "coverage": 0.68,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "037_2.png"
+          },
+          {
+            "spriteId": 278680,
+            "subject": "conch shell",
+            "query": "conch shell",
+            "qualityScore": 297.5,
+            "avgLum": 143,
+            "asymmetry": 0.77,
+            "coverage": 0.6,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "037_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/037.png",
+        "selectedCandidate": "037_1.png",
+        "spriteId": 1072706,
+        "subject": "sea turtle",
+        "candidates": [
+          {
+            "spriteId": 1072706,
+            "subject": "sea turtle",
+            "query": "sea turtle",
+            "qualityScore": 275.6,
+            "avgLum": 70,
+            "asymmetry": 0.85,
+            "coverage": 0.62,
+            "colorCount": 8,
+            "candIndex": 1,
+            "file": "037_1.png"
+          },
+          {
+            "spriteId": 1072827,
+            "subject": "sea turtle",
+            "query": "sea turtle",
+            "qualityScore": 272.5,
+            "avgLum": 74,
+            "asymmetry": 0.79,
+            "coverage": 0.58,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "037_2.png"
+          },
+          {
+            "spriteId": 1072723,
+            "subject": "sea turtle",
+            "query": "sea turtle",
+            "qualityScore": 272.1,
+            "avgLum": 76,
+            "asymmetry": 0.71,
+            "coverage": 0.56,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "037_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "title": "海岛芒果布丁",
+      "category": "food",
+      "collectionName": "焦糖海岛芒果布丁",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/038.png",
+        "selectedCandidate": "038_1.png",
+        "spriteId": 969191,
+        "subject": "pudding cup",
+        "asymmetry": 0.02,
+        "coverage": 0.7,
+        "colorCount": 4,
+        "rows": [
+          "................",
+          "....vvvvvvvv....",
+          "...vryrrrrrrv...",
+          "..vryrrrrrrrrv..",
+          "..vvrrrrrrrrvv..",
+          "..vYvvvvvvvvYv..",
+          "..vYYYvvvvYYYv..",
+          "..vYYYYYYYYYYv..",
+          ".vYYYYYYYYYYYYv.",
+          ".vYYYYYYYYYYYYv.",
+          ".vYYYYYYYYYYYYv.",
+          ".vYYYYYYYYYYYYv.",
+          ".vYYYYYYYYYYYYv.",
+          "..vYYYYYYYYYYv..",
+          "...vYYYYYYYYv...",
+          "....vvvvvvvv...."
+        ],
+        "candidates": [
+          {
+            "spriteId": 969191,
+            "subject": "pudding cup",
+            "query": "pudding cup",
+            "qualityScore": 285.1,
+            "avgLum": 124,
+            "asymmetry": 0.02,
+            "coverage": 0.7,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "038_1.png"
+          },
+          {
+            "spriteId": 969195,
+            "subject": "pudding cup",
+            "query": "pudding cup",
+            "qualityScore": 285.1,
+            "avgLum": 108,
+            "asymmetry": 0.4,
+            "coverage": 0.67,
+            "colorCount": 8,
+            "candIndex": 2,
+            "file": "038_2.png"
+          },
+          {
+            "spriteId": 969166,
+            "subject": "pudding cup",
+            "query": "pudding cup",
+            "qualityScore": 284.1,
+            "avgLum": 104,
+            "asymmetry": 0.41,
+            "coverage": 0.73,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "038_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/038.png",
+        "selectedCandidate": "038_1.png",
+        "spriteId": 970298,
+        "subject": "pufferfish",
+        "candidates": [
+          {
+            "spriteId": 970298,
+            "subject": "pufferfish",
+            "query": "pufferfish",
+            "qualityScore": 260.8,
+            "avgLum": 138,
+            "asymmetry": 0.51,
+            "coverage": 0.64,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "038_1.png"
+          },
+          {
+            "spriteId": 970316,
+            "subject": "pufferfish",
+            "query": "pufferfish",
+            "qualityScore": 260.4,
+            "avgLum": 128,
+            "asymmetry": 0.57,
+            "coverage": 0.67,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "038_2.png"
+          },
+          {
+            "spriteId": 970424,
+            "subject": "pufferfish",
+            "query": "pufferfish",
+            "qualityScore": 259.8,
+            "avgLum": 132,
+            "asymmetry": 0.7,
+            "coverage": 0.65,
+            "colorCount": 5,
+            "candIndex": 3,
+            "file": "038_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "title": "海妖巨锚",
+      "category": "monster",
+      "collectionName": "深渊锚链魔",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/039.png",
+        "selectedCandidate": "039_1.png",
+        "spriteId": 16382,
+        "subject": "anchor",
+        "asymmetry": 0.4,
+        "coverage": 0.55,
+        "colorCount": 5,
+        "rows": [
+          "......vvvv......",
+          ".....vYYYYv.....",
+          ".....vYvvRv.....",
+          ".....vYYRrv.....",
+          "....vvvRrvvv....",
+          "...vYYYYYYRyv...",
+          "....vvvyrvvv....",
+          ".vv...vYRv...vv.",
+          "vYYv..vYRv..vYYv",
+          "vYYyv.vYRv.vYYrv",
+          "vYyv..vYRv..vRrv",
+          ".vYYvvvYRvvvRrv.",
+          "..vYYYYYRRRRrv..",
+          "...vYYYYRrrrv...",
+          "....vvvYRvvv....",
+          ".......vv......."
+        ],
+        "candidates": [
+          {
+            "spriteId": 16382,
+            "subject": "anchor",
+            "query": "anchor",
+            "qualityScore": 238.3,
+            "avgLum": 90,
+            "asymmetry": 0.4,
+            "coverage": 0.55,
+            "colorCount": 5,
+            "candIndex": 1,
+            "file": "039_1.png"
+          },
+          {
+            "spriteId": 16380,
+            "subject": "anchor",
+            "query": "anchor",
+            "qualityScore": 236.6,
+            "avgLum": 77,
+            "asymmetry": 0.49,
+            "coverage": 0.62,
+            "colorCount": 8,
+            "candIndex": 2,
+            "file": "039_2.png"
+          },
+          {
+            "spriteId": 16381,
+            "subject": "anchor",
+            "query": "anchor",
+            "qualityScore": 223.7,
+            "avgLum": 42,
+            "asymmetry": 0.68,
+            "coverage": 0.61,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "039_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/039.png",
+        "selectedCandidate": "039_1.png",
+        "spriteId": 688606,
+        "subject": "kraken tentacle",
+        "candidates": [
+          {
+            "spriteId": 688606,
+            "subject": "kraken tentacle",
+            "query": "kraken tentacle",
+            "qualityScore": 281.2,
+            "avgLum": 89,
+            "asymmetry": 0.7,
+            "coverage": 0.52,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "039_1.png"
+          },
+          {
+            "spriteId": 688521,
+            "subject": "kraken tentacle",
+            "query": "kraken tentacle",
+            "qualityScore": 265.8,
+            "avgLum": 65,
+            "asymmetry": 0.69,
+            "coverage": 0.58,
+            "colorCount": 6,
+            "candIndex": 2,
+            "file": "039_2.png"
+          },
+          {
+            "spriteId": 688572,
+            "subject": "kraken tentacle",
+            "query": "kraken tentacle",
+            "qualityScore": 265.4,
+            "avgLum": 66,
+            "asymmetry": 0.52,
+            "coverage": 0.54,
+            "colorCount": 4,
+            "candIndex": 3,
+            "file": "039_3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "title": "深海决战",
+      "category": "monster",
+      "collectionName": "深海章鱼王（第 2 章 Boss）",
+      "gridSize": 16,
+      "board": {
+        "file": "boards/040.png",
+        "selectedCandidate": "040_1.png",
+        "spriteId": 520935,
+        "subject": "giant squid",
+        "asymmetry": 0.79,
+        "coverage": 0.7,
+        "colorCount": 6,
+        "rows": [
+          "........vv......",
+          "...vv..vYRv.....",
+          "..vRv.vRYRrv....",
+          ".vYv..vRYRrrv...",
+          ".vRv..vRRRrv....",
+          ".vyrv.vvVyvvvv..",
+          "..vvRvvvYyvvYYv.",
+          ".vYRrRvvRRvvvrYv",
+          "vRYrvRvRRRRvvrRv",
+          "vYRvvrvRvRrRRRyv",
+          "vyRvvvrRvRvrvvv.",
+          "vVRRRRRvvRrvrv..",
+          ".vVrYRrvrYrvrRv.",
+          "..vVryvRYRvvvRv.",
+          "...vvvvyYrv.vrv.",
+          ".......vvv..vv.."
+        ],
+        "candidates": [
+          {
+            "spriteId": 520935,
+            "subject": "giant squid",
+            "query": "giant squid",
+            "qualityScore": 265.7,
+            "avgLum": 74,
+            "asymmetry": 0.79,
+            "coverage": 0.7,
+            "colorCount": 6,
+            "candIndex": 1,
+            "file": "040_1.png"
+          },
+          {
+            "spriteId": 520933,
+            "subject": "giant squid",
+            "query": "giant squid",
+            "qualityScore": 265.4,
+            "avgLum": 79,
+            "asymmetry": 0.83,
+            "coverage": 0.69,
+            "colorCount": 5,
+            "candIndex": 2,
+            "file": "040_2.png"
+          },
+          {
+            "spriteId": 520943,
+            "subject": "giant squid",
+            "query": "giant squid",
+            "qualityScore": 265.2,
+            "avgLum": 77,
+            "asymmetry": 0.6,
+            "coverage": 0.63,
+            "colorCount": 7,
+            "candIndex": 3,
+            "file": "040_3.png"
+          }
+        ]
+      },
+      "monster": {
+        "file": "monsters/040.png",
+        "selectedCandidate": "040_1.png",
+        "spriteId": 688356,
+        "subject": "kraken",
+        "candidates": [
+          {
+            "spriteId": 688356,
+            "subject": "kraken",
+            "query": "kraken",
+            "qualityScore": 236.8,
+            "avgLum": 80,
+            "asymmetry": 0.16,
+            "coverage": 0.61,
+            "colorCount": 4,
+            "candIndex": 1,
+            "file": "040_1.png"
+          },
+          {
+            "spriteId": 688260,
+            "subject": "kraken",
+            "query": "kraken",
+            "qualityScore": 234.9,
+            "avgLum": 65,
+            "asymmetry": 0.78,
+            "coverage": 0.7,
+            "colorCount": 4,
+            "candIndex": 2,
+            "file": "040_2.png"
+          },
+          {
+            "spriteId": 688274,
+            "subject": "kraken",
+            "query": "kraken",
+            "qualityScore": 233.3,
+            "avgLum": 58,
+            "asymmetry": 0.4,
+            "coverage": 0.66,
+            "colorCount": 6,
+            "candIndex": 3,
+            "file": "040_3.png"
+          }
+        ]
+      }
+    }
+  ]
+}

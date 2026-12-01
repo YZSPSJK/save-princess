@@ -4,12 +4,13 @@ const {
   currentGuide, acknowledgeGuide,
   canDeploy, deployArcher, canRecall, recallArcher,
   canStartGestureRotate, beginGestureRotate,
-  canRotate, rotateBoard, advanceBattle, battleAnimating, battleStatus,
+  canRotate, rotateBoard, previewRotateHits, advanceBattle, battleAnimating, battleStatus,
   paintCrown, paintLandscape, paintArcher, paintPrincess,
   paintMonsterSprite, princessHelpLines, princessThanksLines
 } = require('./js/puzzle.js');
 const { paintGarrison, paintShot, shotOrigin, paintConfetti } = require('./js/garrison.js');
 const BookUI = require('./js/book-ui.js');
+const Audio = require('./js/audio.js');
 
 const canvas = wx.createCanvas();
 const ctx = canvas.getContext('2d');
@@ -42,10 +43,12 @@ const uiState = {
   shakeUntil: 0,
   shelfToast: '',
   shelfToastUntil: 0,
-  bookDrag: null
+  bookDrag: null,
+  finaleStart: 0
 };
-let screen = 'home'; // 'home' | 'chapters' | 'book' | 'intro' | 'play' | 'codex'
+let screen = 'home'; // 'home' | 'chapters' | 'book' | 'intro' | 'play' | 'codex' | 'finale'
 let codexCategory = 'all';
+let codexChapter = 'all'; // 'all' | 0 | 1 | 2 | 3 | 4 | 5
 let codexPage = 0;
 let codexDetail = null; // level index when viewing a collection story card
 let run = createRun(0);
@@ -54,6 +57,11 @@ let animation = null;
 let drag = null;
 let framePending = false;
 let viewport;
+let particles = [];
+let screenShakeUntil = 0;
+let lastArrowCount = 0;
+let lastLostState = false;
+let bgmBooted = false;
 
 function getMonsterImage(src) {
   if (!src || typeof wx === 'undefined' || !wx.createImage) return null;
@@ -217,6 +225,10 @@ function loadLevel(index) {
   run = createRun(index);
   levelPage = Math.floor(index / 5);
   animation = null;
+  particles = [];
+  screenShakeUntil = 0;
+  lastArrowCount = 0;
+  lastLostState = false;
   monsterActor = createMonsterActor();
   princessSpeech = createPrincessSpeech(Date.now());
   victoryState = null;
@@ -269,6 +281,7 @@ function flipToPage(targetPage) {
   const clamped = Math.max(0, Math.min(chLevels.length - 1, targetPage));
   if (clamped === uiState.bookPage) return;
   const forward = clamped > uiState.bookPage;
+  Audio.playSfx('flip', settings);
   uiState.bookFlip = {
     topPage: forward ? uiState.bookPage : clamped,
     underPage: forward ? clamped : uiState.bookPage,
@@ -301,6 +314,19 @@ function openCodex(category = 'all') {
   draw();
 }
 
+function openFinale() {
+  clearDrag();
+  animation = null;
+  codexDetail = null;
+  uiState.settingsOpen = false;
+  uiState.bookFlip = null;
+  uiState.bookDrag = null;
+  uiState.finaleStart = Date.now();
+  screen = 'finale';
+  draw(uiState.finaleStart);
+  scheduleFrame();
+}
+
 function getBookUIApi() {
   return {
     ctx, width, height, panel, text, button, sprite, hitAreas,
@@ -309,6 +335,8 @@ function getBookUIApi() {
     actions: {
       openHome,
       openChapters,
+      openFinale,
+      replayFinale: openFinale,
       openCodex: () => openCodex('all'),
       openSettings: () => {
         uiState.settingsOpen = true;
@@ -323,6 +351,9 @@ function getBookUIApi() {
       toggleSetting: (key) => {
         settings[key] = !settings[key];
         BookUI.saveSettings(settings);
+        if (key === 'bgm') Audio.syncBgm(settings);
+        if (key === 'sfx' && settings.sfx) Audio.playSfx('deploy', settings);
+        if (key === 'vibrate' && settings.vibrate) Audio.vibrate('light', settings);
         draw();
       },
       openIntro: () => {
@@ -355,8 +386,8 @@ function getBookUIApi() {
           loadLevel(0);
         }
       },
-      selectChapter: (ch) => {
-        if (ch.unlocked) {
+      selectChapter: (ch, unlocked) => {
+        if (unlocked) {
           openChapterBook(ch.id);
           return;
         }
@@ -522,16 +553,24 @@ function drawDragHud(cx, cy, deg, whole) {
   ctx.fill();
   ctx.stroke();
   let tip = whole ? '整盘已选中 · 绕中心拖动' : '方块已选中 · 绕中心拖动';
-  if (deg >= COMMIT_DEG) tip = '↻ 松手顺时针旋转 90°';
-  else if (deg <= -COMMIT_DEG) tip = '↺ 松手逆时针旋转 90°';
-  else if (deg > 5) tip = '↻ 继续顺时针拖动';
-  else if (deg < -5) tip = '↺ 继续逆时针拖动';
-  const tipW = 132;
+  let previewHits = 0;
+  if (ready) {
+    previewHits = previewRotateHits(run, whole, drag ? drag.tileIndex : run.selected, deg > 0);
+    const dirLabel = deg >= COMMIT_DEG ? '↻ 松手顺转' : '↺ 松手逆转';
+    tip = previewHits > 0 ? `${dirLabel} · 可命中 ${previewHits} 列!` : `${dirLabel} 90°`;
+  } else if (deg > 5) {
+    tip = '↻ 继续顺时针拖动';
+  } else if (deg < -5) {
+    tip = '↺ 继续逆时针拖动';
+  }
+  const tipW = 148;
   const tipH = 22;
   const tipX = clamp(cx - tipW / 2, 14, width - 14 - tipW);
   const tipY = clamp(cy - 30, 108, 360);
-  panel(tipX, tipY, tipW, tipH, ready ? '#ffda93' : 'rgba(38, 25, 62, 0.92)', ready ? '#fff3d1' : '#f0cb82');
-  text(tip, tipX + tipW / 2, tipY + tipH / 2, 10, ready ? '#2b1d36' : '#fff4df', 'center', true, tipW - 8);
+  const bg = ready ? (previewHits > 0 ? '#c8f7c5' : '#ffda93') : 'rgba(38, 25, 62, 0.92)';
+  const border = ready ? (previewHits > 0 ? '#2f8a48' : '#b86812') : '#f0cb82';
+  panel(tipX, tipY, tipW, tipH, bg, border, 1.5);
+  text(tip, tipX + tipW / 2, tipY + tipH / 2, 10, ready ? '#24361d' : '#fff4df', 'center', true, tipW - 8);
   ctx.restore();
 }
 
@@ -667,8 +706,48 @@ function drawComicBubble(content, anchorX, anchorY, maxW = 144, alpha = 1, direc
 function drawPrisonCage(now) {
   const { cage } = guardStageLayout();
   const opened = run.won ? clamp((now - run.wonAt) / 650, 0, 1) : 0;
+  const isPrincessBoss = Boolean(run.level.isChapterBoss);
 
-  // Compact stone prison frame in top-right stage
+  if (!isPrincessBoss) {
+    // Non-Boss Stages: Sealed Starlight Codex Treasure Chest (keeps "5 Princesses" narrative 100% consistent!)
+    const lidLift = opened * 12;
+    // Base chest body
+    panel(cage.x + 2, cage.y + 14, cage.w - 4, cage.h - 14, '#7a4a24', '#3d220e', 1.5);
+    // Warm golden glow spilling out when unlocked
+    if (opened > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = opened * 0.85;
+      ctx.fillStyle = '#ffe28a';
+      ctx.fillRect(cage.x + 5, cage.y + 12 - lidLift * 0.4, cage.w - 10, 12 + lidLift * 0.4);
+      ctx.restore();
+    }
+    // Chest lid (lifts open on victory)
+    panel(cage.x, cage.y + 3 - lidLift, cage.w, 15, '#9e622f', '#3d220e', 1.5);
+    // Gold trim bands
+    ctx.fillStyle = '#f2c155';
+    ctx.fillRect(cage.x + 9, cage.y + 4 - lidLift, 5, 13);
+    ctx.fillRect(cage.x + cage.w - 14, cage.y + 4 - lidLift, 5, 13);
+    ctx.fillRect(cage.x + 10, cage.y + 16, 4, cage.h - 17);
+    ctx.fillRect(cage.x + cage.w - 14, cage.y + 16, 4, cage.h - 17);
+
+    // Golden seal emblem
+    if (opened < 0.85) {
+      ctx.save();
+      ctx.globalAlpha = 1 - opened;
+      const lx = cage.x + cage.w / 2;
+      const ly = cage.y + 19;
+      panel(lx - 6, ly - 4, 12, 10, '#ffd46b', '#5c3c18', 1.2);
+      ctx.fillStyle = '#5c3c18';
+      ctx.fillRect(lx - 1.5, ly - 1, 3, 4);
+      ctx.restore();
+    }
+    if (!run.won) {
+      text('封印宝匣', cage.x + cage.w / 2, cage.y + cage.h - 7, 8, '#ffe9bd', 'center', true);
+    }
+    return;
+  }
+
+  // Chapter Boss Stages (L20/40/60/80/100): True Princess Prison Cage!
   panel(cage.x - 2, cage.y - 4, cage.w + 4, 5, '#534166', '#8a73a0');
   panel(cage.x, cage.y, cage.w, cage.h, '#140d22', '#6e5b82', 1.5);
   panel(cage.x - 2, cage.y + cage.h - 1, cage.w + 4, 5, '#4d3b5e', '#7c6790');
@@ -684,7 +763,6 @@ function drawPrisonCage(now) {
     ctx.fillRect(cage.x + 6, cage.y + 7, cage.w - 12, cage.h - 10);
   }
 
-  // Iron bars (fade & slide open on victory)
   const barAlpha = 1 - opened;
   if (barAlpha > 0.02) {
     ctx.save();
@@ -699,7 +777,6 @@ function drawPrisonCage(now) {
     }
     ctx.fillStyle = '#6c5f80';
     ctx.fillRect(cage.x + 2, cage.y + cage.h * 0.56, cage.w - 4, 2.5);
-    // Golden padlock
     const lx = cage.x + cage.w / 2;
     const ly = cage.y + cage.h * 0.58 + opened * 12;
     panel(lx - 5, ly - 3, 10, 8, '#e5b963', '#5c3c18');
@@ -712,7 +789,7 @@ function drawPrisonCage(now) {
   }
 
   if (!run.won) {
-    text('囚禁中', cage.x + cage.w / 2, cage.y + cage.h - 8, 8, '#bba8cf', 'center', true);
+    text('公主牢笼', cage.x + cage.w / 2, cage.y + cage.h - 8, 8, '#ffe29c', 'center', true);
   }
 }
 
@@ -845,14 +922,12 @@ function drawVictoryChoreography(now) {
   const endY = 196;
 
   const walkP = clamp((elapsed - 500) / 1350, 0, 1);
-  // Smooth easeOutCubic
   const ease = 1 - Math.pow(1 - walkP, 3);
   const px = startX + (endX - startX) * ease;
   const hop = walkP < 1 ? -Math.abs(Math.sin(walkP * Math.PI * 6)) * 8 : Math.sin(now / 320) * 2.5;
   const py = startY + (endY - startY) * ease + hop;
-  const pScale = 1.35 + (4.2 - 1.35) * ease;
 
-  // Radiant golden halo behind princess as she arrives at center
+  // Radiant golden halo behind rescued princess or unlocked codex treasure
   if (ease > 0.15) {
     ctx.save();
     const haloR = 18 + 68 * ease;
@@ -866,15 +941,28 @@ function drawVictoryChoreography(now) {
     ctx.restore();
   }
 
-  // Princess sprite (30x34 logical pixels)
-  const w = 30 * pScale;
-  const h = 34 * pScale;
-  paintPrincess(sprite(px - w / 2, py - h / 2, pScale), run.level, run.index);
-
-  // Comic gratitude speech bubble above princess
-  if (elapsed >= 1450 && victoryState.thanksLine) {
-    const bubbleAlpha = clamp((elapsed - 1450) / 260, 0, 1);
-    drawComicBubble(victoryState.thanksLine, px, py - h / 2 - 4, 220, bubbleAlpha);
+  if (run.level.isChapterBoss) {
+    // Chapter Boss Victory: Rescued Core Princess steps out of the cage!
+    const pScale = 1.35 + (4.2 - 1.35) * ease;
+    const w = 30 * pScale;
+    const h = 34 * pScale;
+    paintPrincess(sprite(px - w / 2, py - h / 2, pScale), run.level, run.index);
+    if (elapsed >= 1450 && victoryState.thanksLine) {
+      const bubbleAlpha = clamp((elapsed - 1450) / 260, 0, 1);
+      drawComicBubble(victoryState.thanksLine, px, py - h / 2 - 4, 220, bubbleAlpha);
+    }
+  } else {
+    // Normal Stage Victory: Unlocked Pixel-Art Treasure Medallion rises from the chest!
+    const artSize = 28 + 84 * ease;
+    const pad = 6 * ease + 2;
+    panel(px - artSize / 2 - pad, py - artSize / 2 - pad, artSize + pad * 2, artSize + pad * 2, '#fffaf0', '#e59a24', 2.5);
+    panel(px - artSize / 2, py - artSize / 2, artSize, artSize, '#d5e4f2', '#b88d58', 1.2);
+    drawLevelArtThumbnail(run.level, px - artSize / 2 + 2, py - artSize / 2 + 2, artSize - 4);
+    if (elapsed >= 1350) {
+      const bubbleAlpha = clamp((elapsed - 1350) / 260, 0, 1);
+      const colName = run.level.collection?.name || run.level.title;
+      drawComicBubble(`★ 已收录「${colName}」！`, px, py - artSize / 2 - pad - 4, 220, bubbleAlpha);
+    }
   }
 }
 
@@ -937,10 +1025,22 @@ function drawSettlementModal(now) {
     text(line, mx + 26, storyBoxY + 18 + li * 20, 11.5, ink, 'left', false, mw - 52);
   });
 
-  if (run.index + 1 < levels.length) {
-    button(run.level.isPrologue ? '进入第 1 章 →' : '下一关 →', mx + 16, my + 202, mw - 32, 36, () => loadLevel(run.index + 1), { selected: true, bypassGuide: true });
+  if (run.level.isFinaleBoss) {
+    button('★ 开启破晓大结局 →', mx + 16, my + 202, mw - 32, 36, openFinale, { selected: true, bypassGuide: true });
+  } else if (run.level.isChapterBoss && run.level.chapter < 5) {
+    const nextCh = BookUI.CHAPTERS.find((c) => c.id === run.level.chapter + 1);
+    button(`回书架解封第 ${run.level.chapter + 1} 章 →`, mx + 16, my + 202, mw - 32, 36, () => {
+      openChapters();
+      const t = Date.now();
+      uiState.shelfToast = `★ 新故事书《${nextCh ? nextCh.title : `第 ${run.level.chapter + 1} 章`}》锁链已解除，快点击翻阅！`;
+      uiState.shelfToastUntil = t + 4500;
+      draw(t);
+    }, { selected: true, bypassGuide: true });
+  } else if (run.index + 1 < levels.length) {
+    const nextBtnLabel = run.level.isPrologue ? '进入第 1 章 →' : '下一关 →';
+    button(nextBtnLabel, mx + 16, my + 202, mw - 32, 36, () => loadLevel(run.index + 1), { selected: true, bypassGuide: true });
   } else {
-    button('再玩一次', mx + 16, my + 202, mw - 32, 36, () => loadLevel(run.index), { selected: true, bypassGuide: true });
+    button('★ 开启破晓大结局 →', mx + 16, my + 202, mw - 32, 36, openFinale, { selected: true, bypassGuide: true });
   }
   button('查看图鉴', mx + 16, my + 246, (mw - 42) / 2, 34, () => {
     openCodex(colInfo ? colInfo.category : 'all');
@@ -998,57 +1098,31 @@ function drawStoryIntro() {
   button('跳过剧情 · 返回首页', mx + 52, my + 502, mw - 104, 30, openHome, { bypassGuide: true });
 }
 
-function drawMainMenu() {
-  panel(146, 26, 68, 68, '#fff7e0', '#d99a38', 2);
-  paintCrown(sprite(156, 36, 3));
-  text('拯救公主', width / 2, 116, 28, '#2b1c0e', 'center', true);
-  panel(44, 134, 272, 22, 'rgba(255, 250, 238, 0.88)', '#d8ae74');
-  text('序章 + 第 1 章 · 晨露林地（明亮绘本版）', width / 2, 145, 11, '#8c5112', 'center', true);
-  text(`已通关 ${completed.size} / ${levels.length} 关 · 已收藏 ${completed.size} 项图鉴`, width / 2, 170, 11, '#4c3622', 'center', true);
-
-  const resumeIdx = nextPlayableLevel();
-  const resumeLabel = levels[resumeIdx]?.isPrologue ? '开始序章 · 王城演武' : `继续挑战 · 第 ${levels[resumeIdx]?.id || resumeIdx} 关`;
-  button(resumeLabel, 24, 186, 186, 38, () => loadLevel(resumeIdx), { selected: true, bypassGuide: true });
-  button(`收藏图鉴 (${completed.size})`, 218, 186, 118, 38, () => openCodex('all'), { bypassGuide: true });
-
-  // Prologue quick entry bar
-  const proDone = completed.has(0);
-  button(`序章 · 王城演武（核心玩法教学）${proDone ? ' ✓' : ''}`, 24, 232, 312, 30, () => loadLevel(0), { selected: false, bypassGuide: true });
-
-  panel(18, 270, 324, 384, 'rgba(255, 250, 238, 0.94)', '#cfa26b', 1.5);
-  text('第 1 章 · 晨露林地（★ 为波峰精英 / Boss 关）', width / 2, 290, 11.5, '#8c5112', 'center', true);
-
-  const ch1Levels = levels.map((lvl, idx) => ({ lvl, idx })).filter(({ lvl }) => !lvl.isPrologue);
-  const cols = 4;
-  const cellW = 68;
-  const cellH = 58;
-  const gapX = 10;
-  const gapY = 10;
-  const startX = 29;
-  const startY = 308;
-  ch1Levels.forEach(({ lvl, idx }, pos) => {
-    const col = pos % cols;
-    const row = Math.floor(pos / cols);
-    const x = startX + col * (cellW + gapX);
-    const y = startY + row * (cellH + gapY);
-    const done = completed.has(idx);
-    const current = idx === resumeIdx;
-    const peak = lvl.isPeak;
-    const bg = current ? '#ffe29c' : (done ? '#dff5e2' : (peak ? '#ffe4e8' : '#fff7e8'));
-    const border = current ? '#c97812' : (peak ? '#d95b72' : (done ? '#56a868' : '#d6b485'));
-    panel(x, y, cellW, cellH, bg, border, current || peak ? 2 : 1);
-    text(`第 ${lvl.id} 关${peak ? '★' : ''}`, x + cellW / 2, y + 17, 11.5, done ? '#246b37' : (peak ? '#b82d47' : ink), 'center', true);
-    text(lvl.title, x + cellW / 2, y + 35, 9.5, done ? '#3a7d4a' : muted, 'center', false, cellW - 8);
-    text(done ? '✓ 已收藏' : (peak ? (lvl.id === 20 ? 'BOSS' : '波峰') : ''), x + cellW / 2, y + 49, 8.5, done ? '#2e8244' : '#c93852', 'center', true);
-    hitAreas.push({ x, y, w: cellW, h: cellH, bypassGuide: true, action: () => loadLevel(idx) });
-  });
-}
-
 function drawCodex() {
-  panel(10, 6, 340, 40, 'rgba(255, 250, 238, 0.92)', '#d8ae74', 1.5);
-  button('← 首页', 16, 11, 74, 30, openHome, { bypassGuide: true });
-  text('冒险收藏图鉴', width / 2 + 24, 26, 17, '#8c5112', 'center', true);
-  text(`${completed.size}/${levels.length}`, 340, 26, 12, ink, 'right', true);
+  panel(10, 6, 340, 38, 'rgba(255, 250, 238, 0.92)', '#d8ae74', 1.5);
+  button('← 首页', 16, 10, 66, 28, openHome, { bypassGuide: true });
+  text('冒险收藏图鉴', width / 2 + 16, 25, 16.5, '#8c5112', 'center', true);
+  text(`${completed.size}/${levels.length}`, 340, 25, 11.5, ink, 'right', true);
+
+  // Chapter filter bar (全章 / 序 / 1 / 2 / 3 / 4 / 5)
+  const chapterTabs = [
+    { key: 'all', label: '全章' },
+    { key: 0, label: '序' },
+    { key: 1, label: '1章' },
+    { key: 2, label: '2章' },
+    { key: 3, label: '3章' },
+    { key: 4, label: '4章' },
+    { key: 5, label: '5章' }
+  ];
+  const chTabW = 44;
+  chapterTabs.forEach((ct, idx) => {
+    const tx = 14 + idx * (chTabW + 4);
+    button(ct.label, tx, 49, chTabW, 22, () => {
+      codexChapter = ct.key;
+      codexPage = 0;
+      draw();
+    }, { selected: codexChapter === ct.key, bypassGuide: true });
+  });
 
   // Category filter tabs (2 rows: 5 + 4)
   collectionCategories.forEach((cat, idx) => {
@@ -1057,8 +1131,8 @@ function drawCodex() {
     const countInRow = row === 0 ? 5 : 4;
     const tabW = Math.floor((332 - (countInRow - 1) * 6) / countInRow);
     const tx = 14 + col * (tabW + 6);
-    const ty = 54 + row * 32;
-    button(cat.short, tx, ty, tabW, 26, () => {
+    const ty = 76 + row * 28;
+    button(cat.short, tx, ty, tabW, 24, () => {
       codexCategory = cat.key;
       codexPage = 0;
       draw();
@@ -1067,21 +1141,22 @@ function drawCodex() {
 
   const filtered = levels
     .map((lvl, index) => ({ lvl, index }))
-    .filter(({ lvl }) => codexCategory === 'all' || lvl.collection?.category === codexCategory);
+    .filter(({ lvl }) => (codexCategory === 'all' || lvl.collection?.category === codexCategory)
+      && (codexChapter === 'all' || lvl.chapter === codexChapter));
 
   const perPage = 9;
   const pageCount = Math.max(1, Math.ceil(filtered.length / perPage));
   codexPage = Math.min(codexPage, pageCount - 1);
   const slice = filtered.slice(codexPage * perPage, (codexPage + 1) * perPage);
 
-  panel(14, 124, 332, 486, 'rgba(255, 250, 238, 0.94)', '#cfa26b', 1.5);
+  panel(14, 134, 332, 480, 'rgba(255, 250, 238, 0.94)', '#cfa26b', 1.5);
   const cols = 3;
   const cw = 98;
-  const ch = 146;
+  const ch = 144;
   const gx = 9;
   const gy = 10;
   const sx = 24;
-  const sy = 138;
+  const sy = 146;
 
   slice.forEach(({ lvl, index }, i) => {
     const c = i % cols;
@@ -1335,15 +1410,63 @@ function boardTarget({ x, y }) {
   };
 }
 
+function drawParticles(now) {
+  if (!particles.length) return;
+  const alive = [];
+  ctx.save();
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+    const age = (now - p.born) / p.life;
+    if (age >= 1) continue;
+    alive.push(p);
+    const dt = (now - p.born) / 1000;
+    const px = p.x + p.vx * dt;
+    const py = p.y + p.vy * dt + 140 * dt * dt;
+    ctx.globalAlpha = 1 - age;
+    ctx.fillStyle = p.color;
+    ctx.fillRect(px - p.size / 2, py - p.size / 2, p.size, p.size);
+  }
+  ctx.restore();
+  particles = alive;
+}
+
+function spawnImpactParticles(impacts, now) {
+  for (const imp of impacts) {
+    if (imp._sparked) continue;
+    imp._sparked = true;
+    const pos = boardTarget(imp);
+    const tone = getTone(run, imp.color);
+    const count = imp.splash ? 4 : 3;
+    for (let k = 0; k < count; k++) {
+      const ang = (Math.PI * 2 * k) / count + Math.random() * 0.8;
+      const spd = 28 + Math.random() * 44;
+      particles.push({
+        x: pos.x, y: pos.y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 26,
+        size: imp.splash ? 4.5 : 3.2,
+        color: k % 2 === 0 ? tone.main : tone.light,
+        born: now,
+        life: 320 + Math.random() * 140
+      });
+    }
+  }
+}
+
 function draw(now = Date.now()) {
   const { ratio, scale, x, y, w, h } = viewport;
   hitAreas.length = 0;
   Object.keys(focusRects).forEach((k) => delete focusRects[k]);
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  panel(0, 0, w, h, '#92d5fa');
-  ctx.translate(x, y);
+  const bgChapter = screen === 'play' ? (run.level.chapter || 1) : (screen === 'book' ? uiState.bookChapterId : 1);
+  const outerBgMap = { 1: '#92d5fa', 2: '#75c7f5', 3: '#f7ba74', 4: '#7bc0f0', 5: '#3d4587' };
+  panel(0, 0, w, h, outerBgMap[bgChapter] || '#92d5fa');
+  const shakeAmt = screen === 'play' && now < screenShakeUntil ? ((screenShakeUntil - now) / 180) * 3.5 : 0;
+  const shakeX = shakeAmt ? Math.sin(now * 0.08) * shakeAmt : 0;
+  const shakeY = shakeAmt ? Math.cos(now * 0.11) * shakeAmt * 0.6 : 0;
+  ctx.translate(x + shakeX * scale, y + shakeY * scale);
   ctx.scale(scale, scale);
-  paintLandscape(sprite(0, 0, 1, 1));
+  paintLandscape(sprite(0, 0, 1, 1), bgChapter);
   // Clean warm wood-trimmed parchment deck for standby arsenal (starts right under grass at y=506)
   panel(0, 506, width, height - 506, '#f7efd9');
   panel(0, 506, width, 4, '#c79b63');
@@ -1363,6 +1486,10 @@ function draw(now = Date.now()) {
   }
   if (screen === 'book') {
     BookUI.drawBookScreen(getBookUIApi(), now);
+    return;
+  }
+  if (screen === 'finale') {
+    BookUI.drawFinaleScreen(getBookUIApi(), now);
     return;
   }
   if (screen === 'intro') {
@@ -1394,6 +1521,7 @@ function draw(now = Date.now()) {
     const origin = shotOrigin(run, slot);
     return { x: origin.x, y: fortY + origin.y };
   }, boardTarget);
+  drawParticles(now);
   if (run.won) {
     paintConfetti(ctx, width, height, now - run.wonAt);
     drawVictoryChoreography(now);
@@ -1405,6 +1533,7 @@ function draw(now = Date.now()) {
 function deploy(column) {
   const now = Date.now();
   if (!deployArcher(run, column, now)) return;
+  Audio.playSfx('deploy', settings);
   draw(now);
   scheduleFrame();
 }
@@ -1412,6 +1541,8 @@ function deploy(column) {
 function startTurnAnimation(clockwise, now, startDeg = 0) {
   run.busy = true;
   run.turns--;
+  Audio.playSfx('rotate', settings);
+  Audio.vibrate('light', settings);
   const targetDeg = clockwise ? 90 : -90;
   const remainRatio = Math.max(0.32, Math.abs(targetDeg - startDeg) / 90);
   animation = {
@@ -1460,12 +1591,22 @@ function updateStageActors(now) {
     return;
   }
 
-  // Trigger monster skill / hit animations cleanly
+  // Trigger monster skill / hit animations + audio/haptics cleanly
+  const deltaRemoved = run.removed - monsterActor.lastRemoved;
   if (run.triggeredCounters.length > monsterActor.lastCounterCount) {
     monsterActor.lastCounterCount = run.triggeredCounters.length;
     triggerMonsterAction('skill', now, 680);
-  } else if (run.removed > monsterActor.lastRemoved) {
+    screenShakeUntil = now + 220;
+    Audio.vibrate('medium', settings);
+  } else if (deltaRemoved > 0) {
     monsterActor.lastRemoved = run.removed;
+    if (deltaRemoved >= 4) {
+      Audio.playSfx('armorBreak', settings);
+      Audio.vibrate('medium', settings);
+      screenShakeUntil = now + 180;
+    } else {
+      Audio.playSfx('hit', settings);
+    }
     if (monsterActor.action !== 'skill') {
       triggerMonsterAction('hit', now, 260);
     }
@@ -1475,9 +1616,17 @@ function updateStageActors(now) {
     monsterActor.actionDuration = 0;
   }
 
-  // Periodic comic speech bubble from the imprisoned princess
+  // Periodic comic speech bubble: Princess cry on Boss stages, Treasure/Codex hint on regular stages
   if (!run.lost && !currentGuide(run) && now >= princessSpeech.nextAt && now >= princessSpeech.showUntil) {
-    const picked = pickRandomLine(princessHelpLines, princessSpeech.lastIndex);
+    const lines = run.level.isChapterBoss
+      ? princessHelpLines
+      : [
+        `快夺回「${run.level.collection?.name || run.level.title}」！`,
+        '击退守卫开启封印宝匣！',
+        '长按方块可旋转破局哦！',
+        '宝匣里藏着旅途故事！'
+      ];
+    const picked = pickRandomLine(lines, princessSpeech.lastIndex);
     princessSpeech.text = picked.text;
     princessSpeech.lastIndex = picked.index;
     princessSpeech.showUntil = now + 3200;
@@ -1488,7 +1637,7 @@ function updateStageActors(now) {
 function advanceFrame() {
   framePending = false;
   const now = Date.now();
-  if (screen === 'home' || screen === 'chapters' || screen === 'book') {
+  if (screen === 'home' || screen === 'chapters' || screen === 'book' || screen === 'finale') {
     draw(now);
     scheduleFrame();
     return;
@@ -1499,13 +1648,30 @@ function advanceFrame() {
     animation = null;
     run.busy = false;
   }
+  const prevWon = run.won;
   advanceBattle(run, now);
+  if (run.arrows.length > lastArrowCount) {
+    Audio.playSfx('shoot', settings);
+  }
+  lastArrowCount = run.arrows.length;
+  if (run.impacts.length > 0) {
+    spawnImpactParticles(run.impacts, now);
+  }
   if (run.pendingRotate && !animation && run.arrows.length === 0) {
     const next = run.pendingRotate;
     run.pendingRotate = null;
     run.whole = next.whole;
     run.selected = next.selected;
     startTurnAnimation(next.clockwise, now);
+  }
+  if (run.won && !prevWon) {
+    Audio.playSfx('win', settings);
+    Audio.vibrate('medium', settings);
+  }
+  if (run.lost && !lastLostState) {
+    lastLostState = true;
+    Audio.playSfx('lose', settings);
+    Audio.vibrate('light', settings);
   }
   if (run.won && !completed.has(run.index)) {
     completed.add(run.index);
@@ -1527,7 +1693,7 @@ function resize() {
   canvas.width = Math.round(w * ratio);
   canvas.height = Math.round(h * ratio);
   draw();
-  if (screen === 'play' || screen === 'home' || screen === 'chapters' || screen === 'book') scheduleFrame();
+  if (screen === 'play' || screen === 'home' || screen === 'chapters' || screen === 'book' || screen === 'finale') scheduleFrame();
 }
 
 function toPoint(touch) {
@@ -1542,6 +1708,10 @@ function inside(pt, area) {
 }
 
 wx.onTouchStart(({ changedTouches }) => {
+  if (!bgmBooted) {
+    bgmBooted = true;
+    Audio.syncBgm(settings);
+  }
   const touch = changedTouches[0];
   if (!touch) return;
   const pt = toPoint(touch);

@@ -1,0 +1,188 @@
+{
+  "chapter": 3,
+  "slug": "ch03",
+  "name": "第 3 章 · 琥珀沙海",
+  "brightMode": true,
+  "levels": [
+    {
+      "id": 41,
+      "title": "绿洲初见",
+      "category": "scenery",
+      "collectionName": "月牙棕榈绿洲",
+      "gridSize": 16,
+      "boardQueries": ["palm tree", "date palm", "coconut palm"],
+      "monsterQueries": ["dung beetle", "beetle", "rhinoceros beetle"]
+    },
+    {
+      "id": 42,
+      "title": "商队少女阿雅",
+      "category": "companion",
+      "collectionName": "商队少女·阿雅",
+      "gridSize": 16,
+      "boardQueries": ["merchant", "camel", "merchant cart"],
+      "monsterQueries": ["goblin", "goblin miner", "goblin archer"]
+    },
+    {
+      "id": 43,
+      "title": "炭炉香料烤馕",
+      "category": "food",
+      "collectionName": "芝麻蜜酱烤馕",
+      "gridSize": 16,
+      "boardQueries": ["naan bread", "bread basket", "banana bread loaf"],
+      "monsterQueries": ["frilled lizard", "horned lizard", "lizard"]
+    },
+    {
+      "id": 44,
+      "title": "曜石战弓",
+      "category": "weapon",
+      "collectionName": "曜石战弓",
+      "gridSize": 16,
+      "boardQueries": ["bow and arrow", "crossbow"],
+      "monsterQueries": ["clay golem", "metal golem"]
+    },
+    {
+      "id": 45,
+      "title": "大耳朵小沙狐",
+      "category": "pet",
+      "collectionName": "耳廓沙狐·琥珀",
+      "gridSize": 16,
+      "boardQueries": ["fox kit", "fox"],
+      "monsterQueries": ["giant wasp", "wasp"]
+    },
+    {
+      "id": 46,
+      "title": "仙人掌花海",
+      "category": "scenery",
+      "collectionName": "红花仙人掌坡",
+      "gridSize": 16,
+      "boardQueries": ["barrel cactus", "bunny ear cactus", "ball cactus"],
+      "monsterQueries": ["cactus monster", "candelabra cactus"]
+    },
+    {
+      "id": 47,
+      "title": "贯日穿透箭",
+      "category": "technique",
+      "collectionName": "《贯日穿透箭》",
+      "gridSize": 16,
+      "boardQueries": ["arrow bundle", "forked arrow", "arrow volley symbol"],
+      "monsterQueries": ["scorpion", "giant scorpion"]
+    },
+    {
+      "id": 48,
+      "title": "海市蜃楼集市",
+      "category": "encounter",
+      "collectionName": "星辉蜃楼市集",
+      "gridSize": 16,
+      "boardQueries": ["camping tent", "circus tent", "magic mirror"],
+      "monsterQueries": ["ghost", "fire demon"]
+    },
+    {
+      "id": 49,
+      "title": "占星师奥里",
+      "category": "companion",
+      "collectionName": "占星师·奥里",
+      "gridSize": 16,
+      "boardQueries": ["crystal ball", "wizard", "chibi wizard"],
+      "monsterQueries": ["vulture", "ghost bird"]
+    },
+    {
+      "id": 50,
+      "title": "绿洲甜枣奶昔",
+      "category": "food",
+      "collectionName": "冰镇蜜枣坚果饮",
+      "gridSize": 16,
+      "boardQueries": ["strawberry milkshake", "smoothie bowl", "chocolate milkshake"],
+      "monsterQueries": ["rattlesnake", "snake", "fire slime"]
+    },
+    {
+      "id": 51,
+      "title": "黄金沙漏遗迹",
+      "category": "encounter",
+      "collectionName": "倒流黄金沙漏",
+      "gridSize": 16,
+      "boardQueries": ["magic hourglass", "hourglass"],
+      "monsterQueries": ["clockwork golem", "clay golem"]
+    },
+    {
+      "id": 52,
+      "title": "烈日金弓",
+      "category": "weapon",
+      "collectionName": "烈日金弓（升级）",
+      "gridSize": 16,
+      "boardQueries": ["gold coin tower", "bow and arrow", "arrow bundle"],
+      "monsterQueries": ["hercules beetle", "giant beetle"]
+    },
+    {
+      "id": 53,
+      "title": "沙狐寻宝记",
+      "category": "pet",
+      "collectionName": "琥珀的黄金宝箱",
+      "gridSize": 16,
+      "boardQueries": ["overflowing treasure chest", "bag of gold coins", "bone"],
+      "monsterQueries": ["mummy"]
+    },
+    {
+      "id": 54,
+      "title": "倾斜方尖碑",
+      "category": "scenery",
+      "collectionName": "落日古方尖碑",
+      "gridSize": 16,
+      "boardQueries": ["rune obelisk", "obelisk"],
+      "monsterQueries": ["winged eyeball", "eyeball monster"]
+    },
+    {
+      "id": 55,
+      "title": "流沙借力诀",
+      "category": "technique",
+      "collectionName": "《流沙借力诀》",
+      "gridSize": 16,
+      "boardQueries": ["double-rolled scroll", "rune book", "rune disc"],
+      "monsterQueries": ["lizardman", "bone golem"]
+    },
+    {
+      "id": 56,
+      "title": "红石榴烤肉串",
+      "category": "food",
+      "collectionName": "石榴炙烤肉串",
+      "gridSize": 16,
+      "boardQueries": ["pomegranate", "kebab skewer", "meat on a bone"],
+      "monsterQueries": ["fire hound", "dire lion"]
+    },
+    {
+      "id": 57,
+      "title": "星夜金字塔",
+      "category": "scenery",
+      "collectionName": "满月黄金金字塔",
+      "gridSize": 16,
+      "boardQueries": ["pyramid", "pyramid of gold bars"],
+      "monsterQueries": ["giant scorpion", "scorpion"]
+    },
+    {
+      "id": 58,
+      "title": "法老圣甲虫",
+      "category": "monster",
+      "collectionName": "太阳圣甲虫",
+      "gridSize": 16,
+      "boardQueries": ["scarab beetle", "scarab amulet", "scarab statuette"],
+      "monsterQueries": ["scarab beetle", "giant beetle"]
+    },
+    {
+      "id": 59,
+      "title": "双翼石像鬼",
+      "category": "monster",
+      "collectionName": "沙暴石像鬼",
+      "gridSize": 16,
+      "boardQueries": ["gargoyle", "gargoyle statue"],
+      "monsterQueries": ["gargoyle", "desert dragon"]
+    },
+    {
+      "id": 60,
+      "title": "沙海决战",
+      "category": "monster",
+      "collectionName": "黄金狮身兽（第 3 章 Boss）",
+      "gridSize": 16,
+      "boardQueries": ["sphinx statuette", "lion statue", "dire lion"],
+      "monsterQueries": ["dire lion", "lion", "desert dragon"]
+    }
+  ]
+}
