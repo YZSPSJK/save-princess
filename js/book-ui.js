@@ -3,6 +3,20 @@
 
   const SETTINGS_KEY = 'save_princess_settings_v1';
 
+  // 微信小游戏合规与备案信息配置：取得备案号/软著号后填入下方字段即可自动在首页底栏与关于弹窗展示
+  const COMPLIANCE_INFO = {
+    version: '1.0.0',
+    ageRating: '8+',
+    copyrightHolder: '', // 示例：'著作权人：XXX'
+    softCopyrightNo: '', // 示例：'软著登字第XXXXXXXX号'
+    icpFilingNo: ''      // 示例：'粤ICP备XXXXXXXX号-XX'
+  };
+
+  const HEALTH_NOTICE_LINES = [
+    '抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。',
+    '适度游戏益脑，沉迷游戏伤身。合理安排时间，享受健康生活。'
+  ];
+
   const CHAPTERS = [
     {
       id: 1,
@@ -75,17 +89,17 @@
     },
     {
       id: 6,
-      title: '敬请期待',
-      subtitle: '更多奇幻大陆',
-      princess: '神秘旅途',
-      cover: '#9e886c',
-      spine: '#6e5b44',
-      accent: '#f0d8a8',
+      title: '冒险图鉴',
+      subtitle: '全旅途像素收藏',
+      princess: '童话典藏',
+      cover: '#9b6b3e',
+      spine: '#6b4522',
+      accent: '#ffe399',
       light: '#fff4dc',
-      emblem: 'soon',
-      unlocked: false,
-      comingSoon: true,
-      unlockHint: '更多精彩章节正在绘制中，敬请期待！'
+      emblem: 'codex',
+      unlocked: true,
+      comingSoon: false,
+      isCodexBook: true
     }
   ];
 
@@ -125,6 +139,7 @@
 
   function isChapterUnlocked(ch, levels, completed) {
     if (!ch || ch.comingSoon) return false;
+    if (ch.isCodexBook) return true;
     if (ch.id === 1) return true;
     const prevLevels = getChapterLevels(levels, ch.id - 1);
     if (!prevLevels.length) return false;
@@ -230,6 +245,24 @@
       ctx.fill();
       ctx.fillStyle = '#e05875';
       ctx.fillRect(-3, 2, 6, 5);
+    } else if (emblem === 'codex') {
+      // Open storybook + star emblem for Codex Collection
+      ctx.fillStyle = light;
+      ctx.fillRect(-14, -10, 13, 20);
+      ctx.fillRect(1, -10, 13, 20);
+      ctx.strokeStyle = '#6b4522';
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(-14, -10, 13, 20);
+      ctx.strokeRect(1, -10, 13, 20);
+      ctx.fillStyle = accent;
+      ctx.fillRect(-10, -5, 6, 3);
+      ctx.fillRect(-10, 1, 6, 3);
+      ctx.fillRect(4, -5, 6, 3);
+      ctx.fillRect(4, 1, 6, 3);
+      ctx.fillStyle = '#e59a24';
+      ctx.beginPath();
+      ctx.arc(0, -14, 4, 0, Math.PI * 2);
+      ctx.fill();
     } else {
       ctx.fillStyle = light;
       ctx.font = 'bold 26px sans-serif';
@@ -299,45 +332,260 @@
     ctx.restore();
   }
 
+  function fillRoundRect(ctx, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  }
+
+  // 标准 CADPA 8+ 适龄提示徽章（绿色主体 + 底部白底黑字“适龄提示”）
+  function drawCadpaAgeBadge(ctx, x, y, w, h) {
+    ctx.save();
+    // Subtle shadow
+    ctx.fillStyle = 'rgba(20, 32, 24, 0.22)';
+    fillRoundRect(ctx, x + 1, y + 2, w, h, 7);
+    ctx.fill();
+
+    // Outer white frame
+    ctx.fillStyle = '#ffffff';
+    fillRoundRect(ctx, x, y, w, h, 7);
+    ctx.fill();
+    ctx.strokeStyle = '#32993d';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    // Top green area (CADPA 8+ standard green)
+    const pad = 2.5;
+    const footerH = 14;
+    const topH = h - pad * 2 - footerH;
+    ctx.fillStyle = '#3eb249';
+    fillRoundRect(ctx, x + pad, y + pad, w - pad * 2, topH, 4.5);
+    ctx.fill();
+
+    // "8+" centered bold white
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 19px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(COMPLIANCE_INFO.ageRating, x + w / 2 + 0.5, y + pad + topH / 2 + 1);
+
+    // Bottom "适龄提示"
+    ctx.fillStyle = '#243026';
+    ctx.font = 'bold 8.5px sans-serif';
+    ctx.fillText('适龄提示', x + w / 2, y + h - footerH / 2 - 1);
+    ctx.restore();
+  }
+
+  function wrapLinesLocal(str, maxChars) {
+    if (!str) return [];
+    const out = [];
+    let cur = '';
+    for (const ch of str) {
+      cur += ch;
+      if (cur.length >= maxChars) {
+        out.push(cur);
+        cur = '';
+      }
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  function buildFilingFooterLine() {
+    const parts = [
+      COMPLIANCE_INFO.copyrightHolder,
+      COMPLIANCE_INFO.softCopyrightNo,
+      COMPLIANCE_INFO.icpFilingNo
+    ].filter(Boolean);
+    if (parts.length) return parts.join(' · ');
+    return `版本 ${COMPLIANCE_INFO.version} · 纯单机益智 · 不含充值付费与陌生人社交`;
+  }
+
+  function findFrontierLevelIndex(levels, completed) {
+    for (let i = 0; i < levels.length; i++) {
+      if (!completed.has(i)) return i;
+    }
+    return -1;
+  }
+
   function drawHome(api, now) {
-    const { ctx, width, panel, text, button, sprite, paintCrown, paintArcher, paintPrincess, levels, completed, actions } = api;
+    const { ctx, width, panel, text, button, sprite, hitAreas, paintCrown, paintArcher, drawArcherFast, paintPrincess, levels, completed, actions } = api;
     const bob = Math.sin(now / 420) * 2.5;
 
+    // Top-left CADPA 8+ Age Rating Badge (interactive -> opens official notice modal)
+    const badgeX = 16;
+    const badgeY = 16;
+    const badgeW = 44;
+    const badgeH = 54;
+    drawCadpaAgeBadge(ctx, badgeX, badgeY, badgeW, badgeH);
+    hitAreas.push({
+      x: badgeX - 4, y: badgeY - 4, w: badgeW + 8, h: badgeH + 8,
+      bypassGuide: true,
+      action: actions.openAgeNotice
+    });
+
     // Emblem + Title
-    panel(width / 2 - 30, 32, 60, 60, '#fff7e0', '#d99a38', 2);
-    paintCrown(sprite(width / 2 - 20, 42, 2.5));
-    text('拯救公主', width / 2, 114, 30, '#36200d', 'center', true);
-    panel(58, 134, 244, 22, 'rgba(255, 250, 238, 0.9)', '#d8ae74', 1.2);
-    text('星辉王国 · 童话绘本冒险', width / 2, 145, 11, '#8c5112', 'center', true);
+    panel(width / 2 - 28, 18, 56, 56, '#fff7e0', '#d99a38', 2);
+    paintCrown(sprite(width / 2 - 19, 27, 2.35));
+    text('拯救公主', width / 2, 95, 28, '#36200d', 'center', true);
+    panel(58, 114, 244, 21, 'rgba(255, 250, 238, 0.9)', '#d8ae74', 1.2);
+    text('星辉王国 · 童话绘本冒险', width / 2, 124.5, 11, '#8c5112', 'center', true);
 
     // Storybook Stage Card
-    panel(24, 170, 312, 144, '#fffaf0', '#cfa26b', 2);
-    panel(34, 180, 292, 98, '#dff2fe', '#a9c9e2', 1.5);
-    panel(35, 246, 290, 31, '#6cc273');
-    panel(35, 262, 290, 15, '#5cb565');
+    panel(24, 144, 312, 138, '#fffaf0', '#cfa26b', 2);
+    panel(34, 154, 292, 92, '#dff2fe', '#a9c9e2', 1.5);
+    panel(35, 216, 290, 29, '#6cc273');
+    panel(35, 231, 290, 14, '#5cb565');
 
-    // Archer & Princess lively vignette
-    paintArcher(sprite(64, 198 + bob, 3.6), 'B', 0, levels[0]);
-    text('✦', width / 2, 216, 18, '#e59a24', 'center', true);
-    paintPrincess(sprite(222, 186 - bob * 0.7, 2.2), levels[0], 0);
+    // Archer & Princess lively vignette (fast offscreen cached archer)
+    if (typeof drawArcherFast === 'function') {
+      drawArcherFast(ctx, 64, 170 + bob, 16 * 3.5, 'B', 0, levels[0]);
+    } else {
+      paintArcher(sprite(64, 170 + bob, 3.5), 'B', 0, levels[0]);
+    }
+    text('✦', width / 2, 188, 18, '#e59a24', 'center', true);
+    paintPrincess(sprite(222, 160 - bob * 0.7, 2.1), levels[0], 0);
 
-    text(`冒险进度：已通关 ${completed.size} / ${levels.length} 关 · 收藏 ${completed.size} 项`, width / 2, 296, 11, '#7c5324', 'center', true);
+    text(`冒险进度：已通关 ${completed.size} / ${levels.length} 关 · 收藏 ${completed.size} 项`, width / 2, 265, 11, '#7c5324', 'center', true);
 
-    // Primary Navigation Buttons
-    panel(34, 336, 292, 228, 'rgba(255, 250, 238, 0.94)', '#d8ae74', 1.5);
+    // Primary Navigation Buttons: Smart 1-tap Continue / Prologue + Dual Shelf/Codex row
+    panel(34, 294, 292, 212, 'rgba(255, 250, 238, 0.94)', '#d8ae74', 1.5);
 
-    button('开始游戏', 54, 358, 252, 52, actions.openChapters, { selected: true, bypassGuide: true });
-    button(`收藏图鉴  (${completed.size}/${levels.length})`, 54, 424, 252, 46, actions.openCodex, { bypassGuide: true });
-    button('系统设置', 54, 484, 252, 46, actions.openSettings, { bypassGuide: true });
+    const frontierIdx = findFrontierLevelIndex(levels, completed);
+    let primaryLabel = '章节书架 · 自由选关';
+    let primaryAction = actions.openChapters;
+    if (completed.size === 0) {
+      primaryLabel = '开始冒险 · 序章教学 ▶';
+      primaryAction = actions.playPrologue;
+    } else if (frontierIdx !== -1) {
+      const nextLvl = levels[frontierIdx];
+      primaryLabel = nextLvl.isPrologue
+        ? '继续闯关 · 序章演武 ▶'
+        : `继续闯关 · 第 ${nextLvl.id} 关 ▶`;
+      primaryAction = () => actions.playLevel(frontierIdx);
+    }
+
+    button(primaryLabel, 54, 312, 252, 50, primaryAction, { selected: true, bypassGuide: true });
+    button('章节书架', 54, 374, 121, 44, actions.openChapters, { bypassGuide: true });
+    button(`图鉴 (${completed.size}/${levels.length})`, 185, 374, 121, 44, actions.openCodex, { bypassGuide: true });
+    button('系统设置', 54, 430, 252, 44, actions.openSettings, { bypassGuide: true });
+
+    // Compact compliance shortcut strip inside card
+    text('点击左上角 8+ 查看适龄提示 · 可在设置中查看隐私说明', width / 2, 491, 9, '#8c6d4e', 'center', false, 276);
 
     // Story recap & Finale replay links
     const finaleCleared = completed.has(levels.length - 1);
     if (finaleCleared) {
-      button('重温开场故事', 28, 586, 146, 30, actions.openIntro, { bypassGuide: true });
-      button('★ 重温凯旋大结局', 184, 586, 148, 30, actions.openFinale, { selected: true, bypassGuide: true });
+      button('重温开场故事', 28, 520, 146, 30, actions.openIntro, { bypassGuide: true });
+      button('★ 重温凯旋大结局', 184, 520, 148, 30, actions.openFinale, { selected: true, bypassGuide: true });
     } else {
-      button('重温王国开场故事 ▶', 86, 586, 188, 30, actions.openIntro, { bypassGuide: true });
+      button('重温王国开场故事 ▶', 86, 520, 188, 30, actions.openIntro, { bypassGuide: true });
     }
+
+    // Standard Health Gaming Advice + Compliance Info Footer (y = 564..674)
+    panel(12, 566, 336, 108, 'rgba(255, 250, 238, 0.94)', '#cfa26b', 1.2);
+    text('健康游戏忠告', width / 2, 583, 11, '#7d440d', 'center', true);
+    text(HEALTH_NOTICE_LINES[0], width / 2, 603, 9.8, '#4a3520', 'center', false, 322);
+    text(HEALTH_NOTICE_LINES[1], width / 2, 620, 9.8, '#4a3520', 'center', false, 322);
+    panel(24, 634, 312, 1, '#e4cba1');
+    text(buildFilingFooterLine(), width / 2, 650, 8.8, '#7c624d', 'center', false, 322);
+    text('隐私保护说明（点击查看）', width / 2, 665, 8.8, '#9e5d18', 'center', true);
+    hitAreas.push({
+      x: 90, y: 656, w: 180, h: 18,
+      bypassGuide: true,
+      action: actions.openPrivacy
+    });
+  }
+
+  function drawAgeNoticeModal(api) {
+    const { ctx, width, height, panel, text, button, actions, ink, muted } = api;
+    ctx.fillStyle = 'rgba(28, 20, 38, 0.64)';
+    ctx.fillRect(0, 0, width, height);
+
+    const mx = 18;
+    const my = 78;
+    const mw = 324;
+    const mh = 516;
+    panel(mx, my, mw, mh, '#fffaf0', '#3eb249', 2.5);
+    panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#cde8cf', 1);
+
+    drawCadpaAgeBadge(ctx, mx + 20, my + 18, 42, 52);
+    text('适龄提示说明', mx + 74, my + 34, 18, '#2b6e32', 'left', true);
+    text('依据中国音数协《网络游戏适龄提示》标准', mx + 74, my + 56, 9.5, muted, 'left', false, mw - 90);
+
+    const boxX = mx + 16;
+    const boxY = my + 82;
+    const boxW = mw - 32;
+    const boxH = 362;
+    panel(boxX, boxY, boxW, boxH, '#f7f1e3', '#d9bd92', 1.2);
+
+    const items = [
+      '1. 本游戏是一款童话绘本风格的像素益智解谜游戏，适用于年满 8 周岁及以上的用户，建议未成年人在家长监护下使用游戏产品。',
+      '2. 本游戏画风清新柔和，以观察颜色、合理派遣弓手及旋转解谜为核心玩法，不含写实暴力、血腥、恐怖等不良内容。',
+      '3. 本游戏为纯单机本地运行，不设充值付费及抽奖系统，不含陌生人聊天、语音或竞技对抗等社交功能，不收集用户个人身份信息。',
+      '4. 游戏进度仅保存在当前设备本地。请合理安排娱乐时间，保护视力，做到适度游戏、健康生活。'
+    ];
+    let curY = boxY + 18;
+    items.forEach((para) => {
+      const lines = wrapLinesLocal(para, 22);
+      lines.forEach((line) => {
+        text(line, boxX + 12, curY, 11, ink, 'left', false, boxW - 24);
+        curY += 17;
+      });
+      curY += 10;
+    });
+
+    button('我知道了', mx + 72, my + 460, mw - 144, 38, actions.closeAgeNotice, { selected: true, bypassGuide: true });
+  }
+
+  function drawPrivacyModal(api) {
+    const { ctx, width, height, panel, text, button, actions, ink, muted } = api;
+    ctx.fillStyle = 'rgba(28, 20, 38, 0.64)';
+    ctx.fillRect(0, 0, width, height);
+
+    const mx = 18;
+    const my = 96;
+    const mw = 324;
+    const mh = 474;
+    panel(mx, my, mw, mh, '#fffaf0', '#d99a38', 2.5);
+    panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#ebd1a0', 1);
+
+    text('隐私保护与合规说明', width / 2, my + 30, 17.5, '#7d440d', 'center', true);
+    text(`《拯救公主》版本 ${COMPLIANCE_INFO.version}`, width / 2, my + 52, 10, muted, 'center');
+
+    const boxX = mx + 16;
+    const boxY = my + 68;
+    const boxW = mw - 32;
+    const boxH = 330;
+    panel(boxX, boxY, boxW, boxH, '#f7ebd5', '#d9bd92', 1.2);
+
+    const items = [
+      '【信息收集说明】本游戏为纯单机小游戏，不会主动收集、上传或共享您的微信昵称、头像、手机号、地理位置或通讯录等个人信息。',
+      '【本地数据存储】游戏仅使用设备本地存储保存您的关卡进度、图鉴收录状态、音频缓存及音效震动偏好设置。您可随时在「系统设置」中重置游戏进度。',
+      '【未成年人保护】本游戏适龄等级为 8+，不含任何充值付费项目与陌生人社交功能，倡导绿色健康、适度娱乐。',
+      '【健康游戏忠告】抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。适度游戏益脑，沉迷游戏伤身。合理安排时间，享受健康生活。'
+    ];
+    let curY = boxY + 18;
+    items.forEach((para) => {
+      const lines = wrapLinesLocal(para, 22);
+      lines.forEach((line) => {
+        text(line, boxX + 12, curY, 10.5, ink, 'left', false, boxW - 24);
+        curY += 16;
+      });
+      curY += 9;
+    });
+
+    button('查看适龄提示', mx + 22, my + 414, 134, 38, actions.openAgeNotice, { bypassGuide: true });
+    button('关闭', mx + 168, my + 414, 134, 38, actions.closePrivacy, { selected: true, bypassGuide: true });
   }
 
   function drawSettingsModal(api) {
@@ -346,9 +594,9 @@
     ctx.fillRect(0, 0, width, height);
 
     const mx = 30;
-    const my = 152;
+    const my = 128;
     const mw = 300;
-    const mh = 358;
+    const mh = 414;
     panel(mx, my, mw, mh, '#fffaf0', '#d99a38', 2.5);
     panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#ebd1a0', 1);
     text('系统设置', width / 2, my + 30, 20, '#7d440d', 'center', true);
@@ -359,7 +607,7 @@
       { key: 'vibrate', label: '触感震动' }
     ];
     rows.forEach((row, idx) => {
-      const ry = my + 60 + idx * 46;
+      const ry = my + 58 + idx * 44;
       panel(mx + 18, ry, mw - 36, 36, '#f7ebd5', '#d9bd92');
       text(row.label, mx + 32, ry + 18, 13, ink, 'left', true);
       const on = Boolean(settings[row.key]);
@@ -369,16 +617,68 @@
       });
     });
 
-    button('重看开场故事', mx + 24, my + 206, mw - 48, 36, actions.openIntroFromSettings, { bypassGuide: true });
+    button('重看开场故事', mx + 24, my + 196, mw - 48, 34, actions.openIntroFromSettings, { bypassGuide: true });
+
+    const halfW = (mw - 58) / 2;
+    button('适龄提示 (8+)', mx + 24, my + 238, halfW, 34, actions.openAgeNotice, { bypassGuide: true });
+    button('隐私与合规说明', mx + 34 + halfW, my + 238, halfW, 34, actions.openPrivacy, { bypassGuide: true });
 
     const resetLabel = uiState.confirmReset ? '再次点击确认清空进度！' : '重置游戏进度';
-    button(resetLabel, mx + 24, my + 250, mw - 48, 34, actions.resetProgress, {
+    button(resetLabel, mx + 24, my + 282, mw - 48, 34, actions.resetProgress, {
       selected: uiState.confirmReset,
       bypassGuide: true
     });
 
-    button('完成', mx + 72, my + 302, mw - 144, 36, actions.closeSettings, { selected: true, bypassGuide: true });
-    text('设置会自动保存在本地', width / 2, my + 347, 9.5, muted, 'center');
+    button('完成', mx + 72, my + 332, mw - 144, 36, actions.closeSettings, { selected: true, bypassGuide: true });
+    text(`设置仅保存在本地 · 版本 ${COMPLIANCE_INFO.version}`, width / 2, my + 392, 9.5, muted, 'center');
+  }
+
+  function drawPauseModal(api) {
+    const { ctx, width, height, panel, text, button, settings, uiState, actions, ink, muted } = api;
+    ctx.fillStyle = 'rgba(22, 16, 32, 0.62)';
+    ctx.fillRect(0, 0, width, height);
+
+    const mx = 28;
+    const my = 126;
+    const mw = 304;
+    const mh = 424;
+    panel(mx, my, mw, mh, '#fffaf0', '#d99a38', 2.5);
+    panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#ebd1a0', 1);
+    text('游戏暂停', width / 2, my + 28, 20, '#7d440d', 'center', true);
+    if (uiState.pauseLevelLabel) {
+      text(uiState.pauseLevelLabel, width / 2, my + 48, 11, muted, 'center', false, mw - 36);
+    }
+
+    const rows = [
+      { key: 'bgm', label: '背景音乐' },
+      { key: 'sfx', label: '战斗音效' },
+      { key: 'vibrate', label: '触感震动' }
+    ];
+    rows.forEach((row, idx) => {
+      const ry = my + 66 + idx * 42;
+      panel(mx + 18, ry, mw - 36, 34, '#f7ebd5', '#d9bd92');
+      text(row.label, mx + 32, ry + 17, 12.5, ink, 'left', true);
+      const on = Boolean(settings[row.key]);
+      button(on ? '开启' : '关闭', mx + mw - 96, ry + 4, 68, 26, () => actions.toggleSetting(row.key), {
+        selected: on,
+        bypassGuide: true
+      });
+    });
+
+    button('▶ 继续本关', mx + 22, my + 202, mw - 44, 40, actions.resumePlay, { selected: true, bypassGuide: true });
+
+    const restartLabel = uiState.confirmRestart ? '再次点击确认重开本关！' : '重新开始本关';
+    button(restartLabel, mx + 22, my + 252, mw - 44, 36, actions.restartFromPause, {
+      selected: uiState.confirmRestart,
+      bypassGuide: true
+    });
+
+    const halfW = (mw - 54) / 2;
+    button('返回书架', mx + 22, my + 298, halfW, 36, actions.exitToChapters, { bypassGuide: true });
+    button('返回首页', mx + 32 + halfW, my + 298, halfW, 36, actions.exitToHome, { bypassGuide: true });
+
+    button('分享本关给好友', mx + 22, my + 344, mw - 44, 34, actions.shareCurrent, { bypassGuide: true });
+    text('暂停期间不会消耗箭矢与回合', width / 2, my + 398, 9.5, muted, 'center');
   }
 
   function drawBookCover(api, ch, unlocked, x, y, w, h, now, progressText, shakeOffset) {
@@ -411,7 +711,7 @@
     ctx.setLineDash([]);
 
     // Chapter tag
-    const topTag = ch.comingSoon ? 'FUTURE' : `第 ${ch.id} 章`;
+    const topTag = ch.isCodexBook ? '典藏册' : `第 ${ch.id} 章`;
     text(topTag, fx + fw / 2, y + 22, 10, ch.accent, 'center', true);
 
     // Emblem medallion
@@ -430,17 +730,10 @@
     text(ch.title, fx + fw / 2, y + 109, 14, '#fffaf0', 'center', true, fw - 6);
     text(ch.subtitle, fx + fw / 2, y + 127, 9.5, ch.light, 'center', false, fw - 6);
 
-    // Bottom status pill
+    // Bottom status pill (crisp warm gold without idle per-frame repaint loop)
     if (unlocked) {
-      const glow = 0.78 + 0.22 * Math.sin(now / 320);
-      ctx.save();
-      ctx.globalAlpha = glow;
       panel(fx + 6, y + 138, fw - 12, 18, '#ffda82', '#9c5a0e', 1);
-      ctx.restore();
       text(progressText, fx + fw / 2, y + 147, 9.5, '#472506', 'center', true, fw - 16);
-    } else if (ch.comingSoon) {
-      panel(fx + 6, y + 138, fw - 12, 18, 'rgba(36, 26, 18, 0.35)', ch.accent, 1);
-      text('敬请期待', fx + fw / 2, y + 147, 9.5, '#fff4dc', 'center', true);
     } else {
       // Darken locked cover slightly and wrap with iron chains + padlock!
       ctx.fillStyle = 'rgba(18, 16, 28, 0.34)';
@@ -499,7 +792,9 @@
       const unlocked = isChapterUnlocked(ch, levels, completed);
 
       let progressText = '点击翻阅 ▶';
-      if (unlocked) {
+      if (ch.isCodexBook) {
+        progressText = `已收录 ${completed.size}/${levels.length} · 翻阅`;
+      } else if (unlocked) {
         const chLevels = getChapterLevels(levels, ch.id);
         const doneCount = chLevels.filter(({ index }) => completed.has(index)).length;
         progressText = doneCount >= chLevels.length ? `★ 已全通 · 翻阅` : `已通 ${doneCount}/${chLevels.length} · 翻阅`;
@@ -574,7 +869,7 @@
 
     ctx.fillStyle = '#c4d8f2';
     ctx.font = 'bold 11px sans-serif';
-    ctx.fillText('战争迷雾笼罩', x + size / 2, y + size / 2 + 40);
+    ctx.fillText('神秘迷雾笼罩', x + size / 2, y + size / 2 + 40);
     ctx.restore();
   }
 
@@ -628,7 +923,7 @@
     ctx.strokeRect(px + 8, py + 8, pw - 16, ph - 16);
 
     // Page top header: Level number & status badge
-    const pageTag = `第 ${lvl.id} 关${lvl.isPeak ? (lvl.isChapterBoss ? (lvl.isFinaleBoss ? ' · 最终BOSS' : ' · 章末BOSS') : ' · 精英') : ''}`;
+    const pageTag = `第 ${lvl.id} 关${lvl.isPeak ? (lvl.isChapterBoss ? (lvl.isFinaleBoss ? ' · 最终首领' : ' · 章末首领') : ' · 精英') : ''}`;
     text(pageTag, px + 18, py + 26, 12, lvl.isPeak ? '#c93852' : '#8c5112', 'left', true);
 
     const badgeMap = {
@@ -669,7 +964,7 @@
     panel(px + 18, infoY, pw - 36, 100, '#f7ebd5', '#d9bd92', 1.2);
 
     if (vis === 'fog') {
-      text('前方道路被浓密的战争迷雾吞没。', width / 2, infoY + 34, 12, '#4a5c73', 'center', true);
+      text('前方道路被浓密的神秘迷雾遮蔽。', width / 2, infoY + 34, 12, '#4a5c73', 'center', true);
       text(`当前进度：第 ${Math.min(chapterLevels.length, frontier + 1)} 关`, width / 2, infoY + 58, 11, muted, 'center');
       text('继续闯关即可逐步驱散迷雾，揭晓像素画卷！', width / 2, infoY + 78, 10.5, '#7c624d', 'center');
     } else {
@@ -870,7 +1165,7 @@
   }
 
   function drawFinaleScreen(api, now) {
-    const { ctx, width, height, panel, text, button, sprite, paintCrown, paintArcher, paintPrincess, levels, completed, uiState, actions, ink, muted } = api;
+    const { ctx, width, height, panel, text, button, sprite, paintCrown, paintArcher, drawArcherFast, paintPrincess, levels, completed, uiState, actions, ink, muted } = api;
     const elapsed = Math.max(0, now - (uiState.finaleStart || now));
     const dawn = Math.min(1, elapsed / 2000);
     const easeDawn = 1 - Math.pow(1 - dawn, 3);
@@ -1020,7 +1315,11 @@
 
     // Hero Chibi Archer standing proudly in front center beneath floating golden crown
     const heroHop = -Math.abs(Math.sin(now / 300)) * 3.5;
-    paintArcher(sprite(width / 2 - 26, 286 + heroHop, 3.3), 'W', 0, levels[0]);
+    if (typeof drawArcherFast === 'function') {
+      drawArcherFast(ctx, width / 2 - 26, 286 + heroHop, 16 * 3.3, 'W', 0, levels[0]);
+    } else {
+      paintArcher(sprite(width / 2 - 26, 286 + heroHop, 3.3), 'W', 0, levels[0]);
+    }
     const crownBob = Math.sin(now / 260) * 3;
     paintCrown(sprite(width / 2 - 14, 174 + crownBob, 1.8));
 
@@ -1076,8 +1375,9 @@
 
     if (scrollAlpha >= 0.45) {
       button('查看完整图鉴', mx + 16, my + 224, (mw - 42) / 2, 34, actions.openCodex, { selected: true, bypassGuide: true });
-      button('重播凯旋动画', mx + 26 + (mw - 42) / 2, my + 224, (mw - 42) / 2, 34, actions.replayFinale, { bypassGuide: true });
-      button('返回首页', mx + 72, my + 264, mw - 144, 30, actions.openHome, { bypassGuide: true });
+      button('分享凯旋喜悦', mx + 26 + (mw - 42) / 2, my + 224, (mw - 42) / 2, 34, actions.shareCurrent, { bypassGuide: true });
+      button('重播动画', mx + 16, my + 264, (mw - 42) / 2, 30, actions.replayFinale, { bypassGuide: true });
+      button('返回首页', mx + 26 + (mw - 42) / 2, my + 264, (mw - 42) / 2, 30, actions.openHome, { bypassGuide: true });
     } else {
       text('破晓降临，正在展开凯旋画卷…', width / 2, my + 250, 11, muted, 'center');
     }
@@ -1085,6 +1385,7 @@
 
   const bookUI = {
     CHAPTERS,
+    COMPLIANCE_INFO,
     loadSettings,
     saveSettings,
     getChapterLevels,
@@ -1092,7 +1393,10 @@
     getChapterFrontier,
     pageVisibility,
     drawHome,
+    drawAgeNoticeModal,
+    drawPrivacyModal,
     drawSettingsModal,
+    drawPauseModal,
     drawChapterShelf,
     drawBookScreen,
     drawFinaleScreen

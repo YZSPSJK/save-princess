@@ -5,12 +5,13 @@ const {
   canDeploy, deployArcher, canRecall, recallArcher,
   canStartGestureRotate, beginGestureRotate,
   canRotate, rotateBoard, previewRotateHits, advanceBattle, battleAnimating, battleStatus,
-  paintCrown, paintLandscape, paintArcher, paintPrincess,
+  paintCrown, paintLandscape, drawLandscapeFast, paintArcher, drawArcherFast, clearRenderCaches, paintPrincess,
   paintMonsterSprite, princessHelpLines, princessThanksLines
 } = require('./js/puzzle.js');
-const { paintGarrison, paintShot, shotOrigin, paintConfetti } = require('./js/garrison.js');
+const { paintGarrison, paintShot, shotOrigin, paintConfetti, preloadCampSprites } = require('./js/garrison.js');
 const BookUI = require('./js/book-ui.js');
 const Audio = require('./js/audio.js');
+const WxPlatform = require('./js/wx-platform.js');
 
 const canvas = wx.createCanvas();
 const ctx = canvas.getContext('2d');
@@ -33,8 +34,15 @@ const focusRects = {};
 const completed = loadCompleted();
 const settings = BookUI.loadSettings();
 const monsterImages = {};
+const thumbCache = {};
 const uiState = {
   settingsOpen: false,
+  ageNoticeOpen: false,
+  privacyOpen: false,
+  pauseOpen: false,
+  pausedAt: 0,
+  confirmRestart: false,
+  pauseLevelLabel: '',
   confirmReset: false,
   bookChapterId: 1,
   bookPage: 0,
@@ -44,7 +52,9 @@ const uiState = {
   shelfToast: '',
   shelfToastUntil: 0,
   bookDrag: null,
-  finaleStart: 0
+  finaleStart: 0,
+  shareToast: '',
+  shareToastUntil: 0
 };
 let screen = 'home'; // 'home' | 'chapters' | 'book' | 'intro' | 'play' | 'codex' | 'finale'
 let codexCategory = 'all';
@@ -62,17 +72,46 @@ let screenShakeUntil = 0;
 let lastArrowCount = 0;
 let lastLostState = false;
 let bgmBooted = false;
+let updateController = null;
 
 function getMonsterImage(src) {
   if (!src || typeof wx === 'undefined' || !wx.createImage) return null;
   if (!monsterImages[src]) {
     const img = wx.createImage();
     img._ready = false;
-    img.onload = () => { img._ready = true; };
+    img.onload = () => {
+      img._ready = true;
+      if (viewport && screen === 'play') draw();
+    };
     img.src = src;
     monsterImages[src] = img;
   }
   return monsterImages[src]._ready ? monsterImages[src] : null;
+}
+
+function preloadLevelAssets(index) {
+  [index, index + 1].forEach((idx) => {
+    const lvl = levels[idx];
+    if (lvl && lvl.monsterImage) getMonsterImage(lvl.monsterImage);
+  });
+}
+
+function getShareState() {
+  return {
+    canvas,
+    screen,
+    won: Boolean(run && run.won),
+    levelTitle: run && run.level ? run.level.title : '',
+    clearedCount: completed.size,
+    totalCount: levels.length
+  };
+}
+
+function triggerShare(customScene) {
+  const shared = WxPlatform.shareGame(getShareState, customScene);
+  if (!shared && typeof wx !== 'undefined' && wx.showToast) {
+    try { wx.showToast({ title: '可点右上角 ··· 转发给好友', icon: 'none', duration: 1800 }); } catch (_) {}
+  }
 }
 
 function wrapLines(str, charsPerLine) {
@@ -99,6 +138,47 @@ function drawLevelArtThumbnail(level, x, y, size) {
   const rows = level.rawRows || level.rows;
   if (!rows || !rows.length) return;
   const n = rows.length;
+  const key = `${level.id ?? level.title}:${n}`;
+  if (typeof wx !== 'undefined' && typeof wx.createCanvas === 'function' && typeof ctx.drawImage === 'function') {
+    if (thumbCache[key] === undefined) {
+      try {
+        const off = wx.createCanvas();
+        if (off && typeof off.getContext === 'function') {
+          off.width = n;
+          off.height = n;
+          const octx = off.getContext('2d');
+          if (octx && typeof octx.fillRect === 'function') {
+            for (let ry = 0; ry < n; ry++) {
+              for (let rx = 0; rx < rows[ry].length; rx++) {
+                const ch = rows[ry][rx];
+                if (ch === '.' || ch === '-') continue;
+                octx.fillStyle = getTone(level, ch).main;
+                octx.fillRect(rx, ry, 1, 1);
+              }
+            }
+            thumbCache[key] = off;
+          } else {
+            thumbCache[key] = null;
+          }
+        } else {
+          thumbCache[key] = null;
+        }
+      } catch (_) {
+        thumbCache[key] = null;
+      }
+    }
+    if (thumbCache[key]) {
+      const prev = ctx.imageSmoothingEnabled;
+      try {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(thumbCache[key], x, y, size, size);
+        ctx.imageSmoothingEnabled = prev;
+        return;
+      } catch (_) {
+        ctx.imageSmoothingEnabled = prev;
+      }
+    }
+  }
   const step = size / n;
   for (let ry = 0; ry < n; ry++) {
     for (let rx = 0; rx < rows[ry].length; rx++) {
@@ -221,8 +301,12 @@ function button(label, x, y, w, h, action, { selected = false, disabled = false,
 
 function loadLevel(index) {
   clearDrag();
+  uiState.pauseOpen = false;
+  uiState.pausedAt = 0;
+  uiState.confirmRestart = false;
   screen = 'play';
   run = createRun(index);
+  preloadLevelAssets(index);
   levelPage = Math.floor(index / 5);
   animation = null;
   particles = [];
@@ -236,6 +320,50 @@ function loadLevel(index) {
   scheduleFrame();
 }
 
+function shiftRunTimestamps(delta) {
+  if (delta <= 0 || !run) return;
+  if (animation) animation.start += delta;
+  if (run.wonAt) run.wonAt += delta;
+  if (run.lostAt) run.lostAt += delta;
+  if (run.banner) run.banner.until += delta;
+  run.arrows.forEach((a) => { a.start += delta; a.end += delta; });
+  run.impacts.forEach((imp) => { imp.start += delta; imp.end += delta; });
+  run.walls.forEach((w) => {
+    if (!w) return;
+    if (w.since) w.since += delta;
+    if (w.nextShotAt) w.nextShotAt += delta;
+  });
+  (run.camps[1] || []).forEach((s) => { if (s.eatAt) s.eatAt += delta; });
+  if (monsterActor.actionSince) monsterActor.actionSince += delta;
+  if (princessSpeech.showUntil) princessSpeech.showUntil += delta;
+  if (princessSpeech.nextAt) princessSpeech.nextAt += delta;
+  particles.forEach((p) => { p.born += delta; });
+}
+
+function openPauseModal(preArmRestart = false) {
+  if (screen !== 'play' || run.won || run.lost) return;
+  clearDrag();
+  if (!uiState.pauseOpen) {
+    uiState.pauseOpen = true;
+    uiState.pausedAt = Date.now();
+  }
+  uiState.confirmRestart = Boolean(preArmRestart);
+  uiState.pauseLevelLabel = `${run.level.isPrologue ? '序章' : `第 ${run.level.id} 关`} · ${run.level.title}`;
+  draw(uiState.pausedAt);
+}
+
+function resumeFromPause() {
+  if (!uiState.pauseOpen) return;
+  const now = Date.now();
+  const delta = uiState.pausedAt ? Math.max(0, now - uiState.pausedAt) : 0;
+  uiState.pauseOpen = false;
+  uiState.pausedAt = 0;
+  uiState.confirmRestart = false;
+  shiftRunTimestamps(delta);
+  draw(now);
+  scheduleFrame();
+}
+
 function openHome() {
   clearDrag();
   animation = null;
@@ -243,9 +371,14 @@ function openHome() {
   uiState.bookFlip = null;
   uiState.bookDrag = null;
   uiState.confirmReset = false;
+  uiState.ageNoticeOpen = false;
+  uiState.privacyOpen = false;
+  uiState.pauseOpen = false;
+  uiState.pausedAt = 0;
   screen = 'home';
   draw();
   scheduleFrame();
+  if (updateController) updateController.tryPrompt();
 }
 
 function openChapters() {
@@ -330,7 +463,7 @@ function openFinale() {
 function getBookUIApi() {
   return {
     ctx, width, height, panel, text, button, sprite, hitAreas,
-    paintCrown, paintArcher, paintPrincess, getTone,
+    paintCrown, paintArcher, drawArcherFast, paintPrincess, getTone,
     levels, completed, settings, uiState, ink, muted,
     actions: {
       openHome,
@@ -338,14 +471,58 @@ function getBookUIApi() {
       openFinale,
       replayFinale: openFinale,
       openCodex: () => openCodex('all'),
+      shareCurrent: () => triggerShare(),
+      resumePlay: resumeFromPause,
+      restartFromPause: () => {
+        if (!uiState.confirmRestart) {
+          uiState.confirmRestart = true;
+          draw(uiState.pausedAt || Date.now());
+          return;
+        }
+        loadLevel(run.index);
+      },
+      exitToChapters: () => {
+        uiState.pauseOpen = false;
+        uiState.pausedAt = 0;
+        openChapters();
+      },
+      exitToHome: () => {
+        uiState.pauseOpen = false;
+        uiState.pausedAt = 0;
+        openHome();
+      },
       openSettings: () => {
         uiState.settingsOpen = true;
+        uiState.ageNoticeOpen = false;
+        uiState.privacyOpen = false;
         uiState.confirmReset = false;
         draw();
       },
       closeSettings: () => {
         uiState.settingsOpen = false;
         uiState.confirmReset = false;
+        draw();
+      },
+      openAgeNotice: () => {
+        uiState.ageNoticeOpen = true;
+        uiState.privacyOpen = false;
+        uiState.settingsOpen = false;
+        uiState.confirmReset = false;
+        draw();
+      },
+      closeAgeNotice: () => {
+        uiState.ageNoticeOpen = false;
+        draw();
+      },
+      openPrivacy: () => {
+        uiState.privacyOpen = true;
+        uiState.ageNoticeOpen = false;
+        uiState.settingsOpen = false;
+        uiState.confirmReset = false;
+        draw();
+      },
+      closePrivacy: () => {
+        uiState.privacyOpen = false;
         draw();
       },
       toggleSetting: (key) => {
@@ -387,6 +564,10 @@ function getBookUIApi() {
         }
       },
       selectChapter: (ch, unlocked) => {
+        if (ch && ch.isCodexBook) {
+          openCodex('all');
+          return;
+        }
         if (unlocked) {
           openChapterBook(ch.id);
           return;
@@ -413,14 +594,23 @@ function nextPlayableLevel() {
   return 0;
 }
 
+function handleQuickRestart() {
+  const hasProgress = run.deployments > 0 || run.removed > 0 || run.turns !== run.level.turns;
+  if (!hasProgress) {
+    loadLevel(run.index);
+    return;
+  }
+  openPauseModal(true);
+}
+
 function drawHeader() {
   panel(10, 4, 340, 36, 'rgba(255, 250, 238, 0.94)', '#d8ae74', 1.5);
   panel(14, 7, 30, 30, '#ffe7b3', '#cc9449');
   paintCrown(sprite(16, 9, 1.65));
   text('拯救公主', 50, 14, 16.5, ink, 'left', true);
   text(`${run.level.label}`, 50, 31, 10, '#9e5d18', 'left', true, 168);
-  button('书架', 224, 8, 56, 28, openChapters, { bypassGuide: true });
-  button('重开', 286, 8, 58, 28, () => loadLevel(run.index), { bypassGuide: true });
+  button('重开', 222, 8, 56, 28, handleQuickRestart, { bypassGuide: true });
+  button('菜单', 284, 8, 60, 28, () => openPauseModal(false), { bypassGuide: true });
 }
 
 function drawCellSpecials(cell, px, py, step) {
@@ -993,8 +1183,10 @@ function drawSettlementModal(now) {
       text(reason.slice(split), width / 2, my + 108, 12, ink, 'center', false, mw - 28);
     }
     // 预留后续「看视频复活」按钮位置
-    button('重试一次', mx + 26, my + 136, mw - 52, 36, () => loadLevel(run.index), { selected: true, bypassGuide: true });
-    button('主菜单', mx + 26, my + 180, mw - 52, 34, openMenu, { bypassGuide: true });
+    button('重试一次', mx + 26, my + 134, mw - 52, 36, () => loadLevel(run.index), { selected: true, bypassGuide: true });
+    const halfFailW = (mw - 60) / 2;
+    button('分享求助', mx + 26, my + 178, halfFailW, 34, () => triggerShare(), { bypassGuide: true });
+    button('返回首页', mx + 34 + halfFailW, my + 178, halfFailW, 34, openMenu, { bypassGuide: true });
     return;
   }
 
@@ -1042,10 +1234,12 @@ function drawSettlementModal(now) {
   } else {
     button('★ 开启破晓大结局 →', mx + 16, my + 202, mw - 32, 36, openFinale, { selected: true, bypassGuide: true });
   }
-  button('查看图鉴', mx + 16, my + 246, (mw - 42) / 2, 34, () => {
+  const subBtnW = Math.floor((mw - 48) / 3);
+  button('查看图鉴', mx + 16, my + 246, subBtnW, 34, () => {
     openCodex(colInfo ? colInfo.category : 'all');
   }, { bypassGuide: true });
-  button('主菜单', mx + 26 + (mw - 42) / 2, my + 246, (mw - 42) / 2, 34, openMenu, { bypassGuide: true });
+  button('分享好友', mx + 24 + subBtnW, my + 246, subBtnW, 34, () => triggerShare(), { bypassGuide: true });
+  button('返回首页', mx + 32 + subBtnW * 2, my + 246, subBtnW, 34, openMenu, { bypassGuide: true });
 }
 
 function drawStoryIntro() {
@@ -1070,7 +1264,7 @@ function drawStoryIntro() {
   panel(mx + 18, my + 132, mw - 36, 90, '#dff1fd', '#b8cde0', 1.5);
   panel(mx + 19, my + 194, mw - 38, 27, '#6cc273');
   // Left: Cute chibi archer ready for adventure
-  paintArcher(sprite(mx + 44, my + 150, 3.4), 'B', 0, levels[0]);
+  drawArcherFast(ctx, mx + 44, my + 150, 16 * 3.4, 'B', 0, levels[0]);
   // Middle: Golden arrow symbol
   text('⚔', width / 2, my + 174, 18, '#c97812', 'center', true);
   // Right: Princess waiting to be rescued
@@ -1213,8 +1407,13 @@ function drawCodex() {
       text(line, mx + 26, my + 224 + li * 21, 12, ink, 'left', false, mw - 52);
     });
 
-    button('重温本关', mx + 16, my + 372, (mw - 42) / 2, 38, () => loadLevel(codexDetail), { selected: true, bypassGuide: true });
-    button('关闭', mx + 26 + (mw - 42) / 2, my + 372, (mw - 42) / 2, 38, () => { codexDetail = null; draw(); }, { bypassGuide: true });
+    const codexSubW = Math.floor((mw - 48) / 3);
+    button('重温本关', mx + 16, my + 372, codexSubW, 38, () => loadLevel(codexDetail), { selected: true, bypassGuide: true });
+    button('分享藏品', mx + 24 + codexSubW, my + 372, codexSubW, 38, () => {
+      const colLabel = lvl.collection?.name || lvl.title;
+      triggerShare({ title: `我在《拯救公主》收录了童话像素藏品「${colLabel}」，快来看看！` });
+    }, { bypassGuide: true });
+    button('关闭', mx + 32 + codexSubW * 2, my + 372, codexSubW, 38, () => { codexDetail = null; draw(); }, { bypassGuide: true });
   }
 }
 
@@ -1278,7 +1477,7 @@ function drawArsenal(now) {
       panel(x, y, 108, 33, color.main, ready ? gold : color.dark, ready ? 2 : 1);
       ctx.save();
       if (!ready) ctx.globalAlpha = .72;
-      paintArcher(sprite(x + 6, y + 4, 1.5), archer.color, 0, run);
+      drawArcherFast(ctx, x + 6, y + 4, 16 * 1.5, archer.color, 0, run);
       ctx.restore();
       text(String(archer.count), x + 54, y + 16.5, 14.5, color.text || color.dark, 'center', true);
       const badge = archerBadge(archer);
@@ -1454,6 +1653,7 @@ function spawnImpactParticles(impacts, now) {
 }
 
 function draw(now = Date.now()) {
+  const renderNow = (screen === 'play' && uiState.pauseOpen && uiState.pausedAt) ? uiState.pausedAt : now;
   const { ratio, scale, x, y, w, h } = viewport;
   hitAreas.length = 0;
   Object.keys(focusRects).forEach((k) => delete focusRects[k]);
@@ -1461,35 +1661,41 @@ function draw(now = Date.now()) {
   const bgChapter = screen === 'play' ? (run.level.chapter || 1) : (screen === 'book' ? uiState.bookChapterId : 1);
   const outerBgMap = { 1: '#92d5fa', 2: '#75c7f5', 3: '#f7ba74', 4: '#7bc0f0', 5: '#3d4587' };
   panel(0, 0, w, h, outerBgMap[bgChapter] || '#92d5fa');
-  const shakeAmt = screen === 'play' && now < screenShakeUntil ? ((screenShakeUntil - now) / 180) * 3.5 : 0;
-  const shakeX = shakeAmt ? Math.sin(now * 0.08) * shakeAmt : 0;
-  const shakeY = shakeAmt ? Math.cos(now * 0.11) * shakeAmt * 0.6 : 0;
+  const shakeAmt = screen === 'play' && renderNow < screenShakeUntil ? ((screenShakeUntil - renderNow) / 180) * 3.5 : 0;
+  const shakeX = shakeAmt ? Math.sin(renderNow * 0.08) * shakeAmt : 0;
+  const shakeY = shakeAmt ? Math.cos(renderNow * 0.11) * shakeAmt * 0.6 : 0;
   ctx.translate(x + shakeX * scale, y + shakeY * scale);
   ctx.scale(scale, scale);
-  paintLandscape(sprite(0, 0, 1, 1), bgChapter);
+  drawLandscapeFast(ctx, bgChapter);
   // Clean warm wood-trimmed parchment deck for standby arsenal (starts right under grass at y=506)
   panel(0, 506, width, height - 506, '#f7efd9');
   panel(0, 506, width, 4, '#c79b63');
   panel(0, 510, width, 2, '#efe2c6');
 
   if (screen === 'home') {
-    BookUI.drawHome(getBookUIApi(), now);
-    if (uiState.settingsOpen) {
+    BookUI.drawHome(getBookUIApi(), renderNow);
+    if (uiState.ageNoticeOpen) {
+      hitAreas.length = 0;
+      BookUI.drawAgeNoticeModal(getBookUIApi());
+    } else if (uiState.privacyOpen) {
+      hitAreas.length = 0;
+      BookUI.drawPrivacyModal(getBookUIApi());
+    } else if (uiState.settingsOpen) {
       hitAreas.length = 0;
       BookUI.drawSettingsModal(getBookUIApi());
     }
     return;
   }
   if (screen === 'chapters') {
-    BookUI.drawChapterShelf(getBookUIApi(), now);
+    BookUI.drawChapterShelf(getBookUIApi(), renderNow);
     return;
   }
   if (screen === 'book') {
-    BookUI.drawBookScreen(getBookUIApi(), now);
+    BookUI.drawBookScreen(getBookUIApi(), renderNow);
     return;
   }
   if (screen === 'finale') {
-    BookUI.drawFinaleScreen(getBookUIApi(), now);
+    BookUI.drawFinaleScreen(getBookUIApi(), renderNow);
     return;
   }
   if (screen === 'intro') {
@@ -1506,28 +1712,32 @@ function draw(now = Date.now()) {
   let spinDeg = 0;
   let spinScale = 1;
   if (animation) {
-    const t = Math.min(1, (now - animation.start) / animation.duration);
+    const t = Math.min(1, (renderNow - animation.start) / animation.duration);
     spinDeg = animation.startDeg + (animation.targetDeg - animation.startDeg) * t;
     spinScale = 1 - .14 * Math.sin(Math.PI * t);
   } else if (drag && drag.armed) {
     spinDeg = clamp(drag.totalAngle * 180 / Math.PI, -MAX_PREVIEW_DEG, MAX_PREVIEW_DEG);
     spinScale = 0.93;
   }
-  drawBoard(spinDeg, spinScale, now);
-  drawGuardStage(now);
-  drawArsenal(now);
+  drawBoard(spinDeg, spinScale, renderNow);
+  drawGuardStage(renderNow);
+  drawArsenal(renderNow);
   drawFooter();
-  paintShot(ctx, run, now, (slot) => {
+  paintShot(ctx, run, renderNow, (slot) => {
     const origin = shotOrigin(run, slot);
     return { x: origin.x, y: fortY + origin.y };
   }, boardTarget);
-  drawParticles(now);
+  drawParticles(renderNow);
   if (run.won) {
-    paintConfetti(ctx, width, height, now - run.wonAt);
-    drawVictoryChoreography(now);
+    paintConfetti(ctx, width, height, renderNow - run.wonAt);
+    drawVictoryChoreography(renderNow);
   }
-  drawGuideOverlay(now);
-  drawSettlementModal(now);
+  drawGuideOverlay(renderNow);
+  drawSettlementModal(renderNow);
+  if (uiState.pauseOpen) {
+    hitAreas.length = 0;
+    BookUI.drawPauseModal(getBookUIApi());
+  }
 }
 
 function deploy(column) {
@@ -1634,15 +1844,44 @@ function updateStageActors(now) {
   }
 }
 
+function isBookPageAnimated() {
+  if (uiState.bookFlip) return true;
+  const chLevels = BookUI.getChapterLevels(levels, uiState.bookChapterId);
+  if (!chLevels.length) return false;
+  const frontier = BookUI.getChapterFrontier(chLevels, completed);
+  const currentPage = Math.max(0, Math.min(chLevels.length - 1, uiState.bookPage));
+  return BookUI.pageVisibility(currentPage, frontier) === 'fog';
+}
+
+function needsAnimation(now = Date.now()) {
+  if (screen === 'finale') return true;
+  if (screen === 'home') {
+    return !(uiState.ageNoticeOpen || uiState.privacyOpen || uiState.settingsOpen);
+  }
+  if (screen === 'chapters') {
+    return now < uiState.shakeUntil || now < uiState.shelfToastUntil;
+  }
+  if (screen === 'book') {
+    return isBookPageAnimated();
+  }
+  if (screen === 'play') {
+    if (uiState.pauseOpen) return false;
+    if (run.lost && run.lostAt && now - run.lostAt > DEFEAT_MODAL_DELAY + 120) return false;
+    if (run.won && run.wonAt && now - run.wonAt > 6200) return false;
+    return true;
+  }
+  return false;
+}
+
 function advanceFrame() {
   framePending = false;
   const now = Date.now();
   if (screen === 'home' || screen === 'chapters' || screen === 'book' || screen === 'finale') {
     draw(now);
-    scheduleFrame();
+    if (needsAnimation(now)) scheduleFrame();
     return;
   }
-  if (screen !== 'play') return;
+  if (screen !== 'play' || uiState.pauseOpen) return;
   if (animation && now >= animation.start + animation.duration) {
     rotateBoard(run, animation.clockwise, now);
     animation = null;
@@ -1679,12 +1918,13 @@ function advanceFrame() {
   }
   updateStageActors(now);
   draw(now);
-  if (screen === 'play') scheduleFrame();
+  if (needsAnimation(now)) scheduleFrame();
 }
 
 function resize() {
-  const { windowWidth: w, windowHeight: h, screenHeight, pixelRatio: ratio = 1,
+  const { windowWidth: w, windowHeight: h, screenHeight, pixelRatio: rawRatio = 1,
     statusBarHeight = 0, safeArea } = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync();
+  const ratio = Math.min(rawRatio || 1, 2);
   const capsule = wx.getMenuButtonBoundingClientRect?.();
   const top = Math.max(safeArea?.top || 0, capsule?.bottom || statusBarHeight + 46) + 8;
   const bottom = Math.min(h, safeArea ? h - Math.max(0, (screenHeight || h) - safeArea.bottom) : h) - 6;
@@ -1693,7 +1933,7 @@ function resize() {
   canvas.width = Math.round(w * ratio);
   canvas.height = Math.round(h * ratio);
   draw();
-  if (screen === 'play' || screen === 'home' || screen === 'chapters' || screen === 'book' || screen === 'finale') scheduleFrame();
+  if (needsAnimation()) scheduleFrame();
 }
 
 function toPoint(touch) {
@@ -1735,7 +1975,7 @@ wx.onTouchStart(({ changedTouches }) => {
     };
     return;
   }
-  if (screen !== 'play' || !run.level.canRotate || run.won || run.lost || animation || drag) return;
+  if (screen !== 'play' || uiState.pauseOpen || !run.level.canRotate || run.won || run.lost || animation || drag) return;
   if (guide && guide.action === 'ack') return;
 
   const layout = boardLayout(run);
@@ -1785,6 +2025,7 @@ wx.onTouchStart(({ changedTouches }) => {
       return;
     }
     state.armed = true;
+    Audio.vibrate('light', settings);
     const dx = state.curX - state.cx;
     const dy = state.curY - state.cy;
     if (Math.hypot(dx, dy) >= MIN_RADIUS_PX) {
@@ -1895,7 +2136,52 @@ function finishTouch(changedTouches, cancelled) {
   if (currentGuide(run)) scheduleFrame();
 }
 
+updateController = WxPlatform.initUpdateManager(() => (
+  screen !== 'play' || run.won || run.lost || uiState.pauseOpen
+));
+WxPlatform.initShareMenu(getShareState);
+WxPlatform.initRuntimeGuards({
+  onLowMemory: () => {
+    clearRenderCaches();
+    Audio.clearSfxPools();
+    Object.keys(thumbCache).forEach((k) => delete thumbCache[k]);
+    const activeSrc = run && run.level ? run.level.monsterImage : '';
+    Object.keys(monsterImages).forEach((src) => {
+      if (src !== activeSrc) delete monsterImages[src];
+    });
+  },
+  onRuntimeError: () => {
+    clearDrag();
+    uiState.bookDrag = null;
+  }
+});
+
 wx.onTouchEnd(({ changedTouches }) => finishTouch(changedTouches, false));
 wx.onTouchCancel(({ changedTouches }) => finishTouch(changedTouches, true));
 wx.onWindowResize?.(resize);
+wx.onHide?.(() => {
+  clearDrag();
+  uiState.bookDrag = null;
+  if (screen === 'play' && !run.won && !run.lost && !uiState.pauseOpen && run.deployments > 0) {
+    openPauseModal(false);
+  }
+  Audio.pauseBgm();
+});
+wx.onShow?.(() => {
+  if (bgmBooted) Audio.resumeBgm(settings);
+  draw();
+  if (needsAnimation()) scheduleFrame();
+});
+wx.onAudioInterruptionBegin?.(() => {
+  Audio.pauseBgm();
+});
+wx.onAudioInterruptionEnd?.(() => {
+  if (bgmBooted) Audio.resumeBgm(settings);
+});
 resize();
+setTimeout(() => {
+  preloadCampSprites(() => {
+    if (viewport && screen === 'play') draw();
+  });
+  preloadLevelAssets(nextPlayableLevel());
+}, 60);

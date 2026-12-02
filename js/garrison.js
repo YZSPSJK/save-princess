@@ -2,7 +2,7 @@
   'use strict';
 
   const isModule = typeof module === 'object' && module.exports;
-  const { palette, getTone, climbTime, descentTime, mealTime, archerBadge, paintArcher } = isModule ? require('./puzzle.js') : window.PrincessPuzzle;
+  const { palette, getTone, climbTime, descentTime, mealTime, archerBadge, paintArcher, drawArcherFast } = isModule ? require('./puzzle.js') : window.PrincessPuzzle;
   const fortWidth = 360;
   const fortHeight = 116;
   const position = (slot, count) => {
@@ -91,17 +91,24 @@
     sleep: 'assets/camp/sleep.png'
   };
 
-  function getCampSprite(key) {
+  function getCampSprite(key, onReady) {
     const src = campSpritePaths[key];
     if (!src || typeof wx === 'undefined' || !wx.createImage) return null;
     if (!campSprites[key]) {
       const img = wx.createImage();
       img._ready = false;
-      img.onload = () => { img._ready = true; };
+      img.onload = () => {
+        img._ready = true;
+        if (typeof onReady === 'function') onReady();
+      };
       img.src = src;
       campSprites[key] = img;
     }
     return campSprites[key]._ready ? campSprites[key] : null;
+  }
+
+  function preloadCampSprites(onReady) {
+    Object.keys(campSpritePaths).forEach((key) => getCampSprite(key, onReady));
   }
 
   function drawPixelSprite(ctx, key, x, y, size, fallback) {
@@ -240,7 +247,11 @@
     ctx.save();
     ctx.translate(x, y - 22);
     ctx.scale(facing, 1);
-    paintArcher((color, dx, dy, w, h) => rect(ctx, color, (dx - 8) * 1.45, dy * 1.45, w * 1.45, h * 1.45), soldier.color, stride, run);
+    if (typeof drawArcherFast === 'function') {
+      drawArcherFast(ctx, -8 * 1.45, 0, 16 * 1.45, soldier.color, stride, run);
+    } else {
+      paintArcher((color, dx, dy, w, h) => rect(ctx, color, (dx - 8) * 1.45, dy * 1.45, w * 1.45, h * 1.45), soldier.color, stride, run);
+    }
     ctx.restore();
     if (soldier.phase === 'wall') {
       const badge = archerBadge(soldier);
@@ -320,7 +331,7 @@
     ctx.restore();
   }
 
-  const garrison = { fortWidth, fortHeight, paintGarrison, paintShot, shotOrigin, paintConfetti };
+  const garrison = { fortWidth, fortHeight, paintGarrison, paintShot, shotOrigin, paintConfetti, preloadCampSprites };
   if (isModule) module.exports = garrison;
   else window.PrincessGarrison = garrison;
 }());

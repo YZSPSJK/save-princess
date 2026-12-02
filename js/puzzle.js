@@ -496,7 +496,7 @@
     if (exploded && !run.won) {
       run.lost = true;
       run.lostAt = now;
-      run.lostReason = '倒计时炸弹引爆！未能在归零前清除。';
+      run.lostReason = '定时魔球已触发！未能在归零前清除。';
       run.banner = { text: run.lostReason, until: now + 4000 };
     }
   }
@@ -681,14 +681,28 @@
     }
   }
 
+  function hasPendingAutoRotate(run) {
+    const counter = run.level.counter;
+    if (!counter || !counter.thresholds || run.removed >= run.count) return false;
+    const ratio = run.removed / run.count;
+    return counter.thresholds.some((threshold, idx) => {
+      if (ratio < threshold || run.triggeredCounters.includes(idx)) return false;
+      const mode = counter.type === 'mixed' ? (idx % 2 === 0 ? 'autoRotate' : 'sealSlot') : counter.type;
+      return mode === 'autoRotate';
+    });
+  }
+
   function triggerCounter(run, now) {
     const counter = run.level.counter;
-    if (!counter || !counter.thresholds || run.removed >= run.count) return;
+    if (!counter || !counter.thresholds || run.removed >= run.count) return false;
     const ratio = run.removed / run.count;
+    let triggered = false;
     counter.thresholds.forEach((threshold, idx) => {
       if (ratio >= threshold && !run.triggeredCounters.includes(idx)) {
-        run.triggeredCounters.push(idx);
         const mode = counter.type === 'mixed' ? (idx % 2 === 0 ? 'autoRotate' : 'sealSlot') : counter.type;
+        if (mode === 'autoRotate' && (run.arrows.length > 0 || run.busy)) return;
+        run.triggeredCounters.push(idx);
+        triggered = true;
         if (mode === 'autoRotate') {
           const side = run.cells.length / run.level.tileSize;
           if (side === 1) {
@@ -716,6 +730,7 @@
         }
       }
     });
+    return triggered;
   }
 
   function landArrow(run, arrow, now) {
@@ -733,7 +748,6 @@
         }
       }
     }
-    triggerCounter(run, now);
   }
 
   function hasRemainingTargetColor(run, archer) {
@@ -776,6 +790,10 @@
       run.arrows.splice(run.arrows.indexOf(arrow), 1);
       changed = true;
     }
+    if (!guidePaused && triggerCounter(run, now)) {
+      changed = true;
+    }
+    const waitingAutoRotate = hasPendingAutoRotate(run);
     run.impacts = run.impacts.filter((impact) => now < impact.end);
     if (!guidePaused && run.banner && now >= run.banner.until) {
       run.banner = null;
@@ -806,7 +824,7 @@
         archer.phase = 'down';
         archer.since = now;
         changed = true;
-      } else if (!run.busy && !run.pendingRotate && !run.lost && now >= (archer.nextShotAt || 0)) {
+      } else if (!run.busy && !run.pendingRotate && !waitingAutoRotate && !run.lost && now >= (archer.nextShotAt || 0)) {
         const target = findTarget(run, archer);
         if (target) {
           run.arrows.push({
@@ -1086,6 +1104,106 @@
     }
   }
 
+  const archerSpriteCache = {};
+  const landscapeCache = {};
+
+  function createOffscreen2D(w, h) {
+    if (typeof wx !== 'undefined' && typeof wx.createCanvas === 'function') {
+      try {
+        const c = wx.createCanvas();
+        if (c && typeof c.getContext === 'function') {
+          c.width = w;
+          c.height = h;
+          const cctx = c.getContext('2d');
+          if (cctx && typeof cctx.fillRect === 'function') return { canvas: c, ctx: cctx };
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  function clearRenderCaches() {
+    Object.keys(archerSpriteCache).forEach((k) => delete archerSpriteCache[k]);
+    Object.keys(landscapeCache).forEach((k) => delete landscapeCache[k]);
+  }
+
+  function getCachedArcherCanvas(tone) {
+    if (!archerTemplate || !archerTemplate.runs) return null;
+    const key = `${tone.light}|${tone.main}|${tone.dark}`;
+    if (archerSpriteCache[key] !== undefined) return archerSpriteCache[key];
+    const size = archerTemplate.size; // 48
+    const off = createOffscreen2D(size, size);
+    if (!off) {
+      archerSpriteCache[key] = null;
+      return null;
+    }
+    const { light, main, dark } = tone;
+    const runs = archerTemplate.runs;
+    for (let i = 0; i < runs.length; i++) {
+      const [x, y, w, tok] = runs[i];
+      off.ctx.fillStyle = tok === '$L' ? light : (tok === '$M' ? main : (tok === '$D' ? dark : tok));
+      off.ctx.fillRect(x, y, w, 1);
+    }
+    archerSpriteCache[key] = off.canvas;
+    return off.canvas;
+  }
+
+  function drawArcherFast(ctx, x, y, size, color, stride = 0, runOrLevel = null) {
+    const tone = getTone(runOrLevel, color);
+    const cached = ctx && typeof ctx.drawImage === 'function' ? getCachedArcherCanvas(tone) : null;
+    if (cached) {
+      const bobY = stride ? (-0.8 * (size / 16)) : 0;
+      const prevSmooth = ctx.imageSmoothingEnabled;
+      try {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(cached, x, y + bobY, size, size);
+        ctx.imageSmoothingEnabled = prevSmooth;
+        return;
+      } catch (_) {
+        ctx.imageSmoothingEnabled = prevSmooth;
+      }
+    }
+    const scale = size / 16;
+    paintArcher((fill, dx, dy, w, h) => {
+      ctx.fillStyle = fill;
+      ctx.fillRect(x + dx * scale, y + dy * scale, w * scale, h * scale);
+    }, color, stride, runOrLevel);
+  }
+
+  function drawLandscapeFast(ctx, chapter = 1) {
+    const key = String(chapter || 1);
+    if (ctx && typeof ctx.drawImage === 'function') {
+      if (landscapeCache[key] === undefined) {
+        const off = createOffscreen2D(360, 506);
+        if (off) {
+          paintLandscape((fill, dx, dy, w, h) => {
+            off.ctx.fillStyle = fill;
+            off.ctx.fillRect(dx, dy, w, h);
+          }, chapter);
+          landscapeCache[key] = off.canvas;
+        } else {
+          landscapeCache[key] = null;
+        }
+      }
+      const cached = landscapeCache[key];
+      if (cached) {
+        const prevSmooth = ctx.imageSmoothingEnabled;
+        try {
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(cached, 0, 0, 360, 506);
+          ctx.imageSmoothingEnabled = prevSmooth;
+          return;
+        } catch (_) {
+          ctx.imageSmoothingEnabled = prevSmooth;
+        }
+      }
+    }
+    paintLandscape((fill, dx, dy, w, h) => {
+      ctx.fillStyle = fill;
+      ctx.fillRect(dx, dy, w, h);
+    }, chapter);
+  }
+
   function paintArcher(rect, color, stride = 0, runOrLevel = null) {
     const tone = getTone(runOrLevel, color);
     const { light, main, dark } = tone;
@@ -1214,13 +1332,13 @@
   const puzzle = {
     levels, palette, getTone, collectionCategories, pixelScale: defaultPixelScale, climbTime, descentTime, mealTime, rotateDuration,
     archerBadge, archerTypeLabel, loadCompleted, saveCompleted,
-    createRun, isPixel, isTileLocked, isGroupAlive,
+    loadLevels, createRun, isPixel, isTileLocked, isGroupAlive,
     currentGuide, isActionAllowed, advanceGuide, acknowledgeGuide,
     canDeploy, deployArcher, canRecall, recallArcher,
     canSelectTile, selectTile, canSetScope, setRotateScope,
     canStartGestureRotate, beginGestureRotate,
     canRotate, rotateBoard, previewRotateHits, advanceBattle, battleAnimating, battleStatus,
-    paintCrown, paintLandscape, paintArcher, paintPrincess,
+    paintCrown, paintLandscape, drawLandscapeFast, paintArcher, drawArcherFast, clearRenderCaches, paintPrincess,
     paintMonsterSprite, princessHelpLines, princessThanksLines
   };
   if (typeof module === 'object' && module.exports) module.exports = puzzle;

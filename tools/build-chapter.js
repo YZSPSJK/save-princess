@@ -101,7 +101,7 @@ function liftBrightRgb([r, g, b]) {
   return [lr, lg, lb];
 }
 
-function mergeSimilarColors(rgba, width, height, { maxColors = 4, minDist = 88, minPixels = 6 } = {}) {
+function mergeSimilarColors(rgba, width, height, { maxColors = 4, minColors = 2, minDist = 88, minPixels = 6 } = {}) {
   const pixelIndices = [];
   const freq = new Map();
   for (let i = 0; i < width * height; i++) {
@@ -129,6 +129,7 @@ function mergeSimilarColors(rgba, width, height, { maxColors = 4, minDist = 88, 
     clusters.splice(j, 1);
   }
 
+  const floorColors = Math.max(2, Math.min(minColors, maxColors));
   const minDistSq = minDist * minDist;
   while (clusters.length > 2) {
     let bestI = 0, bestJ = 1, bestD = Infinity;
@@ -138,7 +139,7 @@ function mergeSimilarColors(rgba, width, height, { maxColors = 4, minDist = 88, 
         if (d < bestD) { bestD = d; bestI = i; bestJ = j; }
       }
     }
-    if (clusters.length > maxColors || bestD < minDistSq) mergePair(bestI, bestJ);
+    if (clusters.length > maxColors || (clusters.length > floorColors && bestD < minDistSq)) mergePair(bestI, bestJ);
     else break;
   }
 
@@ -161,7 +162,7 @@ function mergeSimilarColors(rgba, width, height, { maxColors = 4, minDist = 88, 
       .filter(Boolean);
   }
 
-  while (clusters.length > 2) {
+  while (clusters.length > floorColors) {
     const tinyIdx = clusters.findIndex((c) => c.count < minPixels);
     if (tinyIdx === -1) break;
     let bestOther = -1, bestD = Infinity;
@@ -211,6 +212,14 @@ function mergeSimilarColors(rgba, width, height, { maxColors = 4, minDist = 88, 
   return { rows, palette: levelPalette };
 }
 
+function sanitizeCopy(text) {
+  if (!text) return '';
+  return text
+    .replace(/\*\*/g, '')
+    .replace(/拆除倒计时炸弹|拆除定时炸弹|拆除炸弹/g, '解除定时魔球')
+    .replace(/倒计时炸弹|定时炸弹|炸弹/g, '定时魔球');
+}
+
 function parseChapterStory(mdPath) {
   const text = fs.readFileSync(mdPath, 'utf8');
   const blocks = text.split(/\n### /).slice(1);
@@ -223,12 +232,12 @@ function parseChapterStory(mdPath) {
     const story = block.match(/\*\*通关情节\*\*：(.+)/);
     return {
       id: Number(header[1]),
-      title: header[2].trim(),
+      title: sanitizeCopy(header[2].trim()),
       category: cat[1].trim(),
-      collectionName: item[1].trim(),
-      guardName: guard[1].trim(),
-      intro: intro[1].trim(),
-      story: story[1].trim()
+      collectionName: sanitizeCopy(item[1].trim()),
+      guardName: sanitizeCopy(guard[1].trim()),
+      intro: sanitizeCopy(intro[1].trim()),
+      story: sanitizeCopy(story[1].trim())
     };
   });
 }
@@ -236,12 +245,22 @@ function parseChapterStory(mdPath) {
 // All 100 chapter stories are now 100% synced directly in docs/story/chapters/*.md (single source of truth)
 const STORY_OVERRIDES = {};
 
-function findSameColorBlocks(rows, tileSize, desiredCount, sizes = [[3, 3], [2, 3], [3, 2], [2, 2]], occupied = new Set()) {
+function findSameColorBlocks(rows, tileSize, desiredCount, sizes = [[3, 3], [2, 3], [3, 2], [2, 2]], occupied = new Set(), { preferMid = false } = {}) {
   const N = rows.length;
   const results = [];
   for (const [w, h] of sizes) {
     if (results.length >= desiredCount) break;
-    for (let y = N - h; y >= 0 && results.length < desiredCount; y--) {
+    const ys = [];
+    if (preferMid) {
+      // 定时魔球优先落在中段（y=4..11），避免落底排第 1 步直接白给，也避免太靠顶导致无解
+      for (let y = Math.min(11, N - h); y >= 4; y--) ys.push(y);
+      for (let y = N - h; y > 11; y--) ys.push(y);
+      for (let y = 3; y >= 0; y--) ys.push(y);
+    } else {
+      for (let y = N - h; y >= 0; y--) ys.push(y);
+    }
+    for (const y of ys) {
+      if (results.length >= desiredCount) break;
       for (let x = 0; x <= N - w && results.length < desiredCount; x++) {
         if (Math.floor(x / tileSize) !== Math.floor((x + w - 1) / tileSize)) continue;
         if (Math.floor(y / tileSize) !== Math.floor((y + h - 1) / tileSize)) continue;
@@ -280,9 +299,63 @@ function findExposedCells(rows, occupied = new Set()) {
   return exposed;
 }
 
-function findInteriorCandidates(rows, count, occupied = new Set()) {
+function pickEvenly(list, count) {
+  if (count <= 0 || !list.length) return [];
+  if (list.length <= count) return [...list];
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const idx = Math.floor((i * list.length) / count);
+    out.push(list[idx]);
+  }
+  return out;
+}
+
+// 分散布置方向盾并避开锁定宫格，防止常规关所有方向盾全部锁死在左下 2 号宫格内。
+function findShieldCandidates(rows, tileSize, lockedTiles, desiredCount, occupied = new Set(), maxInLocked = 0) {
+  const N = rows.length;
+  const side = N / tileSize;
+  const lockedSet = new Set(lockedTiles || []);
+  const exposed = findExposedCells(rows, occupied);
+  const unlocked = [];
+  const locked = [];
+  for (const cell of exposed) {
+    const t = side > 1 ? Math.floor(cell.y / tileSize) * side + Math.floor(cell.x / tileSize) : 0;
+    if (side > 1 && lockedSet.has(t)) locked.push(cell);
+    else unlocked.push(cell);
+  }
+  const fromLocked = pickEvenly(locked, Math.min(maxInLocked, desiredCount));
+  const remain = desiredCount - fromLocked.length;
+  const fromUnlocked = pickEvenly(unlocked, remain);
+  const picked = [...fromUnlocked, ...fromLocked];
+  if (picked.length < desiredCount) {
+    const pickedSet = new Set(picked.map((c) => `${c.x},${c.y}`));
+    for (const c of locked) {
+      if (picked.length >= desiredCount) break;
+      if (!pickedSet.has(`${c.x},${c.y}`)) picked.push(c);
+    }
+  }
+  return picked;
+}
+
+function findInteriorCandidates(rows, count, occupied = new Set(), { frontBias = false } = {}) {
   const N = rows.length;
   const list = [];
+  if (frontBias) {
+    // 霜火章冰封：先在底排次层（非最底暴露格，避免堵死开局）间隔布置，形成真实解冻路径压力
+    for (let x = 1; x < N - 1 && list.length < Math.ceil(count * 0.55); x += 2) {
+      let bottomY = -1;
+      for (let y = N - 1; y >= 0; y--) {
+        if (rows[y][x] !== '.') { bottomY = y; break; }
+      }
+      if (bottomY >= 2) {
+        const fy = bottomY - 1;
+        if (rows[fy][x] !== '.' && !occupied.has(`${x},${fy}`)) {
+          list.push([x, fy]);
+          occupied.add(`${x},${fy}`);
+        }
+      }
+    }
+  }
   for (let y = N - 2; y >= 2 && list.length < count; y--) {
     for (let x = 2; x < N - 2 && list.length < count; x++) {
       if (rows[y][x] === '.' || occupied.has(`${x},${y}`)) continue;
@@ -295,10 +368,11 @@ function findInteriorCandidates(rows, count, occupied = new Set()) {
   return list;
 }
 
-function buildQueues(rows, armorGroups, { difficulty = 'normal', rainbowCount = 0 } = {}) {
+function buildQueues(rows, armorGroups, { difficulty = 'normal', rainbowCount = 0, rainbowArrows = 8, rainbowAtHead = false } = {}) {
   const N = rows.length;
   const groupCellSet = new Set();
   const hpByColor = {};
+  let totalPixels = 0;
 
   armorGroups.forEach((g) => {
     for (let dy = 0; dy < g.h; dy++) {
@@ -310,7 +384,9 @@ function buildQueues(rows, armorGroups, { difficulty = 'normal', rainbowCount = 
   for (let y = 0; y < N; y++) {
     for (let x = 0; x < N; x++) {
       const ch = rows[y][x];
-      if (ch === '.' || groupCellSet.has(`${x},${y}`)) continue;
+      if (ch === '.') continue;
+      totalPixels++;
+      if (groupCellSet.has(`${x},${y}`)) continue;
       hpByColor[ch] = (hpByColor[ch] || 0) + 1;
     }
   }
@@ -329,8 +405,11 @@ function buildQueues(rows, armorGroups, { difficulty = 'normal', rainbowCount = 
   const allColors = Object.keys(hpByColor);
   const nonExposed = allColors.filter((c) => !bottomFreq[c]);
 
-  const maxPerArcher = difficulty === 'easy' ? 28 : (difficulty === 'normal' ? 22 : 18);
-  const minPerArcher = 4;
+  // 小棋盘（如 72 像素的 L90）自动细化单弓手箭量，保持合理队列深度与决策张力
+  const pixelScale = Math.min(1, totalPixels / 150);
+  const baseMax = difficulty === 'easy' ? 26 : (difficulty === 'normal' ? 20 : (difficulty === 'hard' ? 16 : 13));
+  const maxPerArcher = Math.max(7, Math.round(baseMax * pixelScale));
+  const minPerArcher = totalPixels < 110 ? 3 : 4;
   const chunksByColor = {};
   for (const c of allColors) {
     let rem = hpByColor[c];
@@ -346,14 +425,20 @@ function buildQueues(rows, armorGroups, { difficulty = 'normal', rainbowCount = 
   }
 
   const queues = [[], [], []];
-  const headColors = [...exposedOrder];
+  const isPeakLike = difficulty === 'peak' || difficulty === 'boss';
+  // 谷/稳全暴露开局；紧/峰/Boss 保留 2 列可开火，第 3 列放入次要色或深层色制造首轮节奏变化
+  const minorColor = exposedOrder[exposedOrder.length - 1] || nonExposed[0];
+  const headColors = isPeakLike && exposedOrder.length >= 2
+    ? [exposedOrder[0], exposedOrder[2] || minorColor, exposedOrder[1]]
+    : [...exposedOrder];
+
   for (let col = 0; col < 3; col++) {
     const c = headColors[col % headColors.length];
     if (c && chunksByColor[c]?.length) queues[col].push(chunksByColor[c].shift());
   }
 
   const remaining = [];
-  const colorOrder = [...exposedOrder, ...nonExposed];
+  const colorOrder = isPeakLike ? [...exposedOrder.slice().reverse(), ...nonExposed] : [...exposedOrder, ...nonExposed];
   let added = true;
   while (added) {
     added = false;
@@ -366,44 +451,58 @@ function buildQueues(rows, armorGroups, { difficulty = 'normal', rainbowCount = 
   }
 
   remaining.forEach((archer, idx) => {
-    const col = difficulty === 'hard' ? (idx * 2 + 1) % 3 : idx % 3;
-    queues[col].push(archer);
+    const startCol = (difficulty === 'hard' || isPeakLike) ? (idx * 2 + 1) % 3 : idx % 3;
+    let chosenCol = startCol;
+    let bestRank = Infinity;
+    for (let offset = 0; offset < 3; offset++) {
+      const col = (startCol + offset) % 3;
+      const q = queues[col];
+      const sameLast = q.length > 0 && q[q.length - 1].color === archer.color ? 1 : 0;
+      const rank = q.length * 4 + sameLast * 3 + offset * 0.1;
+      if (rank < bestRank) {
+        bestRank = rank;
+        chosenCol = col;
+      }
+    }
+    queues[chosenCol].push(archer);
   });
 
+  const wildCount = Math.max(5, Math.min(rainbowArrows, Math.round(totalPixels * 0.06) + 2));
   for (let i = 0; i < rainbowCount; i++) {
     const col = i % 3;
-    const pos = i === 0 ? 0 : Math.min(1, queues[col].length);
-    queues[col].splice(pos, 0, { color: 'W', count: 12, type: 'wild' });
+    const pos = (i === 0 && rainbowAtHead) ? 0 : Math.min(isPeakLike ? 2 : 1, queues[col].length);
+    queues[col].splice(pos, 0, { color: 'W', count: wildCount, type: 'wild' });
   }
 
   return { queues, exposedOrder, nonExposed };
 }
 
-// Chapter 1 balanced configs (3 slots for smooth progression, 2 slots reserved for tense peaks with fair turns/recalls)
+// Chapter 1 balanced configs (smooth onboarding + clear 5*N peaks)
 const CH1_CONFIGS = [
-  { id: 1,  tier: '谷', maxColors: 3, tileSize: 16, slots: 3, turns: 6, recalls: 2, diff: 'easy',   mode: '旅途 · 晨露启程',   armor: 0, vines: 0, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 0, counter: null },
-  { id: 2,  tier: '稳', maxColors: 4, tileSize: 16, slots: 3, turns: 6, recalls: 2, diff: 'easy',   mode: '旅途 · 早餐补给',   armor: 0, vines: 0, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 0, counter: null },
-  { id: 3,  tier: '进', maxColors: 4, tileSize: 16, slots: 3, turns: 6, recalls: 2, diff: 'normal', mode: '旅途 · 色彩博弈',   armor: 0, vines: 0, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 0, counter: null },
-  { id: 4,  tier: '紧', maxColors: 4, tileSize: 16, slots: 3, turns: 6, recalls: 2, diff: 'normal', mode: '新机制 · 合并护甲', armor: 2, vines: 0, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 0, counter: null },
-  { id: 5,  tier: '峰', maxColors: 5, tileSize: 16, slots: 3, turns: 6, recalls: 2, diff: 'hard',   mode: '第1波峰 · 森林藤蔓', armor: 2, vines: 6, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 1, counter: null },
-  { id: 6,  tier: '谷', maxColors: 4, tileSize: 16, slots: 3, turns: 7, recalls: 2, diff: 'easy',   mode: '新机制 · 方向护盾', armor: 0, vines: 0, frozen: 0, shields: 4, timers: 0, locked: [], fog: null, rainbow: 0, counter: null },
-  { id: 7,  tier: '稳', maxColors: 4, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'normal', mode: '新机制 · 四宫格旋转', armor: 0, vines: 0, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 0, counter: null },
-  { id: 8,  tier: '进', maxColors: 4, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'normal', mode: '新机制 · 锁定宫格', armor: 1, vines: 0, frozen: 0, shields: 0, timers: 0, locked: [0, 3], fog: null, rainbow: 0, counter: null },
-  { id: 9,  tier: '紧', maxColors: 5, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'normal', mode: '新机制 · 彩虹弓手', armor: 2, vines: 5, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 1, counter: null },
-  { id: 10, tier: '峰', maxColors: 5, tileSize: 8,  slots: 3, turns: 6, recalls: 2, diff: 'hard',   mode: '第2波峰 · 藤蔓锁阵', armor: 2, vines: 5, frozen: 0, shields: 0, timers: 0, locked: [1], fog: 2, rainbow: 1, counter: null },
-  { id: 11, tier: '谷', maxColors: 4, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'easy',   mode: '旅途 · 森林整备',   armor: 1, vines: 5, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 0, counter: null },
-  { id: 12, tier: '稳', maxColors: 4, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'normal', mode: '新机制 · 倒计时炸弹', armor: 0, vines: 0, frozen: 0, shields: 0, timers: 1, locked: [], fog: null, rainbow: 0, counter: null },
-  { id: 13, tier: '进', maxColors: 5, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'normal', mode: '策略 · 彩虹破藤',   armor: 2, vines: 5, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 1, counter: null },
-  { id: 14, tier: '紧', maxColors: 5, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'normal', mode: '新机制 · 震转反制', armor: 2, vines: 0, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 1, counter: { type: 'autoRotate', thresholds: [0.4, 0.75] } },
-  { id: 15, tier: '峰', maxColors: 5, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'hard',   mode: '第3波峰 · 封印危局', armor: 2, vines: 0, frozen: 0, shields: 0, timers: 1, locked: [2], fog: null, rainbow: 1, counter: { type: 'sealSlot', thresholds: [0.35, 0.7], sealDuration: 2 } },
-  { id: 16, tier: '谷', maxColors: 4, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'easy',   mode: '旅途 · 树屋整备',   armor: 2, vines: 5, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 1, counter: null },
-  { id: 17, tier: '稳', maxColors: 5, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'normal', mode: '策略 · 藤蔓锁格',   armor: 2, vines: 5, frozen: 0, shields: 0, timers: 0, locked: [0, 2], fog: null, rainbow: 1, counter: null },
-  { id: 18, tier: '进', maxColors: 5, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'hard',   mode: '策略 · 迷雾拆弹',   armor: 1, vines: 0, frozen: 0, shields: 0, timers: 1, locked: [], fog: 2, rainbow: 1, counter: null },
-  { id: 19, tier: '紧', maxColors: 5, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'hard',   mode: '前哨 · 圣树封印',   armor: 2, vines: 0, frozen: 0, shields: 4, timers: 0, locked: [3], fog: null, rainbow: 1, counter: { type: 'autoRotate', thresholds: [0.35, 0.7] } },
-  { id: 20, tier: '峰', maxColors: 5, tileSize: 8,  slots: 3, turns: 8, recalls: 2, diff: 'hard',   mode: '第1章 Boss · 林冠决战', armor: 3, vines: 6, frozen: 0, shields: 0, timers: 1, locked: [0], fog: null, rainbow: 2, counter: { type: 'mixed', thresholds: [0.35, 0.7], sealDuration: 2 } }
+  { id: 1,  tier: '谷', maxColors: 3, minColors: 3, tileSize: 16, slots: 3, turns: 6, recalls: 2, diff: 'easy',   mode: '旅途 · 晨露启程',   armor: 0, vines: 0, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 0, counter: null },
+  { id: 2,  tier: '稳', maxColors: 4, minColors: 3, tileSize: 16, slots: 3, turns: 6, recalls: 2, diff: 'easy',   mode: '旅途 · 早餐补给',   armor: 0, vines: 0, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 0, counter: null },
+  { id: 3,  tier: '进', maxColors: 4, minColors: 4, tileSize: 16, slots: 3, turns: 6, recalls: 2, diff: 'normal', mode: '旅途 · 色彩博弈',   armor: 0, vines: 0, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 0, counter: null },
+  { id: 4,  tier: '紧', maxColors: 4, minColors: 4, tileSize: 16, slots: 3, turns: 6, recalls: 2, diff: 'normal', mode: '新机制 · 合并护甲', armor: 2, vines: 0, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 0, counter: null },
+  { id: 5,  tier: '峰', maxColors: 5, minColors: 5, tileSize: 16, slots: 3, turns: 7, recalls: 2, diff: 'peak',   mode: '第1波峰 · 森林藤蔓', armor: 2, vines: 6, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 1, rainbowArrows: 8, counter: null },
+  { id: 6,  tier: '谷', maxColors: 4, minColors: 3, tileSize: 16, slots: 3, turns: 7, recalls: 2, diff: 'easy',   mode: '新机制 · 方向护盾', armor: 0, vines: 0, frozen: 0, shields: 3, timers: 0, locked: [], fog: null, rainbow: 0, counter: null },
+  { id: 7,  tier: '稳', maxColors: 4, minColors: 4, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'normal', mode: '新机制 · 四宫格旋转', armor: 0, vines: 0, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 0, counter: null },
+  { id: 8,  tier: '进', maxColors: 4, minColors: 4, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'normal', mode: '新机制 · 锁定宫格', armor: 1, vines: 0, frozen: 0, shields: 0, timers: 0, locked: [0, 3], fog: null, rainbow: 0, counter: null },
+  { id: 9,  tier: '紧', maxColors: 5, minColors: 4, tileSize: 8,  slots: 3, turns: 8, recalls: 2, diff: 'normal', mode: '新机制 · 彩虹弓手', armor: 2, vines: 5, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 1, rainbowArrows: 10, rainbowAtHead: true, counter: null },
+  { id: 10, tier: '峰', maxColors: 5, minColors: 5, tileSize: 8,  slots: 3, turns: 5, recalls: 1, diff: 'peak',   mode: '第2波峰 · 藤蔓锁阵', armor: 2, vines: 6, frozen: 0, shields: 3, timers: 0, locked: [1], fog: 2, rainbow: 0, counter: null },
+  { id: 11, tier: '谷', maxColors: 4, minColors: 4, tileSize: 8,  slots: 3, turns: 8, recalls: 2, diff: 'easy',   mode: '旅途 · 森林整备',   armor: 1, vines: 4, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 0, counter: null },
+  { id: 12, tier: '稳', maxColors: 4, minColors: 4, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'normal', mode: '新机制 · 定时魔球', armor: 0, vines: 0, frozen: 0, shields: 0, timers: 1, timerMult: 1.25, locked: [], fog: null, rainbow: 0, counter: null },
+  { id: 13, tier: '进', maxColors: 5, minColors: 4, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'normal', mode: '策略 · 彩虹破藤',   armor: 2, vines: 5, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 1, rainbowArrows: 8, counter: null },
+  { id: 14, tier: '紧', maxColors: 5, minColors: 5, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'normal', mode: '新机制 · 震转反制', armor: 2, vines: 0, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 1, rainbowArrows: 8, counter: { type: 'autoRotate', thresholds: [0.4, 0.75] } },
+  { id: 15, tier: '峰', maxColors: 5, minColors: 5, tileSize: 8,  slots: 3, turns: 6, recalls: 1, diff: 'peak',   mode: '第3波峰 · 封印危局', armor: 2, vines: 0, frozen: 0, shields: 2, timers: 1, timerMult: 1.0, locked: [2], fog: null, rainbow: 0, counter: { type: 'sealSlot', thresholds: [0.35, 0.7], sealDuration: 2 } },
+  { id: 16, tier: '谷', maxColors: 4, minColors: 4, tileSize: 8,  slots: 3, turns: 8, recalls: 2, diff: 'easy',   mode: '旅途 · 树屋整备',   armor: 1, vines: 4, frozen: 0, shields: 0, timers: 0, locked: [], fog: null, rainbow: 1, rainbowArrows: 8, counter: null },
+  { id: 17, tier: '稳', maxColors: 5, minColors: 4, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'normal', mode: '策略 · 藤蔓锁格',   armor: 2, vines: 5, frozen: 0, shields: 0, timers: 0, locked: [0, 2], fog: null, rainbow: 1, rainbowArrows: 8, counter: null },
+  { id: 18, tier: '进', maxColors: 5, minColors: 4, tileSize: 8,  slots: 3, turns: 8, recalls: 2, diff: 'normal', mode: '策略 · 迷雾解球',   armor: 1, vines: 0, frozen: 0, shields: 0, timers: 1, timerMult: 1.25, locked: [], fog: 2, rainbow: 1, rainbowArrows: 8, counter: null },
+  { id: 19, tier: '紧', maxColors: 5, minColors: 5, tileSize: 8,  slots: 3, turns: 7, recalls: 2, diff: 'hard',   mode: '前哨 · 圣树封印',   armor: 2, vines: 0, frozen: 0, shields: 3, timers: 0, locked: [3], fog: null, rainbow: 1, rainbowArrows: 8, counter: { type: 'autoRotate', thresholds: [0.35, 0.7] } },
+  { id: 20, tier: '峰', maxColors: 5, minColors: 5, tileSize: 8,  slots: 3, turns: 8, recalls: 2, diff: 'boss',   mode: '第1章 Boss · 林冠决战', armor: 3, vines: 6, frozen: 0, shields: 3, timers: 1, timerMult: 1.1, locked: [0], fog: null, rainbow: 1, rainbowArrows: 8, counter: { type: 'mixed', thresholds: [0.35, 0.7], sealDuration: 2 } }
 ];
 
-// Procedural wave generator for Chapters 2..5 with distinctive chapter signature mechanics & fair solvability
+// Procedural wave generator for Chapters 2..5:
+// Monotonic chapter progression (Ch1 < Ch2 < Ch3 < Ch4 < Ch5) & crisp 5*N peaks
 function buildChapterConfigs(chapterId) {
   const baseId = (chapterId - 1) * 20;
   const tiers = ['谷', '稳', '进', '紧', '峰'];
@@ -416,60 +515,122 @@ function buildChapterConfigs(chapterId) {
     const isBoss = i === 19;
     const isPeak = pos === 4;
     const isEasy = pos === 0;
-    const isHard = pos >= 3 || (chapterId >= 4 && pos >= 2);
-    const tileSize = (chapterId === 2 && i < 3) ? 16 : 8;
-    // Keep 3 watchtowers across 4-5 color stages so strategy stays fair and fluid (never deadlocked by RNG queue depth)
+    const tileSize = (chapterId === 2 && i < 2) ? 16 : 8;
     const slots = 3;
-    const maxColors = isEasy ? 4 : (isHard || isPeak ? 5 : (wave >= 2 ? 5 : 4));
-    const turns = isBoss ? 13 : (chapterId === 5 ? 12 : (chapterId === 3 ? (isPeak ? 11 : 10) : (isPeak ? 8 : 7)));
-    const recalls = isBoss ? 3 : 2;
-    const diff = isEasy ? 'easy' : (isHard ? 'hard' : 'normal');
+    const maxColors = isEasy ? 4 : (pos >= 2 || isPeak ? 5 : (chapterId >= 4 ? 5 : 4));
+    const minColors = isPeak || isBoss || pos === 3 ? 5 : (pos === 2 && chapterId >= 3 ? 5 : 4);
+    const diff = isBoss ? 'boss' : (isPeak ? 'peak' : (isEasy ? 'easy' : (pos === 3 ? 'hard' : 'normal')));
 
+    let turns = 7;
+    let recalls = 2;
     let armor = pos >= 1 ? (isPeak ? 2 : 1) : 0;
     let vines = 0, frozen = 0, shields = 0, timers = 0, locked = [], fog = null, rainbow = 0, counter = null;
+    let rainbowArrows = 8;
+    let timerMult = 1.05;
+    let maxShieldsInLocked = 0;
+    let frontFreeze = false;
     let mode = '';
 
     if (chapterId === 2) {
-      fog = pos === 0 ? 2 : (isPeak ? 1 : (pos >= 2 ? 2 : null));
-      if (isBoss) { armor = 3; timers = 1; fog = 1; rainbow = 2; locked = [1]; counter = { type: 'mixed', thresholds: [0.35, 0.7], sealDuration: 2 }; mode = '第2章 Boss · 深海决战'; }
-      else if (isPeak) { timers = wave >= 2 ? 1 : 0; rainbow = 1; locked = wave >= 3 ? [2] : []; counter = wave >= 3 ? { type: 'sealSlot', thresholds: [0.4, 0.75], sealDuration: 2 } : null; mode = `第${wave}波峰 · 迷雾潮汐`; }
-      else { timers = (wave >= 3 && pos === 3) ? 1 : 0; rainbow = pos >= 2 ? 1 : 0; counter = (wave >= 3 && pos === 3) ? { type: 'autoRotate', thresholds: [0.45] } : null; mode = fog ? '雾海机制 · 潮汐迷雾' : '雾海远航 · 踏浪破阵'; }
-    } else if (chapterId === 3) {
-      shields = isEasy ? 3 : (isPeak ? 5 : 4);
-      locked = pos === 0 ? [] : (pos === 1 ? [0] : (pos === 2 ? [1, 2] : (isPeak ? [0, 3] : [3])));
-      if (isBoss) { armor = 3; shields = 4; timers = 1; locked = [0]; rainbow = 2; counter = { type: 'mixed', thresholds: [0.35, 0.7], sealDuration: 2 }; mode = '第3章 Boss · 沙海决战'; }
-      else if (isPeak) { timers = 1; rainbow = 2; counter = wave >= 2 ? { type: 'autoRotate', thresholds: [0.38, 0.72] } : null; mode = `第${wave}波峰 · 沙盾锁阵`; }
-      else { rainbow = pos >= 2 ? 1 : 0; counter = (wave >= 3 && pos === 3) ? { type: 'sealSlot', thresholds: [0.45], sealDuration: 2 } : null; mode = locked.length ? '沙海机制 · 方向盾锁格' : '沙海行军 · 破盾突围'; }
-    } else if (chapterId === 4) {
-      frozen = isEasy ? 4 : (isPeak ? 7 : 5);
-      timers = pos >= 2 ? 1 : 0;
-      if (isBoss) { armor = 3; frozen = 7; timers = 2; locked = [2]; rainbow = 2; counter = { type: 'mixed', thresholds: [0.33, 0.68], sealDuration: 2 }; mode = '第4章 Boss · 霜火决战'; }
-      else if (isPeak) { armor = 2; timers = 1; rainbow = 2; locked = wave >= 2 ? [1] : []; counter = { type: wave % 2 === 0 ? 'sealSlot' : 'autoRotate', thresholds: [0.38, 0.72], sealDuration: 2 }; mode = `第${wave}波峰 · 冰封拆弹`; }
-      else { rainbow = pos >= 2 ? 1 : 0; counter = (wave >= 3 && pos === 3) ? { type: 'autoRotate', thresholds: [0.45] } : null; mode = timers ? '霜火机制 · 冰封危机' : '雪峰行军 · 破冰清道'; }
-    } else if (chapterId === 5) {
-      vines = pos % 2 === 0 ? 4 : 0;
-      frozen = pos % 2 === 1 ? 5 : 0;
-      shields = pos >= 2 ? 4 : 0;
-      fog = (wave >= 2 && pos >= 3) ? 2 : null;
-      locked = pos >= 2 ? [pos % 4] : [];
-      timers = pos >= 2 ? 1 : 0;
-      rainbow = isPeak ? 2 : 1;
+      // 第 2 章·雾海群岛：浓雾为主，辅以轻度礁石护盾，整体稳步高于 Ch1（目标均分 14~16，Boss ~36）
+      turns = isBoss ? 8 : (isPeak ? 6 : (pos === 3 ? 8 : 7));
+      recalls = isBoss ? 2 : (isPeak ? 1 : 2);
+      fog = pos <= 1 ? 2 : 1;
+      shields = isBoss ? 4 : (isPeak ? 3 : (pos === 3 ? 1 : (pos === 2 ? 1 : 0)));
+      timerMult = isPeak ? 1.05 : 1.25;
       if (isBoss) {
-        armor = 3; frozen = 6; shields = 4; timers = 2; locked = [0, 3]; fog = 2; rainbow = 2;
-        counter = { type: 'mixed', thresholds: [0.3, 0.6, 0.85], sealDuration: 2 };
+        armor = 3; timers = 1; locked = [1]; rainbow = 0; maxShieldsInLocked = 1;
+        counter = { type: 'mixed', thresholds: [0.35, 0.7], sealDuration: 2 };
+        mode = '第2章 Boss · 深海决战';
+      } else if (isPeak) {
+        armor = 2; timers = 1; locked = wave === 2 ? [0, 2] : [wave % 4]; rainbow = 0; maxShieldsInLocked = 0;
+        counter = wave >= 2 ? { type: wave % 2 === 0 ? 'autoRotate' : 'sealSlot', thresholds: [0.4, 0.75], sealDuration: 2 } : null;
+        mode = `第${wave}波峰 · 迷雾潮汐`;
+      } else {
+        timers = (wave >= 3 && pos === 3) ? 1 : 0;
+        rainbow = pos >= 2 ? 1 : 0;
+        rainbowArrows = 8;
+        counter = (wave >= 3 && pos === 3) ? { type: 'autoRotate', thresholds: [0.45] } : null;
+        mode = fog ? '雾海机制 · 潮汐迷雾' : '雾海远航 · 踏浪破阵';
+      }
+    } else if (chapterId === 3) {
+      // 第 3 章·琥珀沙海：方向盾 + 锁定宫格，平滑谷/稳/进，做强波峰（目标均分 18~20，Boss ~44）
+      turns = isBoss ? 12 : (isPeak ? 8 : (pos === 2 ? 11 : 10));
+      recalls = isBoss ? 2 : (isPeak ? 2 : 2);
+      shields = isBoss ? 5 : (isPeak ? 5 : (pos === 3 ? 3 : (pos === 2 ? 2 : 1)));
+      locked = pos <= 1 ? [] : (pos === 2 ? [0] : (pos === 3 ? [3] : [0, 3]));
+      timerMult = 1.28;
+      if (isBoss) {
+        armor = 3; timers = 1; rainbow = 1; rainbowArrows = 8; maxShieldsInLocked = 1;
+        counter = { type: 'mixed', thresholds: [0.35, 0.7], sealDuration: 2 };
+        mode = '第3章 Boss · 沙海决战';
+      } else if (isPeak) {
+        armor = 2; timers = 1; rainbow = 0; maxShieldsInLocked = 1;
+        counter = wave >= 2 ? { type: wave % 2 === 0 ? 'autoRotate' : 'sealSlot', thresholds: [0.38, 0.72], sealDuration: 2 } : null;
+        mode = `第${wave}波峰 · 沙盾锁阵`;
+      } else {
+        rainbow = pos >= 1 && pos <= 3 ? 1 : 0;
+        rainbowArrows = 8;
+        counter = (wave >= 3 && pos === 3) ? { type: 'sealSlot', thresholds: [0.45], sealDuration: 2 } : null;
+        mode = locked.length ? '沙海机制 · 方向盾锁格' : '沙海行军 · 破盾突围';
+      }
+    } else if (chapterId === 4) {
+      // 第 4 章·霜火雪峰：前沿高密冰封 + 紧迫定时魔球 + 冰盾，稳步高于 Ch3（目标均分 21~24，Boss ~52）
+      frontFreeze = pos >= 2;
+      turns = isBoss ? 8 : (isPeak ? 6 : (pos >= 2 ? 7 : 8));
+      recalls = isBoss ? 1 : (isPeak ? 1 : 2);
+      frozen = isBoss ? 14 : (isPeak ? 14 : (pos === 3 ? 10 : (pos === 2 ? 8 : 6)));
+      shields = isBoss ? 5 : (isPeak ? 5 : (pos === 3 ? 4 : (pos === 2 ? 2 : (pos === 1 ? 1 : 0))));
+      locked = pos <= 1 ? [] : (pos === 2 ? [1] : (pos === 3 ? [3] : [0, 2]));
+      fog = isPeak || isBoss ? 2 : null;
+      timers = isBoss ? 2 : (pos >= 2 ? 1 : 0);
+      timerMult = isBoss ? 1.15 : (isPeak ? 1.0 : 1.28);
+      if (isBoss) {
+        armor = 3; locked = [0, 2]; rainbow = 0; maxShieldsInLocked = 1;
+        counter = { type: 'mixed', thresholds: [0.33, 0.68], sealDuration: 2 };
+        mode = '第4章 Boss · 霜火决战';
+      } else if (isPeak) {
+        armor = 2; rainbow = 0; maxShieldsInLocked = 1;
+        counter = { type: wave % 2 === 0 ? 'sealSlot' : 'autoRotate', thresholds: [0.38, 0.72], sealDuration: 2 };
+        mode = `第${wave}波峰 · 冰封解球`;
+      } else {
+        rainbow = pos === 2 || pos === 3 ? 1 : 0;
+        rainbowArrows = 8;
+        counter = (wave >= 2 && pos === 3) ? { type: 'autoRotate', thresholds: [0.45] } : null;
+        mode = timers ? '霜火机制 · 冰封危机' : '雪峰行军 · 破冰清道';
+      }
+    } else if (chapterId === 5) {
+      // 第 5 章·暗夜王城：全机制融合的终章巅峰；L100 最终魔王为全游断层最高难压轴战
+      frontFreeze = isPeak || isBoss;
+      turns = isBoss ? 8 : (isPeak ? 8 : (pos === 3 ? 12 : (pos === 2 ? 10 : 9)));
+      recalls = isBoss ? 1 : (isPeak ? 1 : 2);
+      vines = pos % 2 === 0 ? (isPeak ? 8 : 6) : 0;
+      frozen = pos % 2 === 1 ? (isPeak ? 8 : 6) : 0;
+      shields = isBoss ? 6 : (isPeak ? 5 : (pos === 3 ? 1 : 2));
+      fog = pos >= 3 ? 2 : (pos >= 1 ? 2 : null);
+      locked = pos === 0 ? [] : (pos === 1 ? [0] : (pos === 2 ? [1] : (pos === 3 ? [3] : (isBoss ? [0, 1, 3] : [0, 3]))));
+      timers = isBoss ? 2 : (pos >= 2 ? 1 : 0);
+      timerMult = isBoss ? 0.85 : (isPeak ? 1.15 : 1.65);
+      if (isBoss) {
+        armor = 3; vines = 8; frozen = 10; fog = 1; rainbow = 0; maxShieldsInLocked = 2;
+        counter = { type: 'mixed', thresholds: [0.22, 0.45, 0.68, 0.86], sealDuration: 3 };
         mode = '最终 Boss · 深渊魔王决战';
       } else if (isPeak) {
-        armor = 3; timers = 1; counter = { type: 'mixed', thresholds: [0.36, 0.72], sealDuration: 2 };
+        armor = 3; fog = 1; rainbow = 0; maxShieldsInLocked = 2;
+        counter = { type: 'mixed', thresholds: [0.36, 0.72], sealDuration: 2 };
         mode = `暗夜第${wave}波峰 · 终章试炼`;
       } else {
+        rainbow = 1;
+        rainbowArrows = pos === 3 ? 10 : 8;
         counter = pos === 3 ? { type: wave % 2 === 0 ? 'sealSlot' : 'autoRotate', thresholds: [0.42], sealDuration: 2 } : null;
         mode = '暗夜王城 · 全技融合';
       }
     }
 
     configs.push({
-      id, tier, maxColors, tileSize, slots, turns, recalls, diff, mode,
-      armor, vines, frozen, shields, timers, locked, fog, rainbow, counter
+      id, tier, maxColors, minColors, tileSize, slots, turns, recalls, diff, mode,
+      armor, vines, frozen, shields, timers, timerMult, locked, fog, rainbow, rainbowArrows,
+      maxShieldsInLocked, frontFreeze, counter
     });
   }
   return configs;
@@ -507,17 +668,17 @@ function buildGuides(cfg) {
     ];
   }
   if (id === 10) return [{ action: 'ack', focus: 'queue:0', text: '【第 2 波精英关·队列迷雾】后排弓手被迷雾遮挡，派走前排才会揭晓，请留好箭楼空位！' }];
-  if (id === 12) return [{ action: 'ack', focus: 'board', text: '【新机制·倒计时炸弹】带红字倒计时的大块每次派兵或旋转会 -1，归零即引爆失败，务必优先拆除！' }];
+  if (id === 12) return [{ action: 'ack', focus: 'board', text: '【新机制·定时魔球】带红字倒计时的大块每次派兵或旋转会 -1，归零即触发失败，务必优先清除！' }];
   if (id === 14) return [{ action: 'ack', focus: 'board', text: '【新机制·怪物反制】清除进度达 40% 与 75% 时，守卫怪会发动技能自动震转一个宫格！' }];
-  if (id === 15) return [{ action: 'ack', focus: 'board', text: '【第 3 波精英关·封印箭楼】暗影林蛛达进度阈值时会封印 1 座箭楼 2 回合，留好容错优先拆弹！' }];
+  if (id === 15) return [{ action: 'ack', focus: 'board', text: '【第 3 波精英关·封印箭楼】暗影林蛛达进度阈值时会封印 1 座箭楼 2 回合，留好容错优先解除定时魔球！' }];
   if (id === 20) return [{ action: 'ack', focus: 'board', text: '【第 1 章最终决战】林冠巨怪交替触发震转与封印！善用彩虹弓手与旋转破局，救出晨露公主！' }];
   // Chapters 2..5 thematic chapter openers & bosses
   if (id === 21) return [{ action: 'ack', focus: 'queue:0', text: '【第 2 章·雾海群岛】海雾笼罩了待命后排！派走前排才会显现后续弓手，合理留出箭楼空位！' }];
-  if (id === 40) return [{ action: 'ack', focus: 'board', text: '【第 2 章决战·深海章鱼王】浓雾、炸弹与反制齐袭！稳住节奏救出潮汐公主·赛琳！' }];
+  if (id === 40) return [{ action: 'ack', focus: 'board', text: '【第 2 章决战·深海章鱼王】浓雾、定时魔球与反制齐袭！稳住节奏救出潮汐公主·赛琳！' }];
   if (id === 41) return [{ action: 'ack', focus: 'board', text: '【第 3 章·琥珀沙海】炽热沙海布满方向护盾与锁定宫格！巧用外圈整转，让护盾开口朝下击破！' }];
   if (id === 60) return [{ action: 'ack', focus: 'board', text: '【第 3 章决战·黄金狮身兽】多重方向盾与双锁宫格护体！活用外圈整转救出日曜公主·莎拉！' }];
   if (id === 61) return [{ action: 'ack', focus: 'board', text: '【第 4 章·霜火雪峰】新机制「冰封方块」！晶蓝冰块无法直接射中，清除其相邻方块即可破冰解冻！' }];
-  if (id === 80) return [{ action: 'ack', focus: 'board', text: '【第 4 章决战·冰火双头龙】极寒冰封与双定时炸弹交织！争分夺秒救出霜雪公主·芙蕾！' }];
+  if (id === 80) return [{ action: 'ack', focus: 'board', text: '【第 4 章决战·冰火双头龙】极寒冰封与双定时魔球交织！争分夺秒救出霜雪公主·芙蕾！' }];
   if (id === 81) return [{ action: 'ack', focus: 'board', text: '【第 5 章·暗夜王城】最终决战之地！前四章所有机制在此融合，向着星辉公主与深渊魔王进军！' }];
   if (id === 100) return [{ action: 'ack', focus: 'board', text: '【最终决战·深渊魔王】最后一位公主就在眼前！击溃魔王的全部防线，迎接星辉王国的破晓凯旋！' }];
   return [];
@@ -555,16 +716,25 @@ function main() {
       const boardPng = decodePNG(fs.readFileSync(boardPath));
       const { rows, palette } = mergeSimilarColors(boardPng.rgba, boardPng.width, boardPng.height, {
         maxColors: cfg.maxColors,
+        minColors: cfg.minColors || 3,
         minDist: cfg.maxColors <= 3 ? 105 : 86,
-        minPixels: 6
+        minPixels: (cfg.minColors || 3) >= 5 ? 5 : 6
       });
 
       const customMonster = path.join(srcCustomMonstersDir, `${idStr}.png`);
       const monsterSrcPath = fs.existsSync(customMonster) ? customMonster : path.join(srcMonstersDir, `${idStr}.png`);
       const monsterRelPath = `assets/monsters/${ch.slug}/${idStr}.png`;
-      fs.copyFileSync(monsterSrcPath, path.join(root, monsterRelPath));
+      const dstMonsterPath = path.join(root, monsterRelPath);
+      if (!fs.existsSync(dstMonsterPath)) fs.copyFileSync(monsterSrcPath, dstMonsterPath);
 
       const occupied = new Set();
+      const totalBoardPixels = rows.join('').replace(/[.-]/g, '').length;
+      const isTinyPeak = cfg.tier === '峰' && !cfg.isChapterBoss && totalBoardPixels < 110;
+
+      // 先为定时魔球预留地块（优先中段 2×2，兜底 2×1/1×2），避免被护甲块抢光导致 Boss 丢失定时魔球。
+      const timerRects = cfg.timers > 0
+        ? findSameColorBlocks(rows, cfg.tileSize, cfg.timers, [[2, 2], [2, 1], [1, 2]], occupied, { preferMid: true })
+        : [];
 
       const armorRects = cfg.armor > 0
         ? findSameColorBlocks(rows, cfg.tileSize, cfg.armor, [[3, 3], [2, 3], [3, 2], [2, 2]], occupied)
@@ -577,18 +747,21 @@ function main() {
 
       const queueResult = buildQueues(rows, armorGroups, {
         difficulty: cfg.diff,
-        rainbowCount: cfg.rainbow
+        rainbowCount: cfg.rainbow,
+        rainbowArrows: cfg.rainbowArrows || 8,
+        rainbowAtHead: Boolean(cfg.rainbowAtHead)
       });
       const totalArchers = queueResult.queues.reduce((sum, q) => sum + q.length, 0);
 
-      // Fair countdown timers: scale dynamically with archer count + depth so player always has a fair tactical path
-      const timerRects = cfg.timers > 0
-        ? findSameColorBlocks(rows, cfg.tileSize, cfg.timers, [[2, 2]], occupied)
-        : [];
+      // 小棋盘波峰（如 72 像素的 L90）等比例收紧旋转步数与定时步数，保证终章波峰张力
+      const effectiveTurns = isTinyPeak ? Math.max(4, Math.round(cfg.turns * 0.5)) : cfg.turns;
+
+      // 按总弓手数与所在深度动态校准定时魔球步数：有真实压迫感但保证公平可解
       const timerGroups = timerRects.map((g, gi) => {
-        const depthBonus = g.y < 10 ? 5 : 0;
-        const chBonus = ch.id === 5 ? 10 : 2;
-        const baseTimer = Math.max(16, Math.round(totalArchers * 1.2) + depthBonus + chBonus + (cfg.id % 20 === 0 ? 3 : 0));
+        const depthBonus = g.y < 8 ? 6 : (g.y <= 11 ? 3 : 0);
+        const mult = cfg.timerMult || 1.12;
+        const minBase = isTinyPeak ? 12 : 15;
+        const baseTimer = Math.max(minBase, Math.round(totalArchers * mult) + (isTinyPeak ? 0 : depthBonus) + (gi * 3));
         return {
           id: `t${gi + 1}`,
           x: g.x, y: g.y, w: g.w, h: g.h, color: g.color,
@@ -598,15 +771,15 @@ function main() {
 
       const shields = [];
       if (cfg.shields > 0) {
-        const exposed = findExposedCells(rows, occupied);
-        for (let i = 0; i < Math.min(cfg.shields, exposed.length); i++) {
-          shields.push([exposed[i].x, exposed[i].y, 'E']);
-          occupied.add(`${exposed[i].x},${exposed[i].y}`);
+        const picked = findShieldCandidates(rows, cfg.tileSize, cfg.locked, cfg.shields, occupied, cfg.maxShieldsInLocked || 0);
+        for (const cell of picked) {
+          shields.push([cell.x, cell.y, 'E']);
+          occupied.add(`${cell.x},${cell.y}`);
         }
       }
 
       const vines = cfg.vines > 0 ? findInteriorCandidates(rows, cfg.vines, occupied) : [];
-      const frozen = cfg.frozen > 0 ? findInteriorCandidates(rows, cfg.frozen, occupied) : [];
+      const frozen = cfg.frozen > 0 ? findInteriorCandidates(rows, cfg.frozen, occupied, { frontBias: Boolean(cfg.frontFreeze) }) : [];
 
       catCounters[storyItem.category] = (catCounters[storyItem.category] || 0) + 1;
       const catCode = `${storyItem.category.slice(0, 3).toUpperCase()}-${String(catCounters[storyItem.category]).padStart(2, '0')}`;
@@ -639,7 +812,7 @@ function main() {
         pixelScale: 1,
         tileSize: cfg.tileSize,
         slots: cfg.slots,
-        turns: cfg.turns,
+        turns: effectiveTurns,
         recalls: cfg.recalls,
         canRotate: true,
         palette,

@@ -5,8 +5,11 @@
   const SAMPLE_RATE = 11025;
   const cachedPaths = {};
   const lastPlayed = {};
+  const sfxPools = {};
+  const sfxCursor = {};
   let bgmCtx = null;
   let initialized = false;
+  let suspendedBySystem = false;
 
   function buildWavBuffer(notes) {
     const totalSamples = Math.max(1, Math.floor(notes.reduce((s, n) => s + n.dur, 0) * SAMPLE_RATE));
@@ -128,6 +131,33 @@
     }
   }
 
+  function acquireSfxInstance(name, src, volume) {
+    const poolSize = (name === 'hit' || name === 'shoot') ? 4 : 2;
+    let pool = sfxPools[name];
+    if (!pool) {
+      pool = [];
+      sfxPools[name] = pool;
+      sfxCursor[name] = 0;
+    }
+    if (pool.length < poolSize) {
+      const audio = wx.createInnerAudioContext();
+      audio.src = src;
+      audio.volume = volume;
+      audio.onError?.(() => {});
+      pool.push(audio);
+      return audio;
+    }
+    const idx = sfxCursor[name] % pool.length;
+    sfxCursor[name] = (idx + 1) % pool.length;
+    const audio = pool[idx];
+    audio.volume = volume;
+    try {
+      audio.stop?.();
+      audio.seek?.(0);
+    } catch (_) {}
+    return audio;
+  }
+
   function playSfx(name, settings) {
     if (!settings || !settings.sfx || !SFX_RECIPES[name]) return;
     if (typeof wx === 'undefined' || !wx.createInnerAudioContext) return;
@@ -138,19 +168,28 @@
     try {
       const src = ensureSoundFile(name);
       if (!src) return;
-      const audio = wx.createInnerAudioContext();
-      audio.src = src;
-      audio.volume = name === 'hit' || name === 'shoot' ? 0.55 : 0.75;
-      audio.onEnded(() => { try { audio.destroy(); } catch (_) {} });
-      audio.onError(() => { try { audio.destroy(); } catch (_) {} });
+      const volume = name === 'hit' || name === 'shoot' ? 0.55 : 0.75;
+      const audio = acquireSfxInstance(name, src, volume);
       audio.play();
     } catch (_) {}
+  }
+
+  function clearSfxPools() {
+    for (const key of Object.keys(sfxPools)) {
+      const pool = sfxPools[key];
+      if (Array.isArray(pool)) {
+        pool.forEach((a) => { try { a.destroy?.(); } catch (_) {} });
+      }
+      delete sfxPools[key];
+      delete sfxCursor[key];
+    }
   }
 
   function syncBgm(settings) {
     if (typeof wx === 'undefined' || !wx.createInnerAudioContext) return;
     try {
       if (!settings || !settings.bgm) {
+        suspendedBySystem = false;
         if (bgmCtx) bgmCtx.pause();
         return;
       }
@@ -162,9 +201,26 @@
         bgmCtx.loop = true;
         bgmCtx.volume = 0.35;
       }
+      suspendedBySystem = false;
       if (!initialized) initialized = true;
       bgmCtx.play();
     } catch (_) {}
+  }
+
+  function pauseBgm() {
+    try {
+      if (bgmCtx) {
+        suspendedBySystem = true;
+        bgmCtx.pause();
+      }
+    } catch (_) {}
+  }
+
+  function resumeBgm(settings) {
+    if (!suspendedBySystem) return;
+    suspendedBySystem = false;
+    if (!settings || !settings.bgm) return;
+    syncBgm(settings);
   }
 
   function vibrate(type, settings) {
@@ -175,7 +231,7 @@
     } catch (_) {}
   }
 
-  const audioApi = { playSfx, syncBgm, vibrate };
+  const audioApi = { playSfx, syncBgm, pauseBgm, resumeBgm, clearSfxPools, vibrate };
   if (typeof module === 'object' && module.exports) module.exports = audioApi;
   else if (typeof window !== 'undefined') window.PrincessAudio = audioApi;
 }());

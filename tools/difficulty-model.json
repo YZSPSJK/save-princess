@@ -1,0 +1,63 @@
+{
+  "seed": 42,
+  "trialsPerProfile": 20,
+  "strategies": [0, 1, 2, 3, 4, 5],
+  "stepLimit": 120,
+  "scoreWeights": {
+    "fail": 0.65,
+    "tension": 0.35
+  },
+  "profiles": [
+    {
+      "name": "expert",
+      "weight": 0.25,
+      "bombAwareness": 0.95,
+      "wildBias": -15,
+      "mistakeDeployChance": 0.03,
+      "suboptimalMatchChance": 0.10,
+      "digBeforeRotateChance": 0.08,
+      "rotateInspectRatio": 1.0,
+      "suboptimalRotateChance": 0.12,
+      "wastedRotateChance": 0.0,
+      "blindRotateChance": 0.75
+    },
+    {
+      "name": "normal",
+      "weight": 0.40,
+      "bombAwareness": 0.75,
+      "wildBias": 5,
+      "mistakeDeployChance": 0.10,
+      "suboptimalMatchChance": 0.30,
+      "digBeforeRotateChance": 0.30,
+      "rotateInspectRatio": 0.80,
+      "suboptimalRotateChance": 0.35,
+      "wastedRotateChance": 0.05,
+      "blindRotateChance": 0.65
+    },
+    {
+      "name": "casual",
+      "weight": 0.35,
+      "bombAwareness": 0.50,
+      "wildBias": 20,
+      "mistakeDeployChance": 0.18,
+      "suboptimalMatchChance": 0.50,
+      "digBeforeRotateChance": 0.50,
+      "rotateInspectRatio": 0.60,
+      "suboptimalRotateChance": 0.55,
+      "wastedRotateChance": 0.10,
+      "blindRotateChance": 0.55
+    }
+  ],
+  "checkWavePeaks": true,
+  "strictWavePeaks": true,
+  "scoreRanges": {
+    "序": [0, 10],
+    "谷": [0, 22],
+    "稳": [0, 42],
+    "进": [0, 42],
+    "紧": [4, 48],
+    "峰": [10, 68],
+    "boss": [25, 70],
+    "finale": [70, 92]
+  }
+}
