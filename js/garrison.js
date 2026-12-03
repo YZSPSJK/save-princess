@@ -3,6 +3,7 @@
 
   const isModule = typeof module === 'object' && module.exports;
   const { palette, getTone, climbTime, descentTime, mealTime, archerBadge, paintArcher, drawArcherFast } = isModule ? require('./puzzle.js') : window.PrincessPuzzle;
+  const Theme = isModule ? require('./storybook-theme.js') : window.StorybookTheme;
   const fortWidth = 360;
   const fortHeight = 116;
   const position = (slot, count) => {
@@ -24,12 +25,19 @@
     ctx.fillText(value, x, y);
   }
 
-  function drawMasonry(ctx, count, sealedSlots) {
-    // Seamless sunlit grass strip blending directly with landscape lawn (no hard dark bar)
-    rect(ctx, '#6cc273', 0, 91, 360, 19);
-    rect(ctx, '#81d484', 0, 91, 360, 2);
+  const TURF_PALETTE = {
+    1: ['#6bc768', '#98e88e'],
+    2: ['#ebcb86', '#fff0c2'],
+    3: ['#de9f4e', '#f7cf88'],
+    4: ['#cde4f5', '#ffffff'],
+    5: ['#4b4e87', '#7b7ec4']
+  };
 
-    // Draw each slot as its own standalone, clearly separated pixel-art Watchtower!
+  function drawMasonry(ctx, count, sealedSlots, chapter = 1) {
+    const [turfMain, turfRim] = TURF_PALETTE[chapter] || TURF_PALETTE[1];
+    rect(ctx, turfMain, 0, 91, 360, 19);
+    rect(ctx, turfRim, 0, 91, 360, 2);
+
     const towerW = 46;
     const towerH = 74;
     for (let slot = 0; slot < count; slot++) {
@@ -38,10 +46,16 @@
       const ty = 22;
       const sealed = sealedSlots && sealedSlots[slot] > 0;
 
-      // Soft ground shadow under tower
+      // Soft oval shadow under watchtower
       ctx.save();
-      ctx.fillStyle = 'rgba(42, 76, 46, 0.32)';
-      ctx.fillRect(tx + 3, 93, towerW - 6, 4);
+      ctx.fillStyle = 'rgba(34, 24, 16, 0.24)';
+      if (typeof ctx.ellipse === 'function') {
+        ctx.beginPath();
+        ctx.ellipse(cx, 94, towerW * 0.44, 3.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(tx + 3, 93, towerW - 6, 4);
+      }
       ctx.restore();
 
       const img = getCampSprite('tower');
@@ -50,8 +64,14 @@
         ctx.imageSmoothingEnabled = false;
         ctx.drawImage(img, tx, ty, towerW, towerH);
         ctx.restore();
+      } else if (Theme) {
+        // Storybook stone & warm timber watchtower fallback
+        Theme.fillRound(ctx, tx + 4, ty + 20, towerW - 8, 54, 5, '#efe3cc');
+        Theme.strokeRound(ctx, tx + 4, ty + 20, towerW - 8, 54, 5, '#7a5838', 1.5);
+        Theme.fillRound(ctx, tx, ty + 6, towerW, 17, 5, '#d98236');
+        Theme.strokeRound(ctx, tx, ty + 6, towerW, 17, 5, '#703b10', 1.5);
+        Theme.fillRound(ctx, cx - 6, ty + 54, 12, 20, 5, '#5c3d24');
       } else {
-        // Fallback crisp standalone watchtower
         rect(ctx, '#b9a68d', tx + 4, ty + 24, towerW - 8, 50);
         rect(ctx, '#e3d5be', tx + 6, ty + 26, towerW - 12, 46);
         rect(ctx, '#c77c3b', tx, ty + 6, towerW, 20);
@@ -59,23 +79,30 @@
         rect(ctx, '#6e523e', cx - 6, ty + 54, 12, 20);
       }
 
-      // Subtle slot number tag on grass right under tower so each tower is unmistakable
-      rect(ctx, '#3d2817', cx - 7, 94, 14, 11);
-      rect(ctx, '#fff7e6', cx - 6, 95, 12, 9);
-      label(ctx, String(slot + 1), cx, 99.5, '#6e4016', 8.5);
+      // Rounded wooden slot badge under tower
+      if (Theme) {
+        Theme.fillRound(ctx, cx - 8, 93.5, 16, 12, 5, '#fff8e8');
+        Theme.strokeRound(ctx, cx - 8, 93.5, 16, 12, 5, '#9e6b36', 1.2);
+        Theme.drawStyledText(ctx, String(slot + 1), cx, 99.8, 8.8, '#6e4016');
+      } else {
+        rect(ctx, '#3d2817', cx - 7, 94, 14, 11);
+        rect(ctx, '#fff7e6', cx - 6, 95, 12, 9);
+        label(ctx, String(slot + 1), cx, 99.5, '#6e4016', 8.5);
+      }
 
       if (sealed) {
         ctx.save();
-        ctx.fillStyle = 'rgba(90, 26, 52, 0.65)';
-        ctx.fillRect(tx + 2, ty + 4, towerW - 4, 24);
-        ctx.strokeStyle = '#ff9eb5';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(tx + 6, ty + 7); ctx.lineTo(tx + towerW - 6, ty + 25);
-        ctx.moveTo(tx + towerW - 6, ty + 7); ctx.lineTo(tx + 6, ty + 25);
-        ctx.stroke();
-        rect(ctx, '#5c1834', cx - 12, ty + 10, 24, 13);
-        label(ctx, `封${sealedSlots[slot]}`, cx, ty + 16.5, '#fff2f5', 9);
+        if (Theme) {
+          Theme.fillRound(ctx, tx + 2, ty + 4, towerW - 4, 24, 6, 'rgba(84, 24, 52, 0.72)');
+          Theme.strokeRound(ctx, tx + 2, ty + 4, towerW - 4, 24, 6, '#ffa6be', 1.6);
+          Theme.fillRound(ctx, cx - 14, ty + 9, 28, 14, 6, '#5c1834');
+          Theme.drawStyledText(ctx, `封${sealedSlots[slot]}`, cx, ty + 16, 9, '#fff2f5');
+        } else {
+          ctx.fillStyle = 'rgba(90, 26, 52, 0.65)';
+          ctx.fillRect(tx + 2, ty + 4, towerW - 4, 24);
+          rect(ctx, '#5c1834', cx - 12, ty + 10, 24, 13);
+          label(ctx, `封${sealedSlots[slot]}`, cx, ty + 16.5, '#fff2f5', 9);
+        }
         ctx.restore();
       }
     }
@@ -257,14 +284,23 @@
       const badge = archerBadge(soldier);
       const tone = getTone(run, soldier.color);
       const pill = badge ? `${badge}${soldier.count}` : `${soldier.count}`;
-      rect(ctx, '#3d2817', x - 12, y - 34, 24, 12);
-      rect(ctx, tone.main, x - 11, y - 33, 22, 10);
-      label(ctx, pill, x, y - 28, tone.text || '#fff8ec', 8.5);
+      if (Theme) {
+        Theme.fillRound(ctx, x - 13, y - 35, 26, 13, 6.5, tone.main);
+        Theme.strokeRound(ctx, x - 13, y - 35, 26, 13, 6.5, '#3d2510', 1.3);
+        Theme.drawStyledText(ctx, pill, x, y - 28.2, 9, '#fffdf7', {
+          stroke: '#361e0c',
+          strokeWidth: 2.2
+        });
+      } else {
+        rect(ctx, '#3d2817', x - 12, y - 34, 24, 12);
+        rect(ctx, tone.main, x - 11, y - 33, 22, 10);
+        label(ctx, pill, x, y - 28, tone.text || '#fff8ec', 8.5);
+      }
     }
   }
 
   function paintGarrison(ctx, run, now) {
-    drawMasonry(ctx, run.walls.length, run.sealedSlots);
+    drawMasonry(ctx, run.walls.length, run.sealedSlots, run.level?.chapter || 1);
     drawCamp(ctx, run.camps[1] || [], now, run);
     run.walls.forEach((soldier, slot) => {
       if (soldier) paintSoldier(ctx, soldier, slot, run.walls.length, now, run);
@@ -283,20 +319,62 @@
       const x = from.x + (to.x - from.x) * t;
       const y = from.y + (to.y - from.y) * t - 52 * t * (1 - t);
       const tone = getTone(run, arrow.color);
+
+      // Luminous fairy-tale comet trail behind flying arrow
+      if (typeof ctx.arc === 'function') {
+        ctx.save();
+        for (let k = 1; k <= 4; k++) {
+          const pt = Math.max(0, t - k * 0.055);
+          const tx = from.x + (to.x - from.x) * pt;
+          const ty = from.y + (to.y - from.y) * pt - 52 * pt * (1 - pt);
+          ctx.globalAlpha = (1 - k / 5) * 0.58;
+          ctx.fillStyle = arrow.type === 'bomb'
+            ? '#ffb366'
+            : (arrow.type === 'pierce' ? '#b8f2ff' : (k % 2 === 0 ? tone.light : '#fffbe0'));
+          ctx.beginPath();
+          ctx.arc(tx, ty, (5 - k) * 0.95, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(Math.atan2(to.y - from.y - 52 * (1 - 2 * t), to.x - from.x));
       if (arrow.type === 'bomb') {
-        rect(ctx, '#ff944d', -16, -3, 14, 6);
-        rect(ctx, '#fff0a8', -4, -3, 6, 6);
+        if (Theme) {
+          Theme.fillRound(ctx, -16, -3.5, 15, 7, 3.5, '#ff883b');
+          Theme.fillRound(ctx, -5, -4, 8, 8, 4, '#fff4a8');
+        } else {
+          rect(ctx, '#ff944d', -16, -3, 14, 6);
+          rect(ctx, '#fff0a8', -4, -3, 6, 6);
+        }
       } else if (arrow.type === 'pierce') {
-        rect(ctx, '#c3f2ff', -22, -2, 24, 4);
-        rect(ctx, '#ffffff', -6, -1, 8, 2);
+        if (Theme) {
+          Theme.fillRound(ctx, -22, -2.2, 25, 4.4, 2.2, '#b0eeff');
+          Theme.fillRound(ctx, -6, -1.3, 9, 2.6, 1.3, '#ffffff');
+        } else {
+          rect(ctx, '#c3f2ff', -22, -2, 24, 4);
+          rect(ctx, '#ffffff', -6, -1, 8, 2);
+        }
       } else {
-        rect(ctx, '#36263d', -20, -2, 19, 4);
-        rect(ctx, '#d9b280', -20, -1, 16, 2);
-        rect(ctx, tone.light, -7, -2, 5, 4);
-        rect(ctx, '#fff7d7', -2, -1, 4, 2);
+        rect(ctx, '#5c3a1e', -19, -1.6, 16, 3.2);
+        rect(ctx, '#f0c98d', -18, -0.9, 14, 1.8);
+        rect(ctx, tone.light, -19, -3.2, 5, 6.4);
+        if (typeof ctx.beginPath === 'function') {
+          ctx.fillStyle = tone.main;
+          ctx.strokeStyle = '#fff9e6';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(-3, -3.8);
+          ctx.lineTo(4.5, 0);
+          ctx.lineTo(-3, 3.8);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          rect(ctx, '#fff7d7', -2, -1, 4, 2);
+        }
       }
       ctx.restore();
     }
@@ -307,10 +385,26 @@
       const tone = getTone(run, impact.color);
       ctx.save();
       ctx.globalAlpha = Math.max(0, 1 - t);
-      const spread = impact.splash ? 14 : (impact.crack ? 6 : 9);
-      const color = impact.splash ? '#ffb969' : (impact.crack ? '#e8eef5' : tone.light);
-      for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-        rect(ctx, color, x + dx * (3 + spread * t), y + dy * (3 + spread * t), impact.splash ? 4 : 3, impact.splash ? 4 : 3);
+      const spread = impact.splash ? 16 : (impact.crack ? 7 : 10);
+      const color = impact.splash ? '#ffb969' : (impact.crack ? '#eef5fc' : tone.light);
+      if (typeof ctx.arc === 'function') {
+        ctx.strokeStyle = '#fffbe6';
+        ctx.lineWidth = 1.6 * (1 - t);
+        ctx.beginPath();
+        ctx.arc(x, y, 3 + spread * t * 0.9, 0, Math.PI * 2);
+        ctx.stroke();
+        for (let i = 0; i < 6; i++) {
+          const ang = (Math.PI * i) / 3 + 0.3;
+          const dist = 2 + spread * t;
+          ctx.fillStyle = i % 2 === 0 ? color : '#fffdf0';
+          ctx.beginPath();
+          ctx.arc(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, (impact.splash ? 2.6 : 2) * (1 - t * 0.4), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+          rect(ctx, color, x + dx * (3 + spread * t), y + dy * (3 + spread * t), 3, 3);
+        }
       }
       ctx.restore();
     }

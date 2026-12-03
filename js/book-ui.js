@@ -1,6 +1,9 @@
 (function () {
   'use strict';
 
+  const isModule = typeof module === 'object' && module.exports;
+  const Theme = isModule ? require('./storybook-theme.js') : (typeof window !== 'undefined' ? window.StorybookTheme : null);
+  const UIAssets = isModule ? require('./ui-assets.js') : (typeof window !== 'undefined' ? window.UIAssets : null);
   const SETTINGS_KEY = 'save_princess_settings_v1';
 
   // 微信小游戏合规与备案信息配置：取得备案号/软著号后填入下方字段即可自动在首页底栏与关于弹窗展示
@@ -347,42 +350,9 @@
     ctx.closePath();
   }
 
-  // 标准 CADPA 8+ 适龄提示徽章（绿色主体 + 底部白底黑字“适龄提示”）
+  // 按原比例显示标准 CADPA 8+ 适龄提示标识。
   function drawCadpaAgeBadge(ctx, x, y, w, h) {
-    ctx.save();
-    // Subtle shadow
-    ctx.fillStyle = 'rgba(20, 32, 24, 0.22)';
-    fillRoundRect(ctx, x + 1, y + 2, w, h, 7);
-    ctx.fill();
-
-    // Outer white frame
-    ctx.fillStyle = '#ffffff';
-    fillRoundRect(ctx, x, y, w, h, 7);
-    ctx.fill();
-    ctx.strokeStyle = '#32993d';
-    ctx.lineWidth = 1.4;
-    ctx.stroke();
-
-    // Top green area (CADPA 8+ standard green)
-    const pad = 2.5;
-    const footerH = 14;
-    const topH = h - pad * 2 - footerH;
-    ctx.fillStyle = '#3eb249';
-    fillRoundRect(ctx, x + pad, y + pad, w - pad * 2, topH, 4.5);
-    ctx.fill();
-
-    // "8+" centered bold white
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 19px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(COMPLIANCE_INFO.ageRating, x + w / 2 + 0.5, y + pad + topH / 2 + 1);
-
-    // Bottom "适龄提示"
-    ctx.fillStyle = '#243026';
-    ctx.font = 'bold 8.5px sans-serif';
-    ctx.fillText('适龄提示', x + w / 2, y + h - footerH / 2 - 1);
-    ctx.restore();
+    return UIAssets && UIAssets.drawContain(ctx, UIAssets.get('ageBadge8'), x + w / 2, y + h / 2, w, h);
   }
 
   function wrapLinesLocal(str, maxChars) {
@@ -417,90 +387,359 @@
     return -1;
   }
 
-  function drawHome(api, now) {
-    const { ctx, width, panel, text, button, sprite, hitAreas, paintCrown, paintArcher, drawArcherFast, paintPrincess, levels, completed, actions } = api;
-    const bob = Math.sin(now / 420) * 2.5;
-
-    // Top-left CADPA 8+ Age Rating Badge (interactive -> opens official notice modal)
-    const badgeX = 16;
-    const badgeY = 16;
-    const badgeW = 44;
-    const badgeH = 54;
-    drawCadpaAgeBadge(ctx, badgeX, badgeY, badgeW, badgeH);
-    hitAreas.push({
-      x: badgeX - 4, y: badgeY - 4, w: badgeW + 8, h: badgeH + 8,
-      bypassGuide: true,
-      action: actions.openAgeNotice
-    });
-
-    // Emblem + Title
-    panel(width / 2 - 28, 18, 56, 56, '#fff7e0', '#d99a38', 2);
-    paintCrown(sprite(width / 2 - 19, 27, 2.35));
-    text('拯救公主', width / 2, 95, 28, '#36200d', 'center', true);
-    panel(58, 114, 244, 21, 'rgba(255, 250, 238, 0.9)', '#d8ae74', 1.2);
-    text('星辉王国 · 童话绘本冒险', width / 2, 124.5, 11, '#8c5112', 'center', true);
-
-    // Storybook Stage Card
-    panel(24, 144, 312, 138, '#fffaf0', '#cfa26b', 2);
-    panel(34, 154, 292, 92, '#dff2fe', '#a9c9e2', 1.5);
-    panel(35, 216, 290, 29, '#6cc273');
-    panel(35, 231, 290, 14, '#5cb565');
-
-    // Archer & Princess lively vignette (fast offscreen cached archer)
-    if (typeof drawArcherFast === 'function') {
-      drawArcherFast(ctx, 64, 170 + bob, 16 * 3.5, 'B', 0, levels[0]);
-    } else {
-      paintArcher(sprite(64, 170 + bob, 3.5), 'B', 0, levels[0]);
-    }
-    text('✦', width / 2, 188, 18, '#e59a24', 'center', true);
-    paintPrincess(sprite(222, 160 - bob * 0.7, 2.1), levels[0], 0);
-
-    text(`冒险进度：已通关 ${completed.size} / ${levels.length} 关 · 收藏 ${completed.size} 项`, width / 2, 265, 11, '#7c5324', 'center', true);
-
-    // Primary Navigation Buttons: Smart 1-tap Continue / Prologue + Dual Shelf/Codex row
-    panel(34, 294, 292, 212, 'rgba(255, 250, 238, 0.94)', '#d8ae74', 1.5);
-
+  function getActiveHomeChapter(levels, completed) {
     const frontierIdx = findFrontierLevelIndex(levels, completed);
-    let primaryLabel = '章节书架 · 自由选关';
+    if (frontierIdx === -1) return 5;
+    const lvl = levels[frontierIdx];
+    if (!lvl || lvl.isPrologue) return 1;
+    return Math.max(1, Math.min(5, Number(lvl.chapter) || 1));
+  }
+
+  function isAreaPressed(uiState, x, y, w, h, now) {
+    const pr = uiState && uiState.pressedRect;
+    if (!pr || now >= (uiState.pressedUntil || 0)) return false;
+    return Math.abs(pr.x - x) < 1 && Math.abs(pr.y - y) < 1 && Math.abs(pr.w - w) < 1;
+  }
+
+  function drawGroundShadow(ctx, cx, cy, rx, ry, alpha = 0.28) {
+    ctx.save();
+    ctx.fillStyle = `rgba(22, 26, 18, ${alpha})`;
+    if (typeof ctx.ellipse === 'function') {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillRect(cx - rx, cy - ry, rx * 2, ry * 2);
+    }
+    ctx.restore();
+  }
+
+  function drawCornerIconBadge(ctx, iconImg, fallbackChar, label, x, y, size, action, hitAreas, uiState, now) {
+    const pressed = isAreaPressed(uiState, x, y, size, size + 14, now);
+    const dy = pressed ? 1.8 : 0;
+    const r = 11;
+    const capH = size - 2.5;
+
+    ctx.save();
+    if (Theme) {
+      if (!pressed) {
+        Theme.fillRound(ctx, x + 0.5, y + 3.5, size, capH, r, 'rgba(30, 18, 6, 0.26)');
+      }
+      Theme.fillRound(ctx, x, y + 2.5, size, capH, r, '#9e6828');
+      let fill = '#fffaf0';
+      if (typeof ctx.createLinearGradient === 'function') {
+        const g = ctx.createLinearGradient(x, y + dy, x, y + dy + capH);
+        g.addColorStop(0, '#fffdf7');
+        g.addColorStop(1, '#f3dfb8');
+        fill = g;
+      }
+      Theme.fillRound(ctx, x, y + dy, size, capH, r, fill);
+      Theme.strokeRound(ctx, x, y + dy, size, capH, r, '#8a5216', 1.5);
+      Theme.fillRound(ctx, x + 3, y + dy + 2, size - 6, capH * 0.32, 6, 'rgba(255, 255, 255, 0.5)');
+    } else {
+      ctx.fillStyle = '#fff8ea';
+      ctx.fillRect(x, y + dy, size, size);
+      ctx.strokeStyle = '#9e6828';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(x, y + dy, size, size);
+    }
+
+    if (UIAssets && iconImg) {
+      UIAssets.drawContain(ctx, iconImg, x + size / 2, y + dy + capH / 2, size - 10, capH - 10);
+    } else if (Theme) {
+      Theme.drawStyledText(ctx, fallbackChar, x + size / 2, y + dy + capH / 2, 16, '#6e3d0f');
+    }
+
+    if (Theme) {
+      Theme.drawStyledText(ctx, label, x + size / 2, y + size + 7, 9.5, '#fffdf5', {
+        stroke: 'rgba(36, 22, 8, 0.85)',
+        strokeWidth: 2.6
+      });
+    } else {
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 9.5px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, x + size / 2, y + size + 7);
+    }
+    ctx.restore();
+
+    hitAreas.push({ x, y, w: size, h: size + 14, bypassGuide: true, action });
+  }
+
+  function drawPrimaryHeroButton(ctx, title, subtitle, x, y, w, h, action, hitAreas, uiState, now) {
+    const pressed = isAreaPressed(uiState, x, y, w, h, now);
+    const dy = pressed ? 2.5 : 0;
+    const capH = h - 4;
+    const r = 16;
+
+    ctx.save();
+    if (Theme) {
+      if (!pressed) {
+        Theme.fillRound(ctx, x + 1, y + 6, w, capH, r, 'rgba(34, 22, 6, 0.28)');
+      }
+      // Deep amber 3D bottom lip
+      Theme.fillRound(ctx, x, y + 4, w, capH, r, '#a8510a');
+      let capFill = '#f8a825';
+      if (typeof ctx.createLinearGradient === 'function') {
+        const g = ctx.createLinearGradient(x, y + dy, x, y + dy + capH);
+        g.addColorStop(0, '#ffe478');
+        g.addColorStop(0.48, '#ffb638');
+        g.addColorStop(1, '#ec8518');
+        capFill = g;
+      }
+      Theme.fillRound(ctx, x, y + dy, w, capH, r, capFill);
+      Theme.strokeRound(ctx, x, y + dy, w, capH, r, '#7d3906', 2);
+      // Glossy top sheen
+      Theme.fillRound(ctx, x + 5, y + dy + 2.5, w - 10, capH * 0.34, 11, 'rgba(255, 255, 255, 0.44)');
+      // Main CTA headline
+      Theme.drawStyledText(ctx, title, x + w / 2, y + dy + (subtitle ? capH * 0.40 : capH * 0.52), 18, '#fffef7', {
+        stroke: '#6b2f04',
+        strokeWidth: 3.4,
+        shadowColor: 'rgba(60, 24, 2, 0.35)',
+        shadowDy: 1.5,
+        maxWidth: w - 24
+      });
+      if (subtitle) {
+        Theme.drawStyledText(ctx, subtitle, x + w / 2, y + dy + capH * 0.76, 10.2, '#fff6d8', {
+          stroke: 'rgba(102, 46, 6, 0.72)',
+          strokeWidth: 2,
+          maxWidth: w - 24
+        });
+      }
+    } else {
+      ctx.fillStyle = '#f5a623';
+      ctx.fillRect(x, y + dy, w, capH);
+    }
+    ctx.restore();
+
+    hitAreas.push({ x, y, w, h, bypassGuide: true, action });
+  }
+
+  function drawSecondaryIconButton(ctx, iconImg, fallbackChar, title, subtitle, x, y, w, h, action, hitAreas, uiState, now) {
+    const pressed = isAreaPressed(uiState, x, y, w, h, now);
+    const dy = pressed ? 2 : 0;
+    const capH = h - 3.5;
+    const r = 14;
+
+    ctx.save();
+    if (Theme) {
+      if (!pressed) {
+        Theme.fillRound(ctx, x + 0.8, y + 5, w, capH, r, 'rgba(28, 18, 6, 0.22)');
+      }
+      Theme.fillRound(ctx, x, y + 3.5, w, capH, r, '#b08048');
+      let capFill = '#fffaf0';
+      if (typeof ctx.createLinearGradient === 'function') {
+        const g = ctx.createLinearGradient(x, y + dy, x, y + dy + capH);
+        g.addColorStop(0, '#fffefb');
+        g.addColorStop(1, '#f3e1c2');
+        capFill = g;
+      }
+      Theme.fillRound(ctx, x, y + dy, w, capH, r, capFill);
+      Theme.strokeRound(ctx, x, y + dy, w, capH, r, '#9e6c34', 1.6);
+      Theme.fillRound(ctx, x + 4, y + dy + 2, w - 8, capH * 0.34, 10, 'rgba(255, 255, 255, 0.55)');
+    }
+
+    // Left icon medallion
+    const iconCx = x + 26;
+    const iconCy = y + dy + capH / 2;
+    if (UIAssets && iconImg) {
+      UIAssets.drawContain(ctx, iconImg, iconCx, iconCy, 32, 32);
+    } else if (Theme) {
+      Theme.drawStyledText(ctx, fallbackChar, iconCx, iconCy, 16, '#8a5014');
+    }
+
+    // Right stacked title + sub-label
+    const textX = x + 47;
+    if (Theme) {
+      Theme.drawStyledText(ctx, title, textX, y + dy + capH * 0.38, 13, '#47280d', {
+        align: 'left',
+        maxWidth: w - 54
+      });
+      if (subtitle) {
+        Theme.drawStyledText(ctx, subtitle, textX, y + dy + capH * 0.72, 9.5, '#8c6030', {
+          align: 'left',
+          bold: false,
+          maxWidth: w - 54
+        });
+      }
+    }
+    ctx.restore();
+
+    hitAreas.push({ x, y, w, h, bypassGuide: true, action });
+  }
+
+  function drawHome(api, now) {
+    const { ctx, width, height, panel, text, button, sprite, hitAreas, paintCrown, paintArcher, drawArcherFast, paintPrincess, levels, completed, uiState, actions } = api;
+    const bob = Math.sin(now / 420) * 2.2;
+    const floatSlow = Math.sin(now / 720) * 2.4;
+    const activeChapter = getActiveHomeChapter(levels, completed);
+    const activeChapterInfo = CHAPTERS.find((c) => c.id === activeChapter) || CHAPTERS[0];
+    const frontierIdx = findFrontierLevelIndex(levels, completed);
+    const finaleCleared = completed.has(levels.length - 1);
+
+    // 1. Top-Left CADPA 8+ Age Rating Badge
+    const badgeX = 12;
+    const badgeY = 8;
+    const badgeW = 42;
+    const badgeH = 54;
+    if (drawCadpaAgeBadge(ctx, badgeX, badgeY, badgeW, badgeH)) {
+      hitAreas.push({
+        x: badgeX - 4, y: badgeY - 4, w: badgeW + 8, h: badgeH + 8,
+        bypassGuide: true,
+        action: actions.openAgeNotice
+      });
+    }
+
+    // 2. Top-Right Lightweight Corner Icon Strip (Story & Settings)
+    const iconStory = UIAssets ? UIAssets.get('iconStory') : null;
+    const iconSettings = UIAssets ? UIAssets.get('iconSettings') : null;
+    drawCornerIconBadge(ctx, iconStory, '📖', '故事', 260, 10, 40, actions.openIntro, hitAreas, uiState, now);
+    drawCornerIconBadge(ctx, iconSettings, '⚙', '设置', 308, 10, 40, actions.openSettings, hitAreas, uiState, now);
+
+    // 3. Hero Game Title Logo (Large centerpiece in clean upper sky)
+    const logoImg = UIAssets ? UIAssets.get('logo') : null;
+    if (UIAssets && logoImg) {
+      UIAssets.drawContain(ctx, logoImg, width / 2, 132 + floatSlow * 0.7, 276, 148);
+    } else if (Theme) {
+      Theme.drawStorybookCrown(ctx, width / 2, 76, 1.8);
+      Theme.drawRibbonBanner(ctx, '救出公主', width / 2, 128, 240, 42);
+    } else {
+      panel(width / 2 - 28, 52, 56, 56, '#fff7e0', '#d99a38', 2);
+      paintCrown(sprite(width / 2 - 19, 61, 2.35));
+      text('救出公主', width / 2, 128, 30, '#36200d', 'center', true);
+    }
+
+    // Compact subtitle badge tucked neatly beneath the wide logo (inverted triangle hierarchy)
+    const subTag = completed.size === 0
+      ? '✦ 星辉王国 · 童话远征 ✦'
+      : `✦ 第 ${activeChapter} 章 · ${activeChapterInfo.title} ✦`;
+    if (Theme) {
+      Theme.fillRound(ctx, width / 2 - 86, 206, 172, 22, 11, 'rgba(54, 30, 12, 0.56)');
+      Theme.strokeRound(ctx, width / 2 - 86, 206, 172, 22, 11, 'rgba(255, 226, 148, 0.75)', 1.2);
+      Theme.drawStyledText(ctx, subTag, width / 2, 217, 10.2, '#fff4d4', {
+        stroke: 'rgba(34, 16, 4, 0.65)',
+        strokeWidth: 2
+      });
+    } else {
+      text(subTag, width / 2, 217, 10.5, '#fff4d4', 'center', true);
+    }
+
+    // 4. Open-Air Scenic Diorama (No card box! Characters stand directly on the meadow/terrain)
+    const stageFeetY = 368;
+    // Soft ground contact shadows
+    drawGroundShadow(ctx, 74, stageFeetY + 2, 26, 6.5, 0.30);
+    drawGroundShadow(ctx, 180, stageFeetY + 2, 30, 7.5, 0.26);
+    drawGroundShadow(ctx, 286, stageFeetY + 2, 28, 6.5, 0.30);
+
+    // Subtle warm golden aura behind the center Magic Chest
+    if (typeof ctx.createRadialGradient === 'function') {
+      ctx.save();
+      const aura = ctx.createRadialGradient(180, stageFeetY - 34, 6, 180, stageFeetY - 34, 52);
+      aura.addColorStop(0, 'rgba(255, 236, 150, 0.52)');
+      aura.addColorStop(0.55, 'rgba(255, 214, 102, 0.18)');
+      aura.addColorStop(1, 'rgba(255, 214, 102, 0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(180, stageFeetY - 34, 52, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Left: Hero Chibi Archer (facing right toward chest & princess)
+    const archerSize = 78;
+    if (typeof drawArcherFast === 'function') {
+      drawArcherFast(ctx, 74 - archerSize / 2, stageFeetY - archerSize + 4 + bob, archerSize, 'B', 0, levels[0]);
+    } else {
+      paintArcher(sprite(74 - 36, stageFeetY - 72 + bob, 4.5), 'B', 0, levels[0]);
+    }
+
+    // Center: Sealed Magic Codex Chest with floating colorful cubes
+    const chestImg = UIAssets ? UIAssets.get('chest') : null;
+    if (UIAssets && chestImg) {
+      UIAssets.drawContain(ctx, chestImg, 180, stageFeetY - 2 + floatSlow * 1.15, 76, 70, { anchorBottom: true });
+    } else if (Theme) {
+      Theme.drawStyledText(ctx, '✦', 180, stageFeetY - 36 + floatSlow, 24, '#ffd859', { stroke: '#7a4106', strokeWidth: 3 });
+    }
+
+    // Right: Active Chapter Princess (mirrored for ch1 & ch2 so she always faces left toward the hero!)
+    const princessImg = UIAssets ? UIAssets.getPrincess(activeChapter) : null;
+    if (UIAssets && princessImg) {
+      UIAssets.drawContain(ctx, princessImg, 286, stageFeetY + 2 - bob * 0.75, 86, 102, {
+        anchorBottom: true,
+        flipX: activeChapter <= 2
+      });
+    } else if (Theme && !Theme.drawStorybookPrincess(ctx, 286, stageFeetY - 36 - bob * 0.7, 2.2, levels[0], activeChapter - 1)) {
+      paintPrincess(sprite(252, stageFeetY - 74 - bob * 0.7, 2.2), levels[0], activeChapter - 1);
+    }
+
+    // 5. Floating Primary CTA + Twin Icon Navigation Buttons (No heavy parchment card behind them!)
+    let primaryTitle = '自由选关 ▶';
+    let primarySub = `全 ${levels.length} 关已通关 · 随时重温`;
     let primaryAction = actions.openChapters;
     if (completed.size === 0) {
-      primaryLabel = '开始冒险 · 序章教学 ▶';
+      primaryTitle = '开始冒险 ▶';
+      primarySub = '序章演武 · 30 秒上手弓手解谜';
       primaryAction = actions.playPrologue;
     } else if (frontierIdx !== -1) {
       const nextLvl = levels[frontierIdx];
-      primaryLabel = nextLvl.isPrologue
-        ? '继续闯关 · 序章演武 ▶'
-        : `继续闯关 · 第 ${nextLvl.id} 关 ▶`;
+      primaryTitle = '继续闯关 ▶';
+      primarySub = nextLvl.isPrologue
+        ? '序章演武 · 新手启程'
+        : `第 ${nextLvl.id} 关 · ${nextLvl.title}`;
       primaryAction = () => actions.playLevel(frontierIdx);
     }
+    drawPrimaryHeroButton(ctx, primaryTitle, primarySub, 42, 396, 276, 60, primaryAction, hitAreas, uiState, now);
 
-    button(primaryLabel, 54, 312, 252, 50, primaryAction, { selected: true, bypassGuide: true });
-    button('章节书架', 54, 374, 121, 44, actions.openChapters, { bypassGuide: true });
-    button(`图鉴 (${completed.size}/${levels.length})`, 185, 374, 121, 44, actions.openCodex, { bypassGuide: true });
-    button('系统设置', 54, 430, 252, 44, actions.openSettings, { bypassGuide: true });
+    // Count unlocked chapters (1..5)
+    let unlockedChapterCount = 0;
+    for (let i = 0; i < CHAPTERS.length; i++) {
+      if (!CHAPTERS[i].isCodexBook && isChapterUnlocked(CHAPTERS[i], levels, completed)) {
+        unlockedChapterCount++;
+      }
+    }
+    const iconBookshelf = UIAssets ? UIAssets.get('iconBookshelf') : null;
+    const iconCodex = UIAssets ? UIAssets.get('iconCodex') : null;
+    drawSecondaryIconButton(ctx, iconBookshelf, '📚', '章节书架', `已解 ${unlockedChapterCount}/5 章`, 42, 468, 132, 50, actions.openChapters, hitAreas, uiState, now);
+    drawSecondaryIconButton(ctx, iconCodex, '🏆', '冒险图鉴', `已收 ${completed.size}/${levels.length}`, 186, 468, 132, 50, actions.openCodex, hitAreas, uiState, now);
 
-    // Compact compliance shortcut strip inside card
-    text('点击左上角 8+ 查看适龄提示 · 可在设置中查看隐私说明', width / 2, 491, 9, '#8c6d4e', 'center', false, 276);
-
-    // Story recap & Finale replay links
-    const finaleCleared = completed.has(levels.length - 1);
+    // Celebratory Finale Replay Pill (shown only after clearing all levels)
     if (finaleCleared) {
-      button('重温开场故事', 28, 520, 146, 30, actions.openIntro, { bypassGuide: true });
-      button('★ 重温凯旋大结局', 184, 520, 148, 30, actions.openFinale, { selected: true, bypassGuide: true });
-    } else {
-      button('重温王国开场故事 ▶', 86, 520, 188, 30, actions.openIntro, { bypassGuide: true });
+      button('★ 重温破晓凯旋大结局', 76, 528, 208, 30, actions.openFinale, { selected: true, bypassGuide: true });
     }
 
-    // Standard Health Gaming Advice + Compliance Info Footer (y = 564..674)
-    panel(12, 566, 336, 108, 'rgba(255, 250, 238, 0.94)', '#cfa26b', 1.2);
-    text('健康游戏忠告', width / 2, 583, 11, '#7d440d', 'center', true);
-    text(HEALTH_NOTICE_LINES[0], width / 2, 603, 9.8, '#4a3520', 'center', false, 322);
-    text(HEALTH_NOTICE_LINES[1], width / 2, 620, 9.8, '#4a3520', 'center', false, 322);
-    panel(24, 634, 312, 1, '#e4cba1');
-    text(buildFilingFooterLine(), width / 2, 650, 8.8, '#7c624d', 'center', false, 322);
-    text('隐私保护说明（点击查看）', width / 2, 665, 8.8, '#9e5d18', 'center', true);
+    // 6. Seamless Translucent Compliance Footer (Zero solid white box!)
+    if (typeof ctx.createLinearGradient === 'function') {
+      ctx.save();
+      const scrim = ctx.createLinearGradient(0, 560, 0, height);
+      scrim.addColorStop(0, 'rgba(12, 18, 16, 0)');
+      scrim.addColorStop(0.32, 'rgba(12, 18, 16, 0.48)');
+      scrim.addColorStop(1, 'rgba(10, 14, 16, 0.72)');
+      ctx.fillStyle = scrim;
+      ctx.fillRect(-40, 560, width + 80, height - 560 + 80);
+      ctx.restore();
+    }
+
+    const drawFooterText = (str, yPos, size, col, bold = false) => {
+      if (Theme) {
+        Theme.drawStyledText(ctx, str, width / 2, yPos, size, col, {
+          bold,
+          shadowColor: 'rgba(0, 0, 0, 0.65)',
+          shadowDy: 1,
+          maxWidth: 336
+        });
+      } else {
+        text(str, width / 2, yPos, size, col, 'center', bold, 336);
+      }
+    };
+
+    drawFooterText('健康游戏忠告', 598, 9.6, '#ffe5a3', true);
+    drawFooterText(HEALTH_NOTICE_LINES[0], 614, 8.8, 'rgba(255, 248, 234, 0.92)', false);
+    drawFooterText(HEALTH_NOTICE_LINES[1], 628, 8.8, 'rgba(255, 248, 234, 0.92)', false);
+    drawFooterText(buildFilingFooterLine(), 648, 8.2, 'rgba(255, 244, 220, 0.78)', false);
+    drawFooterText('隐私保护说明（点击查看）', 666, 9, '#ffd978', true);
     hitAreas.push({
-      x: 90, y: 656, w: 180, h: 18,
+      x: 84, y: 655, w: 192, h: 22,
       bypassGuide: true,
       action: actions.openPrivacy
     });
@@ -518,7 +757,7 @@
     panel(mx, my, mw, mh, '#fffaf0', '#3eb249', 2.5);
     panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#cde8cf', 1);
 
-    drawCadpaAgeBadge(ctx, mx + 20, my + 18, 42, 52);
+    drawCadpaAgeBadge(ctx, mx + 20, my + 18, 42, 54);
     text('适龄提示说明', mx + 74, my + 34, 18, '#2b6e32', 'left', true);
     text('依据中国音数协《网络游戏适龄提示》标准', mx + 74, my + 56, 9.5, muted, 'left', false, mw - 90);
 
@@ -560,7 +799,7 @@
     panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#ebd1a0', 1);
 
     text('隐私保护与合规说明', width / 2, my + 30, 17.5, '#7d440d', 'center', true);
-    text(`《拯救公主》版本 ${COMPLIANCE_INFO.version}`, width / 2, my + 52, 10, muted, 'center');
+    text(`《救出公主》版本 ${COMPLIANCE_INFO.version}`, width / 2, my + 52, 10, muted, 'center');
 
     const boxX = mx + 16;
     const boxY = my + 68;
@@ -597,9 +836,14 @@
     const my = 128;
     const mw = 300;
     const mh = 414;
-    panel(mx, my, mw, mh, '#fffaf0', '#d99a38', 2.5);
-    panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#ebd1a0', 1);
-    text('系统设置', width / 2, my + 30, 20, '#7d440d', 'center', true);
+    if (Theme) {
+      Theme.drawPaperCard(ctx, mx, my, mw, mh, { radius: 18, border: '#d99a38', lineWidth: 2.4, stitched: true, shadowDy: 6 });
+      Theme.drawRibbonBanner(ctx, '系统设置', width / 2, my + 24, 168, 30);
+    } else {
+      panel(mx, my, mw, mh, '#fffaf0', '#d99a38', 2.5);
+      panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#ebd1a0', 1);
+      text('系统设置', width / 2, my + 30, 20, '#7d440d', 'center', true);
+    }
 
     const rows = [
       { key: 'bgm', label: '背景音乐' },
@@ -642,9 +886,14 @@
     const my = 126;
     const mw = 304;
     const mh = 424;
-    panel(mx, my, mw, mh, '#fffaf0', '#d99a38', 2.5);
-    panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#ebd1a0', 1);
-    text('游戏暂停', width / 2, my + 28, 20, '#7d440d', 'center', true);
+    if (Theme) {
+      Theme.drawPaperCard(ctx, mx, my, mw, mh, { radius: 18, border: '#d99a38', lineWidth: 2.4, stitched: true, shadowDy: 6 });
+      Theme.drawRibbonBanner(ctx, '游戏暂停', width / 2, my + 22, 168, 30);
+    } else {
+      panel(mx, my, mw, mh, '#fffaf0', '#d99a38', 2.5);
+      panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#ebd1a0', 1);
+      text('游戏暂停', width / 2, my + 28, 20, '#7d440d', 'center', true);
+    }
     if (uiState.pauseLevelLabel) {
       text(uiState.pauseLevelLabel, width / 2, my + 48, 11, muted, 'center', false, mw - 36);
     }
@@ -685,34 +934,46 @@
     const { ctx, panel, text, hitAreas, actions } = api;
     const bx = x + shakeOffset;
 
-    // Soft drop shadow
-    ctx.fillStyle = 'rgba(42, 26, 12, 0.28)';
-    ctx.fillRect(bx + 4, y + 5, w, h);
+    if (Theme) {
+      // Soft book shadow + rounded ivory pages + leather hardcover + spine
+      Theme.fillRound(ctx, bx + 4, y + 5, w - 1, h - 1, 9, 'rgba(42, 24, 10, 0.26)');
+      Theme.fillRound(ctx, bx + 4, y + 2, w - 2, h - 2, 8, '#fff9eb');
+      Theme.strokeRound(ctx, bx + 4, y + 2, w - 2, h - 2, 8, '#cdb793', 1);
 
-    // Paper pages edge on right & bottom
-    panel(bx + 4, y + 3, w - 2, h - 2, '#fff9eb', '#cdb793', 1);
+      Theme.fillRound(ctx, bx, y, w - 4, h - 4, 8, ch.cover);
+      Theme.strokeRound(ctx, bx, y, w - 4, h - 4, 8, '#3b2412', 1.8);
 
-    // Book cover base
-    panel(bx, y, w - 4, h - 4, ch.cover, '#3b2412', 1.8);
-    // Spine on left
-    panel(bx, y, 16, h - 4, ch.spine, '#2c190c', 1);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
-    ctx.fillRect(bx + 16, y + 2, 2, h - 8);
+      Theme.fillRound(ctx, bx, y, 16, h - 4, 6, ch.spine);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.fillRect(bx + 16, y + 4, 2, h - 12);
+    } else {
+      ctx.fillStyle = 'rgba(42, 26, 12, 0.28)';
+      ctx.fillRect(bx + 4, y + 5, w, h);
+      panel(bx + 4, y + 3, w - 2, h - 2, '#fff9eb', '#cdb793', 1);
+      panel(bx, y, w - 4, h - 4, ch.cover, '#3b2412', 1.8);
+      panel(bx, y, 16, h - 4, ch.spine, '#2c190c', 1);
+    }
 
     // Gold decorative inner frame
     const fx = bx + 22;
     const fy = y + 8;
     const fw = w - 32;
     const fh = h - 20;
-    ctx.strokeStyle = ch.accent;
-    ctx.lineWidth = 1.4;
-    if (ch.comingSoon) ctx.setLineDash([4, 3]);
-    ctx.strokeRect(fx, fy, fw, fh);
-    ctx.setLineDash([]);
+    if (Theme) {
+      Theme.strokeRound(ctx, fx, fy, fw, fh, 5, ch.accent, 1.4);
+    } else {
+      ctx.strokeStyle = ch.accent;
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(fx, fy, fw, fh);
+    }
 
     // Chapter tag
     const topTag = ch.isCodexBook ? '典藏册' : `第 ${ch.id} 章`;
-    text(topTag, fx + fw / 2, y + 22, 10, ch.accent, 'center', true);
+    if (Theme) {
+      Theme.drawStyledText(ctx, topTag, fx + fw / 2, y + 22, 10, ch.accent, { stroke: 'rgba(26, 14, 6, 0.65)', strokeWidth: 2 });
+    } else {
+      text(topTag, fx + fw / 2, y + 22, 10, ch.accent, 'center', true);
+    }
 
     // Emblem medallion
     ctx.save();
@@ -727,22 +988,43 @@
     drawEmblem(ctx, ch.emblem, fx + fw / 2, y + 66, ch.accent, ch.light);
 
     // Book title & subtitle
-    text(ch.title, fx + fw / 2, y + 109, 14, '#fffaf0', 'center', true, fw - 6);
+    if (Theme) {
+      Theme.drawStyledText(ctx, ch.title, fx + fw / 2, y + 109, 14, '#fffaf0', {
+        stroke: 'rgba(30, 16, 6, 0.72)',
+        strokeWidth: 2.6,
+        maxWidth: fw - 6
+      });
+    } else {
+      text(ch.title, fx + fw / 2, y + 109, 14, '#fffaf0', 'center', true, fw - 6);
+    }
     text(ch.subtitle, fx + fw / 2, y + 127, 9.5, ch.light, 'center', false, fw - 6);
 
-    // Bottom status pill (crisp warm gold without idle per-frame repaint loop)
+    // Bottom status pill
     if (unlocked) {
-      panel(fx + 6, y + 138, fw - 12, 18, '#ffda82', '#9c5a0e', 1);
-      text(progressText, fx + fw / 2, y + 147, 9.5, '#472506', 'center', true, fw - 16);
+      if (Theme) {
+        Theme.fillRound(ctx, fx + 5, y + 137, fw - 10, 19, 9.5, '#ffe08a');
+        Theme.strokeRound(ctx, fx + 5, y + 137, fw - 10, 19, 9.5, '#9c5a0e', 1.2);
+      } else {
+        panel(fx + 6, y + 138, fw - 12, 18, '#ffda82', '#9c5a0e', 1);
+      }
+      text(progressText, fx + fw / 2, y + 146.8, 9.5, '#472506', 'center', true, fw - 14);
     } else {
-      // Darken locked cover slightly and wrap with iron chains + padlock!
-      ctx.fillStyle = 'rgba(18, 16, 28, 0.34)';
-      ctx.fillRect(bx + 1, y + 1, w - 6, h - 6);
+      if (Theme) {
+        Theme.fillRound(ctx, bx + 1, y + 1, w - 6, h - 6, 8, 'rgba(18, 16, 28, 0.34)');
+      } else {
+        ctx.fillStyle = 'rgba(18, 16, 28, 0.34)';
+        ctx.fillRect(bx + 1, y + 1, w - 6, h - 6);
+      }
       drawChainLine(ctx, bx + 4, y + 20, bx + w - 8, y + h - 22);
       drawChainLine(ctx, bx + w - 8, y + 20, bx + 4, y + h - 22);
       drawPadlock(ctx, bx + (w - 4) / 2, y + (h - 4) / 2 - 4, 0.95);
-      panel(fx + 4, y + 138, fw - 8, 18, 'rgba(24, 18, 32, 0.82)', '#a699b5', 1);
-      text('锁链封印中', fx + fw / 2, y + 147, 9.5, '#e8dff2', 'center', true);
+      if (Theme) {
+        Theme.fillRound(ctx, fx + 4, y + 137, fw - 8, 19, 9.5, 'rgba(24, 18, 32, 0.85)');
+        Theme.strokeRound(ctx, fx + 4, y + 137, fw - 8, 19, 9.5, '#b6a8c7', 1);
+      } else {
+        panel(fx + 4, y + 138, fw - 8, 18, 'rgba(24, 18, 32, 0.82)', '#a699b5', 1);
+      }
+      text('锁链封印中', fx + fw / 2, y + 146.8, 9.5, '#e8dff2', 'center', true);
     }
 
     hitAreas.push({
@@ -883,16 +1165,21 @@
         const ch = rows[ry][rx];
         if (ch === '.' || ch === '-') continue;
         const tone = getTone(level, ch);
-        ctx.fillStyle = tone.main;
-        ctx.fillRect(x + rx * step, y + ry * step, step - 0.3, step - 0.3);
-        ctx.strokeStyle = 'rgba(42, 30, 24, 0.25)';
-        ctx.lineWidth = 0.6;
-        ctx.strokeRect(x + rx * step, y + ry * step, step - 0.3, step - 0.3);
+        if (Theme) {
+          Theme.drawEnamelCell(ctx, x + rx * step, y + ry * step, step, tone, null);
+        } else {
+          ctx.fillStyle = tone.main;
+          ctx.fillRect(x + rx * step, y + ry * step, step - 0.3, step - 0.3);
+        }
       }
     }
     if (desaturated) {
-      ctx.fillStyle = 'rgba(32, 26, 44, 0.44)';
-      ctx.fillRect(x, y, size, size);
+      if (Theme) {
+        Theme.fillRound(ctx, x, y, size, size, 8, 'rgba(32, 26, 44, 0.42)');
+      } else {
+        ctx.fillStyle = 'rgba(32, 26, 44, 0.44)';
+        ctx.fillRect(x, y, size, size);
+      }
     }
   }
 
@@ -1294,11 +1581,11 @@
     const gather = Math.max(0, Math.min(1, (elapsed - 850) / 1300));
     const easeG = 1 - Math.pow(1 - gather, 3);
     const fivePrincesses = [
-      { name: '艾琳', dress: '#6ec47f', targetX: 46, targetY: 256, startX: -30, idx: 0 },
-      { name: '赛琳', dress: '#6db5e8', targetX: 106, targetY: 244, startX: -20, idx: 1 },
-      { name: '维多利亚', dress: '#b88ae6', targetX: 180, targetY: 234, startX: 180, idx: 4 },
-      { name: '莎拉', dress: '#f2b866', targetX: 254, targetY: 244, startX: 380, idx: 2 },
-      { name: '芙蕾', dress: '#8ad8f0', targetX: 314, targetY: 256, startX: 390, idx: 3 }
+      { name: '艾琳', dress: '#6ec47f', targetX: 46, targetY: 278, startX: -30, idx: 0, ch: 1 },
+      { name: '赛琳', dress: '#6db5e8', targetX: 108, targetY: 268, startX: -20, idx: 1, ch: 2 },
+      { name: '维多利亚', dress: '#b88ae6', targetX: 180, targetY: 262, startX: 180, idx: 4, ch: 5 },
+      { name: '莎拉', dress: '#f2b866', targetX: 252, targetY: 268, startX: 380, idx: 2, ch: 3 },
+      { name: '芙蕾', dress: '#8ad8f0', targetX: 314, targetY: 278, startX: 390, idx: 3, ch: 4 }
     ];
 
     fivePrincesses.forEach((p, i) => {
@@ -1307,10 +1594,19 @@
         ? -Math.abs(Math.sin(gather * Math.PI * 5 + i)) * 8
         : -Math.abs(Math.sin(now / 360 + i * 0.9)) * 4;
       const py = p.targetY + hop;
-      const pScale = i === 2 ? 1.65 : 1.48;
-      const pw = 30 * pScale;
-      const ph = 34 * pScale;
-      paintPrincess(sprite(px - pw / 2, py - ph / 2, pScale), { dress: p.dress }, p.idx);
+      const pImg = UIAssets ? UIAssets.getPrincess(p.ch) : null;
+      if (UIAssets && pImg) {
+        const spriteH = i === 2 ? 78 : 68;
+        drawGroundShadow(ctx, px, p.targetY + 2, 18, 4.5, 0.24);
+        UIAssets.drawContain(ctx, pImg, px, py + 2, spriteH, spriteH, { anchorBottom: true });
+      } else {
+        const pScale = i === 2 ? 1.65 : 1.48;
+        if (!Theme || !Theme.drawStorybookPrincess(ctx, px, py - 24, pScale, { dress: p.dress }, p.idx)) {
+          const pw = 30 * pScale;
+          const ph = 34 * pScale;
+          paintPrincess(sprite(px - pw / 2, py - ph - 4, pScale), { dress: p.dress }, p.idx);
+        }
+      }
     });
 
     // Hero Chibi Archer standing proudly in front center beneath floating golden crown
@@ -1321,7 +1617,11 @@
       paintArcher(sprite(width / 2 - 26, 286 + heroHop, 3.3), 'W', 0, levels[0]);
     }
     const crownBob = Math.sin(now / 260) * 3;
-    paintCrown(sprite(width / 2 - 14, 174 + crownBob, 1.8));
+    if (Theme) {
+      Theme.drawStorybookCrown(ctx, width / 2, 184 + crownBob, 1.35);
+    } else {
+      paintCrown(sprite(width / 2 - 14, 174 + crownBob, 1.8));
+    }
 
     // Rotating thank-you toast from the 5 princesses
     if (elapsed > 2000) {
@@ -1348,10 +1648,14 @@
     const my = 368;
     const mw = 328;
     const mh = 304;
-    panel(mx, my, mw, mh, '#fffaf0', '#d99a38', 2.5);
-    panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#ecd3a4', 1);
-
-    text('★ 星辉王国 · 破晓凯旋 ★', width / 2, my + 28, 18, '#a6570c', 'center', true);
+    if (Theme) {
+      Theme.drawPaperCard(ctx, mx, my, mw, mh, { radius: 18, border: '#d99a38', lineWidth: 2.4, stitched: true, shadowDy: 6 });
+      Theme.drawRibbonBanner(ctx, '星辉王国 · 破晓凯旋', width / 2, my + 22, 224, 30);
+    } else {
+      panel(mx, my, mw, mh, '#fffaf0', '#d99a38', 2.5);
+      panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#ecd3a4', 1);
+      text('★ 星辉王国 · 破晓凯旋 ★', width / 2, my + 28, 18, '#a6570c', 'center', true);
+    }
     panel(mx + 22, my + 46, mw - 44, 24, '#ffefc8', '#d9a44b', 1);
     text(`全旅途通关 ${completed.size} / ${levels.length} 关 · 收藏图鉴 ${completed.size} 项`, width / 2, my + 58, 10.5, '#6e3f0d', 'center', true);
 
@@ -1391,6 +1695,7 @@
     getChapterLevels,
     isChapterUnlocked,
     getChapterFrontier,
+    getActiveHomeChapter,
     pageVisibility,
     drawHome,
     drawAgeNoticeModal,

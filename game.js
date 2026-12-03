@@ -12,6 +12,8 @@ const { paintGarrison, paintShot, shotOrigin, paintConfetti, preloadCampSprites 
 const BookUI = require('./js/book-ui.js');
 const Audio = require('./js/audio.js');
 const WxPlatform = require('./js/wx-platform.js');
+const Theme = require('./js/storybook-theme.js');
+const UIAssets = require('./js/ui-assets.js');
 
 const canvas = wx.createCanvas();
 const ctx = canvas.getContext('2d');
@@ -54,7 +56,9 @@ const uiState = {
   bookDrag: null,
   finaleStart: 0,
   shareToast: '',
-  shareToastUntil: 0
+  shareToastUntil: 0,
+  pressedRect: null,
+  pressedUntil: 0
 };
 let screen = 'home'; // 'home' | 'chapters' | 'book' | 'intro' | 'play' | 'codex' | 'finale'
 let codexCategory = 'all';
@@ -268,8 +272,24 @@ function clearDrag() {
 }
 
 function panel(x, y, w, h, fill, border, lineWidth = 1) {
-  ctx.fillStyle = fill;
-  ctx.fillRect(x, y, w, h);
+  const isFullBleed = (x <= 0 && w >= width) || w <= 6 || h <= 8;
+  if (!isFullBleed && Theme) {
+    const r = Math.min(14, Math.max(5, Math.min(w, h) * 0.22));
+    const shadowAlpha = (fill && fill !== 'transparent' && h >= 24 && w >= 60) ? 0.13 : 0;
+    Theme.drawPaperCard(ctx, x, y, w, h, {
+      radius: r,
+      fill: fill === undefined ? '#fffbf2' : fill,
+      border: border || null,
+      lineWidth,
+      shadowAlpha,
+      shadowDy: h >= 80 ? 4 : 2.2
+    });
+    return;
+  }
+  if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fillRect(x, y, w, h);
+  }
   if (border) {
     ctx.strokeStyle = border;
     ctx.lineWidth = lineWidth;
@@ -279,7 +299,7 @@ function panel(x, y, w, h, fill, border, lineWidth = 1) {
 
 function text(label, x, y, size, color = ink, align = 'left', bold = false, maxWidth = width) {
   ctx.fillStyle = color;
-  ctx.font = `${bold ? 'bold ' : ''}${size}px sans-serif`;
+  ctx.font = `${bold ? 'bold ' : ''}${size}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`;
   ctx.textAlign = align;
   ctx.textBaseline = 'middle';
   ctx.fillText(label, x, y, maxWidth);
@@ -292,9 +312,26 @@ function sprite(x, y, sx, sy = sx) {
   };
 }
 
-function button(label, x, y, w, h, action, { selected = false, disabled = false, focusKey = null, bypassGuide = false } = {}) {
-  panel(x, y, w, h, selected ? '#ffb946' : '#fff7e6', selected ? '#b86812' : '#cfa26b', selected ? 1.5 : 1);
-  text(label, x + w / 2, y + h / 2, 12, disabled ? '#b09a84' : (selected ? '#3d2108' : ink), 'center', true, w - 6);
+function isRectPressed(x, y, w, h) {
+  const pr = uiState.pressedRect;
+  if (!pr || Date.now() >= uiState.pressedUntil) return false;
+  return Math.abs(pr.x - x) < 1 && Math.abs(pr.y - y) < 1 && Math.abs(pr.w - w) < 1;
+}
+
+function button(label, x, y, w, h, action, { selected = false, disabled = false, focusKey = null, bypassGuide = false, variant = 'default' } = {}) {
+  const fontSize = h >= 48 ? 14.5 : (h >= 40 ? 13 : (h <= 24 ? 10.5 : 12));
+  if (Theme) {
+    Theme.drawTactileButton(ctx, label, x, y, w, h, {
+      selected,
+      disabled,
+      pressed: isRectPressed(x, y, w, h),
+      variant,
+      fontSize
+    });
+  } else {
+    panel(x, y, w, h, selected ? '#ffb946' : '#fff7e6', selected ? '#b86812' : '#cfa26b', selected ? 1.5 : 1);
+    text(label, x + w / 2, y + h / 2, fontSize, disabled ? '#b09a84' : (selected ? '#3d2108' : ink), 'center', true, w - 6);
+  }
   if (focusKey) focusRects[focusKey] = { x, y, w, h };
   if (!disabled) hitAreas.push({ x, y, w, h, action, bypassGuide });
 }
@@ -604,13 +641,17 @@ function handleQuickRestart() {
 }
 
 function drawHeader() {
-  panel(10, 4, 340, 36, 'rgba(255, 250, 238, 0.94)', '#d8ae74', 1.5);
-  panel(14, 7, 30, 30, '#ffe7b3', '#cc9449');
-  paintCrown(sprite(16, 9, 1.65));
-  text('拯救公主', 50, 14, 16.5, ink, 'left', true);
-  text(`${run.level.label}`, 50, 31, 10, '#9e5d18', 'left', true, 168);
-  button('重开', 222, 8, 56, 28, handleQuickRestart, { bypassGuide: true });
-  button('菜单', 284, 8, 60, 28, () => openPauseModal(false), { bypassGuide: true });
+  Theme.drawPaperCard(ctx, 10, 4, 340, 37, { radius: 12, border: '#cfa063', lineWidth: 1.6, shadowDy: 2.5 });
+  Theme.fillRound(ctx, 14, 7.5, 30, 30, 8, '#ffebb8');
+  Theme.strokeRound(ctx, 14, 7.5, 30, 30, 8, '#cc9449', 1.2);
+  Theme.drawStorybookCrown(ctx, 29, 23, 0.95);
+  Theme.drawStyledText(ctx, run.level.title || '救出公主', 50, 15, 14.5, '#47280d', {
+    align: 'left',
+    maxWidth: 164
+  });
+  text(`${run.level.label}`, 50, 31, 9.8, '#9e5d18', 'left', true, 166);
+  button('重开', 220, 7.5, 58, 29, handleQuickRestart, { bypassGuide: true });
+  button('菜单', 284, 7.5, 60, 29, () => openPauseModal(false), { selected: true, bypassGuide: true });
 }
 
 function drawCellSpecials(cell, px, py, step) {
@@ -660,7 +701,7 @@ function drawTileMergedGroups(row, col, tileX, tileY, step) {
   const originX = col * tSize;
   const originY = row * tSize;
 
-  // Merged Armor Blocks (2x2 / 2x3 / 3x3) with crisp unified silver frame & centered HP number
+  // Merged Armor Blocks with rounded silver-ivory crest & stroked HP badge
   (run.armorGroups || []).forEach((g) => {
     if (g.hp <= 0) return;
     if (g.x < originX || g.x >= originX + tSize || g.y < originY || g.y >= originY + tSize) return;
@@ -669,22 +710,22 @@ function drawTileMergedGroups(row, col, tileX, tileY, step) {
     const gw = g.w * step - 0.4;
     const gh = g.h * step - 0.4;
     ctx.save();
-    ctx.strokeStyle = '#eef5ff';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(gx + 1, gy + 1, gw - 2, gh - 2);
-    ctx.strokeStyle = 'rgba(30, 22, 48, 0.7)';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(gx + 3, gy + 3, gw - 6, gh - 6);
-    const badgeW = Math.min(gw - 4, 22);
+    Theme.strokeRound(ctx, gx + 1, gy + 1, gw - 2, gh - 2, 5, '#ffffff', 2.2);
+    Theme.strokeRound(ctx, gx + 2.8, gy + 2.8, gw - 5.6, gh - 5.6, 3.5, 'rgba(34, 24, 54, 0.65)', 1);
+    const badgeW = Math.min(gw - 4, 24);
     const badgeH = Math.min(gh - 4, 18);
     const cx = gx + gw / 2;
     const cy = gy + gh / 2;
-    panel(cx - badgeW / 2, cy - badgeH / 2, badgeW, badgeH, 'rgba(26, 20, 44, 0.86)', '#eef5ff', 1.2);
-    text(String(g.hp), cx, cy + 0.5, Math.min(13, Math.max(10, badgeH * 0.72)), '#ffffff', 'center', true);
+    Theme.fillRound(ctx, cx - badgeW / 2, cy - badgeH / 2, badgeW, badgeH, 6, 'rgba(28, 22, 48, 0.88)');
+    Theme.strokeRound(ctx, cx - badgeW / 2, cy - badgeH / 2, badgeW, badgeH, 6, '#eef5ff', 1.3);
+    Theme.drawStyledText(ctx, String(g.hp), cx, cy + 0.5, Math.min(13, Math.max(10, badgeH * 0.72)), '#ffffff', {
+      stroke: '#19122b',
+      strokeWidth: 2.2
+    });
     ctx.restore();
   });
 
-  // Merged 2x2 Bomb Blocks with centered countdown badge
+  // Merged Timer Orb Blocks with rounded ruby countdown crest
   (run.timerGroups || []).forEach((g) => {
     if (!isGroupAlive(run.cells, g)) return;
     if (g.x < originX || g.x >= originX + tSize || g.y < originY || g.y >= originY + tSize) return;
@@ -693,15 +734,17 @@ function drawTileMergedGroups(row, col, tileX, tileY, step) {
     const gw = g.w * step - 0.4;
     const gh = g.h * step - 0.4;
     ctx.save();
-    ctx.strokeStyle = g.timer <= 3 ? '#ff4d6d' : '#ff9f68';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(gx + 1, gy + 1, gw - 2, gh - 2);
-    const badgeW = Math.min(gw - 4, 22);
+    Theme.strokeRound(ctx, gx + 1, gy + 1, gw - 2, gh - 2, 5, g.timer <= 3 ? '#ff4d6d' : '#ff9f68', 2.2);
+    const badgeW = Math.min(gw - 4, 24);
     const badgeH = Math.min(gh - 4, 18);
     const cx = gx + gw / 2;
     const cy = gy + gh / 2;
-    panel(cx - badgeW / 2, cy - badgeH / 2, badgeW, badgeH, 'rgba(72, 14, 30, 0.92)', '#ff6b7a', 1.2);
-    text(String(g.timer), cx, cy + 0.5, Math.min(13, Math.max(10, badgeH * 0.72)), '#fff5f5', 'center', true);
+    Theme.fillRound(ctx, cx - badgeW / 2, cy - badgeH / 2, badgeW, badgeH, 6, 'rgba(82, 16, 34, 0.92)');
+    Theme.strokeRound(ctx, cx - badgeW / 2, cy - badgeH / 2, badgeW, badgeH, 6, '#ff8593', 1.3);
+    Theme.drawStyledText(ctx, String(g.timer), cx, cy + 0.5, Math.min(13, Math.max(10, badgeH * 0.72)), '#fff5f5', {
+      stroke: '#3b0916',
+      strokeWidth: 2.2
+    });
     ctx.restore();
   });
 }
@@ -710,26 +753,31 @@ function drawOuterRing(layout) {
   const { outer } = layout;
   const holdingWhole = drag && drag.whole && !drag.armed;
   const armedWhole = drag && drag.whole && drag.armed;
-  const border = armedWhole ? '#f59e0b' : (holdingWhole ? '#e5a93c' : '#b8864b');
-  panel(outer.x, outer.y, outer.size, outer.size, '#f5e6ca', border, armedWhole ? 2.5 : 1.5);
-  ctx.strokeStyle = armedWhole ? '#d97706' : '#a8743b';
-  ctx.lineWidth = 2;
-  const c = 12;
-  const x1 = outer.x + 4;
-  const y1 = outer.y + 4;
-  const x2 = outer.x + outer.size - 4;
-  const y2 = outer.y + outer.size - 4;
-  ctx.beginPath();
-  ctx.moveTo(x1, y1 + c); ctx.lineTo(x1, y1); ctx.lineTo(x1 + c, y1);
-  ctx.moveTo(x2 - c, y1); ctx.lineTo(x2, y1); ctx.lineTo(x2, y1 + c);
-  ctx.moveTo(x1, y2 - c); ctx.lineTo(x1, y2); ctx.lineTo(x1 + c, y2);
-  ctx.moveTo(x2 - c, y2); ctx.lineTo(x2, y2); ctx.lineTo(x2, y2 - c);
-  ctx.stroke();
-  const labelColor = armedWhole ? '#9a4d09' : '#6e4724';
-  text('↺ 长按外框拖拽整转 ↻', outer.x + outer.size / 2, outer.y + 7.5, 9, labelColor, 'center', true);
+
+  // Handcrafted Walnut Storybook Frame with recessed shadow
+  Theme.fillRound(ctx, outer.x + 1, outer.y + 5, outer.size, outer.size, 18, 'rgba(38, 22, 8, 0.26)');
+  let frameFill = '#b57e43';
+  if (typeof ctx.createLinearGradient === 'function') {
+    const wg = ctx.createLinearGradient(outer.x, outer.y, outer.x, outer.y + outer.size);
+    wg.addColorStop(0, armedWhole ? '#f5b342' : (holdingWhole ? '#dead54' : '#cf995c'));
+    wg.addColorStop(1, armedWhole ? '#c97816' : '#8c5825');
+    frameFill = wg;
+  }
+  Theme.fillRound(ctx, outer.x, outer.y, outer.size, outer.size, 18, frameFill);
+  Theme.strokeRound(ctx, outer.x, outer.y, outer.size, outer.size, 18, armedWhole ? '#7a3e05' : '#593310', 2);
+  Theme.strokeRound(ctx, outer.x + 2.5, outer.y + 2.5, outer.size - 5, outer.size - 5, 15.5, 'rgba(255, 240, 200, 0.35)', 1);
+
+  const labelColor = '#fff6e0';
+  Theme.drawStyledText(ctx, '↺ 长按外框拖拽整转 ↻', outer.x + outer.size / 2, outer.y + 8, 8.8, labelColor, {
+    stroke: 'rgba(64, 34, 8, 0.75)',
+    strokeWidth: 2
+  });
   text('↺', outer.x + 7.5, outer.y + outer.size / 2, 11, labelColor, 'center', true);
   text('↻', outer.x + outer.size - 7.5, outer.y + outer.size / 2, 11, labelColor, 'center', true);
-  text('↺ 外圈整转 ↻', outer.x + outer.size / 2, outer.y + outer.size - 7.5, 8.5, labelColor, 'center', true);
+  Theme.drawStyledText(ctx, '↺ 外圈整转 ↻', outer.x + outer.size / 2, outer.y + outer.size - 7.5, 8.5, labelColor, {
+    stroke: 'rgba(64, 34, 8, 0.75)',
+    strokeWidth: 2
+  });
 }
 
 function drawDragHud(cx, cy, deg, whole) {
@@ -774,8 +822,16 @@ function drawBoard(spinDeg, spinScale, now) {
   if (side > 1) {
     focusRects['outer-ring'] = { x: outer.x, y: outer.y, w: outer.size, h: outer.size };
     if (!won) drawOuterRing(layout);
+    // Recessed walnut tray behind 2x2 sub-boards
+    Theme.fillRound(ctx, bx - 5, by - 5, bsize + 10, bsize + 10, 12, '#543519');
+  } else {
+    // Single-board carved walnut frame + soft porcelain tray
+    Theme.fillRound(ctx, bx - 9, by - 5, bsize + 18, bsize + 18, 16, 'rgba(38, 22, 8, 0.25)');
+    Theme.fillRound(ctx, bx - 9, by - 9, bsize + 18, bsize + 18, 16, '#ad763c');
+    Theme.strokeRound(ctx, bx - 9, by - 9, bsize + 18, bsize + 18, 16, '#5c3410', 2);
+    Theme.fillRound(ctx, bx - 4, by - 4, bsize + 8, bsize + 8, 11, '#dcebf7');
+    Theme.strokeRound(ctx, bx - 4, by - 4, bsize + 8, bsize + 8, 11, whole && (animation || drag?.armed) ? '#e58e15' : '#9eb8cf', 1.6);
   }
-  panel(bx - 4, by - 4, bsize + 8, bsize + 8, '#d5e4f2', whole && (animation || drag?.armed) ? '#e58e15' : '#b88d58', 2);
   if (won) return;
 
   const activeWhole = (animation && whole) || (drag?.armed && drag.whole);
@@ -794,11 +850,13 @@ function drawBoard(spinDeg, spinScale, now) {
       ctx.save();
       if (isSpinningTile) rotateAroundDeg(x + tile / 2, y + tile / 2, spinDeg, spinScale);
       if (side > 1) {
-        const border = locked ? '#c96b7e' : (isArmedTile ? '#e58e15' : (isHoldingTile ? '#e5a93c' : '#9fb6cc'));
-        const fill = locked ? '#eed8df' : (isArmedTile ? '#fff0c8' : '#e3eef7');
-        panel(x + 1, y + 1, tile - 2, tile - 2, fill, border, isArmedTile ? 2 : 1);
+        const border = locked ? '#c96b7e' : (isArmedTile ? '#e58e15' : (isHoldingTile ? '#e5a93c' : '#a9c2d6'));
+        const fill = locked ? '#ebd3dc' : (isArmedTile ? '#fff2cf' : '#dfeef9');
+        Theme.fillRound(ctx, x + 1.5, y + 1.5, tile - 3, tile - 3, 9, fill);
+        Theme.strokeRound(ctx, x + 1.5, y + 1.5, tile - 3, tile - 3, 9, border, isArmedTile ? 2.2 : 1.2);
       } else if (isArmedTile || isHoldingTile) {
-        panel(x + 1, y + 1, tile - 2, tile - 2, '#fff5db55', isArmedTile ? '#e58e15' : '#e5a93c', isArmedTile ? 2 : 1.5);
+        Theme.fillRound(ctx, x + 1, y + 1, tile - 2, tile - 2, 9, 'rgba(255, 245, 219, 0.4)');
+        Theme.strokeRound(ctx, x + 1, y + 1, tile - 2, tile - 2, 9, isArmedTile ? '#e58e15' : '#e5a93c', 2);
       }
       for (let iy = 0; iy < level.tileSize; iy++) {
         for (let ix = 0; ix < level.tileSize; ix++) {
@@ -809,14 +867,14 @@ function drawBoard(spinDeg, spinScale, now) {
           const px = x + 4 + ix * step;
           const py = y + 4 + iy * step;
           const cellTone = getTone(run, cell.color);
-          panel(px, py, step - .4, step - .4, cellTone.main, 'rgba(42, 30, 24, 0.34)', 0.75);
-          drawCellSpecials(cell, px, py, step);
+          Theme.drawEnamelCell(ctx, px, py, step, cellTone, cell);
         }
       }
       drawTileMergedGroups(row, col, x, y, step);
       if (locked && side > 1) {
-        panel(x + tile - 18, y + 3, 15, 14, 'rgba(42, 24, 46, 0.88)', '#d9a1b8');
-        text('锁', x + tile - 10.5, y + 10, 9, '#ffd7e6', 'center', true);
+        Theme.fillRound(ctx, x + tile - 21, y + 4, 17, 15, 5, 'rgba(42, 24, 46, 0.88)');
+        Theme.strokeRound(ctx, x + tile - 21, y + 4, 17, 15, 5, '#e3a6be', 1);
+        text('锁', x + tile - 12.5, y + 11.5, 9, '#ffd7e6', 'center', true);
       }
       ctx.restore();
     }
@@ -897,13 +955,33 @@ function drawPrisonCage(now) {
   const { cage } = guardStageLayout();
   const opened = run.won ? clamp((now - run.wonAt) / 650, 0, 1) : 0;
   const isPrincessBoss = Boolean(run.level.isChapterBoss);
+  const cx = cage.x + cage.w / 2;
 
   if (!isPrincessBoss) {
-    // Non-Boss Stages: Sealed Starlight Codex Treasure Chest (keeps "5 Princesses" narrative 100% consistent!)
+    // Non-Boss Stages: Sealed Starlight Codex Treasure Chest
+    const chestImg = UIAssets.get('chest');
+    if (chestImg) {
+      if (opened > 0.05 && typeof ctx.createRadialGradient === 'function') {
+        ctx.save();
+        const glow = ctx.createRadialGradient(cx, cage.y + cage.h / 2, 3, cx, cage.y + cage.h / 2, 28);
+        glow.addColorStop(0, `rgba(255, 232, 138, ${0.85 * opened})`);
+        glow.addColorStop(1, 'rgba(255, 232, 138, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(cx, cage.y + cage.h / 2, 28, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      const bounce = opened > 0 ? Math.sin(opened * Math.PI) * 5 : Math.sin(now / 520) * 1.1;
+      const scaleBoost = 1 + opened * 0.14;
+      UIAssets.drawContain(ctx, chestImg, cx, cage.y + cage.h - 2 - bounce, 48 * scaleBoost, 44 * scaleBoost, {
+        anchorBottom: true,
+        alpha: opened > 0.85 ? Math.max(0.25, 1 - (opened - 0.85) * 4) : 1
+      });
+      return;
+    }
     const lidLift = opened * 12;
-    // Base chest body
     panel(cage.x + 2, cage.y + 14, cage.w - 4, cage.h - 14, '#7a4a24', '#3d220e', 1.5);
-    // Warm golden glow spilling out when unlocked
     if (opened > 0.05) {
       ctx.save();
       ctx.globalAlpha = opened * 0.85;
@@ -911,16 +989,12 @@ function drawPrisonCage(now) {
       ctx.fillRect(cage.x + 5, cage.y + 12 - lidLift * 0.4, cage.w - 10, 12 + lidLift * 0.4);
       ctx.restore();
     }
-    // Chest lid (lifts open on victory)
     panel(cage.x, cage.y + 3 - lidLift, cage.w, 15, '#9e622f', '#3d220e', 1.5);
-    // Gold trim bands
     ctx.fillStyle = '#f2c155';
     ctx.fillRect(cage.x + 9, cage.y + 4 - lidLift, 5, 13);
     ctx.fillRect(cage.x + cage.w - 14, cage.y + 4 - lidLift, 5, 13);
     ctx.fillRect(cage.x + 10, cage.y + 16, 4, cage.h - 17);
     ctx.fillRect(cage.x + cage.w - 14, cage.y + 16, 4, cage.h - 17);
-
-    // Golden seal emblem
     if (opened < 0.85) {
       ctx.save();
       ctx.globalAlpha = 1 - opened;
@@ -938,6 +1012,41 @@ function drawPrisonCage(now) {
   }
 
   // Chapter Boss Stages (L20/40/60/80/100): True Princess Prison Cage!
+  const ch = run.level.chapter || 1;
+  const princessImg = UIAssets.getPrincess(ch);
+  const cageImg = UIAssets.get('cage');
+  if (cageImg) {
+    if (opened > 0.05 && typeof ctx.createRadialGradient === 'function') {
+      ctx.save();
+      const glow = ctx.createRadialGradient(cx, cage.y + cage.h / 2, 4, cx, cage.y + cage.h / 2, 30);
+      glow.addColorStop(0, `rgba(255, 224, 148, ${0.72 * opened})`);
+      glow.addColorStop(1, 'rgba(255, 224, 148, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cage.y + cage.h / 2, 30, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    } else {
+      // Draw captive chapter princess behind the wide-gapped cage bars
+      if (princessImg) {
+        UIAssets.drawContain(ctx, princessImg, cx, cage.y + cage.h - 5, 28, 32, {
+          anchorBottom: true,
+          flipX: ch <= 2
+        });
+      } else {
+        Theme.drawStorybookPrincess(ctx, cx, cage.y + 24, 0.9, run.level, ch - 1);
+      }
+    }
+    const barAlpha = 1 - opened;
+    if (barAlpha > 0.02) {
+      UIAssets.drawContain(ctx, cageImg, cx, cage.y + cage.h + 1 - opened * 12, 42, 50, {
+        anchorBottom: true,
+        alpha: barAlpha
+      });
+    }
+    return;
+  }
+
   panel(cage.x - 2, cage.y - 4, cage.w + 4, 5, '#534166', '#8a73a0');
   panel(cage.x, cage.y, cage.w, cage.h, '#140d22', '#6e5b82', 1.5);
   panel(cage.x - 2, cage.y + cage.h - 1, cage.w + 4, 5, '#4d3b5e', '#7c6790');
@@ -945,12 +1054,15 @@ function drawPrisonCage(now) {
   if (opened > 0) {
     ctx.save();
     ctx.globalAlpha = opened * 0.65;
-    ctx.fillStyle = '#ffd994';
-    ctx.fillRect(cage.x + 2, cage.y + 2, cage.w - 4, cage.h - 4);
+    Theme.fillRound(ctx, cage.x + 2, cage.y + 2, cage.w - 4, cage.h - 4, 6, '#ffd994');
     ctx.restore();
   } else {
-    ctx.fillStyle = '#1e1431';
-    ctx.fillRect(cage.x + 6, cage.y + 7, cage.w - 12, cage.h - 10);
+    Theme.fillRound(ctx, cage.x + 5, cage.y + 5, cage.w - 10, cage.h - 8, 5, '#221738');
+    if (princessImg) {
+      UIAssets.drawContain(ctx, princessImg, cx, cage.y + cage.h - 4, 30, 34, { anchorBottom: true, flipX: ch <= 2 });
+    } else {
+      Theme.drawStorybookPrincess(ctx, cage.x + cage.w / 2, cage.y + 22, 0.92, run.level, run.index);
+    }
   }
 
   const barAlpha = 1 - opened;
@@ -1133,13 +1245,22 @@ function drawVictoryChoreography(now) {
 
   if (run.level.isChapterBoss) {
     // Chapter Boss Victory: Rescued Core Princess steps out of the cage!
-    const pScale = 1.35 + (4.2 - 1.35) * ease;
-    const w = 30 * pScale;
-    const h = 34 * pScale;
-    paintPrincess(sprite(px - w / 2, py - h / 2, pScale), run.level, run.index);
+    const ch = run.level.chapter || 1;
+    const princessImg = UIAssets.getPrincess(ch);
+    const h = 44 + (128 - 44) * ease;
+    if (princessImg) {
+      UIAssets.drawContain(ctx, princessImg, px, py, h, h);
+    } else {
+      const pScale = 1.35 + (4.2 - 1.35) * ease;
+      const fh = 34 * pScale;
+      if (!Theme.drawStorybookPrincess(ctx, px, py, pScale, run.level, ch - 1)) {
+        const w = 30 * pScale;
+        paintPrincess(sprite(px - w / 2, py - fh / 2, pScale), run.level, ch - 1);
+      }
+    }
     if (elapsed >= 1450 && victoryState.thanksLine) {
       const bubbleAlpha = clamp((elapsed - 1450) / 260, 0, 1);
-      drawComicBubble(victoryState.thanksLine, px, py - h / 2 - 4, 220, bubbleAlpha);
+      drawComicBubble(victoryState.thanksLine, px, py - h / 2 - 6, 220, bubbleAlpha);
     }
   } else {
     // Normal Stage Victory: Unlocked Pixel-Art Treasure Medallion rises from the chest!
@@ -1171,9 +1292,9 @@ function drawSettlementModal(now) {
     const my = 224;
     const mw = 292;
     const mh = 228;
-    panel(mx, my, mw, mh, '#fff9ee', '#d96b7c', 2.5);
-    text('挑战失败', width / 2, my + 34, 22, '#c73a52', 'center', true);
-    text(`${run.level.isPrologue ? '序章' : `第 ${run.level.id} 关`} · ${run.level.title}`, width / 2, my + 62, 12, '#9e5d18', 'center', true);
+    Theme.drawPaperCard(ctx, mx, my, mw, mh, { radius: 18, border: '#d96b7c', lineWidth: 2.4, stitched: true, shadowDy: 6 });
+    Theme.drawRibbonBanner(ctx, '挑战失败', width / 2, my + 24, 168, 30);
+    text(`${run.level.isPrologue ? '序章' : `第 ${run.level.id} 关`} · ${run.level.title}`, width / 2, my + 58, 12, '#9e5d18', 'center', true);
     const reason = run.lostReason || '请重新调整策略再试一次。';
     const split = 19;
     if (reason.length <= split) {
@@ -1197,8 +1318,8 @@ function drawSettlementModal(now) {
   const my = 296;
   const mw = 316;
   const mh = 292;
-  panel(mx, my, mw, mh, '#fffaf0', '#d9993a', 2.5);
-  text('通关成功！', width / 2, my + 24, 20, '#b86812', 'center', true);
+  Theme.drawPaperCard(ctx, mx, my, mw, mh, { radius: 18, border: '#d9993a', lineWidth: 2.4, stitched: true, shadowDy: 6 });
+  Theme.drawRibbonBanner(ctx, '通关成功！', width / 2, my + 18, 178, 30);
 
   const colInfo = run.level.collection;
   if (colInfo) {
@@ -1243,53 +1364,72 @@ function drawSettlementModal(now) {
 }
 
 function drawStoryIntro() {
-  // Soft warm overlay over sunlit fairy-tale landscape
-  ctx.fillStyle = 'rgba(42, 30, 18, 0.28)';
-  ctx.fillRect(0, 0, width, height);
+  // Soft warm overlay over full-bleed scenic background
+  ctx.fillStyle = 'rgba(24, 18, 12, 0.34)';
+  ctx.fillRect(-60, -120, width + 120, height + 240);
 
-  const mx = 20;
-  const my = 62;
-  const mw = 320;
-  const mh = 548;
-  panel(mx, my, mw, mh, '#fffaf0', '#d99a38', 2.5);
-  panel(mx + 6, my + 6, mw - 12, mh - 12, null, '#ecd3a4', 1);
+  const mx = 18;
+  const my = 20;
+  const mw = 324;
+  const mh = 640;
+  Theme.drawPaperCard(ctx, mx, my, mw, mh, { radius: 18, border: '#d99a38', lineWidth: 2.4, stitched: true, shadowDy: 6 });
 
-  // Crown emblem & title
-  panel(width / 2 - 26, my + 18, 52, 52, '#ffe9b8', '#cc9449', 1.5);
-  paintCrown(sprite(width / 2 - 18, my + 26, 2.2));
-  text('拯救公主', width / 2, my + 90, 26, '#3d220a', 'center', true);
-  text('星辉王国 · 童话远征物语', width / 2, my + 114, 11.5, '#a86016', 'center', true);
+  const logoImg = UIAssets.get('logo');
+  if (logoImg) {
+    UIAssets.drawContain(ctx, logoImg, width / 2, my + 52, 198, 94);
+  } else {
+    Theme.drawStorybookCrown(ctx, width / 2, my + 30, 1.35);
+    Theme.drawRibbonBanner(ctx, '救出公主', width / 2, my + 70, 194, 31);
+  }
+  text('✦ 星辉王国 · 童话远征物语 ✦', width / 2, my + 106, 11, '#a86016', 'center', true);
 
-  // Live pixel-art storybook vignette (Archer vs Guard + Princess)
-  panel(mx + 18, my + 132, mw - 36, 90, '#dff1fd', '#b8cde0', 1.5);
-  panel(mx + 19, my + 194, mw - 38, 27, '#6cc273');
-  // Left: Cute chibi archer ready for adventure
-  drawArcherFast(ctx, mx + 44, my + 150, 16 * 3.4, 'B', 0, levels[0]);
-  // Middle: Golden arrow symbol
-  text('⚔', width / 2, my + 174, 18, '#c97812', 'center', true);
-  // Right: Princess waiting to be rescued
-  paintPrincess(sprite(mx + mw - 106, my + 144, 2.0), levels[0], 0);
+  // Full 4:3 Storybook Pixel Illustration Window
+  const artX = mx + 18;
+  const artY = my + 120;
+  const artW = mw - 36;
+  const artH = 216;
+  const introArt = UIAssets.get('introArt');
+  if (introArt) {
+    ctx.save();
+    Theme.roundRectPath(ctx, artX, artY, artW, artH, 12);
+    if (typeof ctx.clip === 'function') ctx.clip();
+    UIAssets.drawCover(ctx, introArt, artX, artY, artW, artH, 0.5);
+    ctx.restore();
+    Theme.strokeRound(ctx, artX, artY, artW, artH, 12, '#c8954d', 2);
+  } else {
+    Theme.fillRound(ctx, artX, artY, artW, artH, 12, '#dff1fd');
+    Theme.strokeRound(ctx, artX, artY, artW, artH, 12, '#a8c8e0', 1.4);
+    drawArcherFast(ctx, mx + 48, artY + 76, 16 * 3.8, 'B', 0, levels[0]);
+    const p1 = UIAssets.getPrincess(1);
+    if (p1) {
+      UIAssets.drawContain(ctx, p1, mx + mw - 76, artY + 136, 78, 92, { anchorBottom: true, flipX: true });
+    } else {
+      Theme.drawStorybookPrincess(ctx, mx + mw - 76, artY + 104, 2.0, levels[0], 0);
+    }
+  }
 
   // Story paragraphs in warm parchment inset
-  panel(mx + 18, my + 234, mw - 36, 200, '#f7ebd5', '#d9bd92');
+  const textBoxY = artY + artH + 12;
+  const textBoxH = 186;
+  panel(mx + 18, textBoxY, mw - 36, textBoxH, '#f7ebd5', '#d9bd92');
   const paragraphs = [
     '星辉王国原本和平宁静，由五位各掌祝福的公主共同守护。',
     '某夜，深渊魔王率五大魔将突袭王城，将五位公主分别囚禁在五片奇幻大陆的高塔牢笼之中！',
     '年轻的见习弓骑士，拿起你的长弓出发吧！穿过晨露林地、雾海群岛、琥珀沙海、霜火雪峰与暗夜王城，收集沿途风景、美食与萌宠，救出全部公主！'
   ];
-  let curY = my + 252;
+  let curY = textBoxY + 17;
   paragraphs.forEach((para) => {
-    const lines = wrapLines(para, 21);
+    const lines = wrapLines(para, 22);
     lines.forEach((line) => {
-      text(line, mx + 28, curY, 11.5, ink, 'left', false, mw - 56);
-      curY += 18;
+      text(line, mx + 28, curY, 11.2, ink, 'left', false, mw - 56);
+      curY += 17;
     });
-    curY += 8;
+    curY += 6;
   });
 
   // Primary CTA -> Prologue guided stage
-  button('踏上旅途 · 进入序章 →', mx + 22, my + 450, mw - 44, 42, () => loadLevel(0), { selected: true, bypassGuide: true });
-  button('跳过剧情 · 返回首页', mx + 52, my + 502, mw - 104, 30, openHome, { bypassGuide: true });
+  button('踏上旅途 · 进入序章 →', mx + 22, my + 546, mw - 44, 44, () => loadLevel(0), { selected: true, bypassGuide: true });
+  button('跳过剧情 · 返回首页', mx + 60, my + 598, mw - 120, 30, openHome, { bypassGuide: true });
 }
 
 function drawCodex() {
@@ -1411,7 +1551,7 @@ function drawCodex() {
     button('重温本关', mx + 16, my + 372, codexSubW, 38, () => loadLevel(codexDetail), { selected: true, bypassGuide: true });
     button('分享藏品', mx + 24 + codexSubW, my + 372, codexSubW, 38, () => {
       const colLabel = lvl.collection?.name || lvl.title;
-      triggerShare({ title: `我在《拯救公主》收录了童话像素藏品「${colLabel}」，快来看看！` });
+      triggerShare({ title: `我在《救出公主》收录了童话像素藏品「${colLabel}」，快来看看！` });
     }, { bypassGuide: true });
     button('关闭', mx + 32 + codexSubW * 2, my + 372, codexSubW, 38, () => { codexDetail = null; draw(); }, { bypassGuide: true });
   }
@@ -1474,17 +1614,24 @@ function drawArsenal(now) {
       }
       const ready = row === 0 && canDeploy(run, column);
       const color = getTone(run, archer.color);
-      panel(x, y, 108, 33, color.main, ready ? gold : color.dark, ready ? 2 : 1);
       ctx.save();
-      if (!ready) ctx.globalAlpha = .72;
-      drawArcherFast(ctx, x + 6, y + 4, 16 * 1.5, archer.color, 0, run);
+      if (!ready) ctx.globalAlpha = 0.84;
+      Theme.fillRound(ctx, x, y + 3, 108, 30, 10, color.dark);
+      Theme.fillRound(ctx, x, y, 108, 30, 10, color.main);
+      Theme.strokeRound(ctx, x, y, 108, 30, 10, ready ? '#ffd24c' : color.dark, ready ? 2.2 : 1.2);
+      Theme.fillRound(ctx, x + 3, y + 2, 102, 10, 6, 'rgba(255, 255, 255, 0.28)');
+      drawArcherFast(ctx, x + 7, y + 3, 16 * 1.5, archer.color, 0, run);
       ctx.restore();
-      text(String(archer.count), x + 54, y + 16.5, 14.5, color.text || color.dark, 'center', true);
+      Theme.drawStyledText(ctx, String(archer.count), x + 56, y + 15.5, 15, '#ffffff', {
+        stroke: '#2c192b',
+        strokeWidth: 2.8
+      });
       const badge = archerBadge(archer);
       if (badge) {
-        const bg = archer.type === 'bomb' ? '#a6342a' : (archer.type === 'pierce' ? '#25608a' : '#73388c');
-        panel(x + 82, y + 6.5, 20, 20, bg, gold);
-        text(badge, x + 92, y + 16.5, 11, '#fff8e7', 'center', true);
+        const bg = archer.type === 'bomb' ? '#b8352a' : (archer.type === 'pierce' ? '#25608a' : '#73388c');
+        Theme.fillRound(ctx, x + 82, y + 5.5, 20, 19, 6, bg);
+        Theme.strokeRound(ctx, x + 82, y + 5.5, 20, 19, 6, '#ffe07d', 1.2);
+        text(badge, x + 92, y + 15.2, 10.5, '#fff8e7', 'center', true);
       }
       if (ready) hitAreas.push({ x, y, w: 108, h: 33, action: () => deploy(column) });
     });
@@ -1623,7 +1770,13 @@ function drawParticles(now) {
     const py = p.y + p.vy * dt + 140 * dt * dt;
     ctx.globalAlpha = 1 - age;
     ctx.fillStyle = p.color;
-    ctx.fillRect(px - p.size / 2, py - p.size / 2, p.size, p.size);
+    if (typeof ctx.arc === 'function') {
+      ctx.beginPath();
+      ctx.arc(px, py, Math.max(1, p.size * 0.58 * (1 - age * 0.35)), 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillRect(px - p.size / 2, py - p.size / 2, p.size, p.size);
+    }
   }
   ctx.restore();
   particles = alive;
@@ -1658,19 +1811,54 @@ function draw(now = Date.now()) {
   hitAreas.length = 0;
   Object.keys(focusRects).forEach((k) => delete focusRects[k]);
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  const bgChapter = screen === 'play' ? (run.level.chapter || 1) : (screen === 'book' ? uiState.bookChapterId : 1);
-  const outerBgMap = { 1: '#92d5fa', 2: '#75c7f5', 3: '#f7ba74', 4: '#7bc0f0', 5: '#3d4587' };
-  panel(0, 0, w, h, outerBgMap[bgChapter] || '#92d5fa');
+  const activeHomeChapter = BookUI.getActiveHomeChapter(levels, completed);
+  const bgChapter = screen === 'play'
+    ? (run.level.chapter || 1)
+    : (screen === 'book' ? uiState.bookChapterId : (screen === 'finale' ? 5 : activeHomeChapter));
+  const outerBgMap = { 1: '#56b5f5', 2: '#3aa8ef', 3: '#e89062', 4: '#2d7ce0', 5: '#1e2c82' };
+  const bgImg = UIAssets.getBg(bgChapter);
+
+  if (bgImg) {
+    if (screen === 'play') {
+      // Seamless scenic cover for top battlefield + warm parchment deck extending to physical bottom
+      const deckSplitY = Math.round(y + 506 * scale);
+      UIAssets.drawCover(ctx, bgImg, 0, 0, w, Math.max(1, deckSplitY + 8), 0.35);
+      ctx.fillStyle = '#eddaba';
+      ctx.fillRect(0, deckSplitY, w, Math.max(0, h - deckSplitY));
+    } else {
+      // Full-bleed edge-to-edge 9:16 fairytale illustration across entire phone screen (zero blue sidebars!)
+      UIAssets.drawCover(ctx, bgImg, 0, 0, w, h, 0.45);
+    }
+  } else {
+    panel(0, 0, w, h, outerBgMap[bgChapter] || '#56b5f5');
+  }
+
   const shakeAmt = screen === 'play' && renderNow < screenShakeUntil ? ((screenShakeUntil - renderNow) / 180) * 3.5 : 0;
   const shakeX = shakeAmt ? Math.sin(renderNow * 0.08) * shakeAmt : 0;
   const shakeY = shakeAmt ? Math.cos(renderNow * 0.11) * shakeAmt * 0.6 : 0;
   ctx.translate(x + shakeX * scale, y + shakeY * scale);
   ctx.scale(scale, scale);
-  drawLandscapeFast(ctx, bgChapter);
-  // Clean warm wood-trimmed parchment deck for standby arsenal (starts right under grass at y=506)
-  panel(0, 506, width, height - 506, '#f7efd9');
-  panel(0, 506, width, 4, '#c79b63');
-  panel(0, 510, width, 2, '#efe2c6');
+
+  if (!bgImg) {
+    Theme.drawChapterBackdrop(ctx, bgChapter, () => drawLandscapeFast(ctx, bgChapter));
+  }
+  if (screen === 'play' || screen === 'home' || screen === 'finale') {
+    Theme.drawAmbientMotes(ctx, bgChapter, renderNow);
+  }
+  // Warm carved wood-trimmed parchment deck ONLY on battle screen (never slices Home/Book/Intro!)
+  if (screen === 'play') {
+    if (typeof ctx.createLinearGradient === 'function') {
+      const dg = ctx.createLinearGradient(0, 506, 0, height);
+      dg.addColorStop(0, '#fcf4e3');
+      dg.addColorStop(1, '#eddaba');
+      ctx.fillStyle = dg;
+      ctx.fillRect(0, 506, width, height - 506);
+    } else {
+      panel(0, 506, width, height - 506, '#f7efd9');
+    }
+    panel(0, 505, width, 5, '#b88244');
+    panel(0, 510, width, 2, '#ffeac2');
+  }
 
   if (screen === 'home') {
     BookUI.drawHome(getBookUIApi(), renderNow);
@@ -1959,7 +2147,15 @@ wx.onTouchStart(({ changedTouches }) => {
   const hit = hitAreas.find((area) => inside(pt, area));
   if (hit) {
     if (guide && guide.action === 'ack' && !hit.bypassGuide) return;
+    uiState.pressedRect = { x: hit.x, y: hit.y, w: hit.w, h: hit.h };
+    uiState.pressedUntil = Date.now() + 110;
     hit.action();
+    setTimeout(() => {
+      if (viewport && Date.now() >= uiState.pressedUntil) {
+        uiState.pressedRect = null;
+        draw();
+      }
+    }, 120);
     return;
   }
   if (screen === 'book' && !uiState.bookFlip && pt.y >= 52 && pt.y <= 598) {
@@ -2143,6 +2339,8 @@ WxPlatform.initShareMenu(getShareState);
 WxPlatform.initRuntimeGuards({
   onLowMemory: () => {
     clearRenderCaches();
+    Theme.clearThemeCaches();
+    UIAssets.clearNonEssential(BookUI.getActiveHomeChapter(levels, completed));
     Audio.clearSfxPools();
     Object.keys(thumbCache).forEach((k) => delete thumbCache[k]);
     const activeSrc = run && run.level ? run.level.monsterImage : '';
@@ -2178,8 +2376,13 @@ wx.onAudioInterruptionBegin?.(() => {
 wx.onAudioInterruptionEnd?.(() => {
   if (bgmBooted) Audio.resumeBgm(settings);
 });
+UIAssets.setOnLoad(() => {
+  if (viewport) draw();
+});
+UIAssets.preloadCore(BookUI.getActiveHomeChapter(levels, completed));
 resize();
 setTimeout(() => {
+  UIAssets.preloadSecondary();
   preloadCampSprites(() => {
     if (viewport && screen === 'play') draw();
   });

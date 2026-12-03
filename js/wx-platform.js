@@ -28,18 +28,18 @@
     const state = typeof getState === 'function' ? getState() : {};
     const cleared = state.clearedCount || 0;
     const total = state.totalCount || 101;
-    let title = '童话绘本像素解谜《拯救公主》，转动棋盘救出五位公主！';
+    let title = '童话绘本像素解谜《救出公主》，转动棋盘救出五位公主！';
 
     if (customScene && customScene.title) {
       title = customScene.title;
     } else if (state.screen === 'finale') {
-      title = `我已在《拯救公主》通关全部 ${total} 关，救出五位公主迎接破晓凯旋！`;
+      title = `我已在《救出公主》通关全部 ${total} 关，救出五位公主迎接破晓凯旋！`;
     } else if (state.screen === 'play' && state.won && state.levelTitle) {
       title = `成功解开《${state.levelTitle}》！已收录 ${cleared} 件童话像素藏品！`;
     } else if (state.screen === 'play' && state.levelTitle) {
       title = `正在挑战《${state.levelTitle}》，快来看看这盘像素机关怎么破！`;
     } else if (cleared > 0) {
-      title = `我在《拯救公主》已闯过 ${cleared} 关，收集 ${cleared} 件像素藏品！`;
+      title = `我在《救出公主》已闯过 ${cleared} 关，收集 ${cleared} 件像素藏品！`;
     }
 
     const payload = { title };
