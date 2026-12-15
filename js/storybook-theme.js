@@ -2,6 +2,8 @@
   'use strict';
 
   // 方案 A：手工纸雕绘本 × 温润珐琅拼豆风（Papercraft Storybook & Enamel Mosaic）统一视觉引擎
+  const isModule = typeof module === 'object' && module.exports;
+  const UIAssets = isModule ? require('./ui-assets.js') : (typeof window !== 'undefined' ? window.UIAssets : null);
   const backdropCache = {};
 
   function createOffscreen(w, h) {
@@ -276,6 +278,85 @@
   }
 
   // 温润釉面珐琅块 / 立体拼豆渲染器（根据格子尺寸自适应高精度/高速 LOD）
+  function drawCellModifiers(ctx, px, py, step, cell) {
+    if (!cell) return;
+
+    if (cell.vine) {
+      const vineImg = UIAssets ? UIAssets.get('fxVine') : null;
+      if (vineImg && typeof ctx.drawImage === 'function') {
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(vineImg, px - 0.6, py - 0.6, step + 1.2, step + 1.2);
+        ctx.restore();
+      } else {
+        ctx.save();
+        ctx.strokeStyle = '#1f783b';
+        ctx.lineWidth = Math.max(1.6, step * 0.18);
+        ctx.beginPath();
+        ctx.moveTo(px + 1.2, py + step - 1.5);
+        if (typeof ctx.quadraticCurveTo === 'function') {
+          ctx.quadraticCurveTo(px + step * 0.46, py + step * 0.32, px + step - 1.2, py + 1.2);
+        } else {
+          ctx.lineTo(px + step - 1.2, py + 1.2);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#7ef286';
+        if (typeof ctx.ellipse === 'function' && step >= 10) {
+          ctx.beginPath();
+          ctx.ellipse(px + step * 0.34, py + step * 0.36, step * 0.18, step * 0.11, -0.6, 0, Math.PI * 2);
+          ctx.ellipse(px + step * 0.68, py + step * 0.64, step * 0.18, step * 0.11, 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(px + step * 0.22, py + step * 0.22, Math.max(2, step * 0.24), Math.max(2, step * 0.24));
+          ctx.fillRect(px + step * 0.58, py + step * 0.58, Math.max(2, step * 0.24), Math.max(2, step * 0.24));
+        }
+        ctx.restore();
+      }
+    }
+
+    if (cell.frozen) {
+      const iceImg = UIAssets ? UIAssets.get('fxIce') : null;
+      if (iceImg && typeof ctx.drawImage === 'function') {
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(iceImg, px - 0.5, py - 0.5, step + 1.0, step + 1.0);
+        ctx.restore();
+      } else {
+        const r = step >= 10 ? 2.5 : 0;
+        fillRound(ctx, px + 0.4, py + 0.4, step - 0.8, step - 0.8, r, 'rgba(180, 238, 255, 0.62)');
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(px + 1.5, py + step - 2);
+        ctx.lineTo(px + step - 2, py + 1.5);
+        ctx.stroke();
+      }
+    }
+
+    if (cell.shield) {
+      const dir = cell.shield;
+      const shieldImg = UIAssets ? UIAssets.get('fxShield') : null;
+      if (shieldImg && typeof ctx.drawImage === 'function') {
+        // fx_shield_u.png 默认为开口朝下（S），按开口方向旋转 0/90/180/270°
+        const rotMap = { S: 0, W: Math.PI / 2, N: Math.PI, E: -Math.PI / 2 };
+        const angle = rotMap[dir] || 0;
+        ctx.save();
+        ctx.translate(px + step / 2, py + step / 2);
+        if (angle) ctx.rotate(angle);
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(shieldImg, -step / 2 - 0.4, -step / 2 - 0.4, step + 0.8, step + 0.8);
+        ctx.restore();
+      } else {
+        const thick = Math.max(1.8, step * 0.23);
+        ctx.fillStyle = '#ffd966';
+        if (dir !== 'N') ctx.fillRect(px + 0.4, py + 0.4, step - 0.8, thick);
+        if (dir !== 'S') ctx.fillRect(px + 0.4, py + step - 0.4 - thick, step - 0.8, thick);
+        if (dir !== 'W') ctx.fillRect(px + 0.4, py + 0.4, thick, step - 0.8);
+        if (dir !== 'E') ctx.fillRect(px + step - 0.4 - thick, py + 0.4, thick, step - 0.8);
+      }
+    }
+  }
+
   function drawEnamelCell(ctx, px, py, step, tone, cell) {
     if (step >= 10) {
       const pad = 0.5;
@@ -308,53 +389,45 @@
       ctx.fillRect(px + 0.9, py + 0.65, Math.max(1.5, s - 1.2), Math.max(1.3, s * 0.28));
     }
 
-    if (!cell) return;
+    drawCellModifiers(ctx, px, py, step, cell);
+  }
 
-    if (cell.vine) {
+  // 哑光低饱和地形背景砖：比主体亮釉方块更平、去高光点，带柔和砖缝与微斜纹，视觉退后半层以衬托原色立体主体
+  function drawMatteBgCell(ctx, px, py, step, tone, cell) {
+    if (step >= 10) {
+      const pad = 0.45;
+      const x = px + pad;
+      const y = py + pad;
+      const s = step - pad * 2;
+      const r = Math.max(1.4, s * 0.13);
+
+      // 1. 微薄砖缝底边（比立体主体平缓）
+      fillRound(ctx, x, y + 0.5, s, s - 0.4, r, tone.dark);
+      // 2. 哑光砖面主体
+      fillRound(ctx, x, y, s, s - 0.65, r, tone.main);
+      // 3. 柔和微内嵌纹理线（不刺眼、无白色高光点）
       ctx.save();
-      ctx.strokeStyle = '#1f783b';
-      ctx.lineWidth = Math.max(1.6, step * 0.18);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 0.8;
       ctx.beginPath();
-      ctx.moveTo(px + 1.2, py + step - 1.5);
-      if (typeof ctx.quadraticCurveTo === 'function') {
-        ctx.quadraticCurveTo(px + step * 0.46, py + step * 0.32, px + step - 1.2, py + 1.2);
-      } else {
-        ctx.lineTo(px + step - 1.2, py + 1.2);
-      }
+      ctx.moveTo(x + 2, y + 1.4);
+      ctx.lineTo(x + s - 2, y + 1.4);
       ctx.stroke();
-      ctx.fillStyle = '#7ef286';
-      if (typeof ctx.ellipse === 'function' && step >= 10) {
-        ctx.beginPath();
-        ctx.ellipse(px + step * 0.34, py + step * 0.36, step * 0.18, step * 0.11, -0.6, 0, Math.PI * 2);
-        ctx.ellipse(px + step * 0.68, py + step * 0.64, step * 0.18, step * 0.11, 0.6, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.fillRect(px + step * 0.22, py + step * 0.22, Math.max(2, step * 0.24), Math.max(2, step * 0.24));
-        ctx.fillRect(px + step * 0.58, py + step * 0.58, Math.max(2, step * 0.24), Math.max(2, step * 0.24));
-      }
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.10)';
+      ctx.beginPath();
+      ctx.moveTo(x + 2.4, y + s - 2.6);
+      ctx.lineTo(x + s - 2.4, y + 2.4);
+      ctx.stroke();
       ctx.restore();
+    } else {
+      const s = step - 0.45;
+      ctx.fillStyle = tone.dark;
+      ctx.fillRect(px + 0.25, py + 0.5, s, s - 0.25);
+      ctx.fillStyle = tone.main;
+      ctx.fillRect(px + 0.25, py + 0.2, s, s - 0.55);
     }
 
-    if (cell.frozen) {
-      const r = step >= 10 ? 2.5 : 0;
-      fillRound(ctx, px + 0.4, py + 0.4, step - 0.8, step - 0.8, r, 'rgba(180, 238, 255, 0.62)');
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(px + 1.5, py + step - 2);
-      ctx.lineTo(px + step - 2, py + 1.5);
-      ctx.stroke();
-    }
-
-    if (cell.shield) {
-      const dir = cell.shield;
-      const thick = Math.max(1.8, step * 0.23);
-      ctx.fillStyle = '#ffd966';
-      if (dir !== 'N') ctx.fillRect(px + 0.4, py + 0.4, step - 0.8, thick);
-      if (dir !== 'S') ctx.fillRect(px + 0.4, py + step - 0.4 - thick, step - 0.8, thick);
-      if (dir !== 'W') ctx.fillRect(px + 0.4, py + 0.4, thick, step - 0.8);
-      if (dir !== 'E') ctx.fillRect(px + step - 0.4 - thick, py + 0.4, thick, step - 0.8);
-    }
+    drawCellModifiers(ctx, px, py, step, cell);
   }
 
   // 绘本级圆润皇冠徽章
@@ -923,6 +996,7 @@
     drawRibbonBanner,
     drawTactileButton,
     drawEnamelCell,
+    drawMatteBgCell,
     drawStorybookCrown,
     drawStorybookPrincess,
     drawChapterBackdrop,

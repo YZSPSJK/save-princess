@@ -350,9 +350,35 @@
     ctx.closePath();
   }
 
-  // 按原比例显示标准 CADPA 8+ 适龄提示标识。
+  // 按原比例显示标准 CADPA 8+ 适龄提示标识（图片未就绪时自动降级为清晰矢量徽章，确保始终可点击）
   function drawCadpaAgeBadge(ctx, x, y, w, h) {
-    return UIAssets && UIAssets.drawContain(ctx, UIAssets.get('ageBadge8'), x + w / 2, y + h / 2, w, h);
+    if (UIAssets && UIAssets.drawContain(ctx, UIAssets.get('ageBadge8'), x + w / 2, y + h / 2, w, h)) {
+      return true;
+    }
+    ctx.save();
+    if (Theme) {
+      Theme.fillRound(ctx, x, y, w, h, 8, '#ffffff');
+      Theme.strokeRound(ctx, x, y, w, h, 8, '#38a846', 2);
+      Theme.fillRound(ctx, x + 3, y + 3, w - 6, h - 18, 5, '#42b850');
+    } else {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = '#38a846';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, w, h);
+      ctx.fillStyle = '#42b850';
+      ctx.fillRect(x + 3, y + 3, w - 6, h - 18);
+    }
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('8+', x + w / 2, y + (h - 15) / 2 + 2);
+    ctx.fillStyle = '#2d7a38';
+    ctx.font = 'bold 8.5px sans-serif';
+    ctx.fillText('适龄提示', x + w / 2, y + h - 8);
+    ctx.restore();
+    return true;
   }
 
   function wrapLinesLocal(str, maxChars) {
@@ -414,8 +440,114 @@
     ctx.restore();
   }
 
-  function drawCornerIconBadge(ctx, iconImg, fallbackChar, label, x, y, size, action, hitAreas, uiState, now) {
-    const pressed = isAreaPressed(uiState, x, y, size, size + 14, now);
+  // 游戏内全场景游戏圈布局常量（Canvas 底座与微信原生 GameClubButton 共用单一坐标源，热区覆盖完整按钮区域防边缘点击无效）
+  const HOME_GAME_CLUB_LAYOUT = {
+    x: 64,
+    y: 10,
+    size: 40,
+    iconBox: {
+      x: 64,
+      y: 10,
+      w: 40,
+      h: 40
+    }
+  };
+
+  const GAME_CLUB_LAYOUTS = {
+    home: HOME_GAME_CLUB_LAYOUT,
+    playHeader: {
+      x: 200,
+      y: 7.5,
+      w: 32,
+      h: 29,
+      iconBox: {
+        x: 200,
+        y: 7.5,
+        w: 32,
+        h: 29
+      }
+    },
+    pause: {
+      x: 185,
+      y: 470,
+      w: 125,
+      h: 34,
+      text: '游戏圈攻略'
+    },
+    defeat: {
+      x: 60,
+      y: 424,
+      w: 240,
+      h: 34,
+      text: '去游戏圈看攻略'
+    },
+    victory: {
+      x: 38,
+      y: 574,
+      w: 284,
+      h: 34,
+      text: '去游戏圈晒战绩'
+    }
+  };
+
+  function drawGameClubFallbackIcon(ctx, cx, cy, scale = 1) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    if (scale !== 1) ctx.scale(scale, scale);
+    // 微信游戏圈风格绿色气泡 + 手柄轮廓（仅在非原生降级模式绘制）
+    ctx.fillStyle = '#07c160';
+    ctx.beginPath();
+    ctx.arc(0, 0, 11.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(-5.5, -2, 11, 4);
+    ctx.fillRect(-3.8, -3.8, 2.2, 7.6);
+    ctx.beginPath();
+    ctx.arc(3.5, -1.6, 1.3, 0, Math.PI * 2);
+    ctx.arc(3.5, 1.6, 1.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawGameClubActionButton(ctx, x, y, w, h, label, action, hitAreas, nativeActive) {
+    const r = Math.min(10, Math.round(h * 0.28));
+    ctx.save();
+    if (Theme) {
+      Theme.fillRound(ctx, x + 0.5, y + 2.5, w, h, r, 'rgba(20, 64, 34, 0.26)');
+      Theme.fillRound(ctx, x, y, w, h, r, '#2ea053');
+      Theme.strokeRound(ctx, x, y, w, h, r, '#1f7039', 1.6);
+      if (!nativeActive) {
+        Theme.fillRound(ctx, x + 3, y + 2, w - 6, h * 0.34, Math.max(4, r - 2), 'rgba(255, 255, 255, 0.24)');
+        Theme.drawStyledText(ctx, label, x + w / 2, y + h / 2, 12.5, '#ffffff', {
+          stroke: 'rgba(18, 72, 34, 0.72)',
+          strokeWidth: 2,
+          maxWidth: w - 12
+        });
+      }
+    } else {
+      ctx.fillStyle = '#2ea053';
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = '#1f7039';
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(x, y, w, h);
+      if (!nativeActive) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12.5px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x + w / 2, y + h / 2, w - 12);
+      }
+    }
+    ctx.restore();
+
+    if (!nativeActive && typeof action === 'function') {
+      hitAreas.push({ x, y, w, h, bypassGuide: true, action });
+    }
+  }
+
+  function drawCornerIconBadge(ctx, iconImg, fallbackChar, label, x, y, size, action, hitAreas, uiState, now, opts = {}) {
+    const { hideInnerIcon = false, customIconDraw = null, skipHitArea = false } = opts;
+    const pressed = !skipHitArea && isAreaPressed(uiState, x, y, size, size + 14, now);
     const dy = pressed ? 1.8 : 0;
     const r = 11;
     const capH = size - 2.5;
@@ -444,10 +576,14 @@
       ctx.strokeRect(x, y + dy, size, size);
     }
 
-    if (UIAssets && iconImg) {
-      UIAssets.drawContain(ctx, iconImg, x + size / 2, y + dy + capH / 2, size - 10, capH - 10);
-    } else if (Theme) {
-      Theme.drawStyledText(ctx, fallbackChar, x + size / 2, y + dy + capH / 2, 16, '#6e3d0f');
+    if (!hideInnerIcon) {
+      if (typeof customIconDraw === 'function') {
+        customIconDraw(ctx, x + size / 2, y + dy + capH / 2);
+      } else if (UIAssets && iconImg) {
+        UIAssets.drawContain(ctx, iconImg, x + size / 2, y + dy + capH / 2, size - 10, capH - 10);
+      } else if (Theme) {
+        Theme.drawStyledText(ctx, fallbackChar, x + size / 2, y + dy + capH / 2, 16, '#6e3d0f');
+      }
     }
 
     if (Theme) {
@@ -464,7 +600,9 @@
     }
     ctx.restore();
 
-    hitAreas.push({ x, y, w: size, h: size + 14, bypassGuide: true, action });
+    if (!skipHitArea && typeof action === 'function') {
+      hitAreas.push({ x, y, w: size, h: size + 14, bypassGuide: true, action });
+    }
   }
 
   function drawPrimaryHeroButton(ctx, title, subtitle, x, y, w, h, action, hitAreas, uiState, now) {
@@ -578,7 +716,7 @@
     const frontierIdx = findFrontierLevelIndex(levels, completed);
     const finaleCleared = completed.has(levels.length - 1);
 
-    // 1. Top-Left CADPA 8+ Age Rating Badge
+    // 1. Top-Left CADPA 8+ Age Rating Badge + WeChat Game Club Badge
     const badgeX = 12;
     const badgeY = 8;
     const badgeW = 42;
@@ -590,6 +728,28 @@
         action: actions.openAgeNotice
       });
     }
+
+    // 游戏圈入口：原生 GameClubButton 激活时仅绘制暖金底座与标签，避免与原生绿标重影；
+    // 若当前环境不支持原生按钮，则渲染矢量降级图标并响应点击提示。
+    const nativeClubActive = Boolean(uiState && uiState.gameClubNativeActive && uiState.gameClubSlot === 'home');
+    drawCornerIconBadge(
+      ctx,
+      null,
+      '🎮',
+      '游戏圈',
+      HOME_GAME_CLUB_LAYOUT.x,
+      HOME_GAME_CLUB_LAYOUT.y,
+      HOME_GAME_CLUB_LAYOUT.size,
+      actions.openGameClubFallback,
+      hitAreas,
+      uiState,
+      now,
+      {
+        hideInnerIcon: nativeClubActive,
+        customIconDraw: drawGameClubFallbackIcon,
+        skipHitArea: nativeClubActive
+      }
+    );
 
     // 2. Top-Right Lightweight Corner Icon Strip (Story & Settings)
     const iconStory = UIAssets ? UIAssets.get('iconStory') : null;
@@ -926,7 +1086,20 @@
     button('返回书架', mx + 22, my + 298, halfW, 36, actions.exitToChapters, { bypassGuide: true });
     button('返回首页', mx + 32 + halfW, my + 298, halfW, 36, actions.exitToHome, { bypassGuide: true });
 
-    button('分享本关给好友', mx + 22, my + 344, mw - 44, 34, actions.shareCurrent, { bypassGuide: true });
+    button('分享本关', mx + 22, my + 344, halfW, 34, actions.shareCurrent, { bypassGuide: true });
+    const pauseClub = GAME_CLUB_LAYOUTS.pause;
+    const pauseClubNative = Boolean(uiState && uiState.gameClubNativeActive && uiState.gameClubSlot === 'pause');
+    drawGameClubActionButton(
+      ctx,
+      pauseClub.x,
+      pauseClub.y,
+      pauseClub.w,
+      pauseClub.h,
+      pauseClub.text,
+      actions.openGameClubFallback,
+      api.hitAreas,
+      pauseClubNative
+    );
     text('暂停期间不会消耗箭矢与回合', width / 2, my + 398, 9.5, muted, 'center');
   }
 
@@ -1156,15 +1329,19 @@
   }
 
   function drawBoardPreview(ctx, level, x, y, size, getTone, desaturated = false) {
-    const rows = level.rawRows || level.rows;
+    const useVisual = Boolean(level && level.visualRows && level.visualPalette);
+    const rows = useVisual ? level.visualRows : (level.rawRows || level.rows);
     if (!rows || !rows.length) return;
     const n = rows.length;
     const step = size / n;
+    const bgSet = new Set(useVisual ? (level.bgVisualCodes || ['x', 'y', 'z']) : (Array.isArray(level.bgCodes) ? level.bgCodes : ['X', 'Y', 'Z']));
     for (let ry = 0; ry < n; ry++) {
       for (let rx = 0; rx < rows[ry].length; rx++) {
         const ch = rows[ry][rx];
-        if (ch === '.' || ch === '-') continue;
-        const tone = getTone(level, ch);
+        if (ch === '.' || ch === '-' || bgSet.has(ch)) continue;
+        const tone = useVisual
+          ? (level.visualPalette[ch] || getTone(level, ch))
+          : ((level.artPalette && level.artPalette[ch]) ? level.artPalette[ch] : getTone(level, ch));
         if (Theme) {
           Theme.drawEnamelCell(ctx, x + rx * step, y + ry * step, step, tone, null);
         } else {
@@ -1390,6 +1567,12 @@
     const chapterLevels = getChapterLevels(levels, ch.id);
     if (!chapterLevels.length) return;
 
+    // 优先结算已到期的翻页动画，确保翻页最后一帧直接切换为最新页的交互态并注册“开始挑战/上一页/下一页”全部按钮热区
+    if (uiState.bookFlip && (now - uiState.bookFlip.start) >= Math.max(1, uiState.bookFlip.duration)) {
+      uiState.bookPage = uiState.bookFlip.finalPage;
+      uiState.bookFlip = null;
+    }
+
     const frontier = getChapterFrontier(chapterLevels, completed);
     const totalPages = chapterLevels.length;
     const currentPage = Math.max(0, Math.min(totalPages - 1, uiState.bookPage));
@@ -1423,10 +1606,6 @@
       const ease = 1 - Math.pow(1 - rawT, 3);
       const progress = flip.fromProgress + (flip.toProgress - flip.fromProgress) * ease;
       drawPagePeel(api, ch, chapterLevels, flip.topPage, flip.underPage, progress, frontier, now);
-      if (rawT >= 1) {
-        uiState.bookPage = flip.finalPage;
-        uiState.bookFlip = null;
-      }
     } else {
       renderBookPageContent(api, ch, chapterLevels, currentPage, frontier, now, true);
     }
@@ -1690,6 +1869,10 @@
   const bookUI = {
     CHAPTERS,
     COMPLIANCE_INFO,
+    HOME_GAME_CLUB_LAYOUT,
+    GAME_CLUB_LAYOUTS,
+    drawGameClubFallbackIcon,
+    drawGameClubActionButton,
     loadSettings,
     saveSettings,
     getChapterLevels,

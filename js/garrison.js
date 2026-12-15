@@ -4,6 +4,7 @@
   const isModule = typeof module === 'object' && module.exports;
   const { palette, getTone, climbTime, descentTime, mealTime, archerBadge, paintArcher, drawArcherFast } = isModule ? require('./puzzle.js') : window.PrincessPuzzle;
   const Theme = isModule ? require('./storybook-theme.js') : window.StorybookTheme;
+  const UIAssets = isModule ? require('./ui-assets.js') : (typeof window !== 'undefined' ? window.UIAssets : null);
   const fortWidth = 360;
   const fortHeight = 116;
   const position = (slot, count) => {
@@ -92,7 +93,16 @@
 
       if (sealed) {
         ctx.save();
-        if (Theme) {
+        const sealImg = UIAssets ? UIAssets.get('fxTowerSeal') : null;
+        if (sealImg && typeof ctx.drawImage === 'function') {
+          ctx.imageSmoothingEnabled = true;
+          ctx.drawImage(sealImg, cx - 22, ty + 2, 44, 44);
+          if (Theme) {
+            Theme.fillRound(ctx, cx - 13, ty + 32, 26, 13, 6, '#521436');
+            Theme.strokeRound(ctx, cx - 13, ty + 32, 26, 13, 6, '#f6b3ff', 1.1);
+            Theme.drawStyledText(ctx, `封${sealedSlots[slot]}`, cx, ty + 38.5, 8.8, '#fff2fa');
+          }
+        } else if (Theme) {
           Theme.fillRound(ctx, tx + 2, ty + 4, towerW - 4, 24, 6, 'rgba(84, 24, 52, 0.72)');
           Theme.strokeRound(ctx, tx + 2, ty + 4, towerW - 4, 24, 6, '#ffa6be', 1.6);
           Theme.fillRound(ctx, cx - 14, ty + 9, 28, 14, 6, '#5c1834');
@@ -142,7 +152,7 @@
     const img = getCampSprite(key);
     if (img) {
       ctx.save();
-      ctx.imageSmoothingEnabled = false;
+      ctx.imageSmoothingEnabled = key !== 'sleep';
       ctx.drawImage(img, x, y, size, size);
       ctx.restore();
     } else if (fallback) {
@@ -179,23 +189,23 @@
     ctx.fill();
     ctx.restore();
 
-    // 1. Pixel Camp Tent (from pixel-search)
-    drawPixelSprite(ctx, 'tent', 298, 43, 48, () => {
+    // 1. Upgraded HD Camp Tent
+    drawPixelSprite(ctx, 'tent', 294, 36, 56, () => {
       rect(ctx, '#61728b', 302, 54, 40, 36);
       rect(ctx, '#a9b9c9', 300, 52, 44, 4);
     });
 
-    // 2. Pixel Campfire (with rising pixel embers)
-    drawPixelSprite(ctx, 'campfire', 274, 68, 24, () => {
+    // 2. Upgraded HD Campfire with hanging stew pot
+    drawPixelSprite(ctx, 'campfire', 268, 62, 30, () => {
       rect(ctx, '#ff944d', 281, 74, 10, 14);
     });
     const emberPhase = (now % 900) / 900;
-    rect(ctx, '#ffd275', 284 + Math.round(Math.sin(now / 180) * 2), 68 - Math.round(emberPhase * 12), 2, 2);
+    rect(ctx, '#ffd275', 283 + Math.round(Math.sin(now / 180) * 2), 66 - Math.round(emberPhase * 12), 2, 2);
     const emberPhase2 = ((now + 450) % 900) / 900;
-    rect(ctx, '#ff8e52', 287 - Math.round(Math.cos(now / 210) * 2), 70 - Math.round(emberPhase2 * 10), 2, 2);
+    rect(ctx, '#ff8e52', 286 - Math.round(Math.cos(now / 210) * 2), 68 - Math.round(emberPhase2 * 10), 2, 2);
 
-    // 3. Pixel Camp Cot / Bed beside tent
-    drawPixelSprite(ctx, 'bed', 328, 72, 22, () => {
+    // 3. Upgraded HD Camp Bedroll
+    drawPixelSprite(ctx, 'bed', 326, 68, 26, () => {
       rect(ctx, '#917079', 328, 82, 22, 8);
     });
 
@@ -274,8 +284,9 @@
     ctx.save();
     ctx.translate(x, y - 22);
     ctx.scale(facing, 1);
+    const isHeavy = Boolean(soldier.heavy || (soldier.initialCount || soldier.count) >= 30);
     if (typeof drawArcherFast === 'function') {
-      drawArcherFast(ctx, -8 * 1.45, 0, 16 * 1.45, soldier.color, stride, run);
+      drawArcherFast(ctx, -8 * 1.45, 0, 16 * 1.45, soldier.color, stride, run, isHeavy);
     } else {
       paintArcher((color, dx, dy, w, h) => rect(ctx, color, (dx - 8) * 1.45, dy * 1.45, w * 1.45, h * 1.45), soldier.color, stride, run);
     }
@@ -284,10 +295,11 @@
       const badge = archerBadge(soldier);
       const tone = getTone(run, soldier.color);
       const pill = badge ? `${badge}${soldier.count}` : `${soldier.count}`;
+      const pillW = pill.length >= 3 ? 32 : 26;
       if (Theme) {
-        Theme.fillRound(ctx, x - 13, y - 35, 26, 13, 6.5, tone.main);
-        Theme.strokeRound(ctx, x - 13, y - 35, 26, 13, 6.5, '#3d2510', 1.3);
-        Theme.drawStyledText(ctx, pill, x, y - 28.2, 9, '#fffdf7', {
+        Theme.fillRound(ctx, x - pillW / 2, y - 35, pillW, 13, 6.5, tone.main);
+        Theme.strokeRound(ctx, x - pillW / 2, y - 35, pillW, 13, 6.5, '#3d2510', 1.3);
+        Theme.drawStyledText(ctx, pill, x, y - 28.2, pill.length >= 3 ? 8.2 : 9, '#fffdf7', {
           stroke: '#361e0c',
           strokeWidth: 2.2
         });

@@ -13,6 +13,7 @@
   const levels = [];
   const isModule = typeof module === 'object' && module.exports;
   const archerTemplate = isModule ? require('./archer-sprite.js') : null;
+  const UIAssets = isModule ? require('./ui-assets.js') : (typeof window !== 'undefined' ? window.UIAssets : null);
 
   const collectionCategories = [
     { key: 'all', label: '全部', short: '全部' },
@@ -80,6 +81,22 @@
     return palette[color] || palette.W;
   }
 
+  // 双层色彩模型：优先返回该格的精细原画视觉色（visualPalette），否则回退到逻辑大色系主色
+  function getVisualTone(runOrLevel, cellOrColor) {
+    const level = runOrLevel?.level || runOrLevel;
+    if (cellOrColor && typeof cellOrColor === 'object') {
+      const vc = cellOrColor.visualColor;
+      if (vc && level && level.visualPalette && level.visualPalette[vc]) {
+        return level.visualPalette[vc];
+      }
+      return getTone(level, cellOrColor.color);
+    }
+    if (level && level.visualPalette && level.visualPalette[cellOrColor]) {
+      return level.visualPalette[cellOrColor];
+    }
+    return getTone(level, cellOrColor);
+  }
+
   function archerBadge(archer) {
     if (!archer) return '';
     if (archer.type === 'bomb') return '爆';
@@ -133,12 +150,14 @@
     const timerMap = new Map((level.timers || []).map(([x, y, steps]) => [`${x},${y}`, steps]));
 
     const rawRows = level.rawRows;
+    const visualRows = level.visualRows || null;
     const size = rawRows.length * scale;
     const cells = Array.from({ length: size }, () => Array(size));
 
     for (let ry = 0; ry < rawRows.length; ry++) {
       for (let rx = 0; rx < rawRows[ry].length; rx++) {
         const ch = rawRows[ry][rx];
+        const vch = visualRows && visualRows[ry] ? visualRows[ry][rx] : ch;
         const key = `${rx},${ry}`;
         const armored = armorSet.has(key);
         const frozen = frozenSet.has(key);
@@ -152,13 +171,14 @@
             const y = ry * scale + dy;
             if (ch === '.' || ch === '-') {
               cells[y][x] = {
-                color: null, detail: false, gap: ch === '.',
+                color: null, visualColor: null, detail: false, gap: ch === '.',
                 hp: 0, maxHp: 0, frozen: false, vine: false, shield: null, timer: null, armorGroupId: null
               };
             } else {
               const hp = armored ? 2 : 1;
               cells[y][x] = {
                 color: ch,
+                visualColor: vch,
                 detail: false,
                 gap: false,
                 hp,
@@ -244,7 +264,12 @@
       lostReason: '',
       guideIndex: 0,
       triggeredCounters: [],
-      banner: null
+      banner: null,
+      combo: 0,
+      lastHitAt: 0,
+      lastArmorBreakAt: 0,
+      clearedColorSet: new Set(),
+      lastColorClear: null
     };
   }
 
@@ -508,6 +533,9 @@
     const order = run.deployments++;
     run.walls[slot] = {
       ...archer,
+      initialCount: archer.count,
+      heavy: archer.count >= 30,
+      streak: 0,
       column,
       side: column === 1 ? order % 2 : column / 2,
       order,
@@ -662,6 +690,7 @@
       if (group && group.hp > 0) {
         group.hp--;
         if (group.hp <= 0) {
+          run.lastArmorBreakAt = now;
           for (let dy = 0; dy < group.h; dy++) {
             for (let dx = 0; dx < group.w; dx++) {
               clearCell(run, group.x + dx, group.y + dy, impactColor, now, true);
@@ -735,10 +764,22 @@
 
   function landArrow(run, arrow, now) {
     const { x, y, slot, color, type } = arrow;
+    const hitCell = run.cells[y]?.[x];
+    const targetColor = hitCell && hitCell.color ? hitCell.color : color;
+    let pauseMs = shotPause;
     if (run.walls[slot]) {
-      run.walls[slot].count = Math.max(0, run.walls[slot].count - 1);
-      run.walls[slot].nextShotAt = now + shotPause;
+      const w = run.walls[slot];
+      w.count = Math.max(0, w.count - 1);
+      w.streak = (w.streak || 0) + 1;
+      // 疾风连射提速：第 4 箭起加快节奏，8 箭以上高速连发清屏！
+      if (w.streak >= 8) pauseMs = 28;
+      else if (w.streak >= 4) pauseMs = 46;
+      w.nextShotAt = now + pauseMs;
     }
+    // 连续命中连击统计（1.1s 内连续命中叠加）
+    run.combo = (now - (run.lastHitAt || 0) <= 1100) ? (run.combo || 0) + 1 : 1;
+    run.lastHitAt = now;
+
     damageCell(run, x, y, color, now, false);
     if (type === 'bomb') {
       for (let dy = -1; dy <= 1; dy++) {
@@ -746,6 +787,14 @@
           if (dx === 0 && dy === 0) continue;
           damageCell(run, x + dx, y + dy, color, now, true);
         }
+      }
+    }
+    // 检测该大色系是否已全部清空，触发阶段性清色正反馈
+    if (targetColor && targetColor !== 'W' && run.clearedColorSet && !run.clearedColorSet.has(targetColor)) {
+      const stillLeft = run.cells.some((row) => row.some((c) => isPixel(c) && c.color === targetColor));
+      if (!stillLeft) {
+        run.clearedColorSet.add(targetColor);
+        run.lastColorClear = { color: targetColor, at: now };
       }
     }
   }
@@ -827,9 +876,11 @@
       } else if (!run.busy && !run.pendingRotate && !waitingAutoRotate && !run.lost && now >= (archer.nextShotAt || 0)) {
         const target = findTarget(run, archer);
         if (target) {
+          const fastFlight = (archer.streak || 0) >= 8 ? 105 : ((archer.streak || 0) >= 4 ? 128 : flightTime);
           run.arrows.push({
             ...target, slot, color: archer.color, type: archer.type,
-            start: now, end: now + flightTime
+            fast: (archer.streak || 0) >= 8,
+            start: now, end: now + fastFlight
           });
           changed = true;
         }
@@ -901,7 +952,7 @@
       for (let x = 0; x < rows[y].length; x++) {
         const ch = rows[y][x];
         if (ch === '.' || ch === '-') continue;
-        const tone = palette[ch] || palette.W;
+        const tone = getTone(level, ch);
         rect(tone.main, x, y, 1, 1);
       }
     }
@@ -1127,9 +1178,10 @@
     Object.keys(landscapeCache).forEach((k) => delete landscapeCache[k]);
   }
 
-  function getCachedArcherCanvas(tone) {
+  function getCachedArcherCanvas(tone, heavy = false) {
     if (!archerTemplate || !archerTemplate.runs) return null;
-    const key = `${tone.light}|${tone.main}|${tone.dark}`;
+    const runs = (heavy && archerTemplate.heavyRuns) ? archerTemplate.heavyRuns : archerTemplate.runs;
+    const key = `${heavy ? 'H' : 'N'}|${tone.light}|${tone.main}|${tone.dark}`;
     if (archerSpriteCache[key] !== undefined) return archerSpriteCache[key];
     const size = archerTemplate.size; // 48
     const off = createOffscreen2D(size, size);
@@ -1138,7 +1190,6 @@
       return null;
     }
     const { light, main, dark } = tone;
-    const runs = archerTemplate.runs;
     for (let i = 0; i < runs.length; i++) {
       const [x, y, w, tok] = runs[i];
       off.ctx.fillStyle = tok === '$L' ? light : (tok === '$M' ? main : (tok === '$D' ? dark : tok));
@@ -1148,11 +1199,26 @@
     return off.canvas;
   }
 
-  function drawArcherFast(ctx, x, y, size, color, stride = 0, runOrLevel = null) {
+  function drawArcherFast(ctx, x, y, size, color, stride = 0, runOrLevel = null, heavy = false) {
+    const bobY = stride ? (-0.8 * (size / 16)) : 0;
+    // 彩虹弓手直接绘制 Nano Banana 3 高清专属立绘
+    if (color === 'W' && UIAssets && ctx && typeof ctx.drawImage === 'function') {
+      const rainbowImg = UIAssets.get('archerRainbow');
+      if (rainbowImg) {
+        const prevSmooth = ctx.imageSmoothingEnabled;
+        try {
+          ctx.imageSmoothingEnabled = true;
+          ctx.drawImage(rainbowImg, x - size * 0.08, y + bobY - size * 0.06, size * 1.16, size * 1.12);
+          ctx.imageSmoothingEnabled = prevSmooth;
+          return;
+        } catch (_) {
+          ctx.imageSmoothingEnabled = prevSmooth;
+        }
+      }
+    }
     const tone = getTone(runOrLevel, color);
-    const cached = ctx && typeof ctx.drawImage === 'function' ? getCachedArcherCanvas(tone) : null;
+    const cached = ctx && typeof ctx.drawImage === 'function' ? getCachedArcherCanvas(tone, heavy) : null;
     if (cached) {
-      const bobY = stride ? (-0.8 * (size / 16)) : 0;
       const prevSmooth = ctx.imageSmoothingEnabled;
       try {
         ctx.imageSmoothingEnabled = false;
@@ -1330,11 +1396,11 @@
   }
 
   const puzzle = {
-    levels, palette, getTone, collectionCategories, pixelScale: defaultPixelScale, climbTime, descentTime, mealTime, rotateDuration,
+    levels, palette, getTone, getVisualTone, collectionCategories, pixelScale: defaultPixelScale, climbTime, descentTime, mealTime, rotateDuration,
     archerBadge, archerTypeLabel, loadCompleted, saveCompleted,
     loadLevels, createRun, isPixel, isTileLocked, isGroupAlive,
     currentGuide, isActionAllowed, advanceGuide, acknowledgeGuide,
-    canDeploy, deployArcher, canRecall, recallArcher,
+    canDeploy, deployArcher, canRecall, recallArcher, findTarget,
     canSelectTile, selectTile, canSetScope, setRotateScope,
     canStartGestureRotate, beginGestureRotate,
     canRotate, rotateBoard, previewRotateHits, advanceBattle, battleAnimating, battleStatus,

@@ -1,8 +1,9 @@
 const {
-  levels, palette, getTone, collectionCategories, rotateDuration, archerBadge, loadCompleted, saveCompleted,
+  levels, palette, getTone, getVisualTone, collectionCategories, rotateDuration, archerBadge, loadCompleted, saveCompleted,
   createRun, isPixel, isTileLocked, isGroupAlive,
   currentGuide, acknowledgeGuide,
   canDeploy, deployArcher, canRecall, recallArcher,
+  selectTile, setRotateScope,
   canStartGestureRotate, beginGestureRotate,
   canRotate, rotateBoard, previewRotateHits, advanceBattle, battleAnimating, battleStatus,
   paintCrown, paintLandscape, drawLandscapeFast, paintArcher, drawArcherFast, clearRenderCaches, paintPrincess,
@@ -58,7 +59,9 @@ const uiState = {
   shareToast: '',
   shareToastUntil: 0,
   pressedRect: null,
-  pressedUntil: 0
+  pressedUntil: 0,
+  gameClubSlot: null,
+  gameClubNativeActive: false
 };
 let screen = 'home'; // 'home' | 'chapters' | 'book' | 'intro' | 'play' | 'codex' | 'finale'
 let codexCategory = 'all';
@@ -76,7 +79,74 @@ let screenShakeUntil = 0;
 let lastArrowCount = 0;
 let lastLostState = false;
 let bgmBooted = false;
+let appHidden = false;
 let updateController = null;
+let gameClubController = null;
+
+function resolveGameClubSpec(now) {
+  const layouts = BookUI.GAME_CLUB_LAYOUTS;
+  if (appHidden || !viewport || !layouts) return null;
+
+  if (screen === 'home') {
+    if (uiState.settingsOpen || uiState.ageNoticeOpen || uiState.privacyOpen) return null;
+    return { slot: 'home', mode: 'image', icon: 'green', box: layouts.home.iconBox };
+  }
+
+  if (screen === 'play' && run) {
+    if (uiState.pauseOpen) {
+      return { slot: 'pause', mode: 'text', text: layouts.pause.text, box: layouts.pause };
+    }
+    if (run.lost && now - (run.lostAt || now) >= DEFEAT_MODAL_DELAY) {
+      return { slot: 'defeat', mode: 'text', text: layouts.defeat.text, box: layouts.defeat };
+    }
+    if (run.won && now - run.wonAt >= VICTORY_MODAL_DELAY) {
+      return { slot: 'victory', mode: 'text', text: layouts.victory.text, box: layouts.victory };
+    }
+    if (!run.won && !run.lost && !currentGuide(run)) {
+      return { slot: 'playHeader', mode: 'image', icon: 'green', box: layouts.playHeader.iconBox };
+    }
+  }
+
+  return null;
+}
+
+function syncGameClubButton(now = Date.now()) {
+  if (!gameClubController) {
+    uiState.gameClubSlot = null;
+    uiState.gameClubNativeActive = false;
+    return;
+  }
+  const spec = resolveGameClubSpec(now);
+  if (!spec || !spec.box) {
+    gameClubController.sync({ show: false });
+    uiState.gameClubSlot = null;
+    uiState.gameClubNativeActive = false;
+    return;
+  }
+  const box = spec.box;
+  const shown = gameClubController.sync({
+    show: true,
+    mode: spec.mode,
+    icon: spec.icon,
+    text: spec.text,
+    rect: {
+      left: viewport.x + box.x * viewport.scale,
+      top: viewport.y + box.y * viewport.scale,
+      width: box.w * viewport.scale,
+      height: box.h * viewport.scale
+    }
+  });
+  uiState.gameClubSlot = spec.slot;
+  uiState.gameClubNativeActive = Boolean(shown);
+}
+
+function openGameClubFallback() {
+  if (typeof wx !== 'undefined' && typeof wx.showToast === 'function') {
+    try {
+      wx.showToast({ title: '请在微信最新版中打开游戏圈', icon: 'none', duration: 1800 });
+    } catch (_) {}
+  }
+}
 
 function getMonsterImage(src) {
   if (!src || typeof wx === 'undefined' || !wx.createImage) return null;
@@ -138,11 +208,26 @@ function categoryShort(key) {
   return found ? found.short : '收藏';
 }
 
+function isBgArtCode(level, ch) {
+  if (ch === '.' || ch === '-') return true;
+  if (level && Array.isArray(level.bgCodes)) return level.bgCodes.includes(ch);
+  return ch === 'X' || ch === 'Y' || ch === 'Z';
+}
+
+function getArtTone(level, ch) {
+  if (level && level.artPalette && level.artPalette[ch]) return level.artPalette[ch];
+  return getTone(level, ch);
+}
+
 function drawLevelArtThumbnail(level, x, y, size) {
-  const rows = level.rawRows || level.rows;
+  const useVisual = Boolean(level && level.visualRows && level.visualPalette);
+  const rows = useVisual ? level.visualRows : (level.rawRows || level.rows);
   if (!rows || !rows.length) return;
   const n = rows.length;
-  const key = `${level.id ?? level.title}:${n}`;
+  const bgVisualSet = useVisual ? new Set(level.bgVisualCodes || ['x', 'y', 'z']) : null;
+  const skipCell = (ch) => (useVisual ? (ch === '.' || ch === '-' || bgVisualSet.has(ch)) : isBgArtCode(level, ch));
+  const toneFor = (ch) => (useVisual ? (level.visualPalette[ch] || getArtTone(level, ch)) : getArtTone(level, ch));
+  const key = `artv2:${level.id ?? level.title}:${n}`;
   if (typeof wx !== 'undefined' && typeof wx.createCanvas === 'function' && typeof ctx.drawImage === 'function') {
     if (thumbCache[key] === undefined) {
       try {
@@ -155,8 +240,8 @@ function drawLevelArtThumbnail(level, x, y, size) {
             for (let ry = 0; ry < n; ry++) {
               for (let rx = 0; rx < rows[ry].length; rx++) {
                 const ch = rows[ry][rx];
-                if (ch === '.' || ch === '-') continue;
-                octx.fillStyle = getTone(level, ch).main;
+                if (skipCell(ch)) continue;
+                octx.fillStyle = toneFor(ch).main;
                 octx.fillRect(rx, ry, 1, 1);
               }
             }
@@ -187,8 +272,8 @@ function drawLevelArtThumbnail(level, x, y, size) {
   for (let ry = 0; ry < n; ry++) {
     for (let rx = 0; rx < rows[ry].length; rx++) {
       const ch = rows[ry][rx];
-      if (ch === '.' || ch === '-') continue;
-      const tone = getTone(level, ch);
+      if (skipCell(ch)) continue;
+      const tone = toneFor(ch);
       ctx.fillStyle = tone.main;
       ctx.fillRect(x + rx * step, y + ry * step, Math.ceil(step), Math.ceil(step));
     }
@@ -377,8 +462,21 @@ function shiftRunTimestamps(delta) {
   particles.forEach((p) => { p.born += delta; });
 }
 
+let pressedTimer = null;
+
 function openPauseModal(preArmRestart = false) {
-  if (screen !== 'play' || run.won || run.lost) return;
+  if (screen !== 'play') return;
+  if (run.won) {
+    // 胜利演出等待期间点菜单，立刻展开胜利结算卡，避免按钮无响应
+    run.wonAt = Math.min(run.wonAt || Date.now(), Date.now() - VICTORY_MODAL_DELAY);
+    draw();
+    return;
+  }
+  if (run.lost) {
+    run.lostAt = Math.min(run.lostAt || Date.now(), Date.now() - DEFEAT_MODAL_DELAY);
+    draw();
+    return;
+  }
   clearDrag();
   if (!uiState.pauseOpen) {
     uiState.pauseOpen = true;
@@ -446,10 +544,18 @@ function openChapterBook(chapterId) {
 }
 
 function flipToPage(targetPage) {
-  if (uiState.bookFlip || uiState.bookDrag?.active) return;
+  if (uiState.bookDrag?.active) return;
+  if (uiState.bookFlip) {
+    // 连点翻页按钮时先立刻落地当前正在翻的页，避免按钮看似“点不动”
+    uiState.bookPage = uiState.bookFlip.finalPage;
+    uiState.bookFlip = null;
+  }
   const chLevels = BookUI.getChapterLevels(levels, uiState.bookChapterId);
   const clamped = Math.max(0, Math.min(chLevels.length - 1, targetPage));
-  if (clamped === uiState.bookPage) return;
+  if (clamped === uiState.bookPage) {
+    draw();
+    return;
+  }
   const forward = clamped > uiState.bookPage;
   Audio.playSfx('flip', settings);
   uiState.bookFlip = {
@@ -466,7 +572,8 @@ function flipToPage(targetPage) {
 }
 
 function flipPage(delta) {
-  flipToPage(uiState.bookPage + delta);
+  const basePage = uiState.bookFlip ? uiState.bookFlip.finalPage : uiState.bookPage;
+  flipToPage(basePage + delta);
 }
 
 function openMenu() {
@@ -477,6 +584,7 @@ function openCodex(category = 'all') {
   clearDrag();
   animation = null;
   uiState.settingsOpen = false;
+  codexChapter = 'all';
   codexCategory = category;
   codexPage = 0;
   codexDetail = null;
@@ -508,6 +616,7 @@ function getBookUIApi() {
       openFinale,
       replayFinale: openFinale,
       openCodex: () => openCodex('all'),
+      openGameClubFallback,
       shareCurrent: () => triggerShare(),
       resumePlay: resumeFromPause,
       restartFromPause: () => {
@@ -539,6 +648,7 @@ function getBookUIApi() {
         uiState.settingsOpen = false;
         uiState.confirmReset = false;
         draw();
+        if (needsAnimation()) scheduleFrame();
       },
       openAgeNotice: () => {
         uiState.ageNoticeOpen = true;
@@ -550,6 +660,7 @@ function getBookUIApi() {
       closeAgeNotice: () => {
         uiState.ageNoticeOpen = false;
         draw();
+        if (needsAnimation()) scheduleFrame();
       },
       openPrivacy: () => {
         uiState.privacyOpen = true;
@@ -561,6 +672,7 @@ function getBookUIApi() {
       closePrivacy: () => {
         uiState.privacyOpen = false;
         draw();
+        if (needsAnimation()) scheduleFrame();
       },
       toggleSetting: (key) => {
         settings[key] = !settings[key];
@@ -632,6 +744,10 @@ function nextPlayableLevel() {
 }
 
 function handleQuickRestart() {
+  if (run.won || run.lost) {
+    loadLevel(run.index);
+    return;
+  }
   const hasProgress = run.deployments > 0 || run.removed > 0 || run.turns !== run.level.turns;
   if (!hasProgress) {
     loadLevel(run.index);
@@ -642,16 +758,38 @@ function handleQuickRestart() {
 
 function drawHeader() {
   Theme.drawPaperCard(ctx, 10, 4, 340, 37, { radius: 12, border: '#cfa063', lineWidth: 1.6, shadowDy: 2.5 });
-  Theme.fillRound(ctx, 14, 7.5, 30, 30, 8, '#ffebb8');
-  Theme.strokeRound(ctx, 14, 7.5, 30, 30, 8, '#cc9449', 1.2);
-  Theme.drawStorybookCrown(ctx, 29, 23, 0.95);
-  Theme.drawStyledText(ctx, run.level.title || '救出公主', 50, 15, 14.5, '#47280d', {
+  Theme.fillRound(ctx, 14, 7.5, 28, 29, 8, '#ffebb8');
+  Theme.strokeRound(ctx, 14, 7.5, 28, 29, 8, '#cc9449', 1.2);
+  Theme.drawStorybookCrown(ctx, 28, 22.5, 0.92);
+  Theme.drawStyledText(ctx, run.level.title || '救出公主', 48, 15, 14, '#47280d', {
     align: 'left',
-    maxWidth: 164
+    maxWidth: 146
   });
-  text(`${run.level.label}`, 50, 31, 9.8, '#9e5d18', 'left', true, 166);
-  button('重开', 220, 7.5, 58, 29, handleQuickRestart, { bypassGuide: true });
-  button('菜单', 284, 7.5, 60, 29, () => openPauseModal(false), { selected: true, bypassGuide: true });
+  text(`${run.level.label}`, 48, 31, 9.6, '#9e5d18', 'left', true, 146);
+
+  // 游戏内顶部栏游戏圈图标入口（新手引导/结算期间自动隐藏底座内原生图标）
+  const hdrClub = BookUI.GAME_CLUB_LAYOUTS.playHeader;
+  const hdrClubNative = Boolean(uiState.gameClubNativeActive && uiState.gameClubSlot === 'playHeader');
+  const hdrClubAllowed = !run.won && !run.lost && !uiState.pauseOpen && !currentGuide(run);
+  if (hdrClubAllowed) {
+    Theme.fillRound(ctx, hdrClub.x, hdrClub.y + 1.5, hdrClub.w, hdrClub.h - 1.5, 9, '#b07b38');
+    Theme.fillRound(ctx, hdrClub.x, hdrClub.y, hdrClub.w, hdrClub.h - 2, 9, '#fff9eb');
+    Theme.strokeRound(ctx, hdrClub.x, hdrClub.y, hdrClub.w, hdrClub.h - 2, 9, '#9e6828', 1.4);
+    if (!hdrClubNative) {
+      BookUI.drawGameClubFallbackIcon(ctx, hdrClub.x + hdrClub.w / 2, hdrClub.y + (hdrClub.h - 2) / 2, 0.78);
+      hitAreas.push({
+        x: hdrClub.x,
+        y: hdrClub.y,
+        w: hdrClub.w,
+        h: hdrClub.h,
+        bypassGuide: true,
+        action: openGameClubFallback
+      });
+    }
+  }
+
+  button('重开', 238, 7.5, 50, 29, handleQuickRestart, { bypassGuide: true });
+  button('菜单', 294, 7.5, 50, 29, () => openPauseModal(false), { selected: true, bypassGuide: true });
 }
 
 function drawCellSpecials(cell, px, py, step) {
@@ -696,54 +834,91 @@ function drawCellSpecials(cell, px, py, step) {
   }
 }
 
+function isTimerGroupIntact(cells, g) {
+  for (let dy = 0; dy < g.h; dy++) {
+    for (let dx = 0; dx < g.w; dx++) {
+      if (!isPixel(cells[g.y + dy]?.[g.x + dx])) return false;
+    }
+  }
+  return true;
+}
+
+function drawSolidMergedBlock(gx, gy, gw, gh, tone, borderColor, innerBorderColor) {
+  const pad = 0.6;
+  const x = gx + pad;
+  const y = gy + pad;
+  const w = gw - pad * 2;
+  const h = gh - pad * 2;
+  const r = Math.max(4, Math.min(8, Math.min(w, h) * 0.2));
+
+  // 1. 厚实立体底座
+  Theme.fillRound(ctx, x, y + 1.8, w, h - 1.0, r, tone.dark);
+  // 2. 完整同色大方块主体（无内部 1x1 格线）
+  Theme.fillRound(ctx, x, y, w, h - 1.8, r, tone.main);
+  // 3. 顶部柔和釉面高光带
+  Theme.fillRound(ctx, x + 2, y + 1.5, w - 4, Math.max(4, (h - 4) * 0.30), Math.max(2, r * 0.65), tone.light);
+  // 4. 外层高质感边框
+  Theme.strokeRound(ctx, x + 0.6, y + 0.6, w - 1.2, h - 2.4, r, borderColor, 2.2);
+  if (innerBorderColor) {
+    Theme.strokeRound(ctx, x + 2.6, y + 2.6, w - 5.2, h - 6.4, Math.max(2, r - 2), innerBorderColor, 1);
+  }
+}
+
 function drawTileMergedGroups(row, col, tileX, tileY, step) {
   const tSize = run.level.tileSize;
   const originX = col * tSize;
   const originY = row * tSize;
 
-  // Merged Armor Blocks with rounded silver-ivory crest & stroked HP badge
+  // 合并护甲块：整块立体圆角大方块 + 居中大号清晰数字（不再露出里面多余的 1×1 小格子，也不再叠多余黑底小框）
   (run.armorGroups || []).forEach((g) => {
     if (g.hp <= 0) return;
     if (g.x < originX || g.x >= originX + tSize || g.y < originY || g.y >= originY + tSize) return;
     const gx = tileX + 4 + (g.x - originX) * step;
     const gy = tileY + 4 + (g.y - originY) * step;
-    const gw = g.w * step - 0.4;
-    const gh = g.h * step - 0.4;
-    ctx.save();
-    Theme.strokeRound(ctx, gx + 1, gy + 1, gw - 2, gh - 2, 5, '#ffffff', 2.2);
-    Theme.strokeRound(ctx, gx + 2.8, gy + 2.8, gw - 5.6, gh - 5.6, 3.5, 'rgba(34, 24, 54, 0.65)', 1);
-    const badgeW = Math.min(gw - 4, 24);
-    const badgeH = Math.min(gh - 4, 18);
+    const gw = g.w * step;
+    const gh = g.h * step;
+    const tone = getTone(run, g.color);
     const cx = gx + gw / 2;
     const cy = gy + gh / 2;
-    Theme.fillRound(ctx, cx - badgeW / 2, cy - badgeH / 2, badgeW, badgeH, 6, 'rgba(28, 22, 48, 0.88)');
-    Theme.strokeRound(ctx, cx - badgeW / 2, cy - badgeH / 2, badgeW, badgeH, 6, '#eef5ff', 1.3);
-    Theme.drawStyledText(ctx, String(g.hp), cx, cy + 0.5, Math.min(13, Math.max(10, badgeH * 0.72)), '#ffffff', {
-      stroke: '#19122b',
-      strokeWidth: 2.2
+    const fontSize = Math.min(18, Math.max(12, Math.min(gw, gh) * 0.46));
+    ctx.save();
+    drawSolidMergedBlock(gx, gy, gw, gh, tone, '#ffffff', 'rgba(34, 24, 54, 0.45)');
+    Theme.drawStyledText(ctx, String(g.hp), cx, cy + 0.5, fontSize, '#ffffff', {
+      stroke: '#241838',
+      strokeWidth: 3.2
     });
     ctx.restore();
   });
 
-  // Merged Timer Orb Blocks with rounded ruby countdown crest
+  // 定时魔球块：完整时画成纯净大方块并叠放高清红宝石魔球徽章 + 居中清晰倒计时数字
+  const timerOrbImg = UIAssets ? UIAssets.get('fxTimerOrb') : null;
   (run.timerGroups || []).forEach((g) => {
     if (!isGroupAlive(run.cells, g)) return;
     if (g.x < originX || g.x >= originX + tSize || g.y < originY || g.y >= originY + tSize) return;
     const gx = tileX + 4 + (g.x - originX) * step;
     const gy = tileY + 4 + (g.y - originY) * step;
-    const gw = g.w * step - 0.4;
-    const gh = g.h * step - 0.4;
-    ctx.save();
-    Theme.strokeRound(ctx, gx + 1, gy + 1, gw - 2, gh - 2, 5, g.timer <= 3 ? '#ff4d6d' : '#ff9f68', 2.2);
-    const badgeW = Math.min(gw - 4, 24);
-    const badgeH = Math.min(gh - 4, 18);
+    const gw = g.w * step;
+    const gh = g.h * step;
+    const tone = getTone(run, g.color);
+    const intact = isTimerGroupIntact(run.cells, g);
+    const borderCol = g.timer <= 3 ? '#ff3b5c' : '#ff8c42';
     const cx = gx + gw / 2;
     const cy = gy + gh / 2;
-    Theme.fillRound(ctx, cx - badgeW / 2, cy - badgeH / 2, badgeW, badgeH, 6, 'rgba(82, 16, 34, 0.92)');
-    Theme.strokeRound(ctx, cx - badgeW / 2, cy - badgeH / 2, badgeW, badgeH, 6, '#ff8593', 1.3);
-    Theme.drawStyledText(ctx, String(g.timer), cx, cy + 0.5, Math.min(13, Math.max(10, badgeH * 0.72)), '#fff5f5', {
-      stroke: '#3b0916',
-      strokeWidth: 2.2
+    const fontSize = Math.min(16, Math.max(11, Math.min(gw, gh) * 0.42));
+    ctx.save();
+    if (intact) {
+      drawSolidMergedBlock(gx, gy, gw, gh, tone, borderCol, 'rgba(255, 240, 224, 0.55)');
+    } else {
+      Theme.strokeRound(ctx, gx + 1, gy + 1, gw - 2, gh - 2, 5, borderCol, 2.2);
+    }
+    if (timerOrbImg && typeof ctx.drawImage === 'function') {
+      const orbSize = Math.min(gw, gh) * 0.92;
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(timerOrbImg, cx - orbSize / 2, cy - orbSize / 2 - orbSize * 0.06, orbSize, orbSize);
+    }
+    Theme.drawStyledText(ctx, String(g.timer), cx, cy + 1.5, fontSize, g.timer <= 3 ? '#ffe3e8' : '#fffdf5', {
+      stroke: '#540a1a',
+      strokeWidth: 3.2
     });
     ctx.restore();
   });
@@ -858,28 +1033,187 @@ function drawBoard(spinDeg, spinScale, now) {
         Theme.fillRound(ctx, x + 1, y + 1, tile - 2, tile - 2, 9, 'rgba(255, 245, 219, 0.4)');
         Theme.strokeRound(ctx, x + 1, y + 1, tile - 2, tile - 2, 9, isArmedTile ? '#e58e15' : '#e5a93c', 2);
       }
+      // 预收集本宫格内将被整块渲染的合并大块坐标（护甲块 & 完整的定时魔球块），避免在底下重复画 1×1 小格
+      const mergedHiddenCells = new Set();
+      (run.armorGroups || []).forEach((g) => {
+        if (g.hp <= 0) return;
+        for (let dy = 0; dy < g.h; dy++) {
+          for (let dx = 0; dx < g.w; dx++) mergedHiddenCells.add(`${g.x + dx},${g.y + dy}`);
+        }
+      });
+      (run.timerGroups || []).forEach((g) => {
+        if (!isTimerGroupIntact(cells, g)) return;
+        for (let dy = 0; dy < g.h; dy++) {
+          for (let dx = 0; dx < g.w; dx++) mergedHiddenCells.add(`${g.x + dx},${g.y + dy}`);
+        }
+      });
+
+      // 计算当前箭楼上弓手在底排可直接命中的同色系目标，供轻量瞄准微光提示
+      const wallColors = new Set();
+      let hasWildWall = false;
+      run.walls.forEach((w) => {
+        if (w && w.count > 0) {
+          if (w.color === 'W' || w.type === 'wild') hasWildWall = true;
+          else wallColors.add(w.color);
+        }
+      });
+      const aimedBottomSet = new Set();
+      if (!animation && (hasWildWall || wallColors.size > 0)) {
+        const boardN = cells.length;
+        for (let cx = 0; cx < boardN; cx++) {
+          for (let cy = boardN - 1; cy >= 0; cy--) {
+            const c = cells[cy][cx];
+            if (!isPixel(c)) continue;
+            if (c.frozen || c.vine) break;
+            if (c.shield && c.shield !== 'S') break;
+            if (hasWildWall || wallColors.has(c.color)) aimedBottomSet.add(`${cx},${cy}`);
+            break;
+          }
+        }
+      }
+
       for (let iy = 0; iy < level.tileSize; iy++) {
         for (let ix = 0; ix < level.tileSize; ix++) {
           const cellX = col * level.tileSize + ix;
           const cellY = row * level.tileSize + iy;
           const cell = cells[cellY][cellX];
           if (!isPixel(cell)) continue;
+          if (mergedHiddenCells.has(`${cellX},${cellY}`)) continue;
           const px = x + 4 + ix * step;
           const py = y + 4 + iy * step;
-          const cellTone = getTone(run, cell.color);
-          Theme.drawEnamelCell(ctx, px, py, step, cellTone, cell);
+          // 视觉层渲染 6~10 种精细原画色，逻辑层按 4~5 大色系统一消除
+          const cellTone = getVisualTone(run, cell);
+          if (isBgArtCode(level, cell.color) && typeof Theme.drawMatteBgCell === 'function') {
+            Theme.drawMatteBgCell(ctx, px, py, step, cellTone, cell);
+          } else {
+            Theme.drawEnamelCell(ctx, px, py, step, cellTone, cell);
+          }
+          if (aimedBottomSet.has(`${cellX},${cellY}`)) {
+            const pulse = 0.45 + 0.45 * Math.sin(now / 190);
+            ctx.save();
+            ctx.strokeStyle = `rgba(255, 236, 138, ${pulse.toFixed(2)})`;
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(px + 1, py + 1, step - 2, step - 2);
+            ctx.restore();
+          }
         }
       }
+      // 主体与背景交界处绘制 1.1px 柔和轮廓隔离线，让原色主角剪影清晰浮出满格背景
+      ctx.save();
+      ctx.strokeStyle = level.bgToneMode === 'dark' ? 'rgba(255, 250, 236, 0.52)' : 'rgba(42, 26, 16, 0.42)';
+      ctx.lineWidth = 1.15;
+      ctx.beginPath();
+      for (let iy = 0; iy < level.tileSize; iy++) {
+        for (let ix = 0; ix < level.tileSize; ix++) {
+          const cellX = col * level.tileSize + ix;
+          const cellY = row * level.tileSize + iy;
+          const cell = cells[cellY][cellX];
+          if (!isPixel(cell) || isBgArtCode(level, cell.color)) continue;
+          const px = x + 4 + ix * step;
+          const py = y + 4 + iy * step;
+          // 上邻
+          if (iy > 0) {
+            const up = cells[cellY - 1][cellX];
+            if (isPixel(up) && isBgArtCode(level, up.color)) { ctx.moveTo(px, py); ctx.lineTo(px + step, py); }
+          }
+          // 下邻
+          if (iy + 1 < level.tileSize) {
+            const dn = cells[cellY + 1][cellX];
+            if (isPixel(dn) && isBgArtCode(level, dn.color)) { ctx.moveTo(px, py + step); ctx.lineTo(px + step, py + step); }
+          }
+          // 左邻
+          if (ix > 0) {
+            const lt = cells[cellY][cellX - 1];
+            if (isPixel(lt) && isBgArtCode(level, lt.color)) { ctx.moveTo(px, py); ctx.lineTo(px, py + step); }
+          }
+          // 右邻
+          if (ix + 1 < level.tileSize) {
+            const rt = cells[cellY][cellX + 1];
+            if (isPixel(rt) && isBgArtCode(level, rt.color)) { ctx.moveTo(px + step, py); ctx.lineTo(px + step, py + step); }
+          }
+        }
+      }
+      ctx.stroke();
+      ctx.restore();
       drawTileMergedGroups(row, col, x, y, step);
+      // 四宫格模式下：给当前选中子格画暖金细框提示，方便配合一键旋转按钮操作
+      if (side > 1 && !whole && index === selected && !locked && !won) {
+        Theme.strokeRound(ctx, x + 2, y + 2, tile - 4, tile - 4, 8, '#f0a629', 2);
+      }
       if (locked && side > 1) {
-        Theme.fillRound(ctx, x + tile - 21, y + 4, 17, 15, 5, 'rgba(42, 24, 46, 0.88)');
-        Theme.strokeRound(ctx, x + tile - 21, y + 4, 17, 15, 5, '#e3a6be', 1);
-        text('锁', x + tile - 12.5, y + 11.5, 9, '#ffd7e6', 'center', true);
+        const lockImg = UIAssets ? UIAssets.get('fxLock') : null;
+        if (lockImg && typeof ctx.drawImage === 'function') {
+          ctx.save();
+          ctx.imageSmoothingEnabled = true;
+          ctx.drawImage(lockImg, x + tile - 23, y + 2, 21, 21);
+          ctx.restore();
+        } else {
+          Theme.fillRound(ctx, x + tile - 21, y + 4, 17, 15, 5, 'rgba(42, 24, 46, 0.88)');
+          Theme.strokeRound(ctx, x + tile - 21, y + 4, 17, 15, 5, '#e3a6be', 1);
+          text('锁', x + tile - 12.5, y + 11.5, 9, '#ffd7e6', 'center', true);
+        }
       }
       ctx.restore();
     }
   }
   ctx.restore();
+
+  // 棋盘左右两侧轻量化「↺ 左转 / ↻ 右转」一键按钮（保留长按拖拽同时大幅减负，并预览该方向直击数）
+  if (level.canRotate && !won && !run.lost && !uiState.pauseOpen) {
+    const canCCW = canRotate(run, false);
+    const canCW = canRotate(run, true);
+    const hitsCCW = canCCW ? previewRotateHits(run, false) : 0;
+    const hitsCW = canCW ? previewRotateHits(run, true) : 0;
+    const drawSideTurnBtn = (bxBtn, byBtn, bwBtn, bhBtn, symbol, hits, enabled, cw) => {
+      ctx.save();
+      if (!enabled) ctx.globalAlpha = 0.45;
+      Theme.fillRound(ctx, bxBtn, byBtn + 2, bwBtn, bhBtn, 10, '#8f5920');
+      Theme.fillRound(ctx, bxBtn, byBtn, bwBtn, bhBtn, 10, hits > 0 ? '#fff3cf' : '#fffaf0');
+      Theme.strokeRound(ctx, bxBtn, byBtn, bwBtn, bhBtn, 10, hits > 0 ? '#e59a24' : '#cfa26b', hits > 0 ? 1.8 : 1.2);
+      Theme.drawStyledText(ctx, symbol, bxBtn + bwBtn / 2, byBtn + 16, 15.5, '#6e3d0f', { stroke: '#fff7e0', strokeWidth: 1.5 });
+      const subTxt = enabled ? (hits > 0 ? `+${hits}` : (side > 1 ? (whole ? '整盘' : `格${selected + 1}`) : '转')) : '0';
+      text(subTxt, bxBtn + bwBtn / 2, byBtn + 35, 9.2, hits > 0 ? '#c94c1a' : '#8c6d4e', 'center', hits > 0);
+      ctx.restore();
+      if (enabled) {
+        hitAreas.push({
+          x: bxBtn, y: byBtn, w: bwBtn, h: bhBtn,
+          action: () => { requestTurn(cw, 0); }
+        });
+      }
+    };
+    drawSideTurnBtn(4, 224, 32, 46, '↺', hitsCCW, canCCW, false);
+    drawSideTurnBtn(324, 224, 32, 46, '↻', hitsCW, canCW, true);
+  }
+
+  // 阶段正反馈浮字：疾风连击 & 色系全清高光提示
+  if (!won && !run.lost) {
+    if (run.combo >= 6 && now - (run.lastHitAt || 0) <= 1100) {
+      const age = (now - run.lastHitAt) / 1100;
+      const comboLabel = run.combo >= 18 ? `${run.combo} 暴走清屏!!` : (run.combo >= 10 ? `${run.combo} 疾风连射!` : `${run.combo} 连击!`);
+      const comboCol = run.combo >= 18 ? '#ff577f' : (run.combo >= 10 ? '#ff981a' : '#ffd24c');
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - age * 0.7);
+      Theme.drawStyledText(ctx, comboLabel, width / 2, 104 - age * 8, run.combo >= 14 ? 14.5 : 12.5, comboCol, {
+        stroke: '#3a1a10',
+        strokeWidth: 3.2
+      });
+      ctx.restore();
+    }
+    if (run.lastColorClear && now - run.lastColorClear.at <= 1350) {
+      const p = (now - run.lastColorClear.at) / 1350;
+      const cTone = getTone(run, run.lastColorClear.color);
+      ctx.save();
+      ctx.globalAlpha = p < 0.75 ? 1 : (1 - p) / 0.25;
+      const py = 122 - p * 16;
+      Theme.fillRound(ctx, width / 2 - 58, py - 11, 116, 22, 11, 'rgba(38, 22, 14, 0.84)');
+      Theme.strokeRound(ctx, width / 2 - 58, py - 11, 116, 22, 11, cTone.light || '#ffe07d', 1.5);
+      Theme.drawStyledText(ctx, '★ 色系全清！', width / 2, py, 11.5, '#ffe896', {
+        stroke: '#2d1408',
+        strokeWidth: 2.2
+      });
+      ctx.restore();
+    }
+  }
   if (drag && drag.armed) {
     const deg = clamp(drag.totalAngle * 180 / Math.PI, -MAX_PREVIEW_DEG, MAX_PREVIEW_DEG);
     drawDragHud(drag.cx, drag.cy, deg, drag.whole);
@@ -1289,9 +1623,9 @@ function drawSettlementModal(now) {
     ctx.fillStyle = 'rgba(28, 20, 38, 0.62)';
     ctx.fillRect(0, 0, width, height);
     const mx = 34;
-    const my = 224;
+    const my = 204;
     const mw = 292;
-    const mh = 228;
+    const mh = 268;
     Theme.drawPaperCard(ctx, mx, my, mw, mh, { radius: 18, border: '#d96b7c', lineWidth: 2.4, stitched: true, shadowDy: 6 });
     Theme.drawRibbonBanner(ctx, '挑战失败', width / 2, my + 24, 168, 30);
     text(`${run.level.isPrologue ? '序章' : `第 ${run.level.id} 关`} · ${run.level.title}`, width / 2, my + 58, 12, '#9e5d18', 'center', true);
@@ -1308,16 +1642,28 @@ function drawSettlementModal(now) {
     const halfFailW = (mw - 60) / 2;
     button('分享求助', mx + 26, my + 178, halfFailW, 34, () => triggerShare(), { bypassGuide: true });
     button('返回首页', mx + 34 + halfFailW, my + 178, halfFailW, 34, openMenu, { bypassGuide: true });
+    const defeatClub = BookUI.GAME_CLUB_LAYOUTS.defeat;
+    BookUI.drawGameClubActionButton(
+      ctx,
+      defeatClub.x,
+      defeatClub.y,
+      defeatClub.w,
+      defeatClub.h,
+      defeatClub.text,
+      openGameClubFallback,
+      hitAreas,
+      Boolean(uiState.gameClubNativeActive && uiState.gameClubSlot === 'defeat')
+    );
     return;
   }
 
   // Victory modal with unlocked Collection Badge + Post-Level Story Description (bright parchment theme!)
   ctx.fillStyle = 'rgba(28, 22, 40, 0.44)';
-  ctx.fillRect(0, 286, width, height - 286);
+  ctx.fillRect(0, 276, width, height - 276);
   const mx = 22;
-  const my = 296;
+  const my = 286;
   const mw = 316;
-  const mh = 292;
+  const mh = 334;
   Theme.drawPaperCard(ctx, mx, my, mw, mh, { radius: 18, border: '#d9993a', lineWidth: 2.4, stitched: true, shadowDy: 6 });
   Theme.drawRibbonBanner(ctx, '通关成功！', width / 2, my + 18, 178, 30);
 
@@ -1361,6 +1707,18 @@ function drawSettlementModal(now) {
   }, { bypassGuide: true });
   button('分享好友', mx + 24 + subBtnW, my + 246, subBtnW, 34, () => triggerShare(), { bypassGuide: true });
   button('返回首页', mx + 32 + subBtnW * 2, my + 246, subBtnW, 34, openMenu, { bypassGuide: true });
+  const victoryClub = BookUI.GAME_CLUB_LAYOUTS.victory;
+  BookUI.drawGameClubActionButton(
+    ctx,
+    victoryClub.x,
+    victoryClub.y,
+    victoryClub.w,
+    victoryClub.h,
+    victoryClub.text,
+    openGameClubFallback,
+    hitAreas,
+    Boolean(uiState.gameClubNativeActive && uiState.gameClubSlot === 'victory')
+  );
 }
 
 function drawStoryIntro() {
@@ -1608,21 +1966,44 @@ function drawArsenal(now) {
       const y = 532 + row * 37;
       const hiddenByFog = run.level.fogVisible && row >= run.level.fogVisible;
       if (hiddenByFog) {
-        panel(x, y, 108, 33, '#d5e5f2', '#8faec7');
-        text('? 迷雾', x + 54, y + 16.5, 11.5, '#435d75', 'center', true);
+        const fogImg = UIAssets ? UIAssets.get('fxQueueFog') : null;
+        if (fogImg && typeof ctx.drawImage === 'function') {
+          ctx.save();
+          ctx.imageSmoothingEnabled = true;
+          ctx.drawImage(fogImg, x, y, 108, 33);
+          ctx.restore();
+        } else {
+          panel(x, y, 108, 33, '#d5e5f2', '#8faec7');
+          text('? 迷雾', x + 54, y + 16.5, 11.5, '#435d75', 'center', true);
+        }
         return;
       }
       const ready = row === 0 && canDeploy(run, column);
       const color = getTone(run, archer.color);
+      const isHeavy = archer.count >= 30;
       ctx.save();
       if (!ready) ctx.globalAlpha = 0.84;
       Theme.fillRound(ctx, x, y + 3, 108, 30, 10, color.dark);
       Theme.fillRound(ctx, x, y, 108, 30, 10, color.main);
       Theme.strokeRound(ctx, x, y, 108, 30, 10, ready ? '#ffd24c' : color.dark, ready ? 2.2 : 1.2);
       Theme.fillRound(ctx, x + 3, y + 2, 102, 10, 6, 'rgba(255, 255, 255, 0.28)');
-      drawArcherFast(ctx, x + 7, y + 3, 16 * 1.5, archer.color, 0, run);
+      // 若该大色系涵盖多种精细视觉色，在卡片底缘展示 3px 同色系多色色带，零成本提示“同色系深浅通吃”
+      const swatches = run.level.colorSwatches && run.level.colorSwatches[archer.color];
+      if (Array.isArray(swatches) && swatches.length > 1) {
+        const barX = x + 34;
+        const barW = 46;
+        const segW = barW / swatches.length;
+        swatches.forEach((hex, si) => {
+          ctx.fillStyle = hex;
+          ctx.fillRect(barX + si * segW, y + 25.5, segW + 0.5, 3);
+        });
+        ctx.strokeStyle = 'rgba(28, 16, 10, 0.45)';
+        ctx.lineWidth = 0.8;
+        ctx.strokeRect(barX, y + 25.5, barW, 3);
+      }
+      drawArcherFast(ctx, x + 6, y + 2.5, 16 * 1.55, archer.color, 0, run, isHeavy);
       ctx.restore();
-      Theme.drawStyledText(ctx, String(archer.count), x + 56, y + 15.5, 15, '#ffffff', {
+      Theme.drawStyledText(ctx, String(archer.count), x + 57, y + 14.5, archer.count >= 100 ? 13 : 15, '#ffffff', {
         stroke: '#2c192b',
         strokeWidth: 2.8
       });
@@ -1736,7 +2117,7 @@ function drawGuideOverlay(now) {
     const btnY = boxY + boxH - 26;
     panel(btnX, btnY, 82, 20, '#ffda93', '#fff4d2');
     text('知道了 ▶', btnX + 41, btnY + 10, 11, '#2b1c36', 'center', true);
-    hitAreas.unshift({ x: 0, y: 44, w: width, h: 612, bypassGuide: true, action: () => {
+    hitAreas.push({ x: 0, y: 44, w: width, h: 612, bypassGuide: true, action: () => {
       if (acknowledgeGuide(run)) {
         draw();
         scheduleFrame();
@@ -1807,6 +2188,7 @@ function spawnImpactParticles(impacts, now) {
 
 function draw(now = Date.now()) {
   const renderNow = (screen === 'play' && uiState.pauseOpen && uiState.pausedAt) ? uiState.pausedAt : now;
+  syncGameClubButton(renderNow);
   const { ratio, scale, x, y, w, h } = viewport;
   hitAreas.length = 0;
   Object.keys(focusRects).forEach((k) => delete focusRects[k]);
@@ -2076,7 +2458,12 @@ function advanceFrame() {
     run.busy = false;
   }
   const prevWon = run.won;
+  const prevArmorBreak = run.lastArmorBreakAt || 0;
   advanceBattle(run, now);
+  if (run.lastArmorBreakAt && run.lastArmorBreakAt > prevArmorBreak) {
+    screenShakeUntil = now + 180;
+    Audio.vibrate('medium', settings);
+  }
   if (run.arrows.length > lastArrowCount) {
     Audio.playSfx('shoot', settings);
   }
@@ -2144,13 +2531,22 @@ wx.onTouchStart(({ changedTouches }) => {
   if (!touch) return;
   const pt = toPoint(touch);
   const guide = screen === 'play' ? currentGuide(run) : null;
-  const hit = hitAreas.find((area) => inside(pt, area));
+  // 倒序匹配热区：后绘制的顶层按钮/弹窗优先响应，彻底避免底层元素截胡
+  let hit = null;
+  for (let i = hitAreas.length - 1; i >= 0; i--) {
+    if (inside(pt, hitAreas[i])) {
+      hit = hitAreas[i];
+      break;
+    }
+  }
   if (hit) {
     if (guide && guide.action === 'ack' && !hit.bypassGuide) return;
     uiState.pressedRect = { x: hit.x, y: hit.y, w: hit.w, h: hit.h };
     uiState.pressedUntil = Date.now() + 110;
+    if (pressedTimer) clearTimeout(pressedTimer);
     hit.action();
-    setTimeout(() => {
+    pressedTimer = setTimeout(() => {
+      pressedTimer = null;
       if (viewport && Date.now() >= uiState.pressedUntil) {
         uiState.pressedRect = null;
         draw();
@@ -2321,6 +2717,14 @@ function finishTouch(changedTouches, cancelled) {
   if (!touch) return;
   const d = drag;
   clearDrag();
+  if (!cancelled && !d.armed && run.cells.length / run.level.tileSize > 1) {
+    // 四宫格模式下：轻点某子格或外圈即可快速切换选中目标，方便配合左右一键旋转按钮使用
+    if (d.whole) {
+      setRotateScope(run, true);
+    } else if (!isTileLocked(run, d.tileIndex)) {
+      selectTile(run, d.tileIndex);
+    }
+  }
   if (!cancelled && d.armed) {
     const deg = clamp(d.totalAngle * 180 / Math.PI, -MAX_PREVIEW_DEG, MAX_PREVIEW_DEG);
     if (Math.abs(deg) >= COMMIT_DEG) {
@@ -2335,6 +2739,13 @@ function finishTouch(changedTouches, cancelled) {
 updateController = WxPlatform.initUpdateManager(() => (
   screen !== 'play' || run.won || run.lost || uiState.pauseOpen
 ));
+gameClubController = WxPlatform.createGameClubController({
+  icon: 'green',
+  onTap: () => {
+    Audio.playSfx('deploy', settings);
+    Audio.vibrate('light', settings);
+  }
+});
 WxPlatform.initShareMenu(getShareState);
 WxPlatform.initRuntimeGuards({
   onLowMemory: () => {
@@ -2358,14 +2769,19 @@ wx.onTouchEnd(({ changedTouches }) => finishTouch(changedTouches, false));
 wx.onTouchCancel(({ changedTouches }) => finishTouch(changedTouches, true));
 wx.onWindowResize?.(resize);
 wx.onHide?.(() => {
+  appHidden = true;
   clearDrag();
   uiState.bookDrag = null;
   if (screen === 'play' && !run.won && !run.lost && !uiState.pauseOpen && run.deployments > 0) {
     openPauseModal(false);
   }
+  gameClubController?.hide();
+  uiState.gameClubSlot = null;
+  uiState.gameClubNativeActive = false;
   Audio.pauseBgm();
 });
 wx.onShow?.(() => {
+  appHidden = false;
   if (bgmBooted) Audio.resumeBgm(settings);
   draw();
   if (needsAnimation()) scheduleFrame();

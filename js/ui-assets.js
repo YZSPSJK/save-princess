@@ -20,7 +20,15 @@
     princess2: 'assets/ui/princess_ch02.png',
     princess3: 'assets/ui/princess_ch03.png',
     princess4: 'assets/ui/princess_ch04.png',
-    princess5: 'assets/ui/princess_ch05.png'
+    princess5: 'assets/ui/princess_ch05.png',
+    archerRainbow: 'assets/ui/archer_rainbow.png',
+    fxIce: 'assets/ui/fx_ice_block.png',
+    fxVine: 'assets/ui/fx_vine_wrap.png',
+    fxShield: 'assets/ui/fx_shield_u.png',
+    fxLock: 'assets/ui/fx_lock_padlock.png',
+    fxTimerOrb: 'assets/ui/fx_timer_orb.png',
+    fxTowerSeal: 'assets/ui/fx_tower_seal.png',
+    fxQueueFog: 'assets/ui/fx_queue_fog.png'
   };
 
   const cache = {};
@@ -77,7 +85,10 @@
   // Preload core Home assets first, then secondary chapter/story assets
   function preloadCore(activeChapter = 1) {
     const ch = clampChapter(activeChapter);
-    ['logo', 'ageBadge8', `bg${ch}`, `princess${ch}`, 'chest', 'iconSettings', 'iconStory', 'iconBookshelf', 'iconCodex'].forEach(get);
+    [
+      'logo', 'ageBadge8', `bg${ch}`, `princess${ch}`, 'chest', 'iconSettings', 'iconStory', 'iconBookshelf', 'iconCodex',
+      'archerRainbow', 'fxIce', 'fxVine', 'fxShield', 'fxLock', 'fxTimerOrb', 'fxTowerSeal', 'fxQueueFog'
+    ].forEach(get);
   }
 
   function preloadSecondary() {
@@ -86,7 +97,11 @@
 
   function clearNonEssential(activeChapter = 1) {
     const ch = clampChapter(activeChapter);
-    const keep = new Set(['logo', 'ageBadge8', `bg${ch}`, `princess${ch}`, 'chest', 'cage', 'iconSettings', 'iconStory', 'iconBookshelf', 'iconCodex']);
+    const keep = new Set([
+      'logo', 'ageBadge8', `bg${ch}`, `princess${ch}`, 'chest', 'cage',
+      'iconSettings', 'iconStory', 'iconBookshelf', 'iconCodex',
+      'archerRainbow', 'fxIce', 'fxVine', 'fxShield', 'fxLock', 'fxTimerOrb', 'fxTowerSeal', 'fxQueueFog'
+    ]);
     Object.keys(cache).forEach((k) => {
       if (!keep.has(k)) delete cache[k];
     });

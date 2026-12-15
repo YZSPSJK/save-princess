@@ -34,5 +34,5 @@
 
 - 材料基于 `490fa8e` 和 2026 年 12 月 3 日工作区的新版界面与素材。配图由当前游戏在本地兼容环境运行后导出，统一为 780 × 1560 像素的竖屏 PNG。后续章节和结局回放使用独立测试进度进入。
 - 文案按新版首页标识《救出公主》填写。提交前请核对微信后台的游戏名称与当前画面一致。账号主体、联系人和资质以后台实际信息为准。 [微信开放文档 · 小游戏备案](https://developers.weixin.qq.com/minigame/introduction/guide/nrjs.html)
-- 玩法首图现已同屏展示游戏名称、8+ 适龄提示和健康游戏忠告。后台要求微信内截图时，请用微信客户端打开待提审版本，按首图及各项参考画面重新截取。若首图字段要求微信平台启动页，按后台示例截取平台启动画面。 [微信小游戏备案攻略](https://developers.weixin.qq.com/community/minigame/doc/0000aa2fa4ce004604428c9dc63401) · [微信适龄提示设置指引](https://developers.weixin.qq.com/minigame/introduction/guide/slts.html)
+- 玩法首图同屏展示游戏名称、CADPA 8+ 适龄标识和《健康游戏忠告》全文。提交前核对后台适龄档位与画面一致。后台要求微信内截图时，请用微信客户端打开待提审版本，按首图及各项参考画面重新截取。若首图字段要求微信平台启动页，按后台示例截取平台启动画面。 [适龄标识素材来源](https://switch-cn.gtgres.com/switch/adala/pc/files/img/course/icon-age-tips.png) · [微信小游戏备案攻略](https://developers.weixin.qq.com/community/minigame/doc/0000aa2fa4ce004604428c9dc63401) · [微信适龄提示设置指引](https://developers.weixin.qq.com/minigame/introduction/guide/slts.html)
 - 游戏内容介绍入口为「微信公众平台 → 账号设置 → 小程序备案 → 去完善 → 小游戏备案」。场景、玩法与功能截图应保持尺寸、版本一致。 [微信开放文档 · 小游戏备案](https://developers.weixin.qq.com/minigame/introduction/guide/nrjs.html)
