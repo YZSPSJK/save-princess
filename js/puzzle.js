@@ -776,8 +776,8 @@
       else if (w.streak >= 4) pauseMs = 46;
       w.nextShotAt = now + pauseMs;
     }
-    // 连续命中连击统计（1.1s 内连续命中叠加）
-    run.combo = (now - (run.lastHitAt || 0) <= 1100) ? (run.combo || 0) + 1 : 1;
+    // 连续命中连击统计（1.25s 内连续命中叠加）
+    run.combo = (now - (run.lastHitAt || 0) <= 1250) ? (run.combo || 0) + 1 : 1;
     run.lastHitAt = now;
 
     damageCell(run, x, y, color, now, false);
@@ -1365,10 +1365,13 @@
     const tSize = run.level.tileSize;
     const side = size / tSize;
     const sim = cloneCellsForSim(run.cells);
-    const tx = tileIndex % side;
-    const ty = Math.floor(tileIndex / side);
+    const maxTile = Math.max(0, side * side - 1);
+    const rawIdx = Number.isInteger(tileIndex) ? tileIndex : (Number.isInteger(run.selected) ? run.selected : 0);
+    const safeIdx = Math.max(0, Math.min(maxTile, rawIdx));
+    const tx = safeIdx % side;
+    const ty = Math.floor(safeIdx / side);
     const origin = (whole || side === 1) ? { x: 0, y: 0 } : { x: tx * tSize, y: ty * tSize };
-    rotateTile(sim, origin, (whole || side === 1) ? size : tSize, clockwise);
+    rotateTile(sim, origin, (whole || side === 1) ? size : tSize, Boolean(clockwise));
 
     // Count exposed bottom cells that match either current wall archers or ready queue heads
     const matchColors = new Set();

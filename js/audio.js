@@ -71,6 +71,29 @@
     hit: [
       { freq: 880, freqEnd: 1120, dur: 0.055, vol: 0.2, wave: 'sine' }
     ],
+    // 8 阶五声音阶连击递增音效：随连击攀升音高，营造清脆上扬的连射爽感
+    hit0: [{ freq: 587.3, freqEnd: 740.0, dur: 0.052, vol: 0.19, wave: 'tri' }],
+    hit1: [{ freq: 659.3, freqEnd: 830.6, dur: 0.052, vol: 0.2, wave: 'tri' }],
+    hit2: [{ freq: 740.0, freqEnd: 932.3, dur: 0.052, vol: 0.21, wave: 'tri' }],
+    hit3: [{ freq: 880.0, freqEnd: 1108.7, dur: 0.052, vol: 0.22, wave: 'tri' }],
+    hit4: [{ freq: 987.8, freqEnd: 1244.5, dur: 0.052, vol: 0.23, wave: 'tri' }],
+    hit5: [{ freq: 1174.7, freqEnd: 1480.0, dur: 0.054, vol: 0.24, wave: 'sine' }],
+    hit6: [{ freq: 1318.5, freqEnd: 1661.2, dur: 0.054, vol: 0.25, wave: 'sine' }],
+    hit7: [
+      { freq: 1480.0, freqEnd: 1864.7, dur: 0.05, vol: 0.25, wave: 'sine' },
+      { freq: 1760.0, dur: 0.032, vol: 0.16, wave: 'tri' }
+    ],
+    comboUp: [
+      { freq: 587.3, dur: 0.055, vol: 0.24, wave: 'tri' },
+      { freq: 740.0, dur: 0.06, vol: 0.26, wave: 'tri' },
+      { freq: 880.0, freqEnd: 1174.7, dur: 0.11, vol: 0.28, wave: 'sine' }
+    ],
+    comboFever: [
+      { freq: 659.3, dur: 0.05, vol: 0.25, wave: 'tri' },
+      { freq: 830.6, dur: 0.055, vol: 0.27, wave: 'tri' },
+      { freq: 987.8, dur: 0.06, vol: 0.28, wave: 'tri' },
+      { freq: 1318.5, freqEnd: 1661.2, dur: 0.14, vol: 0.3, wave: 'sine' }
+    ],
     armorBreak: [
       { freq: 320, freqEnd: 190, dur: 0.07, vol: 0.3, wave: 'sq' },
       { freq: 587, dur: 0.08, vol: 0.28, wave: 'tri' },
@@ -162,16 +185,24 @@
     if (!settings || !settings.sfx || !SFX_RECIPES[name]) return;
     if (typeof wx === 'undefined' || !wx.createInnerAudioContext) return;
     const now = Date.now();
-    const minGap = name === 'hit' || name === 'shoot' ? 65 : 40;
-    if (lastPlayed[name] && now - lastPlayed[name] < minGap) return;
-    lastPlayed[name] = now;
+    const isHit = name === 'hit' || name.startsWith('hit');
+    const throttleKey = isHit ? 'hit' : name;
+    const minGap = isHit ? 50 : (name === 'shoot' ? 65 : 40);
+    if (lastPlayed[throttleKey] && now - lastPlayed[throttleKey] < minGap) return;
+    lastPlayed[throttleKey] = now;
     try {
       const src = ensureSoundFile(name);
       if (!src) return;
-      const volume = name === 'hit' || name === 'shoot' ? 0.55 : 0.75;
+      const volume = isHit || name === 'shoot' ? 0.56 : 0.76;
       const audio = acquireSfxInstance(name, src, volume);
       audio.play();
     } catch (_) {}
+  }
+
+  function playComboHit(combo, settings) {
+    const c = Math.max(1, Number(combo) || 1);
+    const step = c <= 8 ? (c - 1) : (4 + ((c - 1) % 4));
+    playSfx(`hit${Math.min(7, Math.max(0, step))}`, settings);
   }
 
   function clearSfxPools() {
@@ -231,7 +262,7 @@
     } catch (_) {}
   }
 
-  const audioApi = { playSfx, syncBgm, pauseBgm, resumeBgm, clearSfxPools, vibrate };
+  const audioApi = { playSfx, playComboHit, syncBgm, pauseBgm, resumeBgm, clearSfxPools, vibrate };
   if (typeof module === 'object' && module.exports) module.exports = audioApi;
   else if (typeof window !== 'undefined') window.PrincessAudio = audioApi;
 }());

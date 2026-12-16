@@ -3,7 +3,6 @@ const {
   createRun, isPixel, isTileLocked, isGroupAlive,
   currentGuide, acknowledgeGuide,
   canDeploy, deployArcher, canRecall, recallArcher,
-  selectTile, setRotateScope,
   canStartGestureRotate, beginGestureRotate,
   canRotate, rotateBoard, previewRotateHits, advanceBattle, battleAnimating, battleStatus,
   paintCrown, paintLandscape, drawLandscapeFast, paintArcher, drawArcherFast, clearRenderCaches, paintPrincess,
@@ -76,6 +75,15 @@ let framePending = false;
 let viewport;
 let particles = [];
 let screenShakeUntil = 0;
+let screenShakePeak = 180;
+let screenShakePower = 0;
+let comboFx = {
+  lastCombo: 0,
+  lastTier: 0,
+  tierUpAt: 0,
+  lastColorClearAt: 0,
+  rings: []
+};
 let lastArrowCount = 0;
 let lastLostState = false;
 let bgmBooted = false;
@@ -433,6 +441,9 @@ function loadLevel(index) {
   animation = null;
   particles = [];
   screenShakeUntil = 0;
+  screenShakePeak = 180;
+  screenShakePower = 0;
+  comboFx = { lastCombo: 0, lastTier: 0, tierUpAt: 0, lastColorClearAt: 0, rings: [] };
   lastArrowCount = 0;
   lastLostState = false;
   monsterActor = createMonsterActor();
@@ -767,16 +778,24 @@ function drawHeader() {
   });
   text(`${run.level.label}`, 48, 31, 9.6, '#9e5d18', 'left', true, 146);
 
-  // 游戏内顶部栏游戏圈图标入口（新手引导/结算期间自动隐藏底座内原生图标）
+  // 游戏内顶部栏游戏圈图标入口（与「重开 / 菜单」共用统一立体按钮底座，原生绿标严格 1:1 居中内嵌避免拉伸压边）
   const hdrClub = BookUI.GAME_CLUB_LAYOUTS.playHeader;
   const hdrClubNative = Boolean(uiState.gameClubNativeActive && uiState.gameClubSlot === 'playHeader');
   const hdrClubAllowed = !run.won && !run.lost && !uiState.pauseOpen && !currentGuide(run);
   if (hdrClubAllowed) {
-    Theme.fillRound(ctx, hdrClub.x, hdrClub.y + 1.5, hdrClub.w, hdrClub.h - 1.5, 9, '#b07b38');
-    Theme.fillRound(ctx, hdrClub.x, hdrClub.y, hdrClub.w, hdrClub.h - 2, 9, '#fff9eb');
-    Theme.strokeRound(ctx, hdrClub.x, hdrClub.y, hdrClub.w, hdrClub.h - 2, 9, '#9e6828', 1.4);
+    const clubPressed = !hdrClubNative && isRectPressed(hdrClub.x, hdrClub.y, hdrClub.w, hdrClub.h);
+    if (Theme && typeof Theme.drawTactileButton === 'function') {
+      Theme.drawTactileButton(ctx, '', hdrClub.x, hdrClub.y, hdrClub.w, hdrClub.h, {
+        pressed: clubPressed
+      });
+    } else {
+      Theme.fillRound(ctx, hdrClub.x, hdrClub.y + 2, hdrClub.w, hdrClub.h - 2, 10, '#b38550');
+      Theme.fillRound(ctx, hdrClub.x, hdrClub.y, hdrClub.w, hdrClub.h - 3, 10, '#fff9eb');
+      Theme.strokeRound(ctx, hdrClub.x, hdrClub.y, hdrClub.w, hdrClub.h - 3, 10, '#b38550', 1.5);
+    }
     if (!hdrClubNative) {
-      BookUI.drawGameClubFallbackIcon(ctx, hdrClub.x + hdrClub.w / 2, hdrClub.y + (hdrClub.h - 2) / 2, 0.78);
+      const pressDy = clubPressed ? 2.2 : 0;
+      BookUI.drawGameClubFallbackIcon(ctx, hdrClub.x + hdrClub.w / 2, hdrClub.y + (hdrClub.h - 3.2) / 2 + pressDy, 0.78);
       hitAreas.push({
         x: hdrClub.x,
         y: hdrClub.y,
@@ -1136,10 +1155,6 @@ function drawBoard(spinDeg, spinScale, now) {
       ctx.stroke();
       ctx.restore();
       drawTileMergedGroups(row, col, x, y, step);
-      // 四宫格模式下：给当前选中子格画暖金细框提示，方便配合一键旋转按钮操作
-      if (side > 1 && !whole && index === selected && !locked && !won) {
-        Theme.strokeRound(ctx, x + 2, y + 2, tile - 4, tile - 4, 8, '#f0a629', 2);
-      }
       if (locked && side > 1) {
         const lockImg = UIAssets ? UIAssets.get('fxLock') : null;
         if (lockImg && typeof ctx.drawImage === 'function') {
@@ -1158,62 +1173,6 @@ function drawBoard(spinDeg, spinScale, now) {
   }
   ctx.restore();
 
-  // 棋盘左右两侧轻量化「↺ 左转 / ↻ 右转」一键按钮（保留长按拖拽同时大幅减负，并预览该方向直击数）
-  if (level.canRotate && !won && !run.lost && !uiState.pauseOpen) {
-    const canCCW = canRotate(run, false);
-    const canCW = canRotate(run, true);
-    const hitsCCW = canCCW ? previewRotateHits(run, false) : 0;
-    const hitsCW = canCW ? previewRotateHits(run, true) : 0;
-    const drawSideTurnBtn = (bxBtn, byBtn, bwBtn, bhBtn, symbol, hits, enabled, cw) => {
-      ctx.save();
-      if (!enabled) ctx.globalAlpha = 0.45;
-      Theme.fillRound(ctx, bxBtn, byBtn + 2, bwBtn, bhBtn, 10, '#8f5920');
-      Theme.fillRound(ctx, bxBtn, byBtn, bwBtn, bhBtn, 10, hits > 0 ? '#fff3cf' : '#fffaf0');
-      Theme.strokeRound(ctx, bxBtn, byBtn, bwBtn, bhBtn, 10, hits > 0 ? '#e59a24' : '#cfa26b', hits > 0 ? 1.8 : 1.2);
-      Theme.drawStyledText(ctx, symbol, bxBtn + bwBtn / 2, byBtn + 16, 15.5, '#6e3d0f', { stroke: '#fff7e0', strokeWidth: 1.5 });
-      const subTxt = enabled ? (hits > 0 ? `+${hits}` : (side > 1 ? (whole ? '整盘' : `格${selected + 1}`) : '转')) : '0';
-      text(subTxt, bxBtn + bwBtn / 2, byBtn + 35, 9.2, hits > 0 ? '#c94c1a' : '#8c6d4e', 'center', hits > 0);
-      ctx.restore();
-      if (enabled) {
-        hitAreas.push({
-          x: bxBtn, y: byBtn, w: bwBtn, h: bhBtn,
-          action: () => { requestTurn(cw, 0); }
-        });
-      }
-    };
-    drawSideTurnBtn(4, 224, 32, 46, '↺', hitsCCW, canCCW, false);
-    drawSideTurnBtn(324, 224, 32, 46, '↻', hitsCW, canCW, true);
-  }
-
-  // 阶段正反馈浮字：疾风连击 & 色系全清高光提示
-  if (!won && !run.lost) {
-    if (run.combo >= 6 && now - (run.lastHitAt || 0) <= 1100) {
-      const age = (now - run.lastHitAt) / 1100;
-      const comboLabel = run.combo >= 18 ? `${run.combo} 暴走清屏!!` : (run.combo >= 10 ? `${run.combo} 疾风连射!` : `${run.combo} 连击!`);
-      const comboCol = run.combo >= 18 ? '#ff577f' : (run.combo >= 10 ? '#ff981a' : '#ffd24c');
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, 1 - age * 0.7);
-      Theme.drawStyledText(ctx, comboLabel, width / 2, 104 - age * 8, run.combo >= 14 ? 14.5 : 12.5, comboCol, {
-        stroke: '#3a1a10',
-        strokeWidth: 3.2
-      });
-      ctx.restore();
-    }
-    if (run.lastColorClear && now - run.lastColorClear.at <= 1350) {
-      const p = (now - run.lastColorClear.at) / 1350;
-      const cTone = getTone(run, run.lastColorClear.color);
-      ctx.save();
-      ctx.globalAlpha = p < 0.75 ? 1 : (1 - p) / 0.25;
-      const py = 122 - p * 16;
-      Theme.fillRound(ctx, width / 2 - 58, py - 11, 116, 22, 11, 'rgba(38, 22, 14, 0.84)');
-      Theme.strokeRound(ctx, width / 2 - 58, py - 11, 116, 22, 11, cTone.light || '#ffe07d', 1.5);
-      Theme.drawStyledText(ctx, '★ 色系全清！', width / 2, py, 11.5, '#ffe896', {
-        stroke: '#2d1408',
-        strokeWidth: 2.2
-      });
-      ctx.restore();
-    }
-  }
   if (drag && drag.armed) {
     const deg = clamp(drag.totalAngle * 180 / Math.PI, -MAX_PREVIEW_DEG, MAX_PREVIEW_DEG);
     drawDragHud(drag.cx, drag.cy, deg, drag.whole);
@@ -2137,6 +2096,431 @@ function boardTarget({ x, y }) {
   };
 }
 
+function triggerScreenShake(now, duration = 180, power = 3.5) {
+  const active = now < screenShakeUntil;
+  screenShakeUntil = Math.max(screenShakeUntil, now + duration);
+  screenShakePeak = active ? Math.max(screenShakePeak, duration) : Math.max(1, duration);
+  screenShakePower = active ? Math.max(screenShakePower, power) : power;
+}
+
+function getComboTier(combo) {
+  if (combo >= 40) {
+    return {
+      level: 5,
+      title: '破晓无双★',
+      bgTop: '#ffdf6b',
+      bgMid: '#ff5e8e',
+      bgBot: '#7c4dff',
+      border: '#ffffff',
+      numCol: '#fffef2',
+      labelCol: '#fff3b8',
+      stroke: '#36104a',
+      aura: 'rgba(255, 220, 108, 0.56)',
+      barCol: '#fff6a6',
+      sparkColors: ['#ffe866', '#ff6699', '#6ee7ff', '#ffffff'],
+      numSize: 30,
+      labelSize: 13
+    };
+  }
+  if (combo >= 25) {
+    return {
+      level: 4,
+      title: '星辉暴走!!!',
+      bgTop: '#d46bff',
+      bgMid: '#ff4f8b',
+      bgBot: '#b81d62',
+      border: '#ffe97d',
+      numCol: '#fff9cf',
+      labelCol: '#ffe68c',
+      stroke: '#3c0b38',
+      aura: 'rgba(212, 107, 255, 0.48)',
+      barCol: '#ffe675',
+      sparkColors: ['#ffe675', '#e49bff', '#ff70a6', '#ffffff'],
+      numSize: 27,
+      labelSize: 12.5
+    };
+  }
+  if (combo >= 15) {
+    return {
+      level: 3,
+      title: '烈焰狂袭!!',
+      bgTop: '#ff7a59',
+      bgMid: '#e82c5b',
+      bgBot: '#a8133a',
+      border: '#ffd873',
+      numCol: '#fff6c2',
+      labelCol: '#ffe49e',
+      stroke: '#450a18',
+      aura: 'rgba(255, 86, 106, 0.42)',
+      barCol: '#ffcf5c',
+      sparkColors: ['#ffcf5c', '#ff6b6b', '#ffb84d', '#ffffff'],
+      numSize: 24.5,
+      labelSize: 12
+    };
+  }
+  if (combo >= 8) {
+    return {
+      level: 2,
+      title: '疾风连射!',
+      bgTop: '#ffd452',
+      bgMid: '#ff8a1f',
+      bgBot: '#d9570b',
+      border: '#ffefb0',
+      numCol: '#fffbe0',
+      labelCol: '#fff0bd',
+      stroke: '#4f1e05',
+      aura: 'rgba(255, 162, 46, 0.34)',
+      barCol: '#fff099',
+      sparkColors: ['#ffe275', '#ff9b30', '#ffffff'],
+      numSize: 22,
+      labelSize: 11.5
+    };
+  }
+  if (combo >= 3) {
+    return {
+      level: 1,
+      title: '连击',
+      bgTop: '#ffe98c',
+      bgMid: '#f2a92c',
+      bgBot: '#c97614',
+      border: '#fff5c8',
+      numCol: '#fffef0',
+      labelCol: '#fff4cc',
+      stroke: '#522607',
+      aura: 'rgba(255, 212, 92, 0.24)',
+      barCol: '#fff4b0',
+      sparkColors: ['#ffe87d', '#ffffff'],
+      numSize: 19,
+      labelSize: 11
+    };
+  }
+  return null;
+}
+
+function drawFourPointStar(x, y, r, color, rot = 0) {
+  ctx.save();
+  ctx.translate(x, y);
+  if (rot) ctx.rotate(rot);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  const inner = r * 0.34;
+  for (let i = 0; i < 8; i++) {
+    const rad = i % 2 === 0 ? r : inner;
+    const ang = (i * Math.PI) / 4;
+    const px = Math.cos(ang) * rad;
+    const py = Math.sin(ang) * rad;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function spawnComboBurst(cx, cy, tier, now, extraCount = 0) {
+  const colors = tier ? tier.sparkColors : ['#ffe87d', '#ffffff'];
+  const level = tier ? tier.level : 1;
+  comboFx.rings.push({
+    x: cx,
+    y: cy,
+    born: now,
+    life: 360 + level * 40,
+    startR: 16,
+    maxR: 46 + level * 14,
+    color: colors[0],
+    lineWidth: 2.2 + level * 0.5
+  });
+  if (level >= 4) {
+    comboFx.rings.push({
+      x: cx,
+      y: cy,
+      born: now + 55,
+      life: 440,
+      startR: 12,
+      maxR: 68 + level * 12,
+      color: colors[1] || '#ffffff',
+      lineWidth: 2
+    });
+  }
+  const sparkCount = 6 + level * 2 + extraCount;
+  for (let i = 0; i < sparkCount; i++) {
+    const ang = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.35;
+    const spd = 48 + Math.random() * (46 + level * 14);
+    particles.push({
+      x: cx + Math.cos(ang) * 14,
+      y: cy + Math.sin(ang) * 8,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd - 24,
+      size: 3.8 + Math.random() * (1.8 + level * 0.45),
+      color: colors[i % colors.length],
+      shape: i % 2 === 0 ? 'star' : 'dot',
+      rot: Math.random() * Math.PI,
+      born: now,
+      life: 360 + Math.random() * 190
+    });
+  }
+  if (particles.length > 95) particles.splice(0, particles.length - 95);
+}
+
+function drawBattleFeedback(now) {
+  if (!run || run.won || run.lost || currentGuide(run)) return;
+
+  // 1. 顶层冲击波环（升阶 / 整十连击 / 色系全清）
+  if (comboFx.rings.length) {
+    const aliveRings = [];
+    ctx.save();
+    for (let i = 0; i < comboFx.rings.length; i++) {
+      const r = comboFx.rings[i];
+      const elapsed = now - r.born;
+      if (elapsed < 0) {
+        aliveRings.push(r);
+        continue;
+      }
+      const p = elapsed / r.life;
+      if (p >= 1) continue;
+      aliveRings.push(r);
+      const ease = 1 - Math.pow(1 - p, 3);
+      const radius = r.startR + (r.maxR - r.startR) * ease;
+      ctx.globalAlpha = (1 - p) * 0.85;
+      ctx.strokeStyle = r.color;
+      ctx.lineWidth = Math.max(0.8, r.lineWidth * (1 - p * 0.65));
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+    comboFx.rings = aliveRings;
+  }
+
+  // 2. 多阶弹性连击勋章（严格位于最上层 HUD，不被棋盘/箭矢/气泡遮挡）
+  const COMBO_WINDOW = 1250;
+  const hitElapsed = now - (run.lastHitAt || 0);
+  const tier = getComboTier(run.combo || 0);
+  const comboVisible = Boolean(tier && hitElapsed >= 0 && hitElapsed <= COMBO_WINDOW);
+
+  if (comboVisible) {
+    const fadeP = hitElapsed / COMBO_WINDOW;
+    const alpha = fadeP < 0.72 ? 1 : Math.max(0, (1 - fadeP) / 0.28);
+    // 每次命中触发弹性放大回弹（越高等阶弹跳越有力量感）
+    const peak = 1.24 + tier.level * 0.055;
+    let popScale = 1;
+    if (hitElapsed < 42) {
+      popScale = 1 + (peak - 1) * (hitElapsed / 42);
+    } else if (hitElapsed < 175) {
+      const k = (hitElapsed - 42) / 133;
+      popScale = 1 + (peak - 1) * Math.pow(1 - k, 2.2) - Math.sin(k * Math.PI) * 0.04;
+    } else if (tier.level >= 4) {
+      popScale = 1 + Math.sin(now / 95) * 0.032;
+    }
+
+    // 升阶瞬间额外放大脉冲
+    const tierElapsed = now - (comboFx.tierUpAt || 0);
+    if (tierElapsed >= 0 && tierElapsed < 260) {
+      popScale += Math.sin((tierElapsed / 260) * Math.PI) * 0.14;
+    }
+
+    // 命中瞬间微倾回正，强化节奏打击感
+    const tiltDir = (run.combo % 2 === 0 ? 1 : -1);
+    const tiltDecay = hitElapsed < 180 ? Math.pow(1 - hitElapsed / 180, 2) : 0;
+    const tilt = tiltDir * (0.025 + tier.level * 0.012) * tiltDecay;
+
+    const cx = width / 2;
+    const cy = 114 - (fadeP > 0.72 ? (fadeP - 0.72) * 28 : 0);
+    const numStr = `${run.combo}`;
+    const pillW = Math.min(220, 88 + numStr.length * 14 + tier.title.length * 10 + tier.level * 4);
+    const pillH = 30 + tier.level * 2.2;
+    const halfW = pillW / 2;
+    const halfH = pillH / 2;
+    const radius = halfH;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(cx, cy);
+
+    // Tier 4 & 5: 背后旋转星辉射线光环
+    if (tier.level >= 4) {
+      const rayCount = tier.level >= 5 ? 12 : 8;
+      const rayR = halfW + 18 + (tier.level >= 5 ? 8 : 0);
+      ctx.save();
+      ctx.rotate(now / (tier.level >= 5 ? 900 : 1400));
+      for (let i = 0; i < rayCount; i++) {
+        const a = (Math.PI * 2 * i) / rayCount;
+        ctx.fillStyle = tier.level >= 5
+          ? (i % 2 === 0 ? 'rgba(255, 232, 118, 0.28)' : 'rgba(255, 118, 178, 0.22)')
+          : 'rgba(232, 170, 255, 0.22)';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(a - 0.11) * rayR, Math.sin(a - 0.11) * rayR * 0.52);
+        ctx.lineTo(Math.cos(a + 0.11) * rayR, Math.sin(a + 0.11) * rayR * 0.52);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 柔光氛围光晕
+    if (typeof ctx.createRadialGradient === 'function') {
+      const auraR = halfW + 14 + tier.level * 4;
+      const ag = ctx.createRadialGradient(0, 0, 6, 0, 0, auraR);
+      ag.addColorStop(0, tier.aura);
+      ag.addColorStop(1, 'rgba(255, 220, 120, 0)');
+      ctx.fillStyle = ag;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, auraR, halfH + 14 + tier.level * 2, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.rotate(tilt);
+    ctx.scale(popScale, popScale);
+
+    // Tier 2+: 两侧疾风速度线
+    if (tier.level >= 2) {
+      ctx.save();
+      ctx.strokeStyle = tier.border;
+      ctx.lineCap = 'round';
+      const lineCount = tier.level >= 3 ? 3 : 2;
+      for (let s = -1; s <= 1; s += 2) {
+        for (let k = 0; k < lineCount; k++) {
+          const ly = (k - (lineCount - 1) / 2) * 7.5;
+          const wave = ((now * 0.04 + k * 5) % 10);
+          const len = 10 + tier.level * 3 - k * 2;
+          const x0 = s * (halfW + 4 + wave * 0.45);
+          ctx.globalAlpha = alpha * (0.85 - k * 0.18);
+          ctx.lineWidth = 2.2 - k * 0.4;
+          ctx.beginPath();
+          ctx.moveTo(x0, ly);
+          ctx.lineTo(x0 + s * len, ly);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // 徽章投影与渐变底板
+    Theme.fillRound(ctx, -halfW, -halfH + 3.5, pillW, pillH, radius, 'rgba(34, 14, 10, 0.46)');
+    let bgFill = tier.bgMid;
+    if (typeof ctx.createLinearGradient === 'function') {
+      const g = ctx.createLinearGradient(-halfW, -halfH, tier.level >= 5 ? halfW : -halfW, halfH);
+      g.addColorStop(0, tier.bgTop);
+      g.addColorStop(0.52, tier.bgMid);
+      g.addColorStop(1, tier.bgBot);
+      bgFill = g;
+    }
+    Theme.fillRound(ctx, -halfW, -halfH, pillW, pillH, radius, bgFill);
+    // 顶部玻璃月牙高光
+    Theme.fillRound(ctx, -halfW + 5, -halfH + 2.5, pillW - 10, pillH * 0.36, radius * 0.7, 'rgba(255, 255, 255, 0.32)');
+
+    // Tier 3+: 动态流光扫过特效
+    if (tier.level >= 3) {
+      const sweepP = (now % 950) / 950;
+      const sx = -halfW - 22 + sweepP * (pillW + 44);
+      ctx.save();
+      Theme.roundRectPath(ctx, -halfW, -halfH, pillW, pillH, radius);
+      ctx.clip();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.32)';
+      ctx.beginPath();
+      ctx.moveTo(sx, -halfH);
+      ctx.lineTo(sx + 16, -halfH);
+      ctx.lineTo(sx + 4, halfH);
+      ctx.lineTo(sx - 12, halfH);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 命中瞬间白金高光闪动
+    if (hitElapsed < 85) {
+      Theme.fillRound(ctx, -halfW, -halfH, pillW, pillH, radius, `rgba(255, 255, 240, ${(1 - hitElapsed / 85) * 0.42})`);
+    }
+
+    // 外描边（高阶双框提亮）
+    Theme.strokeRound(ctx, -halfW, -halfH, pillW, pillH, radius, tier.stroke, 3.2);
+    Theme.strokeRound(ctx, -halfW + 1, -halfH + 1, pillW - 2, pillH - 2, radius - 1, tier.border, tier.level >= 3 ? 2 : 1.5);
+
+    // 底部连击续航倒计时能量条
+    const remainRatio = clamp(1 - fadeP, 0, 1);
+    const barW = pillW - 24;
+    const barY = halfH - 5.2;
+    Theme.fillRound(ctx, -barW / 2, barY, barW, 2.8, 1.4, 'rgba(28, 10, 8, 0.45)');
+    if (remainRatio > 0.02) {
+      Theme.fillRound(ctx, -barW / 2, barY, barW * remainRatio, 2.8, 1.4, tier.barCol);
+    }
+
+    // Tier 5: 顶部迷你王冠徽饰
+    if (tier.level >= 5 && typeof Theme.drawStorybookCrown === 'function') {
+      Theme.drawStorybookCrown(ctx, 0, -halfH - 5, 0.72);
+    }
+
+    // 连击大数字 + 称号（左右排布，数字更醒目）
+    const numBlockW = numStr.length * (tier.numSize * 0.62) + 12;
+    const labelBlockW = tier.title.length * (tier.labelSize * 0.96);
+    const totalTextW = numBlockW + labelBlockW;
+    const numX = -totalTextW / 2 + numBlockW / 2;
+    const labelX = -totalTextW / 2 + numBlockW + labelBlockW / 2 + 2;
+
+    Theme.drawStyledText(ctx, `${numStr}×`, numX, -1, tier.numSize, tier.numCol, {
+      stroke: tier.stroke,
+      strokeWidth: 4.4,
+      shadowColor: 'rgba(32, 10, 4, 0.5)',
+      shadowDy: 2
+    });
+    Theme.drawStyledText(ctx, tier.title, labelX, -0.5, tier.labelSize, tier.labelCol, {
+      stroke: tier.stroke,
+      strokeWidth: 3.2
+    });
+
+    // Tier 3+: 环绕星火 / 上升余烬粒子
+    if (tier.level >= 3) {
+      const sparkTotal = tier.level >= 5 ? 6 : (tier.level >= 4 ? 4 : 3);
+      for (let i = 0; i < sparkTotal; i++) {
+        const phase = ((now * 0.0022) + i / sparkTotal) % 1;
+        const side = i % 2 === 0 ? -1 : 1;
+        const sx = side * (halfW - 6 + Math.sin(phase * Math.PI * 2 + i) * 14);
+        const sy = halfH - 4 - phase * (pillH + 18);
+        const sr = (2.6 + tier.level * 0.55) * Math.sin(phase * Math.PI);
+        if (sr > 0.6) {
+          drawFourPointStar(sx, sy, sr, tier.sparkColors[i % tier.sparkColors.length], phase * Math.PI);
+        }
+      }
+    }
+
+    ctx.restore();
+  }
+
+  // 3. 色系全清高光横幅（自动避开连击勋章，永不重叠）
+  if (run.lastColorClear && now - run.lastColorClear.at <= 1450) {
+    const p = (now - run.lastColorClear.at) / 1450;
+    const cTone = getTone(run, run.lastColorClear.color);
+    const bannerAlpha = p < 0.72 ? 1 : Math.max(0, (1 - p) / 0.28);
+    const pop = p < 0.12 ? (0.7 + 0.42 * (p / 0.12)) : (p < 0.24 ? (1.12 - 0.12 * ((p - 0.12) / 0.12)) : 1);
+    const baseY = comboVisible ? 156 : 118;
+    const py = baseY - p * 12;
+    const bw = 132;
+    const bh = 24;
+
+    ctx.save();
+    ctx.globalAlpha = bannerAlpha;
+    ctx.translate(width / 2, py);
+    ctx.scale(pop, pop);
+    Theme.fillRound(ctx, -bw / 2, -bh / 2 + 2, bw, bh, 12, 'rgba(20, 10, 8, 0.42)');
+    Theme.fillRound(ctx, -bw / 2, -bh / 2, bw, bh, 12, 'rgba(42, 22, 16, 0.92)');
+    Theme.strokeRound(ctx, -bw / 2, -bh / 2, bw, bh, 12, cTone.light || '#ffe07d', 1.8);
+    // 左侧色系宝石徽章
+    ctx.fillStyle = cTone.main || '#ffd24c';
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(-bw / 2 + 15, 0, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    Theme.drawStyledText(ctx, '★ 色系全清！', 7, 0.5, 12, '#fff0a8', {
+      stroke: '#2d1408',
+      strokeWidth: 2.6
+    });
+    ctx.restore();
+  }
+}
+
 function drawParticles(now) {
   if (!particles.length) return;
   const alive = [];
@@ -2150,12 +2534,15 @@ function drawParticles(now) {
     const px = p.x + p.vx * dt;
     const py = p.y + p.vy * dt + 140 * dt * dt;
     ctx.globalAlpha = 1 - age;
-    ctx.fillStyle = p.color;
-    if (typeof ctx.arc === 'function') {
+    if (p.shape === 'star') {
+      drawFourPointStar(px, py, Math.max(1.5, p.size * (1 - age * 0.4)), p.color, (p.rot || 0) + age * 2.2);
+    } else if (typeof ctx.arc === 'function') {
+      ctx.fillStyle = p.color;
       ctx.beginPath();
       ctx.arc(px, py, Math.max(1, p.size * 0.58 * (1 - age * 0.35)), 0, Math.PI * 2);
       ctx.fill();
     } else {
+      ctx.fillStyle = p.color;
       ctx.fillRect(px - p.size / 2, py - p.size / 2, p.size, p.size);
     }
   }
@@ -2164,26 +2551,33 @@ function drawParticles(now) {
 }
 
 function spawnImpactParticles(impacts, now) {
+  const combo = run ? (run.combo || 0) : 0;
+  const highCombo = combo >= 8;
+  const feverCombo = combo >= 25;
   for (const imp of impacts) {
     if (imp._sparked) continue;
     imp._sparked = true;
     const pos = boardTarget(imp);
     const tone = getTone(run, imp.color);
-    const count = imp.splash ? 4 : 3;
+    const count = (imp.splash ? 4 : 3) + (feverCombo ? 2 : (highCombo ? 1 : 0));
     for (let k = 0; k < count; k++) {
       const ang = (Math.PI * 2 * k) / count + Math.random() * 0.8;
-      const spd = 28 + Math.random() * 44;
+      const spd = (highCombo ? 38 : 28) + Math.random() * (feverCombo ? 62 : 44);
+      const isStar = (highCombo && k === 0) || (feverCombo && k === 1);
       particles.push({
         x: pos.x, y: pos.y,
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 26,
-        size: imp.splash ? 4.5 : 3.2,
-        color: k % 2 === 0 ? tone.main : tone.light,
+        vy: Math.sin(ang) * spd - (highCombo ? 34 : 26),
+        size: isStar ? (feverCombo ? 5.2 : 4.2) : (imp.splash ? 4.5 : 3.2),
+        color: isStar ? (feverCombo && k === 1 ? '#ff78b4' : '#ffe875') : (k % 2 === 0 ? tone.main : tone.light),
+        shape: isStar ? 'star' : 'dot',
+        rot: Math.random() * Math.PI,
         born: now,
-        life: 320 + Math.random() * 140
+        life: 320 + Math.random() * 150
       });
     }
   }
+  if (particles.length > 95) particles.splice(0, particles.length - 95);
 }
 
 function draw(now = Date.now()) {
@@ -2215,7 +2609,10 @@ function draw(now = Date.now()) {
     panel(0, 0, w, h, outerBgMap[bgChapter] || '#56b5f5');
   }
 
-  const shakeAmt = screen === 'play' && renderNow < screenShakeUntil ? ((screenShakeUntil - renderNow) / 180) * 3.5 : 0;
+  const shakeAmt = screen === 'play' && renderNow < screenShakeUntil
+    ? ((screenShakeUntil - renderNow) / Math.max(1, screenShakePeak)) * screenShakePower
+    : 0;
+  if (renderNow >= screenShakeUntil) screenShakePower = 0;
   const shakeX = shakeAmt ? Math.sin(renderNow * 0.08) * shakeAmt : 0;
   const shakeY = shakeAmt ? Math.cos(renderNow * 0.11) * shakeAmt * 0.6 : 0;
   ctx.translate(x + shakeX * scale, y + shakeY * scale);
@@ -2298,6 +2695,7 @@ function draw(now = Date.now()) {
     return { x: origin.x, y: fortY + origin.y };
   }, boardTarget);
   drawParticles(renderNow);
+  drawBattleFeedback(renderNow);
   if (run.won) {
     paintConfetti(ctx, width, height, renderNow - run.wonAt);
     drawVictoryChoreography(renderNow);
@@ -2371,19 +2769,59 @@ function updateStageActors(now) {
     return;
   }
 
-  // Trigger monster skill / hit animations + audio/haptics cleanly
+  // Trigger monster skill / hit animations + escalating combo audio/haptics/bursts
+  const curCombo = run.combo || 0;
+  const hitFresh = now - (run.lastHitAt || 0) <= 1250;
+  if (!hitFresh) {
+    comboFx.lastCombo = 0;
+    comboFx.lastTier = 0;
+  } else if (curCombo > comboFx.lastCombo) {
+    const curTier = getComboTier(curCombo);
+    const curLevel = curTier ? curTier.level : 0;
+    const crossedTier = curLevel > comboFx.lastTier;
+    const hitTenMilestone = curCombo >= 10 && curCombo % 10 === 0;
+    comboFx.lastCombo = curCombo;
+    if (crossedTier || hitTenMilestone) {
+      comboFx.lastTier = Math.max(comboFx.lastTier, curLevel);
+      comboFx.tierUpAt = now;
+      if (curTier) {
+        spawnComboBurst(width / 2, 114, curTier, now, hitTenMilestone ? 4 : 0);
+        if (curLevel >= 2) {
+          Audio.playSfx(curLevel >= 4 ? 'comboFever' : 'comboUp', settings);
+          Audio.vibrate(curLevel >= 3 ? 'medium' : 'light', settings);
+          triggerScreenShake(now, 100 + curLevel * 18, 1.4 + curLevel * 0.45);
+        }
+      }
+    } else if (curLevel >= 3 && curCombo % 5 === 0) {
+      triggerScreenShake(now, 80, 1.2 + curLevel * 0.25);
+    }
+  }
+
+  if (run.lastColorClear && run.lastColorClear.at > comboFx.lastColorClearAt) {
+    comboFx.lastColorClearAt = run.lastColorClear.at;
+    const cTone = getTone(run, run.lastColorClear.color);
+    spawnComboBurst(width / 2, 148, {
+      level: 3,
+      sparkColors: [cTone.light || '#ffe875', cTone.main || '#ffd24c', '#ffffff']
+    }, now, 2);
+    Audio.playSfx('comboFever', settings);
+    Audio.vibrate('light', settings);
+  }
+
   const deltaRemoved = run.removed - monsterActor.lastRemoved;
   if (run.triggeredCounters.length > monsterActor.lastCounterCount) {
     monsterActor.lastCounterCount = run.triggeredCounters.length;
     triggerMonsterAction('skill', now, 680);
-    screenShakeUntil = now + 220;
+    triggerScreenShake(now, 220, 3.8);
     Audio.vibrate('medium', settings);
   } else if (deltaRemoved > 0) {
     monsterActor.lastRemoved = run.removed;
     if (deltaRemoved >= 4) {
       Audio.playSfx('armorBreak', settings);
       Audio.vibrate('medium', settings);
-      screenShakeUntil = now + 180;
+      triggerScreenShake(now, 180, 3.5);
+    } else if (typeof Audio.playComboHit === 'function') {
+      Audio.playComboHit(curCombo, settings);
     } else {
       Audio.playSfx('hit', settings);
     }
@@ -2461,7 +2899,7 @@ function advanceFrame() {
   const prevArmorBreak = run.lastArmorBreakAt || 0;
   advanceBattle(run, now);
   if (run.lastArmorBreakAt && run.lastArmorBreakAt > prevArmorBreak) {
-    screenShakeUntil = now + 180;
+    triggerScreenShake(now, 180, 3.5);
     Audio.vibrate('medium', settings);
   }
   if (run.arrows.length > lastArrowCount) {
@@ -2717,14 +3155,6 @@ function finishTouch(changedTouches, cancelled) {
   if (!touch) return;
   const d = drag;
   clearDrag();
-  if (!cancelled && !d.armed && run.cells.length / run.level.tileSize > 1) {
-    // 四宫格模式下：轻点某子格或外圈即可快速切换选中目标，方便配合左右一键旋转按钮使用
-    if (d.whole) {
-      setRotateScope(run, true);
-    } else if (!isTileLocked(run, d.tileIndex)) {
-      selectTile(run, d.tileIndex);
-    }
-  }
   if (!cancelled && d.armed) {
     const deg = clamp(d.totalAngle * 180 / Math.PI, -MAX_PREVIEW_DEG, MAX_PREVIEW_DEG);
     if (Math.abs(deg) >= COMMIT_DEG) {

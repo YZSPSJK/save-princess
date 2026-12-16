@@ -440,31 +440,31 @@
     ctx.restore();
   }
 
-  // 游戏内全场景游戏圈布局常量（Canvas 底座与微信原生 GameClubButton 共用单一坐标源，热区覆盖完整按钮区域防边缘点击无效）
+  // 游戏内全场景游戏圈布局常量（Canvas 底座与微信原生 GameClubButton 共用单一坐标源，原生图标严格 1:1 等比内嵌避免拉伸压边）
   const HOME_GAME_CLUB_LAYOUT = {
     x: 64,
     y: 10,
     size: 40,
     iconBox: {
-      x: 64,
-      y: 10,
-      w: 40,
-      h: 40
+      x: 70,
+      y: 14.75,
+      w: 28,
+      h: 28
     }
   };
 
   const GAME_CLUB_LAYOUTS = {
     home: HOME_GAME_CLUB_LAYOUT,
     playHeader: {
-      x: 200,
+      x: 201,
       y: 7.5,
-      w: 32,
+      w: 30,
       h: 29,
       iconBox: {
-        x: 200,
-        y: 7.5,
-        w: 32,
-        h: 29
+        x: 206,
+        y: 10.4,
+        w: 20,
+        h: 20
       }
     },
     pause: {
