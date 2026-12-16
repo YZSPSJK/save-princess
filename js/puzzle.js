@@ -101,7 +101,6 @@
     if (!archer) return '';
     if (archer.type === 'bomb') return '爆';
     if (archer.type === 'pierce') return '穿';
-    if (archer.type === 'wild' || archer.color === 'W') return '虹';
     return '';
   }
 

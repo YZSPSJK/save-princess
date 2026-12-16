@@ -440,31 +440,32 @@
     ctx.restore();
   }
 
-  // 游戏内全场景游戏圈布局常量（Canvas 底座与微信原生 GameClubButton 共用单一坐标源，原生图标严格 1:1 等比内嵌避免拉伸压边）
+  // 游戏内全场景游戏圈布局常量（Canvas 绘制统一绘本风格按钮，微信原生 GameClubButton 以透明贴图完整覆盖热区）
   const HOME_GAME_CLUB_LAYOUT = {
     x: 64,
     y: 10,
     size: 40,
     iconBox: {
-      x: 70,
-      y: 14.75,
-      w: 28,
-      h: 28
+      x: 64,
+      y: 10,
+      w: 40,
+      h: 40
     }
   };
 
   const GAME_CLUB_LAYOUTS = {
     home: HOME_GAME_CLUB_LAYOUT,
     playHeader: {
-      x: 201,
+      x: 190,
       y: 7.5,
-      w: 30,
+      w: 42,
       h: 29,
+      text: '圈子',
       iconBox: {
-        x: 206,
-        y: 10.4,
-        w: 20,
-        h: 20
+        x: 190,
+        y: 7.5,
+        w: 42,
+        h: 29
       }
     },
     pause: {
@@ -516,27 +517,23 @@
       Theme.fillRound(ctx, x + 0.5, y + 2.5, w, h, r, 'rgba(20, 64, 34, 0.26)');
       Theme.fillRound(ctx, x, y, w, h, r, '#2ea053');
       Theme.strokeRound(ctx, x, y, w, h, r, '#1f7039', 1.6);
-      if (!nativeActive) {
-        Theme.fillRound(ctx, x + 3, y + 2, w - 6, h * 0.34, Math.max(4, r - 2), 'rgba(255, 255, 255, 0.24)');
-        Theme.drawStyledText(ctx, label, x + w / 2, y + h / 2, 12.5, '#ffffff', {
-          stroke: 'rgba(18, 72, 34, 0.72)',
-          strokeWidth: 2,
-          maxWidth: w - 12
-        });
-      }
+      Theme.fillRound(ctx, x + 3, y + 2, w - 6, h * 0.34, Math.max(4, r - 2), 'rgba(255, 255, 255, 0.24)');
+      Theme.drawStyledText(ctx, label, x + w / 2, y + h / 2, 12.5, '#ffffff', {
+        stroke: 'rgba(18, 72, 34, 0.72)',
+        strokeWidth: 2,
+        maxWidth: w - 12
+      });
     } else {
       ctx.fillStyle = '#2ea053';
       ctx.fillRect(x, y, w, h);
       ctx.strokeStyle = '#1f7039';
       ctx.lineWidth = 1.6;
       ctx.strokeRect(x, y, w, h);
-      if (!nativeActive) {
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 12.5px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(label, x + w / 2, y + h / 2, w - 12);
-      }
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 12.5px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, x + w / 2, y + h / 2, w - 12);
     }
     ctx.restore();
 
@@ -729,8 +726,7 @@
       });
     }
 
-    // 游戏圈入口：原生 GameClubButton 激活时仅绘制暖金底座与标签，避免与原生绿标重影；
-    // 若当前环境不支持原生按钮，则渲染矢量降级图标并响应点击提示。
+    // 游戏圈入口：Canvas 始终绘制统一风格的绘本手柄图标；原生透明 GameClubButton 激活时接管点击热区
     const nativeClubActive = Boolean(uiState && uiState.gameClubNativeActive && uiState.gameClubSlot === 'home');
     drawCornerIconBadge(
       ctx,
@@ -745,7 +741,7 @@
       uiState,
       now,
       {
-        hideInnerIcon: nativeClubActive,
+        hideInnerIcon: false,
         customIconDraw: drawGameClubFallbackIcon,
         skipHitArea: nativeClubActive
       }
@@ -806,9 +802,14 @@
       ctx.restore();
     }
 
-    // Left: Hero Chibi Archer (facing right toward chest & princess)
-    const archerSize = 78;
-    if (typeof drawArcherFast === 'function') {
+    // Left: Hero Chibi Archer (HD cutout matching Princess crispness, facing right toward chest & princess)
+    const archerHeroImg = UIAssets ? UIAssets.get('archerHero') : null;
+    if (UIAssets && archerHeroImg) {
+      UIAssets.drawContain(ctx, archerHeroImg, 74, stageFeetY + 2 + bob * 0.85, 84, 96, {
+        anchorBottom: true
+      });
+    } else if (typeof drawArcherFast === 'function') {
+      const archerSize = 78;
       drawArcherFast(ctx, 74 - archerSize / 2, stageFeetY - archerSize + 4 + bob, archerSize, 'B', 0, levels[0]);
     } else {
       paintArcher(sprite(74 - 36, stageFeetY - 72 + bob, 4.5), 'B', 0, levels[0]);

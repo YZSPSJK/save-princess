@@ -91,27 +91,29 @@ let appHidden = false;
 let updateController = null;
 let gameClubController = null;
 
+const GAME_CLUB_TRANSPARENT_IMG = 'assets/ui/transparent.png';
+
 function resolveGameClubSpec(now) {
   const layouts = BookUI.GAME_CLUB_LAYOUTS;
   if (appHidden || !viewport || !layouts) return null;
 
   if (screen === 'home') {
     if (uiState.settingsOpen || uiState.ageNoticeOpen || uiState.privacyOpen) return null;
-    return { slot: 'home', mode: 'image', icon: 'green', box: layouts.home.iconBox };
+    return { slot: 'home', mode: 'image', image: GAME_CLUB_TRANSPARENT_IMG, box: layouts.home.iconBox };
   }
 
   if (screen === 'play' && run) {
     if (uiState.pauseOpen) {
-      return { slot: 'pause', mode: 'text', text: layouts.pause.text, box: layouts.pause };
+      return { slot: 'pause', mode: 'image', image: GAME_CLUB_TRANSPARENT_IMG, box: layouts.pause };
     }
     if (run.lost && now - (run.lostAt || now) >= DEFEAT_MODAL_DELAY) {
-      return { slot: 'defeat', mode: 'text', text: layouts.defeat.text, box: layouts.defeat };
+      return { slot: 'defeat', mode: 'image', image: GAME_CLUB_TRANSPARENT_IMG, box: layouts.defeat };
     }
     if (run.won && now - run.wonAt >= VICTORY_MODAL_DELAY) {
-      return { slot: 'victory', mode: 'text', text: layouts.victory.text, box: layouts.victory };
+      return { slot: 'victory', mode: 'image', image: GAME_CLUB_TRANSPARENT_IMG, box: layouts.victory };
     }
     if (!run.won && !run.lost && !currentGuide(run)) {
-      return { slot: 'playHeader', mode: 'image', icon: 'green', box: layouts.playHeader.iconBox };
+      return { slot: 'playHeader', mode: 'image', image: GAME_CLUB_TRANSPARENT_IMG, box: layouts.playHeader.iconBox };
     }
   }
 
@@ -136,6 +138,7 @@ function syncGameClubButton(now = Date.now()) {
     show: true,
     mode: spec.mode,
     icon: spec.icon,
+    image: spec.image,
     text: spec.text,
     rect: {
       left: viewport.x + box.x * viewport.scale,
@@ -774,28 +777,28 @@ function drawHeader() {
   Theme.drawStorybookCrown(ctx, 28, 22.5, 0.92);
   Theme.drawStyledText(ctx, run.level.title || '救出公主', 48, 15, 14, '#47280d', {
     align: 'left',
-    maxWidth: 146
+    maxWidth: 138
   });
-  text(`${run.level.label}`, 48, 31, 9.6, '#9e5d18', 'left', true, 146);
+  text(`${run.level.label}`, 48, 31, 9.6, '#9e5d18', 'left', true, 138);
 
-  // 游戏内顶部栏游戏圈图标入口（与「重开 / 菜单」共用统一立体按钮底座，原生绿标严格 1:1 居中内嵌避免拉伸压边）
+  // 游戏内顶部栏游戏圈入口（Canvas 绘制统一绘本风立体「圈子」按钮，原生透明 GameClubButton 覆盖完整热区）
   const hdrClub = BookUI.GAME_CLUB_LAYOUTS.playHeader;
   const hdrClubNative = Boolean(uiState.gameClubNativeActive && uiState.gameClubSlot === 'playHeader');
   const hdrClubAllowed = !run.won && !run.lost && !uiState.pauseOpen && !currentGuide(run);
   if (hdrClubAllowed) {
     const clubPressed = !hdrClubNative && isRectPressed(hdrClub.x, hdrClub.y, hdrClub.w, hdrClub.h);
+    const clubLabel = hdrClub.text || '圈子';
     if (Theme && typeof Theme.drawTactileButton === 'function') {
-      Theme.drawTactileButton(ctx, '', hdrClub.x, hdrClub.y, hdrClub.w, hdrClub.h, {
+      Theme.drawTactileButton(ctx, clubLabel, hdrClub.x, hdrClub.y, hdrClub.w, hdrClub.h, {
+        variant: 'green',
+        fontSize: 11.5,
         pressed: clubPressed
       });
     } else {
-      Theme.fillRound(ctx, hdrClub.x, hdrClub.y + 2, hdrClub.w, hdrClub.h - 2, 10, '#b38550');
-      Theme.fillRound(ctx, hdrClub.x, hdrClub.y, hdrClub.w, hdrClub.h - 3, 10, '#fff9eb');
-      Theme.strokeRound(ctx, hdrClub.x, hdrClub.y, hdrClub.w, hdrClub.h - 3, 10, '#b38550', 1.5);
+      panel(hdrClub.x, hdrClub.y, hdrClub.w, hdrClub.h, '#3cab65', '#21693e', 1.5);
+      text(clubLabel, hdrClub.x + hdrClub.w / 2, hdrClub.y + hdrClub.h / 2, 11.5, '#ffffff', 'center', true);
     }
     if (!hdrClubNative) {
-      const pressDy = clubPressed ? 2.2 : 0;
-      BookUI.drawGameClubFallbackIcon(ctx, hdrClub.x + hdrClub.w / 2, hdrClub.y + (hdrClub.h - 3.2) / 2 + pressDy, 0.78);
       hitAreas.push({
         x: hdrClub.x,
         y: hdrClub.y,
@@ -960,18 +963,6 @@ function drawOuterRing(layout) {
   Theme.fillRound(ctx, outer.x, outer.y, outer.size, outer.size, 18, frameFill);
   Theme.strokeRound(ctx, outer.x, outer.y, outer.size, outer.size, 18, armedWhole ? '#7a3e05' : '#593310', 2);
   Theme.strokeRound(ctx, outer.x + 2.5, outer.y + 2.5, outer.size - 5, outer.size - 5, 15.5, 'rgba(255, 240, 200, 0.35)', 1);
-
-  const labelColor = '#fff6e0';
-  Theme.drawStyledText(ctx, '↺ 长按外框拖拽整转 ↻', outer.x + outer.size / 2, outer.y + 8, 8.8, labelColor, {
-    stroke: 'rgba(64, 34, 8, 0.75)',
-    strokeWidth: 2
-  });
-  text('↺', outer.x + 7.5, outer.y + outer.size / 2, 11, labelColor, 'center', true);
-  text('↻', outer.x + outer.size - 7.5, outer.y + outer.size / 2, 11, labelColor, 'center', true);
-  Theme.drawStyledText(ctx, '↺ 外圈整转 ↻', outer.x + outer.size / 2, outer.y + outer.size - 7.5, 8.5, labelColor, {
-    stroke: 'rgba(64, 34, 8, 0.75)',
-    strokeWidth: 2
-  });
 }
 
 function drawDragHud(cx, cy, deg, whole) {

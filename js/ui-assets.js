@@ -21,6 +21,7 @@
     princess3: 'assets/ui/princess_ch03.png',
     princess4: 'assets/ui/princess_ch04.png',
     princess5: 'assets/ui/princess_ch05.png',
+    archerHero: 'assets/ui/archer_hero.png',
     archerRainbow: 'assets/ui/archer_rainbow.png',
     fxIce: 'assets/ui/fx_ice_block.png',
     fxVine: 'assets/ui/fx_vine_wrap.png',
@@ -86,7 +87,7 @@
   function preloadCore(activeChapter = 1) {
     const ch = clampChapter(activeChapter);
     [
-      'logo', 'ageBadge8', `bg${ch}`, `princess${ch}`, 'chest', 'iconSettings', 'iconStory', 'iconBookshelf', 'iconCodex',
+      'logo', 'ageBadge8', `bg${ch}`, `princess${ch}`, 'archerHero', 'chest', 'iconSettings', 'iconStory', 'iconBookshelf', 'iconCodex',
       'archerRainbow', 'fxIce', 'fxVine', 'fxShield', 'fxLock', 'fxTimerOrb', 'fxTowerSeal', 'fxQueueFog'
     ].forEach(get);
   }
@@ -98,7 +99,7 @@
   function clearNonEssential(activeChapter = 1) {
     const ch = clampChapter(activeChapter);
     const keep = new Set([
-      'logo', 'ageBadge8', `bg${ch}`, `princess${ch}`, 'chest', 'cage',
+      'logo', 'ageBadge8', `bg${ch}`, `princess${ch}`, 'archerHero', 'chest', 'cage',
       'iconSettings', 'iconStory', 'iconBookshelf', 'iconCodex',
       'archerRainbow', 'fxIce', 'fxVine', 'fxShield', 'fxLock', 'fxTimerOrb', 'fxTowerSeal', 'fxQueueFog'
     ]);

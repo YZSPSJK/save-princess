@@ -199,6 +199,12 @@
           text: cfg.text || '游戏圈',
           style
         };
+      } else if (cfg.image) {
+        opts = {
+          type: 'image',
+          image: cfg.image,
+          style
+        };
       } else {
         opts = {
           type: 'image',
@@ -266,6 +272,7 @@
       rect = null,
       mode = 'image',
       icon: customIcon,
+      image: customImage = '',
       text = '游戏圈',
       openlink: customOpenlink,
       backgroundColor,
@@ -283,10 +290,12 @@
       }
       const resolvedMode = mode === 'text' ? 'text' : 'image';
       const resolvedIcon = customIcon || icon;
+      const resolvedImage = customImage || '';
       const resolvedLink = customOpenlink !== undefined ? customOpenlink : openlink;
       const cfg = {
         mode: resolvedMode,
         icon: resolvedIcon,
+        image: resolvedImage,
         text,
         openlink: resolvedLink,
         backgroundColor,
@@ -295,7 +304,9 @@
       };
       const configKey = resolvedMode === 'text'
         ? `text|${text}|${backgroundColor || ''}|${borderColor || ''}|${color || ''}|${resolvedLink || ''}`
-        : `image|${resolvedIcon}|${resolvedLink || ''}`;
+        : (resolvedImage
+          ? `imageFile|${resolvedImage}|${resolvedLink || ''}`
+          : `image|${resolvedIcon}|${resolvedLink || ''}`);
 
       if (!ensureButton(nextRect, cfg, configKey)) return false;
 
