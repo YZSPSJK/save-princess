@@ -9,6 +9,8 @@
   const mealTime = 1200;
   const impactTime = 180;
   const rotateDuration = 420;
+  const comboIdleStepMs = 4500; // 纯静止思考时每 4.5s 缓慢降 1 档（动画/长按/拖拽期间完全冻结）
+  const COMBO_TIER_FLOORS = [0, 3, 8, 15, 25, 40];
   const STORAGE_KEY = 'save_princess_completed_v3';
   const levels = [];
   const isModule = typeof module === 'object' && module.exports;
@@ -266,10 +268,48 @@
       banner: null,
       combo: 0,
       lastHitAt: 0,
+      totalHits: 0,
+      comboIdleMs: 0,
+      comboLastTickAt: 0,
+      pendingRotateCheck: null,
+      comboDrop: null,
       lastArmorBreakAt: 0,
       clearedColorSet: new Set(),
       lastColorClear: null
     };
+  }
+
+  function comboTierOf(combo) {
+    const c = Number(combo) || 0;
+    if (c >= 40) return 5;
+    if (c >= 25) return 4;
+    if (c >= 15) return 3;
+    if (c >= 8) return 2;
+    if (c >= 3) return 1;
+    return 0;
+  }
+
+  function dropComboTier(run, now, reason = 'idle') {
+    const fromTier = comboTierOf(run.combo);
+    if (fromTier <= 0) {
+      run.combo = 0;
+      run.comboIdleMs = 0;
+      return false;
+    }
+    const toTier = fromTier - 1;
+    run.combo = COMBO_TIER_FLOORS[toTier];
+    run.comboIdleMs = 0;
+    run.comboDrop = { at: now, reason, fromTier, toTier };
+    return true;
+  }
+
+  function anyQueueHeadCanShoot(run) {
+    for (let col = 0; col < run.queues.length; col++) {
+      const head = run.queues[col]?.[0];
+      if (!head) continue;
+      if (findTarget(run, head)) return true;
+    }
+    return false;
   }
 
   function anyWallCanShoot(run) {
@@ -535,12 +575,15 @@
       initialCount: archer.count,
       heavy: archer.count >= 30,
       streak: 0,
+      shotsFired: 0,
+      checkEmptyDeploy: run.combo >= 3,
       column,
       side: column === 1 ? order % 2 : column / 2,
       order,
       phase: 'up',
       since: now
     };
+    run.comboIdleMs = 0;
     advanceGuide(run, `deploy:${column}`);
     tickTimers(run, now, true);
     return true;
@@ -622,6 +665,12 @@
     archer.since = now;
     archer.returnToQueue = true;
     run.recalls--;
+    if (run.combo >= 3) {
+      dropComboTier(run, now, 'recall');
+    } else {
+      run.combo = 0;
+      run.comboIdleMs = 0;
+    }
     advanceGuide(run, `recall:${slot}`);
     return true;
   }
@@ -646,6 +695,14 @@
     if (!skipGuide) {
       advanceTurnGuide(run, clockwise);
       tickTimers(run, now, false);
+      run.comboIdleMs = 0;
+      if (run.combo >= 3) {
+        run.pendingRotateCheck = {
+          at: now,
+          hitsBefore: run.totalHits || 0,
+          hadWalls: run.walls.some(Boolean)
+        };
+      }
     }
   }
 
@@ -770,14 +827,21 @@
       const w = run.walls[slot];
       w.count = Math.max(0, w.count - 1);
       w.streak = (w.streak || 0) + 1;
+      w.shotsFired = (w.shotsFired || 0) + 1;
+      w.checkEmptyDeploy = false;
       // 疾风连射提速：第 4 箭起加快节奏，8 箭以上高速连发清屏！
       if (w.streak >= 8) pauseMs = 28;
       else if (w.streak >= 4) pauseMs = 46;
       w.nextShotAt = now + pauseMs;
     }
-    // 连续命中连击统计（1.25s 内连续命中叠加）
-    run.combo = (now - (run.lastHitAt || 0) <= 1250) ? (run.combo || 0) + 1 : 1;
+    // 行动连击累计：思考与动画期间冻结，命中持续递增（仅空闲超时缓慢降档或无命中操作直接降档）
+    run.totalHits = (run.totalHits || 0) + 1;
+    run.combo = (run.combo || 0) + 1;
     run.lastHitAt = now;
+    run.comboIdleMs = 0;
+    if (run.pendingRotateCheck && run.totalHits > run.pendingRotateCheck.hitsBefore) {
+      run.pendingRotateCheck = null;
+    }
 
     damageCell(run, x, y, color, now, false);
     if (type === 'bomb') {
@@ -830,7 +894,69 @@
     }
   }
 
-  function advanceBattle(run, now) {
+  function updateComboLifecycle(run, now, interacting = false) {
+    const prevTick = run.comboLastTickAt || now;
+    run.comboLastTickAt = now;
+    const dt = Math.max(0, Math.min(120, now - prevTick));
+
+    if (run.won || run.lost || currentGuide(run)) return;
+
+    const anyMoving = run.walls.some((w) => w && w.phase !== 'wall');
+    const battleBusy = Boolean(
+      run.busy
+      || run.pendingRotate
+      || run.arrows.length > 0
+      || anyMoving
+      || anyWallCanShoot(run)
+    );
+
+    // 1. 结算「操作完无命中直接降档」：等待本轮全部在途箭矢与上下楼动画完全落定后再判定，避免误伤预判连携派兵
+    if (!battleBusy) {
+      // 检查空转：旋转后 0 命中（若箭楼原本为空但成功转出了队头可射颜色，视为有效铺垫不惩罚）
+      if (run.pendingRotateCheck) {
+        const chk = run.pendingRotateCheck;
+        run.pendingRotateCheck = null;
+        if ((run.totalHits || 0) === chk.hitsBefore) {
+          const validEmptySetup = !chk.hadWalls && anyQueueHeadCanShoot(run);
+          if (!validEmptySetup && run.combo >= 3) {
+            dropComboTier(run, now, 'miss-rotate');
+          }
+        }
+      }
+      // 检查空派：刚派上楼待命的弓手 0 命中且当前无目标可射
+      let emptyDeployMissed = false;
+      for (const archer of run.walls) {
+        if (!archer || !archer.checkEmptyDeploy) continue;
+        archer.checkEmptyDeploy = false;
+        if ((archer.shotsFired || 0) === 0 && !findTarget(run, archer)) {
+          emptyDeployMissed = true;
+        }
+      }
+      if (emptyDeployMissed && run.combo >= 3) {
+        dropComboTier(run, now, 'miss-deploy');
+      }
+    }
+
+    // 2. 结算「不操作慢慢降档」：动画、连射、长按/拖拽旋转、暂停期间完全冻结，仅在纯静止等待操作时计时
+    if (run.combo <= 0) {
+      run.comboIdleMs = 0;
+      return;
+    }
+    if (battleBusy || interacting) return;
+
+    run.comboIdleMs = (run.comboIdleMs || 0) + dt;
+    if (run.combo >= 3) {
+      if (run.comboIdleMs >= comboIdleStepMs) {
+        dropComboTier(run, now, 'idle');
+      }
+    } else if (run.comboIdleMs >= comboIdleStepMs) {
+      // 1~2 连击未成档，超时静默归零
+      run.combo = 0;
+      run.comboIdleMs = 0;
+    }
+  }
+
+  function advanceBattle(run, now, opts = {}) {
     let changed = false;
     const guidePaused = Boolean(currentGuide(run));
     for (const arrow of run.arrows.filter((item) => now >= item.end)) {
@@ -890,7 +1016,10 @@
       run.wonAt = now;
       changed = true;
     }
-    if (!guidePaused) checkDefeat(run, now);
+    if (!guidePaused) {
+      checkDefeat(run, now);
+      updateComboLifecycle(run, now, Boolean(opts && opts.interacting));
+    }
     return changed;
   }
 
@@ -1398,7 +1527,7 @@
   }
 
   const puzzle = {
-    levels, palette, getTone, getVisualTone, collectionCategories, pixelScale: defaultPixelScale, climbTime, descentTime, mealTime, rotateDuration,
+    levels, palette, getTone, getVisualTone, collectionCategories, pixelScale: defaultPixelScale, climbTime, descentTime, mealTime, rotateDuration, comboIdleStepMs,
     archerBadge, archerTypeLabel, loadCompleted, saveCompleted,
     loadLevels, createRun, isPixel, isTileLocked, isGroupAlive,
     currentGuide, isActionAllowed, advanceGuide, acknowledgeGuide,

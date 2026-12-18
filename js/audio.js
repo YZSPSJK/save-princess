@@ -94,6 +94,10 @@
       { freq: 987.8, dur: 0.06, vol: 0.28, wave: 'tri' },
       { freq: 1318.5, freqEnd: 1661.2, dur: 0.14, vol: 0.3, wave: 'sine' }
     ],
+    comboDrop: [
+      { freq: 523.2, freqEnd: 392.0, dur: 0.09, vol: 0.18, wave: 'tri' },
+      { freq: 349.2, freqEnd: 293.7, dur: 0.11, vol: 0.16, wave: 'sine' }
+    ],
     armorBreak: [
       { freq: 320, freqEnd: 190, dur: 0.07, vol: 0.3, wave: 'sq' },
       { freq: 587, dur: 0.08, vol: 0.28, wave: 'tri' },

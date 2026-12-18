@@ -1,5 +1,5 @@
 const {
-  levels, palette, getTone, getVisualTone, collectionCategories, rotateDuration, archerBadge, loadCompleted, saveCompleted,
+  levels, palette, getTone, getVisualTone, collectionCategories, rotateDuration, comboIdleStepMs, archerBadge, loadCompleted, saveCompleted,
   createRun, isPixel, isTileLocked, isGroupAlive,
   currentGuide, acknowledgeGuide,
   canDeploy, deployArcher, canRecall, recallArcher,
@@ -81,6 +81,7 @@ let comboFx = {
   lastCombo: 0,
   lastTier: 0,
   tierUpAt: 0,
+  lastDropAt: 0,
   lastColorClearAt: 0,
   rings: []
 };
@@ -446,7 +447,7 @@ function loadLevel(index) {
   screenShakeUntil = 0;
   screenShakePeak = 180;
   screenShakePower = 0;
-  comboFx = { lastCombo: 0, lastTier: 0, tierUpAt: 0, lastColorClearAt: 0, rings: [] };
+  comboFx = { lastCombo: 0, lastTier: 0, tierUpAt: 0, lastDropAt: 0, lastColorClearAt: 0, rings: [] };
   lastArrowCount = 0;
   lastLostState = false;
   monsterActor = createMonsterActor();
@@ -1937,23 +1938,9 @@ function drawArsenal(now) {
       Theme.fillRound(ctx, x, y, 108, 30, 10, color.main);
       Theme.strokeRound(ctx, x, y, 108, 30, 10, ready ? '#ffd24c' : color.dark, ready ? 2.2 : 1.2);
       Theme.fillRound(ctx, x + 3, y + 2, 102, 10, 6, 'rgba(255, 255, 255, 0.28)');
-      // 若该大色系涵盖多种精细视觉色，在卡片底缘展示 3px 同色系多色色带，零成本提示“同色系深浅通吃”
-      const swatches = run.level.colorSwatches && run.level.colorSwatches[archer.color];
-      if (Array.isArray(swatches) && swatches.length > 1) {
-        const barX = x + 34;
-        const barW = 46;
-        const segW = barW / swatches.length;
-        swatches.forEach((hex, si) => {
-          ctx.fillStyle = hex;
-          ctx.fillRect(barX + si * segW, y + 25.5, segW + 0.5, 3);
-        });
-        ctx.strokeStyle = 'rgba(28, 16, 10, 0.45)';
-        ctx.lineWidth = 0.8;
-        ctx.strokeRect(barX, y + 25.5, barW, 3);
-      }
       drawArcherFast(ctx, x + 6, y + 2.5, 16 * 1.55, archer.color, 0, run, isHeavy);
       ctx.restore();
-      Theme.drawStyledText(ctx, String(archer.count), x + 57, y + 14.5, archer.count >= 100 ? 13 : 15, '#ffffff', {
+      Theme.drawStyledText(ctx, String(archer.count), x + 57, y + 15.5, archer.count >= 100 ? 13 : 15, '#ffffff', {
         stroke: '#2c192b',
         strokeWidth: 2.8
       });
@@ -2109,7 +2096,13 @@ function getComboTier(combo) {
       aura: 'rgba(255, 220, 108, 0.56)',
       barCol: '#fff6a6',
       sparkColors: ['#ffe866', '#ff6699', '#6ee7ff', '#ffffff'],
-      numSize: 30,
+      flameOuter: [196, 36, 138],
+      flameMid: [255, 118, 56],
+      flameCore: [255, 248, 186],
+      flameMidHex: '#ff7638',
+      flameCoreHex: '#fff8ba',
+      flamePower: 1.42,
+      numSize: 28,
       labelSize: 13
     };
   }
@@ -2126,8 +2119,14 @@ function getComboTier(combo) {
       stroke: '#3c0b38',
       aura: 'rgba(212, 107, 255, 0.48)',
       barCol: '#ffe675',
-      sparkColors: ['#ffe675', '#e49bff', '#ff70a6', '#ffffff'],
-      numSize: 27,
+      sparkColors: ['#ffe675', '#e49bff', '#6ecbff', '#ffffff'],
+      flameOuter: [98, 42, 224],
+      flameMid: [54, 174, 255],
+      flameCore: [224, 249, 255],
+      flameMidHex: '#36aeff',
+      flameCoreHex: '#e0f9ff',
+      flamePower: 1.22,
+      numSize: 25.5,
       labelSize: 12.5
     };
   }
@@ -2145,8 +2144,14 @@ function getComboTier(combo) {
       aura: 'rgba(255, 86, 106, 0.42)',
       barCol: '#ffcf5c',
       sparkColors: ['#ffcf5c', '#ff6b6b', '#ffb84d', '#ffffff'],
-      numSize: 24.5,
-      labelSize: 12
+      flameOuter: [224, 38, 38],
+      flameMid: [255, 138, 24],
+      flameCore: [255, 244, 168],
+      flameMidHex: '#ff8a18',
+      flameCoreHex: '#fff4a8',
+      flamePower: 0.95,
+      numSize: 22.5,
+      labelSize: 11.8
     };
   }
   if (combo >= 8) {
@@ -2163,8 +2168,14 @@ function getComboTier(combo) {
       aura: 'rgba(255, 162, 46, 0.34)',
       barCol: '#fff099',
       sparkColors: ['#ffe275', '#ff9b30', '#ffffff'],
-      numSize: 22,
-      labelSize: 11.5
+      flameOuter: [232, 92, 18],
+      flameMid: [255, 178, 44],
+      flameCore: [255, 246, 194],
+      flameMidHex: '#ffb22c',
+      flameCoreHex: '#fff6c2',
+      flamePower: 0.62,
+      numSize: 20.5,
+      labelSize: 11.2
     };
   }
   if (combo >= 3) {
@@ -2181,11 +2192,183 @@ function getComboTier(combo) {
       aura: 'rgba(255, 212, 92, 0.24)',
       barCol: '#fff4b0',
       sparkColors: ['#ffe87d', '#ffffff'],
-      numSize: 19,
-      labelSize: 11
+      flamePower: 0,
+      numSize: 18,
+      labelSize: 10.8
     };
   }
   return null;
+}
+
+// 方案 1：小丑牌风格离屏像素噪声火焰（2D FBM 滚动噪声 + 胶囊距离场 + 3 阶硬切卡通色带，30fps 刷新缓冲 + 60fps 近邻放大贴图）
+const FLAME_PIX_W = 116;
+const FLAME_PIX_H = 68;
+const FLAME_PERM = new Uint8Array(512);
+const FLAME_VALS = new Float32Array(256);
+(() => {
+  let s = 1337;
+  for (let i = 0; i < 256; i++) {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    FLAME_VALS[i] = s / 4294967296;
+    FLAME_PERM[i] = i;
+  }
+  for (let i = 255; i > 0; i--) {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    const j = s % (i + 1);
+    const tmp = FLAME_PERM[i];
+    FLAME_PERM[i] = FLAME_PERM[j];
+    FLAME_PERM[j] = tmp;
+  }
+  for (let i = 0; i < 256; i++) FLAME_PERM[i + 256] = FLAME_PERM[i];
+})();
+
+let comboFlameBuf = null;
+
+function ensureComboFlameBuffer() {
+  if (comboFlameBuf !== null) return comboFlameBuf || null;
+  try {
+    let off = null;
+    if (typeof wx !== 'undefined' && typeof wx.createCanvas === 'function') {
+      off = wx.createCanvas();
+    } else if (typeof document !== 'undefined' && typeof document.createElement === 'function') {
+      off = document.createElement('canvas');
+    }
+    if (!off || typeof off.getContext !== 'function') {
+      comboFlameBuf = false;
+      return null;
+    }
+    off.width = FLAME_PIX_W;
+    off.height = FLAME_PIX_H;
+    const offCtx = off.getContext('2d');
+    if (!offCtx || typeof offCtx.createImageData !== 'function' || typeof offCtx.putImageData !== 'function') {
+      comboFlameBuf = false;
+      return null;
+    }
+    comboFlameBuf = {
+      canvas: off,
+      ctx: offCtx,
+      img: offCtx.createImageData(FLAME_PIX_W, FLAME_PIX_H),
+      lastUpdateAt: -9999,
+      lastTier: -1
+    };
+    return comboFlameBuf;
+  } catch (_) {
+    comboFlameBuf = false;
+    return null;
+  }
+}
+
+function flameNoise2D(x, y) {
+  const xi = Math.floor(x);
+  const yi = Math.floor(y);
+  const xf = x - xi;
+  const yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf);
+  const v = yf * yf * (3 - 2 * yf);
+  const X = xi & 255;
+  const Y = yi & 255;
+  const aa = FLAME_VALS[FLAME_PERM[FLAME_PERM[X] + Y]];
+  const ba = FLAME_VALS[FLAME_PERM[FLAME_PERM[X + 1] + Y]];
+  const ab = FLAME_VALS[FLAME_PERM[FLAME_PERM[X] + Y + 1]];
+  const bb = FLAME_VALS[FLAME_PERM[FLAME_PERM[X + 1] + Y + 1]];
+  const x1 = aa + (ba - aa) * u;
+  const x2 = ab + (bb - ab) * u;
+  return x1 + (x2 - x1) * v;
+}
+
+function drawComboPixelFlame(pillW, pillH, tier, now, intensity, hitSurge) {
+  if (!tier || !(tier.flamePower > 0) || intensity <= 0.04) return;
+  const buf = ensureComboFlameBuffer();
+  if (!buf || typeof ctx.drawImage !== 'function') return;
+
+  const pixelScale = 2.2;
+  const boxW = FLAME_PIX_W * pixelScale;
+  const boxH = FLAME_PIX_H * pixelScale;
+  const localCx = FLAME_PIX_W * 0.5;
+  const localCy = FLAME_PIX_H * 0.68;
+  const t = now * 0.001;
+
+  // 30fps 刷新噪声缓冲（切档或刚命中时立即刷新），低端机型也能稳定 60fps
+  const needUpdate = (now - buf.lastUpdateAt >= 32) || (buf.lastTier !== tier.level) || (hitSurge > 0.72 && now - buf.lastUpdateAt >= 16);
+  if (needUpdate) {
+    buf.lastUpdateAt = now;
+    buf.lastTier = tier.level;
+    const data = buf.img.data;
+    const halfPillX = (pillW * 0.5) / pixelScale;
+    const halfPillY = (pillH * 0.5) / pixelScale;
+    const capR = halfPillY;
+    const segHalf = Math.max(0, halfPillX - capR);
+
+    const power = tier.flamePower * intensity * (1 + hitSurge * 0.28);
+    const riseHeight = 6.2 + 12.2 * power;
+    const sideReach = 3.0 + 4.2 * power;
+    const cOut = tier.flameOuter;
+    const cMid = tier.flameMid;
+    const cCore = tier.flameCore;
+    const speed = 3.6 + tier.level * 0.7;
+
+    for (let py = 0; py < FLAME_PIX_H; py++) {
+      const dy = py - localCy;
+      const upFactor = dy < 0 ? (-dy / riseHeight) : (dy / (halfPillY + 4.5));
+      for (let px = 0; px < FLAME_PIX_W; px++) {
+        const off = (py * FLAME_PIX_W + px) * 4;
+        const dx = px - localCx;
+        const qx = Math.max(0, Math.abs(dx) - segHalf);
+        const dist = Math.hypot(qx, dy) - capR;
+
+        if (dist > riseHeight + 4 || dy > halfPillY + 5 || Math.abs(dx) > halfPillX + sideReach + 6) {
+          data[off + 3] = 0;
+          continue;
+        }
+
+        const taper = dy < 0 ? (1 - clamp(-dy / (riseHeight + 6), 0, 1) * 0.42) : 1;
+        const nx = (dx / (6.8 * taper)) + Math.sin(t * 2.2 + py * 0.12) * 0.25;
+        const ny = (py / 6.2) + t * speed;
+        const n = flameNoise2D(nx + 40, ny + 40) * 0.65 + flameNoise2D(nx * 2.15 + 51.3, ny * 2.15 + 34.3) * 0.35;
+
+        const radialMask = dy < 0
+          ? (Math.max(0, Math.abs(dx) - (halfPillX - 1) * taper) / Math.max(1, sideReach))
+          : (dist / Math.max(1, sideReach * 0.85));
+
+        let heat;
+        if (dist <= 0) {
+          heat = 1.1;
+        } else if (dy < 0) {
+          heat = (1.0 - upFactor * 0.86) - radialMask * 0.58 + (n - 0.36) * 1.15;
+        } else {
+          heat = (1.0 - dist / (3.8 + power * 2.8)) + (n - 0.42) * 0.72;
+        }
+
+        if (heat > 0.74) {
+          data[off] = cCore[0]; data[off + 1] = cCore[1]; data[off + 2] = cCore[2]; data[off + 3] = 255;
+        } else if (heat > 0.48) {
+          data[off] = cMid[0]; data[off + 1] = cMid[1]; data[off + 2] = cMid[2]; data[off + 3] = 248;
+        } else if (heat > 0.26) {
+          data[off] = cOut[0]; data[off + 1] = cOut[1]; data[off + 2] = cOut[2]; data[off + 3] = 232;
+        } else {
+          data[off + 3] = 0;
+        }
+      }
+    }
+    buf.ctx.putImageData(buf.img, 0, 0);
+  }
+
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(buf.canvas, -localCx * pixelScale, -localCy * pixelScale, boxW, boxH);
+
+  // 零星像素小方块火星升腾
+  const emberCount = 5 + tier.level * 3;
+  for (let i = 0; i < emberCount; i++) {
+    const p = ((t * (0.9 + (i % 4) * 0.22)) + i * 0.19) % 1;
+    const ex = Math.sin(i * 2.3 + p * 5.2) * (pillW * 0.52);
+    const ey = -pillH * 0.2 - p * (34 + tier.level * 11) * intensity;
+    const sz = p < 0.7 ? 3 : 2;
+    ctx.globalAlpha = (1 - p) * intensity;
+    ctx.fillStyle = i % 2 === 0 ? tier.flameCoreHex : tier.flameMidHex;
+    ctx.fillRect(Math.round(ex), Math.round(ey), sz, sz);
+  }
+  ctx.restore();
 }
 
 function drawFourPointStar(x, y, r, color, rot = 0) {
@@ -2283,43 +2466,58 @@ function drawBattleFeedback(now) {
     comboFx.rings = aliveRings;
   }
 
-  // 2. 多阶弹性连击勋章（严格位于最上层 HUD，不被棋盘/箭矢/气泡遮挡）
-  const COMBO_WINDOW = 1250;
-  const hitElapsed = now - (run.lastHitAt || 0);
+  // 2. 多阶弹性连击勋章（严格位于最上层 HUD：连射时居中放大，思考时上浮微缩不挡棋盘；静止慢降档、空操作直降档）
+  const idleLimit = comboIdleStepMs || 4500;
+  const hitElapsed = Math.max(0, now - (run.lastHitAt || 0));
   const tier = getComboTier(run.combo || 0);
-  const comboVisible = Boolean(tier && hitElapsed >= 0 && hitElapsed <= COMBO_WINDOW);
+  const comboVisible = Boolean(tier);
+  const dropInfo = run.comboDrop;
+  const dropElapsed = dropInfo ? Math.max(0, now - dropInfo.at) : 99999;
 
   if (comboVisible) {
-    const fadeP = hitElapsed / COMBO_WINDOW;
-    const alpha = fadeP < 0.72 ? 1 : Math.max(0, (1 - fadeP) / 0.28);
-    // 每次命中触发弹性放大回弹（越高等阶弹跳越有力量感）
-    const peak = 1.24 + tier.level * 0.055;
-    let popScale = 1;
-    if (hitElapsed < 42) {
-      popScale = 1 + (peak - 1) * (hitElapsed / 42);
-    } else if (hitElapsed < 175) {
-      const k = (hitElapsed - 42) / 133;
-      popScale = 1 + (peak - 1) * Math.pow(1 - k, 2.2) - Math.sin(k * Math.PI) * 0.04;
-    } else if (tier.level >= 4) {
-      popScale = 1 + Math.sin(now / 95) * 0.032;
+    // 思考停顿 > 0.9s 后平滑收缩并上浮到棋盘顶沿，既留出完整看盘视野，又清晰保留当前档位与续航条
+    const dockP = clamp((hitElapsed - 900) / 280, 0, 1);
+    const dockEase = dockP * (2 - dockP);
+    const baseScale = 1 - dockEase * 0.2;
+    const alpha = 1 - dockEase * 0.12;
+
+    // 每次命中触发递进弹性回弹（1~3 阶 1.14×~1.21×，4~5 阶强化爆发至 1.26×~1.31×，升阶叠加封顶 1.36×）
+    const peakByTier = [1, 1.14, 1.17, 1.21, 1.26, 1.31];
+    const peak = peakByTier[tier.level] || 1.14;
+    let popScale = baseScale;
+    if (hitElapsed < 40) {
+      popScale = 1 + (peak - 1) * (hitElapsed / 40);
+    } else if (hitElapsed < 170) {
+      const k = (hitElapsed - 40) / 130;
+      popScale = 1 + (peak - 1) * Math.pow(1 - k, 2.2) - Math.sin(k * Math.PI) * 0.03;
+    } else if (tier.level >= 4 && dockP < 0.5) {
+      popScale = baseScale + Math.sin(now / 95) * (tier.level >= 5 ? 0.036 : 0.028);
     }
 
-    // 升阶瞬间额外放大脉冲
+    // 升阶瞬间额外爆发脉冲（4~5 阶上限放宽至 1.32× / 1.36×，兼顾张力与安全边界）
     const tierElapsed = now - (comboFx.tierUpAt || 0);
-    if (tierElapsed >= 0 && tierElapsed < 260) {
-      popScale += Math.sin((tierElapsed / 260) * Math.PI) * 0.14;
+    if (tierElapsed >= 0 && tierElapsed < 250) {
+      popScale += Math.sin((tierElapsed / 250) * Math.PI) * 0.09;
+    }
+    const maxCapByTier = [1.2, 1.24, 1.26, 1.28, 1.32, 1.36];
+    popScale = Math.min(maxCapByTier[tier.level] || 1.28, popScale);
+    let dropDy = 0;
+    if (dropElapsed < 320) {
+      const dp = dropElapsed / 320;
+      dropDy = Math.sin(dp * Math.PI) * 4.5;
+      popScale *= (1 - Math.sin(dp * Math.PI) * 0.06);
     }
 
     // 命中瞬间微倾回正，强化节奏打击感
     const tiltDir = (run.combo % 2 === 0 ? 1 : -1);
-    const tiltDecay = hitElapsed < 180 ? Math.pow(1 - hitElapsed / 180, 2) : 0;
-    const tilt = tiltDir * (0.025 + tier.level * 0.012) * tiltDecay;
+    const tiltDecay = hitElapsed < 170 ? Math.pow(1 - hitElapsed / 170, 2) : 0;
+    const tilt = tiltDir * (0.02 + tier.level * 0.01) * tiltDecay;
 
     const cx = width / 2;
-    const cy = 114 - (fadeP > 0.72 ? (fadeP - 0.72) * 28 : 0);
+    const cy = 116 - dockEase * 10 + dropDy;
     const numStr = `${run.combo}`;
-    const pillW = Math.min(220, 88 + numStr.length * 14 + tier.title.length * 10 + tier.level * 4);
-    const pillH = 30 + tier.level * 2.2;
+    const pillW = Math.min(206, 78 + numStr.length * 13 + tier.title.length * 9.2 + tier.level * 3.5);
+    const pillH = 26 + tier.level * 2.2;
     const halfW = pillW / 2;
     const halfH = pillH / 2;
     const radius = halfH;
@@ -2331,7 +2529,7 @@ function drawBattleFeedback(now) {
     // Tier 4 & 5: 背后旋转星辉射线光环
     if (tier.level >= 4) {
       const rayCount = tier.level >= 5 ? 12 : 8;
-      const rayR = halfW + 18 + (tier.level >= 5 ? 8 : 0);
+      const rayR = (halfW + 18 + (tier.level >= 5 ? 8 : 0)) * baseScale;
       ctx.save();
       ctx.rotate(now / (tier.level >= 5 ? 900 : 1400));
       for (let i = 0; i < rayCount; i++) {
@@ -2351,41 +2549,24 @@ function drawBattleFeedback(now) {
 
     // 柔光氛围光晕
     if (typeof ctx.createRadialGradient === 'function') {
-      const auraR = halfW + 14 + tier.level * 4;
+      const auraR = (halfW + 14 + tier.level * 4) * baseScale;
       const ag = ctx.createRadialGradient(0, 0, 6, 0, 0, auraR);
       ag.addColorStop(0, tier.aura);
       ag.addColorStop(1, 'rgba(255, 220, 120, 0)');
       ctx.fillStyle = ag;
       ctx.beginPath();
-      ctx.ellipse(0, 0, auraR, halfH + 14 + tier.level * 2, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, auraR, (halfH + 14 + tier.level * 2) * baseScale, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
     ctx.rotate(tilt);
     ctx.scale(popScale, popScale);
 
-    // Tier 2+: 两侧疾风速度线
-    if (tier.level >= 2) {
-      ctx.save();
-      ctx.strokeStyle = tier.border;
-      ctx.lineCap = 'round';
-      const lineCount = tier.level >= 3 ? 3 : 2;
-      for (let s = -1; s <= 1; s += 2) {
-        for (let k = 0; k < lineCount; k++) {
-          const ly = (k - (lineCount - 1) / 2) * 7.5;
-          const wave = ((now * 0.04 + k * 5) % 10);
-          const len = 10 + tier.level * 3 - k * 2;
-          const x0 = s * (halfW + 4 + wave * 0.45);
-          ctx.globalAlpha = alpha * (0.85 - k * 0.18);
-          ctx.lineWidth = 2.2 - k * 0.4;
-          ctx.beginPath();
-          ctx.moveTo(x0, ly);
-          ctx.lineTo(x0 + s * len, ly);
-          ctx.stroke();
-        }
-      }
-      ctx.restore();
-    }
+    // 方案 1：小丑牌风格周身像素火焰（随思考续航自然压低，每次命中瞬间喷高）
+    const flameRemain = clamp(1 - (run.comboIdleMs || 0) / idleLimit, 0, 1);
+    const flameIntensity = 0.28 + 0.72 * flameRemain;
+    const hitSurge = hitElapsed < 220 ? Math.pow(1 - hitElapsed / 220, 2) : 0;
+    drawComboPixelFlame(pillW, pillH, tier, now, flameIntensity, hitSurge);
 
     // 徽章投影与渐变底板
     Theme.fillRound(ctx, -halfW, -halfH + 3.5, pillW, pillH, radius, 'rgba(34, 14, 10, 0.46)');
@@ -2419,22 +2600,25 @@ function drawBattleFeedback(now) {
       ctx.restore();
     }
 
-    // 命中瞬间白金高光闪动
+    // 命中瞬间白金高光闪动 / 降档瞬间冷色轻闪
     if (hitElapsed < 85) {
       Theme.fillRound(ctx, -halfW, -halfH, pillW, pillH, radius, `rgba(255, 255, 240, ${(1 - hitElapsed / 85) * 0.42})`);
+    } else if (dropElapsed < 220) {
+      Theme.fillRound(ctx, -halfW, -halfH, pillW, pillH, radius, `rgba(170, 214, 255, ${(1 - dropElapsed / 220) * 0.35})`);
     }
 
     // 外描边（高阶双框提亮）
     Theme.strokeRound(ctx, -halfW, -halfH, pillW, pillH, radius, tier.stroke, 3.2);
     Theme.strokeRound(ctx, -halfW + 1, -halfH + 1, pillW - 2, pillH - 2, radius - 1, tier.border, tier.level >= 3 ? 2 : 1.5);
 
-    // 底部连击续航倒计时能量条
-    const remainRatio = clamp(1 - fadeP, 0, 1);
+    // 底部连击续航条（动画/长按期间冻结满格，纯思考时 4.5s 缓慢耗尽并平滑降 1 档）
+    const remainRatio = clamp(1 - (run.comboIdleMs || 0) / idleLimit, 0, 1);
     const barW = pillW - 24;
     const barY = halfH - 5.2;
     Theme.fillRound(ctx, -barW / 2, barY, barW, 2.8, 1.4, 'rgba(28, 10, 8, 0.45)');
     if (remainRatio > 0.02) {
-      Theme.fillRound(ctx, -barW / 2, barY, barW * remainRatio, 2.8, 1.4, tier.barCol);
+      const lowWarn = remainRatio < 0.25 && Math.sin(now / 85) > 0;
+      Theme.fillRound(ctx, -barW / 2, barY, barW * remainRatio, 2.8, 1.4, lowWarn ? '#ff7d7d' : tier.barCol);
     }
 
     // Tier 5: 顶部迷你王冠徽饰
@@ -2475,6 +2659,26 @@ function drawBattleFeedback(now) {
       }
     }
 
+    ctx.restore();
+  }
+
+  // 2.5 降档轻量浮字提示（让玩家清晰感知“空派/空转/撤退/超时降档”）
+  if (dropInfo && dropElapsed < 900) {
+    const dp = dropElapsed / 900;
+    const labelMap = {
+      'miss-deploy': '未命中 · 降档',
+      'miss-rotate': '空转 · 降档',
+      recall: '撤退 · 降档',
+      idle: dropInfo.toTier > 0 ? '降温 · 降档' : '连击中断'
+    };
+    const dropLabel = labelMap[dropInfo.reason] || '降档';
+    const dy = (comboVisible ? 136 : 114) + dp * 10;
+    ctx.save();
+    ctx.globalAlpha = dp < 0.65 ? 0.95 : Math.max(0, (1 - dp) / 0.35);
+    Theme.drawStyledText(ctx, dropLabel, width / 2, dy, 10.5, '#d6ecff', {
+      stroke: '#24304a',
+      strokeWidth: 2.6
+    });
     ctx.restore();
   }
 
@@ -2762,29 +2966,37 @@ function updateStageActors(now) {
 
   // Trigger monster skill / hit animations + escalating combo audio/haptics/bursts
   const curCombo = run.combo || 0;
-  const hitFresh = now - (run.lastHitAt || 0) <= 1250;
-  if (!hitFresh) {
+  const curTierObj = getComboTier(curCombo);
+  const curTierLevel = curTierObj ? curTierObj.level : 0;
+
+  // 监听降档事件（静止超时慢降档 / 无命中操作直降档），同步阶数并播放轻柔降温音
+  if (run.comboDrop && run.comboDrop.at > comboFx.lastDropAt) {
+    comboFx.lastDropAt = run.comboDrop.at;
+    comboFx.lastCombo = curCombo;
+    comboFx.lastTier = curTierLevel;
+    Audio.playSfx('comboDrop', settings);
+  }
+
+  if (curCombo <= 0) {
     comboFx.lastCombo = 0;
     comboFx.lastTier = 0;
   } else if (curCombo > comboFx.lastCombo) {
-    const curTier = getComboTier(curCombo);
-    const curLevel = curTier ? curTier.level : 0;
-    const crossedTier = curLevel > comboFx.lastTier;
+    const crossedTier = curTierLevel > comboFx.lastTier;
     const hitTenMilestone = curCombo >= 10 && curCombo % 10 === 0;
     comboFx.lastCombo = curCombo;
     if (crossedTier || hitTenMilestone) {
-      comboFx.lastTier = Math.max(comboFx.lastTier, curLevel);
+      comboFx.lastTier = Math.max(comboFx.lastTier, curTierLevel);
       comboFx.tierUpAt = now;
-      if (curTier) {
-        spawnComboBurst(width / 2, 114, curTier, now, hitTenMilestone ? 4 : 0);
-        if (curLevel >= 2) {
-          Audio.playSfx(curLevel >= 4 ? 'comboFever' : 'comboUp', settings);
-          Audio.vibrate(curLevel >= 3 ? 'medium' : 'light', settings);
-          triggerScreenShake(now, 100 + curLevel * 18, 1.4 + curLevel * 0.45);
+      if (curTierObj) {
+        spawnComboBurst(width / 2, 114, curTierObj, now, hitTenMilestone ? 4 : 0);
+        if (curTierLevel >= 2) {
+          Audio.playSfx(curTierLevel >= 4 ? 'comboFever' : 'comboUp', settings);
+          Audio.vibrate(curTierLevel >= 3 ? 'medium' : 'light', settings);
+          triggerScreenShake(now, 100 + curTierLevel * 18, 1.4 + curTierLevel * 0.45);
         }
       }
-    } else if (curLevel >= 3 && curCombo % 5 === 0) {
-      triggerScreenShake(now, 80, 1.2 + curLevel * 0.25);
+    } else if (curTierLevel >= 3 && curCombo % 5 === 0) {
+      triggerScreenShake(now, 80, 1.2 + curTierLevel * 0.25);
     }
   }
 
@@ -2888,7 +3100,7 @@ function advanceFrame() {
   }
   const prevWon = run.won;
   const prevArmorBreak = run.lastArmorBreakAt || 0;
-  advanceBattle(run, now);
+  advanceBattle(run, now, { interacting: Boolean(drag || animation || uiState.pauseOpen) });
   if (run.lastArmorBreakAt && run.lastArmorBreakAt > prevArmorBreak) {
     triggerScreenShake(now, 180, 3.5);
     Audio.vibrate('medium', settings);
@@ -3172,6 +3384,7 @@ WxPlatform.initRuntimeGuards({
   onLowMemory: () => {
     clearRenderCaches();
     Theme.clearThemeCaches();
+    comboFlameBuf = null;
     UIAssets.clearNonEssential(BookUI.getActiveHomeChapter(levels, completed));
     Audio.clearSfxPools();
     Object.keys(thumbCache).forEach((k) => delete thumbCache[k]);

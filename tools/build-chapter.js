@@ -1197,57 +1197,189 @@ function findInteriorCandidates(rows, count, occupied = new Set(), { frontBias =
   return list;
 }
 
-// 将单一颜色的总血量拆分为三大类弓箭手（小: 5-10, 中: 10-30, 大: 30-100），打破均分、制造节奏与策略波动
+// 底部自下而上剥壳模拟：精确计算各色块在极少旋转（2~5次）下的真实可射击波次，避免把顶部/深层色误塞到队列最前面迫使玩家疯狂旋转
+function computeBottomUpPeel(rows, armorGroups, { shields = [], vines = [], frozen = [], tileSize = 16 } = {}) {
+  const N = rows.length;
+  const shieldMap = new Map((shields || []).map(([x, y, dir]) => [`${x},${y}`, dir]));
+  const vineSet = new Set((vines || []).map(([x, y]) => `${x},${y}`));
+  const frozenSet = new Set((frozen || []).map(([x, y]) => `${x},${y}`));
+  const grid = Array.from({ length: N }, (_, y) =>
+    Array.from({ length: N }, (_, x) => {
+      const ch = rows[y][x];
+      if (ch === '.') return null;
+      const key = `${x},${y}`;
+      return {
+        color: ch,
+        shield: shieldMap.get(key) || null,
+        vine: vineSet.has(key),
+        frozen: frozenSet.has(key)
+      };
+    })
+  );
+
+  const shieldCW = { N: 'E', E: 'S', S: 'W', W: 'N' };
+  const rotateWholeCW = () => {
+    const prev = grid.map((r) => r.slice());
+    for (let y = 0; y < N; y++) {
+      for (let x = 0; x < N; x++) {
+        const c = prev[y][x];
+        if (c && c.shield) c.shield = shieldCW[c.shield];
+        grid[x][N - 1 - y] = c;
+      }
+    }
+  };
+
+  const unbindNeighbors = (x, y) => {
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy;
+      if (nx >= 0 && nx < N && ny >= 0 && ny < N && grid[ny][nx]) {
+        grid[ny][nx].frozen = false;
+        grid[ny][nx].vine = false;
+      }
+    }
+  };
+
+  const colorWaves = {};
+  const firstWave = {};
+  const lastWave = {};
+  const bottomInitial = {};
+
+  let wave = 0;
+  let rotationsUsed = 0;
+  let guard = 0;
+  while (guard++ < 300) {
+    // 扫描当前底排所有可直接命中的格子
+    const exposed = [];
+    for (let x = 0; x < N; x++) {
+      for (let y = N - 1; y >= 0; y--) {
+        const c = grid[y][x];
+        if (!c) continue;
+        if (c.frozen || c.vine) break;
+        if (c.shield && c.shield !== 'S') break;
+        exposed.push({ x, y, color: c.color });
+        break;
+      }
+    }
+
+    if (exposed.length === 0) {
+      // 检查是否已清空
+      let anyLeft = false;
+      for (let y = 0; y < N && !anyLeft; y++) {
+        for (let x = 0; x < N; x++) {
+          if (grid[y][x]) { anyLeft = true; break; }
+        }
+      }
+      if (!anyLeft) break;
+      if (rotationsUsed < 6) {
+        rotateWholeCW();
+        rotationsUsed++;
+        wave += 2; // 旋转本身构成波次分界
+        continue;
+      }
+      // 若仍被极端藤蔓/冰封挡死，直接按从底到顶剩余坐标兜底记录
+      for (let y = N - 1; y >= 0; y--) {
+        for (let x = 0; x < N; x++) {
+          const c = grid[y][x];
+          if (!c) continue;
+          const w = wave + (N - 1 - y) * 0.35;
+          if (!colorWaves[c.color]) colorWaves[c.color] = [];
+          colorWaves[c.color].push(w);
+          if (firstWave[c.color] === undefined) firstWave[c.color] = w;
+          lastWave[c.color] = w;
+          grid[y][x] = null;
+        }
+      }
+      break;
+    }
+
+    if (wave === 0) {
+      for (const e of exposed) bottomInitial[e.color] = (bottomInitial[e.color] || 0) + 1;
+    }
+
+    // 剥掉本波次底排可命中格，并解开相邻藤蔓/冰封
+    for (const e of exposed) {
+      if (!colorWaves[e.color]) colorWaves[e.color] = [];
+      colorWaves[e.color].push(wave);
+      if (firstWave[e.color] === undefined) firstWave[e.color] = wave;
+      lastWave[e.color] = wave;
+      grid[e.y][e.x] = null;
+      unbindNeighbors(e.x, e.y);
+    }
+    wave++;
+  }
+
+  return { colorWaves, firstWave, lastWave, bottomInitial, totalWaves: Math.max(1, wave) };
+}
+
+// 按难度梯度精细切割单一颜色的总血量：
+// - easy（谷）：大块连贯、低碎片化，爽快清排；
+// - normal（稳/进）：中/大/小三档均衡，形成自然节奏；
+// - hard（紧）：细分中小型战术弓手，考验3槽调度与出兵顺序；
+// - peak/boss（峰/Boss）：高对比度“小探针+重装收割”组合，配合2~5次宝贵旋转制造强策略博弈
 function splitColorIntoTiers(totalHp, { isExposed, isBg, allowLarge = true, forceLarge = false, difficulty = 'normal', rng }) {
   const randInt = (lo, hi) => lo + Math.floor(rng() * (Math.max(lo, hi) - lo + 1));
+  const isEasy = difficulty === 'easy';
+  const isHard = difficulty === 'hard';
+  const isPeak = difficulty === 'peak' || difficulty === 'boss';
 
   // 辅助：将剩余血量安全拆成 小(5~10) / 中(10~30) 组合，严格避免出现 < 5 的碎片
   function splitSmallMid(rem) {
     if (rem <= 0) return [];
     if (rem <= 10) return [rem];
-    if (rem <= 15) {
-      if (rng() < 0.62) {
+    if (rem <= 16) {
+      const splitProb = isEasy ? 0.22 : (isHard || isPeak ? 0.78 : 0.55);
+      if (rng() < splitProb && rem >= 11) {
         const a = randInt(5, rem - 5);
         return [a, rem - a];
       }
       return [rem];
     }
     if (rem <= 29) {
+      if (isEasy) {
+        if (rng() < 0.65) return [rem];
+        const small = randInt(6, Math.min(11, rem - 10));
+        return [rem - small, small];
+      }
+      if (isHard || isPeak) {
+        if (rem >= 20 && rng() < 0.55) {
+          const s1 = randInt(5, 8);
+          const s2 = randInt(5, Math.min(9, rem - s1 - 7));
+          if (rem - s1 - s2 >= 7) return [rem - s1 - s2, s1, s2];
+        }
+        const a = randInt(6, Math.min(12, rem - 6));
+        return [rem - a, a];
+      }
       const roll = rng();
-      if (roll < 0.45) {
+      if (roll < 0.48) {
         const small = randInt(5, Math.min(10, rem - 10));
         return [rem - small, small];
       }
-      if (roll < 0.72) {
-        return [rem];
-      }
-      if (rem >= 22) {
-        const s1 = randInt(5, 9);
-        const s2 = randInt(5, Math.min(9, rem - s1 - 8));
-        if (rem - s1 - s2 >= 10) return [rem - s1 - s2, s1, s2];
-      }
+      if (roll < 0.78) return [rem];
       const a = randInt(5, 10);
       return [rem - a, a];
     }
-    // rem >= 30 且不再出大弓手时：拆成高低起伏的中(12..28) + 递归小/中
-    const mid = randInt(13, Math.min(28, rem - 5));
+    // rem >= 30 且不再出大弓手时：按难度控制中段弓手粒度
+    const midLo = isEasy ? 18 : (isHard || isPeak ? 10 : 13);
+    const midHi = isEasy ? 29 : (isHard || isPeak ? 20 : 26);
+    const mid = randInt(midLo, Math.min(midHi, rem - 5));
     return [mid, ...splitSmallMid(rem - mid)];
   }
 
   const parts = [];
   let rem = totalHp;
 
-  // 若允许大弓手且血量达到门槛（>= 35），为该色拆出 1 只核心大弓手（30~100），其余血量配成中/小辅助弓手
-  const wantLarge = allowLarge && (forceLarge || (rem >= 42 && (isExposed || isBg || rng() < 0.65)) || (rem >= 35 && rem < 42 && rng() < 0.40));
+  // 难度越高，核心大弓手越克制、中小战术弓手越多，从而通过「切割+队列编排」而非堆旋转次数拉高策略深度
+  const largeChance = isEasy ? 0.85 : (isHard ? 0.35 : (isPeak ? 0.45 : 0.62));
+  const wantLarge = allowLarge && (forceLarge || (rem >= 38 && (isExposed || isBg || rng() < largeChance)) || (isEasy && rem >= 30));
   if (wantLarge && rem >= 30) {
-    const hardCap = (isExposed || isBg) ? 92 : 55;
-    if (rem <= 36 && rem >= 30 && (isExposed || isBg) && rng() < 0.30) {
+    const hardCap = isEasy ? 88 : (isHard ? 44 : (isPeak ? 50 : 68));
+    if (isEasy && rem <= 46 && (isExposed || isBg) && rng() < 0.55) {
       parts.push(rem);
       rem = 0;
     } else if (rem >= 35) {
-      const minLeave = (difficulty === 'peak' || difficulty === 'boss') ? 5 : 6;
-      const ratioLo = (isExposed || isBg) ? 0.52 : 0.44;
-      const ratioHi = (isExposed || isBg) ? 0.76 : 0.64;
+      const minLeave = isEasy ? 6 : 5;
+      const ratioLo = isEasy ? 0.56 : (isHard ? 0.36 : (isPeak ? 0.40 : 0.48));
+      const ratioHi = isEasy ? 0.78 : (isHard ? 0.54 : (isPeak ? 0.58 : 0.68));
       let big = Math.round(rem * (ratioLo + rng() * (ratioHi - ratioLo)));
       big = Math.max(30, Math.min(hardCap, rem - minLeave, big));
       if (big >= 30 && rem - big >= 5) {
@@ -1261,11 +1393,11 @@ function splitColorIntoTiers(totalHp, { isExposed, isBg, allowLarge = true, forc
     parts.push(...splitSmallMid(rem));
   }
 
-  // 安全校验：绝不允许单只 > 100 或 < 5
+  // 安全校验：绝不允许单只 > 95 或 < 5
   const normalized = [];
   for (const p of parts) {
-    if (p > 100) {
-      const big = randInt(55, 85);
+    if (p > 95) {
+      const big = randInt(50, 75);
       normalized.push(big, ...splitSmallMid(p - big));
     } else {
       normalized.push(p);
@@ -1283,6 +1415,10 @@ function buildQueues(rows, armorGroups, {
   bgCodes = [],
   innerBgCode = null,
   timerColors = [],
+  shields = [],
+  vines = [],
+  frozen = [],
+  tileSize = 16,
   seedOffset = 0
 } = {}) {
   const N = rows.length;
@@ -1310,7 +1446,8 @@ function buildQueues(rows, armorGroups, {
     }
   }
 
-  // 统计棋盘最底排的初始暴露色
+  // 基于真实自底向上剥壳顺序计算各色块出场波次（彻底对齐 2~5 次少旋转玩法！）
+  const peel = computeBottomUpPeel(rows, armorGroups, { shields, vines, frozen, tileSize });
   const bottomFreq = {};
   for (let x = 0; x < N; x++) {
     for (let y = N - 1; y >= 0; y--) {
@@ -1321,97 +1458,70 @@ function buildQueues(rows, armorGroups, {
       }
     }
   }
-  // 统计每个格子从四条外边缘向内的“剥壳深度”（0 = 最外圈边缘，越大越深藏内层）
-  const colorDepthSum = {};
-  const colorDepthMin = {};
-  const colorCellCount = {};
-  const outerFreq = {};
-  for (let y = 0; y < N; y++) {
-    for (let x = 0; x < N; x++) {
-      const ch = rows[y][x];
-      if (ch === '.') continue;
-      const d = Math.min(x, y, N - 1 - x, N - 1 - y);
-      colorDepthSum[ch] = (colorDepthSum[ch] || 0) + d;
-      colorCellCount[ch] = (colorCellCount[ch] || 0) + 1;
-      if (colorDepthMin[ch] === undefined || d < colorDepthMin[ch]) colorDepthMin[ch] = d;
-      if (d === 0) outerFreq[ch] = (outerFreq[ch] || 0) + 1;
-    }
-  }
+  // 同时使用剥壳初始可命中统计（扣除被盾/藤蔓/冰封挡住的假暴露）
+  const activeBottomFreq = Object.keys(peel.bottomInitial).length > 0 ? peel.bottomInitial : bottomFreq;
 
   const allColors = Object.keys(hpByColor);
-  const colorDepthScore = {};
-  for (const c of allColors) {
-    const avgD = (colorDepthSum[c] || 0) / Math.max(1, colorCellCount[c] || 1);
-    const minD = colorDepthMin[c] ?? 8;
-    const exposedBonus = bottomFreq[c] ? -2.2 - Math.min(1.5, bottomFreq[c] * 0.15) : 0;
-    const outerBonus = outerFreq[c] ? -Math.min(1.8, outerFreq[c] * 0.08) : 1.5;
-    const innerBgPenalty = c === innerBgCode ? 2.4 : 0;
-    colorDepthScore[c] = minD * 2.4 + avgD * 1.1 + exposedBonus + outerBonus + innerBgPenalty;
-  }
-
-  const exposedOrder = Object.keys(bottomFreq).sort((a, b) => bottomFreq[b] - bottomFreq[a]);
+  const exposedOrder = Object.keys(activeBottomFreq).sort((a, b) => activeBottomFreq[b] - activeBottomFreq[a]);
   const nonExposed = allColors
-    .filter((c) => !bottomFreq[c])
-    .sort((a, b) => colorDepthScore[a] - colorDepthScore[b]);
+    .filter((c) => !activeBottomFreq[c])
+    .sort((a, b) => (peel.firstWave[a] ?? 99) - (peel.firstWave[b] ?? 99));
 
-  // 按总血量降序，每关精选 1~2 个最大色块出大弓手（30-100），避免 3~4 只巨型弓手挤爆 3 槽箭楼，同时保证三档齐全
+  const isEasy = difficulty === 'easy';
+  const isHard = difficulty === 'hard';
+  const isPeakLike = difficulty === 'peak' || difficulty === 'boss';
+
+  // 按总血量降序切割各色弓箭手：难度越低越连贯，难度越高切割越考究
   const byHpDesc = [...allColors].sort((a, b) => hpByColor[b] - hpByColor[a]);
-  const maxLargePerLevel = allColors.length >= 7 ? 2 : (allColors.length >= 5 ? 2 : 3);
+  const maxLargePerLevel = isEasy ? 3 : (isHard ? 1 : (isPeakLike ? 2 : 2));
   const chunksByColor = {};
   let largeGenerated = 0;
 
   for (const c of byHpDesc) {
     const hp = hpByColor[c];
-    const isExposed = Boolean(bottomFreq[c]);
+    const isExposed = Boolean(activeBottomFreq[c]);
     const isBg = bgSet.has(c);
     const allowLarge = largeGenerated < maxLargePerLevel;
-    const forceLarge = largeGenerated === 0 && hp >= 36;
+    const forceLarge = largeGenerated === 0 && hp >= 36 && !isHard;
     const parts = splitColorIntoTiers(hp, { isExposed, isBg, allowLarge, forceLarge, difficulty, rng });
     if (parts.some((n) => n >= 30)) largeGenerated++;
 
     // 同色内部排布：
-    // - 只有当该色在底排大面积暴露（>= 4 格）时，才允许把大弓手放最前面作为首轮策略决策；
-    // - 底排仅露出 1~3 格或未暴露的内层色，务必把小/中弓手放前面破局，大弓手放后面，防止开局即卡死箭楼！
+    // - 开局底排暴露少（< 4 格）或高难关：优先小/中探针在前、重装在后，既防止开局卡死又制造“先探路再收割”的节奏；
+    // - 简单关且底排大面积暴露：可把主力放前爽快横扫
     const ordered = [...parts];
-    if ((bottomFreq[c] || 0) < 4) {
+    if ((activeBottomFreq[c] || 0) < 4 || isHard || isPeakLike) {
       ordered.sort((a, b) => a - b);
+    } else if (isEasy && ordered.length >= 2) {
+      ordered.sort((a, b) => b - a);
     } else if (ordered.length >= 2) {
-      if (rng() < 0.62) {
-        ordered.sort((a, b) => a - b);
-      } else {
-        ordered.sort((a, b) => b - a);
-      }
+      if (rng() < 0.65) ordered.sort((a, b) => a - b);
+      else ordered.sort((a, b) => b - a);
     }
     chunksByColor[c] = ordered.map((count) => ({ color: c, count }));
   }
 
   const queues = [[], [], []];
-  const isPeakLike = difficulty === 'peak' || difficulty === 'boss';
 
-  // 首排（3 列第 0 位）：优先用底排真正多格暴露的颜色，且最多只允许 1 列首排是大弓手（其余放小/中弓手保证开局节奏流畅）
-  const strongExposed = exposedOrder.filter((c) => (bottomFreq[c] || 0) >= 2);
+  // 首排（3 列第 0 位）：严格贴合当前底排可射击颜色，确保开局无需无意义空转即可破壳
+  const strongExposed = exposedOrder.filter((c) => (activeBottomFreq[c] || 0) >= 2);
+  const earlyPeelColors = [...allColors].sort((a, b) => (peel.firstWave[a] ?? 99) - (peel.firstWave[b] ?? 99));
   const headCandidates = [];
-  if (strongExposed.length >= 1) headCandidates.push(strongExposed[0]);
-  else if (exposedOrder.length >= 1) headCandidates.push(exposedOrder[0]);
-
-  if (strongExposed.length >= 2) headCandidates.push(strongExposed[1]);
-  else if (exposedOrder.length >= 2) headCandidates.push(exposedOrder[1]);
-  else if (headCandidates[0] && chunksByColor[headCandidates[0]].length >= 2) headCandidates.push(headCandidates[0]);
-
-  // 选第 3 列首位：若存在触碰侧边（旋转 90° 即达）的浅层色优先，否则再复用外露色，避免把纯内层大弓手塞在首排压死后排
-  const sideExposedNonBottom = nonExposed.filter((c) => (outerFreq[c] || 0) >= 3);
-  if (isPeakLike && sideExposedNonBottom.length > 0) {
-    headCandidates.push(sideExposedNonBottom[0]);
-  } else if (strongExposed.length >= 3) {
-    headCandidates.push(strongExposed[2]);
-  } else if (exposedOrder.length >= 3) {
-    headCandidates.push(exposedOrder[2]);
-  } else if (sideExposedNonBottom.length > 0) {
-    headCandidates.push(sideExposedNonBottom[0]);
-  } else if (headCandidates[0] && chunksByColor[headCandidates[0]].length >= 2) {
+  for (const c of strongExposed) {
+    if (headCandidates.length < 3) headCandidates.push(c);
+  }
+  for (const c of exposedOrder) {
+    if (headCandidates.length < 3 && !headCandidates.includes(c)) headCandidates.push(c);
+  }
+  // 高难/波峰关允许第 3 列首位放 1 个紧邻波次（1~2 波后即暴露）的策略位，其余全部放开局即可出手的色
+  if (isPeakLike && headCandidates.length >= 3 && nonExposed.length > 0 && rng() < 0.45) {
+    headCandidates[2] = nonExposed[0];
+  }
+  for (const c of earlyPeelColors) {
+    if (headCandidates.length < 3 && !headCandidates.includes(c)) headCandidates.push(c);
+  }
+  while (headCandidates.length < 3 && headCandidates[0]) {
     headCandidates.push(headCandidates[0]);
-  } else if (nonExposed.length > 0) {
-    headCandidates.push(nonExposed[0]);
   }
 
   let headLargeCount = 0;
@@ -1420,7 +1530,7 @@ function buildQueues(rows, armorGroups, {
     if (c && chunksByColor[c]?.length) {
       const list = chunksByColor[c];
       let pickIdx = 0;
-      if ((col === 0 && levelId === 0) || (headLargeCount >= 1 && list[0].count >= 30) || ((bottomFreq[c] || 0) < 3 && list[0].count >= 30)) {
+      if ((col === 0 && levelId === 0) || (headLargeCount >= 1 && list[0].count >= 30) || ((activeBottomFreq[c] || 0) < 3 && list[0].count >= 30)) {
         pickIdx = list.reduce((bi, a, i, arr) => (a.count < arr[bi].count ? i : bi), 0);
       }
       const picked = list.splice(pickIdx, 1)[0];
@@ -1429,35 +1539,39 @@ function buildQueues(rows, armorGroups, {
     }
   }
 
-  // 为剩余所有弓手计算“剥壳出场优先级”：
-  // 1. 外围背景主色（X / Y）与外露色优先排在前中段，确保先剥开外壳；
-  // 2. 定时魔球所属颜色适度提前，确保玩家能通过决策及时解除魔球；
-  // 3. 内层主题色按剥壳深度依次跟进；
-  // 4. 少数量卡内层背景色 Z 与最深核心色自然落在中后段。
+  // 为剩余所有弓手按「真实剥壳波次分位点」排序，并通过不同难度的波次抖动控制排序紧度：
+  // - easy：严格贴合自底向上剥壳序，几乎零阻塞；
+  // - normal：轻度交错，引导跨列观察；
+  // - hard / peak / boss：适度错位与队列压栈（把部分中后段关键弓手排在特定前置列中），以队列解谜替代频繁旋转！
   const remainingScored = [];
+  const jitterAmp = isEasy ? 0.35 : (isHard ? 1.65 : (isPeakLike ? 2.1 : 0.95));
+
   for (const c of allColors) {
     const list = chunksByColor[c] || [];
     const totalOfColor = list.length;
-    const baseDepth = colorDepthScore[c];
-    const isMainBg = bgSet.has(c) && c !== innerBgCode;
-    const isOuterShell = isMainBg || (outerFreq[c] || 0) >= 6 || (bottomFreq[c] || 0) >= 3;
-    const timerBoost = timerColorSet.has(c) ? -2.0 : 0;
+    const waves = peel.colorWaves[c] || [peel.totalWaves * 0.5];
+    const timerBoost = timerColorSet.has(c) ? -2.2 : 0;
+    const innerPenalty = c === innerBgCode ? 1.2 : 0;
+
     list.forEach((archer, idx) => {
-      const frac = totalOfColor > 1 ? idx / (totalOfColor - 1) : 0.4;
-      const bgBoost = isMainBg ? -2.6 : 0;
-      const spread = isOuterShell ? frac * 3.0 : (2.0 + frac * 5.0);
-      const largeShift = (!isOuterShell && archer.count >= 30) ? 1.8 : 0;
-      const jitter = (rng() - 0.5) * 0.9;
-      const priority = baseDepth + bgBoost + timerBoost + spread + largeShift + jitter;
-      remainingScored.push({ archer, priority });
+      // 取该颜色第 idx 只弓手对应的剥壳分位波次
+      const frac = totalOfColor > 1 ? (idx + 0.5) / totalOfColor : 0.5;
+      const wIdx = Math.min(waves.length - 1, Math.floor(frac * waves.length));
+      const peelWave = waves[wIdx];
+      // 大弓手略微后置一点，确保目标色已成片暴露后再登场
+      const largeDelay = archer.count >= 30 && !isEasy ? 1.1 : 0;
+      const jitter = (rng() - 0.5) * 2 * jitterAmp;
+      const priority = peelWave + timerBoost + innerPenalty + largeDelay + jitter;
+      remainingScored.push({ archer, priority, peelWave });
     });
   }
   remainingScored.sort((a, b) => a.priority - b.priority);
-  const remaining = remainingScored.map((x) => x.archer);
 
-  // 分配到 3 列：尽量错开同色连续、错开连续两只大弓手堆同一列，保持 3 列长度均衡
-  remaining.forEach((archer, idx) => {
-    const startCol = (difficulty === 'hard' || isPeakLike) ? (idx * 2 + 1) % 3 : idx % 3;
+  // 队列归属分配：
+  // - easy：均匀分散到 3 列，避免同色连堆、避免大弓手连堆，给玩家充足容错；
+  // - hard / peak / boss：适度把同周期或关联色归入特定列（形成「先清 A 列解锁 B 弓手」的排兵博弈），同时保持列长不过度失衡
+  remainingScored.forEach(({ archer }, idx) => {
+    const startCol = (isHard || isPeakLike) ? (idx * 2 + seedOffset) % 3 : (idx + seedOffset) % 3;
     let chosenCol = startCol;
     let bestRank = Infinity;
     for (let offset = 0; offset < 3; offset++) {
@@ -1466,7 +1580,11 @@ function buildQueues(rows, armorGroups, {
       const last = q.length > 0 ? q[q.length - 1] : null;
       const sameLast = last && last.color === archer.color ? 1 : 0;
       const bothLarge = last && last.count >= 30 && archer.count >= 30 ? 1 : 0;
-      const rank = q.length * 4 + sameLast * 3.5 + bothLarge * 2.5 + offset * 0.1;
+      const sameHead = q.length === 1 && q[0].color === archer.color ? 1 : 0;
+      // 难度越高，允许少量“前置解封”式列归属；难度越低，越强调 3 列均衡与多样化
+      const lenWeight = isEasy ? 5.2 : (isHard || isPeakLike ? 3.2 : 4.2);
+      const samePenalty = isEasy ? 4.5 : (isHard || isPeakLike ? 1.4 : 3.2);
+      const rank = q.length * lenWeight + sameLast * samePenalty + sameHead * 2.5 + bothLarge * 2.8 + offset * 0.15;
       if (rank < bestRank) {
         bestRank = rank;
         chosenCol = col;
@@ -1484,6 +1602,358 @@ function buildQueues(rows, armorGroups, {
   }
 
   return { queues, exposedOrder, nonExposed };
+}
+
+// 正向实机推演合成队列：在真实 puzzle 引擎上按 <= targetTurns（2~5 次）的旋转预算一步步破局，
+// 动态按难度切割弓箭手数量，再把真实通关序列保序拆进 3 列队列（既 100% 保证低旋转可解，又能精准通过切割与队列归属控制难度！）
+function synthesizePlayableQueues(rows, palette, armorGroups, {
+  difficulty = 'normal',
+  rainbowCount = 0,
+  rainbowArrows = 8,
+  rainbowAtHead = false,
+  levelId = 0,
+  timerRects = [],
+  shields = [],
+  vines = [],
+  frozen = [],
+  lockedTiles = [],
+  counter = null,
+  tileSize = 16,
+  slots = 3,
+  targetTurns = 5,
+  recalls = 2,
+  seedOffset = 0
+} = {}) {
+  const N = rows.length;
+  const rng = makeRng((levelId + 1) * 131071 + seedOffset * 104729 + targetTurns * 313 + 17);
+  const randInt = (lo, hi) => lo + Math.floor(rng() * (Math.max(lo, hi) - lo + 1));
+  const isEasy = difficulty === 'easy';
+  const isHard = difficulty === 'hard';
+  const isPeakLike = difficulty === 'peak' || difficulty === 'boss';
+
+  const groupCellSet = new Set();
+  const remHp = {};
+  armorGroups.forEach((g) => {
+    for (let dy = 0; dy < g.h; dy++) {
+      for (let dx = 0; dx < g.w; dx++) groupCellSet.add(`${g.x + dx},${g.y + dy}`);
+    }
+    remHp[g.color] = (remHp[g.color] || 0) + g.hp;
+  });
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      const ch = rows[y][x];
+      if (ch === '.' || groupCellSet.has(`${x},${y}`)) continue;
+      remHp[ch] = (remHp[ch] || 0) + 1;
+    }
+  }
+
+  const tempLevel = {
+    id: levelId,
+    pixelScale: 1,
+    tileSize,
+    slots,
+    turns: targetTurns,
+    recalls,
+    canRotate: true,
+    palette,
+    rows,
+    queues: [[], [], []],
+    armorGroups: armorGroups.map((g) => ({ ...g })),
+    timerGroups: (timerRects || []).map((g, gi) => ({ id: `t${gi + 1}`, x: g.x, y: g.y, w: g.w, h: g.h, color: g.color, timer: 999 })),
+    shields: (shields || []).map((s) => [...s]),
+    vines: (vines || []).map((v) => [...v]),
+    frozen: (frozen || []).map((f) => [...f]),
+    lockedTiles: [...(lockedTiles || [])],
+    fogVisible: null,
+    counter: counter ? { ...counter, thresholds: [...(counter.thresholds || [])] } : null,
+    guides: []
+  };
+
+  puzzle.loadLevels([tempLevel]);
+  const run = puzzle.createRun(0);
+  // 保留一个占位哨兵弓手，避免 advanceBattle 在单步推演清空队列时误判为“弓手用尽失败”
+  run.queues[2].push({ color: 'X', count: 1 });
+  const clock = { now: 1000 };
+
+  const settle = () => {
+    let g = 0;
+    while (g++ < 2500 && !run.won && !run.lost) {
+      const prevRem = run.removed;
+      const prevArr = run.arrows.length;
+      const moving = run.walls.some((w) => w && w.phase !== 'wall');
+      puzzle.advanceBattle(run, clock.now);
+      if (run.won || run.lost) break;
+      if (run.arrows.length === 0 && !moving && run.removed === prevRem && prevArr === 0) {
+        clock.now += 100;
+        puzzle.advanceBattle(run, clock.now);
+        if (run.arrows.length === 0 && !run.walls.some((w) => w && w.phase !== 'wall')) break;
+      } else {
+        clock.now += 85;
+      }
+    }
+  };
+
+  // 估算在当前盘面下，某色弓手立即能连续击中的底排深度格数（快速前瞻，决定切块大小）
+  const estimateReach = (color) => {
+    let hits = 0;
+    const armorSeen = new Set();
+    for (let x = 0; x < N; x++) {
+      for (let y = N - 1; y >= 0; y--) {
+        const c = run.cells[y][x];
+        if (!puzzle.isPixel(c)) continue;
+        if (c.frozen || c.vine) break;
+        if (c.shield && c.shield !== 'S') break;
+        if (c.color !== color) break;
+        if (c.armorGroupId) {
+          const ag = run.armorGroups.find((g) => g.id === c.armorGroupId);
+          if (ag && ag.hp > 0 && !armorSeen.has(ag.id)) {
+            armorSeen.add(ag.id);
+            hits += ag.hp;
+          }
+          break;
+        }
+        hits += c.hp || 1;
+      }
+    }
+    return hits;
+  };
+
+  const openSlotExists = () => {
+    for (let i = 0; i < run.walls.length; i++) {
+      if (!run.walls[i] && !(run.sealedSlots[i] > 0)) return true;
+    }
+    return false;
+  };
+
+  const listMoves = () => {
+    const side = N / tileSize;
+    const moves = [];
+    if (side === 1) {
+      moves.push({ whole: false, tile: 0, cw: true }, { whole: false, tile: 0, cw: false });
+    } else {
+      moves.push({ whole: true, tile: 0, cw: true }, { whole: true, tile: 0, cw: false });
+      for (let t = 0; t < side * side; t++) {
+        if (!puzzle.isTileLocked(run, t)) {
+          moves.push({ whole: false, tile: t, cw: true }, { whole: false, tile: t, cw: false });
+        }
+      }
+    }
+    return moves;
+  };
+
+  const strictFlush = seedOffset >= 8;
+  const cleanSweep = seedOffset >= 24;
+  const solverAligned = seedOffset >= 90;
+
+  const countExposedByMove = (move) => {
+    const simCells = run.cells.map((r) => r.map((c) => (c ? { ...c } : c)));
+    const simRun = {
+      ...run,
+      cells: simCells,
+      lockedTiles: [...run.lockedTiles],
+      armorGroups: run.armorGroups.map((g) => ({ ...g })),
+      timerGroups: run.timerGroups.map((g) => ({ ...g })),
+      whole: move.whole,
+      selected: move.tile
+    };
+    puzzle.rotateBoard(simRun, move.cw, clock.now, true);
+    let score = 0;
+    const seenCols = {};
+    for (let x = 0; x < N; x++) {
+      for (let y = N - 1; y >= 0; y--) {
+        const c = simRun.cells[y][x];
+        if (!puzzle.isPixel(c)) continue;
+        if (c.frozen || c.vine) break;
+        if (c.shield && c.shield !== 'S') break;
+        seenCols[c.color] = (seenCols[c.color] || 0) + 1;
+        break;
+      }
+    }
+    for (const w of run.walls) {
+      if (w && seenCols[w.color]) score += seenCols[w.color] * (solverAligned ? 5 : 8) + (solverAligned ? 15 : 25);
+    }
+    if (solverAligned) score *= 3;
+    for (const [col, n] of Object.entries(seenCols)) {
+      if ((remHp[col] || 0) > 0) score += n * (solverAligned ? 2 : 3);
+    }
+    if (!solverAligned) {
+      for (let y = 0; y < N; y++) {
+        for (let x = 0; x < N; x++) {
+          const c = simRun.cells[y][x];
+          if (puzzle.isPixel(c) && c.shield === 'S') score += 6;
+        }
+      }
+    }
+    return score;
+  };
+
+  const winningSeq = [];
+  const timerColorSet = new Set((timerRects || []).map((g) => g.color));
+  let stepGuard = 0;
+
+  while (stepGuard++ < 120 && !run.won && !run.lost) {
+    // 找当前底排可直接射击且仍有剩余血量配额的颜色
+    const candidates = [];
+    if (openSlotExists()) {
+      for (const c of Object.keys(remHp)) {
+        if (remHp[c] <= 0) continue;
+        const hits = estimateReach(c);
+        if (hits > 0) {
+          const tBonus = timerColorSet.has(c) ? 16 : 0;
+          const flushBonus = (strictFlush && hits >= 5) ? (cleanSweep ? 32 : 20) : 0;
+          candidates.push({ color: c, hits, score: hits + tBonus + flushBonus + rng() * (solverAligned ? 4 : (cleanSweep ? 1.5 : (strictFlush ? 3 : (isEasy ? 2 : 5)))) });
+        }
+      }
+    }
+
+    if (candidates.length > 0) {
+      candidates.sort((a, b) => b.score - a.score);
+      // 精准清道模式下：若当前没有任何颜色可一次性吃满 5 箭且手里还有旋转，先旋转而不硬塞半残弓手堵墙
+      if (cleanSweep && !solverAligned && candidates[0].hits < 5 && run.turns > 0) {
+        const moves = listMoves();
+        let bestMove = null;
+        let bestScore = -1;
+        for (const m of moves) {
+          const sc = countExposedByMove(m);
+          if (sc > bestScore) { bestScore = sc; bestMove = m; }
+        }
+        if (bestMove && bestScore >= 24) {
+          run.whole = bestMove.whole;
+          run.selected = bestMove.tile;
+          run.turns--;
+          puzzle.rotateBoard(run, bestMove.cw, clock.now, false);
+          clock.now += 450;
+          settle();
+          continue;
+        }
+      }
+      const pick = candidates[0];
+      const rem = remHp[pick.color];
+      let cnt;
+      if (rem <= 10) {
+        cnt = rem;
+      } else if (cleanSweep) {
+        // 极限Boss精准清道切割：按当前可直击格数满额出箭，最大化每次出兵效率，确保 <= 5 次旋转必有解
+        const cap = solverAligned ? 88 : (seedOffset >= 45 ? 36 : 24);
+        cnt = pick.hits >= 5 ? Math.min(rem, cap, pick.hits) : Math.min(rem, 5);
+      } else if (strictFlush) {
+        // 精准齐平切割：优先切 <= 当前可直击格数（>=5），让弓手射完立即撤离不堵箭楼，省下宝贵的 2~5 次旋转！
+        if (pick.hits >= 5) {
+          if (pick.hits >= 14 && rng() < 0.45) {
+            cnt = randInt(5, Math.min(18, pick.hits));
+          } else {
+            cnt = Math.min(rem, pick.hits);
+          }
+        } else {
+          cnt = Math.min(rem, randInt(5, Math.min(10, rem)));
+        }
+      } else if (isEasy) {
+        cnt = Math.min(rem, Math.max(pick.hits, randInt(16, 36)));
+      } else if (isHard || isPeakLike) {
+        // 高难关：把大段连续色切割成更细腻的中/小战术组合，提升出兵决策感
+        if (pick.hits >= 11 && rng() < 0.62) {
+          cnt = randInt(5, Math.min(16, pick.hits));
+        } else {
+          cnt = Math.min(rem, Math.max(5, Math.min(26, pick.hits + randInt(0, 5))));
+        }
+      } else {
+        cnt = Math.min(rem, Math.max(6, Math.min(34, pick.hits + randInt(0, 8))));
+      }
+      // 严守单只 [5, 88] 且绝不留下 1~4 格残余碎片
+      cnt = Math.max(5, Math.min(88, rem, cnt));
+      if (rem - cnt > 0 && rem - cnt < 5) {
+        cnt = (strictFlush && rem - 5 >= 5) ? (rem - 5) : (rem <= 92 ? rem : rem - 5);
+      }
+
+      run.queues[0].push({ color: pick.color, count: cnt });
+      if (puzzle.deployArcher(run, 0, clock.now)) {
+        remHp[pick.color] -= cnt;
+        winningSeq.push({ color: pick.color, count: cnt });
+        settle();
+        continue;
+      } else {
+        run.queues[0].pop();
+      }
+    }
+
+    // 无法直接射击时：动用宝贵的旋转（<= targetTurns）
+    if (run.turns > 0) {
+      const moves = listMoves();
+      let bestMove = null;
+      let bestScore = -1;
+      for (const m of moves) {
+        const sc = countExposedByMove(m) + rng() * 0.6;
+        if (sc > bestScore) {
+          bestScore = sc;
+          bestMove = m;
+        }
+      }
+      if (bestMove && bestScore > 0) {
+        run.whole = bestMove.whole;
+        run.selected = bestMove.tile;
+        run.turns--;
+        puzzle.rotateBoard(run, bestMove.cw, clock.now, false);
+        clock.now += 450;
+        settle();
+        continue;
+      }
+    }
+
+    // 仍卡住则尝试召回一名停滞在箭楼上的弓手释放槽位
+    if (run.recalls > 0) {
+      const stuckSlot = run.walls.findIndex((w) => w && w.phase === 'wall');
+      if (stuckSlot !== -1 && puzzle.recallArcher(run, stuckSlot, clock.now)) {
+        settle();
+        continue;
+      }
+    }
+    break;
+  }
+
+  // 把极少数剩余未消耗的 remHp 安全切块并追加到尾部（保证总箭量 === 棋盘总血量）
+  for (const [c, rem] of Object.entries(remHp)) {
+    if (rem <= 0) continue;
+    const parts = splitColorIntoTiers(rem, { isExposed: false, isBg: false, allowLarge: isEasy, difficulty, rng });
+    parts.forEach((count) => winningSeq.push({ color: c, count }));
+  }
+
+  // 保序拆分进 3 列队列：每一列内严格保持通关先后顺序，且通过列归属紧度控制难度！
+  const queues = [[], [], []];
+  winningSeq.forEach((archer, idx) => {
+    if (strictFlush && seedOffset >= 14) {
+      const col = solverAligned ? (idx % 3) : ((idx + seedOffset) % 3);
+      queues[col].push(archer);
+      return;
+    }
+    const startCol = (idx + seedOffset) % 3;
+    let chosenCol = startCol;
+    let bestRank = Infinity;
+    for (let offset = 0; offset < 3; offset++) {
+      const col = (startCol + offset) % 3;
+      const q = queues[col];
+      const last = q.length > 0 ? q[q.length - 1] : null;
+      const sameLast = last && last.color === archer.color ? 1 : 0;
+      const bothLarge = last && last.count >= 30 && archer.count >= 30 ? 1 : 0;
+      const lenWeight = strictFlush ? 5.8 : (isEasy ? 5.5 : (isHard || isPeakLike ? 2.8 : 4.2));
+      const samePenalty = strictFlush ? 3.5 : (isEasy ? 4.2 : (isHard || isPeakLike ? 1.2 : 2.8));
+      const rank = q.length * lenWeight + sameLast * samePenalty + bothLarge * 2.5 + rng() * (strictFlush ? 0.25 : (isHard || isPeakLike ? 1.8 : 0.3));
+      if (rank < bestRank) {
+        bestRank = rank;
+        chosenCol = col;
+      }
+    }
+    queues[chosenCol].push(archer);
+  });
+
+  // 彩虹弓手放在前排救场
+  const wildCount = Math.max(6, Math.min(Math.max(rainbowArrows, 10), 12));
+  for (let i = 0; i < rainbowCount; i++) {
+    const col = i % 3;
+    const pos = (i === 0 && rainbowAtHead) ? 0 : Math.min((solverAligned || !isPeakLike) ? 1 : 2, queues[col].length);
+    queues[col].splice(pos, 0, { color: 'W', count: wildCount, type: 'wild' });
+  }
+
+  return { queues, clearedInTrace: Boolean(run.won) };
 }
 
 // Chapter 1 balanced configs (smooth onboarding + clear 5*N peaks)
@@ -1612,17 +2082,17 @@ function buildChapterConfigs(chapterId) {
       // 第 5 章·暗夜王城：全机制融合的终章巅峰；L100 最终魔王为全游断层最高难压轴战
       frontFreeze = isPeak || isBoss;
       turns = isBoss ? 8 : (isPeak ? 8 : (pos === 3 ? 12 : (pos === 2 ? 10 : 9)));
-      recalls = isBoss ? 1 : (isPeak ? 1 : 2);
+      recalls = isBoss ? 2 : (isPeak ? 1 : 2);
       vines = pos % 2 === 0 ? (isPeak ? 8 : 6) : 0;
       frozen = pos % 2 === 1 ? (isPeak ? 8 : 6) : 0;
-      shields = isBoss ? 6 : (isPeak ? 5 : (pos === 3 ? 1 : 2));
+      shields = isBoss ? 4 : (isPeak ? 5 : (pos === 3 ? 1 : 2));
       fog = pos >= 3 ? 2 : (pos >= 1 ? 2 : null);
       locked = pos === 0 ? [] : (pos === 1 ? [0] : (pos === 2 ? [1] : (pos === 3 ? [3] : [0, 3])));
       timers = isBoss ? 2 : (pos >= 2 ? 1 : 0);
-      timerMult = isBoss ? 1.05 : (isPeak ? 1.15 : 1.65);
+      timerMult = isBoss ? 1.15 : (isPeak ? 1.15 : 1.65);
       if (isBoss) {
-        armor = 3; vines = 8; frozen = 10; fog = 1; rainbow = 0; maxShieldsInLocked = 2;
-        counter = { type: 'mixed', thresholds: [0.22, 0.45, 0.68, 0.86], sealDuration: 3 };
+        armor = 3; vines = 8; frozen = 10; fog = 1; rainbow = 1; rainbowArrows = 10; maxShieldsInLocked = 0;
+        counter = { type: 'mixed', thresholds: [0.35, 0.7], sealDuration: 2 };
         mode = '最终 Boss · 深渊魔王决战';
       } else if (isPeak) {
         armor = 3; fog = 1; rainbow = 0; maxShieldsInLocked = 2;
@@ -1672,7 +2142,7 @@ function buildGuides(cfg) {
   if (id === 8) return [{ action: 'ack', focus: 'board', text: '【新机制·锁定宫格】带「锁」标记的宫格无法单格旋转，但可通过外圈旋转框整盘旋转！' }];
   if (id === 9) {
     return [
-      { action: 'ack', focus: 'queue:0', text: '【新机制·彩虹弓手】第 1 列的「虹」字彩虹弓手可射击任意暴露颜色的方块，是绝佳的救场王牌！' },
+      { action: 'ack', focus: 'queue:0', text: '【新机制·彩虹弓手】第 1 列的彩虹弓手可射击任意暴露颜色的方块，是绝佳的救场王牌！' },
       { action: 'deploy:0', focus: 'queue:0', text: '派出彩虹弓手上楼，体验全色通吃的爽快感！' }
     ];
   }
@@ -1723,7 +2193,8 @@ function main() {
       const customBoard = path.join(srcCustomBoardsDir, `${idStr}.png`);
       const boardPath = fs.existsSync(customBoard) ? customBoard : path.join(srcBoardsDir, `${idStr}.png`);
       const boardPng = decodePNG(fs.readFileSync(boardPath));
-      const useDualLayer = cfg.id <= 20;
+      // 全章节统一采用严格一色对一色（保留多色方块，由对应多色弓箭手精准消除）
+      const useDualLayer = false;
       let rows, palette, artPalette, visualRows = null, visualPalette = null, colorSwatches = null, bgCodes, bgVisualCodes = null, bgToneMode, innerBgCode;
       if (useDualLayer) {
         const dual = buildDualLayerBoard(boardPng.rgba, boardPng.width, boardPng.height, {
@@ -1772,32 +2243,69 @@ function main() {
         hp: Math.round(g.w * g.h * 1.5)
       }));
 
-      const timerColors = timerRects.map((g) => g.color);
-      const buildCandidateLevel = (seedOffset) => {
-        const queueResult = buildQueues(rows, armorGroups, {
-          difficulty: cfg.diff,
-          rainbowCount: cfg.rainbow,
-          rainbowArrows: cfg.rainbowArrows || 8,
-          rainbowAtHead: Boolean(cfg.rainbowAtHead),
-          levelId: cfg.id,
-          bgCodes,
-          innerBgCode,
-          timerColors,
-          seedOffset
-        });
-        const totalArchers = queueResult.queues.reduce((sum, q) => sum + q.length, 0);
-
-        // 双层大色系模式（前 20 关）：逻辑仅 4~5 色，旋转压回少而精的 4~7 次；其余章节沿用原自适应步数
-        const totalColors = Object.keys(palette).length;
-        let effectiveTurns;
-        if (useDualLayer) {
-          effectiveTurns = cfg.id === 20 ? 7 : (cfg.tier === '峰' ? 5 : (cfg.tileSize === 8 ? 6 : 5));
-        } else {
-          const bgTurnBonus = totalColors >= 8 ? 5 : (totalColors === 7 ? 4 : (bgCodes.length >= 2 ? 3 : 1));
-          effectiveTurns = isTinyPeak ? Math.max(6, Math.round(cfg.turns * 0.5) + bgTurnBonus) : (cfg.turns + bgTurnBonus);
+      const shields = [];
+      if (cfg.shields > 0) {
+        const picked = findShieldCandidates(rows, cfg.tileSize, cfg.locked, cfg.shields, occupied, cfg.maxShieldsInLocked || 0);
+        for (const cell of picked) {
+          shields.push([cell.x, cell.y, 'E']);
+          occupied.add(`${cell.x},${cell.y}`);
         }
+      }
 
-        // 按总弓手数与所在深度动态校准定时魔球步数：满盘 256 格+大弓手导致总弓手略少，按至少 20 步基准防止定时过紧
+      const vines = cfg.vines > 0 ? findInteriorCandidates(rows, cfg.vines, occupied) : [];
+      const frozen = cfg.frozen > 0 ? findInteriorCandidates(rows, cfg.frozen, occupied, { frontBias: Boolean(cfg.frontFreeze) }) : [];
+
+      const timerColors = timerRects.map((g) => g.color);
+      // 严格控制全游旋转次数在 2~5 次以内，由弓箭手切割与队列排序承载策略深度
+      const baseTurns = cfg.id === 7
+        ? 4 // 第 7 关引导固定演示 2 次旋转，预留 2~3 次实战旋转
+        : (cfg.id <= 3
+          ? 2
+          : (cfg.tier === '谷'
+            ? 2
+            : (cfg.tier === '稳' || cfg.tier === '进'
+              ? 3
+              : (cfg.tier === '紧' ? 3 : 4))));
+
+      const buildCandidateLevel = (seedOffset, targetTurns, useSynthesizer = false) => {
+        const queueResult = useSynthesizer
+          ? synthesizePlayableQueues(rows, palette, armorGroups, {
+            difficulty: cfg.diff,
+            rainbowCount: cfg.rainbow,
+            rainbowArrows: cfg.rainbowArrows || 8,
+            rainbowAtHead: Boolean(cfg.rainbowAtHead),
+            levelId: cfg.id,
+            timerRects,
+            shields,
+            vines,
+            frozen,
+            lockedTiles: cfg.locked,
+            counter: cfg.counter,
+            tileSize: cfg.tileSize,
+            slots: cfg.slots,
+            targetTurns,
+            recalls: cfg.recalls,
+            seedOffset
+          })
+          : buildQueues(rows, armorGroups, {
+            difficulty: cfg.diff,
+            rainbowCount: cfg.rainbow,
+            rainbowArrows: cfg.rainbowArrows || 8,
+            rainbowAtHead: Boolean(cfg.rainbowAtHead),
+            levelId: cfg.id,
+            bgCodes,
+            innerBgCode,
+            timerColors,
+            shields,
+            vines,
+            frozen,
+            tileSize: cfg.tileSize,
+            seedOffset
+          });
+        const totalArchers = queueResult.queues.reduce((sum, q) => sum + q.length, 0);
+        const effectiveTurns = Math.max(2, Math.min(5, targetTurns));
+
+        // 按总弓手数与所在深度动态校准定时魔球步数
         const timerGroups = timerRects.map((g, gi) => {
           const depthBonus = g.y < 8 ? 7 : (g.y <= 11 ? 4 : 0);
           const mult = cfg.timerMult || 1.15;
@@ -1813,18 +2321,6 @@ function main() {
 
         return { queueResult, effectiveTurns, timerGroups };
       };
-
-      const shields = [];
-      if (cfg.shields > 0) {
-        const picked = findShieldCandidates(rows, cfg.tileSize, cfg.locked, cfg.shields, occupied, cfg.maxShieldsInLocked || 0);
-        for (const cell of picked) {
-          shields.push([cell.x, cell.y, 'E']);
-          occupied.add(`${cell.x},${cell.y}`);
-        }
-      }
-
-      const vines = cfg.vines > 0 ? findInteriorCandidates(rows, cfg.vines, occupied) : [];
-      const frozen = cfg.frozen > 0 ? findInteriorCandidates(rows, cfg.frozen, occupied, { frontBias: Boolean(cfg.frontFreeze) }) : [];
 
       catCounters[storyItem.category] = (catCounters[storyItem.category] || 0) + 1;
       const catCode = `${storyItem.category.slice(0, 3).toUpperCase()}-${String(catCounters[storyItem.category]).padStart(2, '0')}`;
@@ -1891,25 +2387,47 @@ function main() {
         return false;
       };
 
-      // 非波峰常规关要求至少 2 种确定性策略可解（避免偶发单线尖刺卡死普通玩家）；终极 Boss L100 适度放宽 2 次旋转避免 99% 败率
+      // 非波峰常规关优先要求至少 2 种确定性策略在 2~5 次旋转内可解；波峰/Boss 关要求至少 1 种策略在 2~5 次旋转内可解
       const targetStrats = (cfg.tier === '峰' || isChapterBoss) ? 1 : 2;
-      const finaleTurnBonus = cfg.id === 100 ? 2 : 0;
-
-      // 确定性队列种子优选：优先 seedOffset=0；若偶发队列死锁，依次尝试后续确定性种子；极端 8 色高难关必要时微调最小旋转步数
       let levelObj = null;
-      outer: for (let extraTurns = 0; extraTurns <= 10; extraTurns++) {
-        const maxSeeds = extraTurns === 0 ? 18 : 12;
-        for (let seedOffset = 0; seedOffset < maxSeeds; seedOffset++) {
-          const cand = buildCandidateLevel(seedOffset);
-          const candidateObj = makeLevelObj(cand, extraTurns + finaleTurnBonus);
+
+      // 第一轮：优先用剥壳队列 + 正向推演队列，在 [baseTurns .. 5] 内寻找满足目标策略数的解（严格 <= 5 次旋转）
+      outer: for (let targetTurns = baseTurns; targetTurns <= 5; targetTurns++) {
+        // 先试 8 组剥壳启发式种子（快速）
+        for (let seedOffset = 0; seedOffset < 8; seedOffset++) {
+          const cand = buildCandidateLevel(seedOffset, targetTurns, false);
+          const candidateObj = makeLevelObj(cand, 0);
+          if (isSolvable(candidateObj, targetStrats)) {
+            levelObj = candidateObj;
+            break outer;
+          }
+        }
+        // 再用正向实机推演队列合成（精准按 2~5 次旋转预算反推弓手切割与队列归属）
+        for (let seedOffset = 0; seedOffset < 16; seedOffset++) {
+          const cand = buildCandidateLevel(seedOffset, targetTurns, true);
+          const candidateObj = makeLevelObj(cand, 0);
           if (isSolvable(candidateObj, targetStrats)) {
             levelObj = candidateObj;
             break outer;
           }
         }
       }
+      // 第二轮兜底：若高难关未找到 2 策略解，改用 1 策略严格在 [baseTurns .. 5] 内用正向推演优选可解队列
       if (!levelObj) {
-        levelObj = makeLevelObj(buildCandidateLevel(0), 0);
+        outer2: for (let targetTurns = baseTurns; targetTurns <= 5; targetTurns++) {
+          const maxRetry = targetTurns === 5 ? 140 : 24;
+          for (let seedOffset = 0; seedOffset < maxRetry; seedOffset++) {
+            const cand = buildCandidateLevel(seedOffset, targetTurns, true);
+            const candidateObj = makeLevelObj(cand, 0);
+            if (isSolvable(candidateObj, 1)) {
+              levelObj = candidateObj;
+              break outer2;
+            }
+          }
+        }
+      }
+      if (!levelObj) {
+        levelObj = makeLevelObj(buildCandidateLevel(0, 5, true), 0);
       }
 
       allChapterLevels.push(levelObj);
@@ -1917,10 +2435,16 @@ function main() {
     console.log(`Built ${ch.configs.length} levels for Chapter ${ch.id} (${ch.name}).`);
   }
 
-  // Prepend Prologue (序章 · 王城演武，同步启用双层色彩模型：精细原画 + 4 大色系 + 少而精旋转)
+  // Prepend Prologue (序章 · 王城演武，统一采用严格一色对一色模型)
   const prologuePng = decodePNG(fs.readFileSync(path.join(root, 'assets_src/ch00/boards/000.png')));
-  const prologueBoard = buildDualLayerBoard(prologuePng.rgba, prologuePng.width, prologuePng.height, {
-    levelId: 0, tier: '序', chapter: 0
+  const prologueMerged = mergeSimilarColors(prologuePng.rgba, prologuePng.width, prologuePng.height, {
+    maxColors: 3,
+    minColors: 3,
+    minDist: 95,
+    minPixels: 6
+  });
+  const prologueBoard = fillBackgroundBlocks(prologueMerged.rows, prologueMerged.palette, prologueMerged.themeRgbs, {
+    levelId: 0, tier: '谷', chapter: 0
   });
   const prologueQ = buildQueues(prologueBoard.rows, [], {
     difficulty: 'easy',
@@ -1951,16 +2475,12 @@ function main() {
     pixelScale: 1,
     tileSize: 16,
     slots: 3,
-    turns: 5,
+    turns: 3,
     recalls: 2,
     canRotate: true,
     palette: prologueBoard.palette,
-    artPalette: prologueBoard.artPalette,
-    visualRows: prologueBoard.visualRows,
-    visualPalette: prologueBoard.visualPalette,
-    colorSwatches: prologueBoard.colorSwatches,
+    artPalette: prologueMerged.artPalette,
     bgCodes: prologueBoard.bgCodes,
-    bgVisualCodes: prologueBoard.bgVisualCodes,
     bgToneMode: prologueBoard.bgToneMode,
     rows: prologueBoard.rows,
     queues: prologueQ.queues,

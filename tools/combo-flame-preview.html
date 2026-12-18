@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>连击火焰特效对比预览 — 方案 1（小丑牌像素火）vs 方案 2（绘本卡通火舌）</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(180deg, #1b1526 0%, #120e1c 100%);
+      color: #f7efe2;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffe8a3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: #bfb2cc;
+    }
+    .controls {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 224, 140, 0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #d8c7a0;
+      min-width: 72px;
+    }
+    button {
+      border: 1px solid rgba(255, 224, 150, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff6e4;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    button:hover {
+      background: rgba(255, 214, 110, 0.18);
+      border-color: rgba(255, 214, 110, 0.65);
+    }
+    button.active {
+      background: linear-gradient(180deg, #ffcf56, #e58214);
+      color: #2b1305;
+      border-color: #fff0b8;
+      box-shadow: 0 0 12px rgba(255, 168, 42, 0.45);
+    }
+    button.action-btn {
+      background: linear-gradient(180deg, #5fd188, #2b9150);
+      border-color: #b4f5c8;
+      color: #092412;
+    }
+    button.action-btn.on {
+      background: linear-gradient(180deg, #ff7b96, #cc2652);
+      border-color: #ffd0db;
+      color: #fff;
+    }
+    button.warn-btn {
+      background: rgba(120, 175, 255, 0.16);
+      border-color: rgba(145, 200, 255, 0.45);
+      color: #d8eeff;
+    }
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #d5c7e6;
+    }
+    input[type="range"] {
+      width: 140px;
+      accent-color: #ffae34;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 224, 150, 0.24);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-head {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.2);
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffe8a8;
+    }
+    .card-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 210, 90, 0.18);
+      color: #ffde80;
+      font-weight: 700;
+    }
+    .canvas-box {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      background: rgba(0, 0, 0, 0.25);
+    }
+    canvas {
+      width: 360px;
+      height: 300px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+    .card-foot {
+      padding: 12px 16px 14px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #d6cbe0;
+    }
+    .metrics {
+      display: inline-flex;
+      gap: 12px;
+      margin-bottom: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #9be8b8;
+    }
+    .desc-list {
+      margin: 4px 0 0;
+      padding-left: 16px;
+    }
+    .desc-list li {
+      margin: 2px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🔥 连击周身火焰特效对比预览（对标《小丑牌》）</h1>
+      <p class="subtitle">左右同步运行同一套连击状态与真实游戏棋盘底色，方便直接对比质感、轮廓贴合度与性能</p>
+    </header>
+
+    <div class="controls">
+      <div class="ctrl-row">
+        <span class="ctrl-label">连击档位：</span>
+        <button data-combo="5">1阶 · 5× 连击</button>
+        <button data-combo="10">2阶 · 10× 疾风连射</button>
+        <button data-combo="18" class="active">3阶 · 18× 烈焰狂袭</button>
+        <button data-combo="30">4阶 · 30× 星辉暴走</button>
+        <button data-combo="48">5阶 · 48× 破晓无双</button>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-label">实时交互：</span>
+        <button id="btnHit" class="action-btn">🏹 命中 +1（体验喷火弹跳）</button>
+        <button id="btnAuto">⚡ 自动连射飙升：关</button>
+        <button id="btnDrop" class="warn-btn">❄️ 模拟空操作降 1 档</button>
+        <button id="btnBg">🌄 背景：浅色晨露林地</button>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-label">思考降温：</span>
+        <div class="slider-wrap">
+          <input id="idleSlider" type="range" min="0" max="4500" value="0" step="50" />
+          <span id="idleText">0.0s / 4.5s（火势 100%）</span>
+          <button id="btnAutoIdle" style="padding:4px 9px;font-size:11.5px;">▶ 演示慢慢降温降档</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">方案 1 · 小丑牌像素噪声火焰</span>
+          <span class="card-tag">Simplex/FBM 噪声 + 硬色阶</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="cv1" width="720" height="600"></canvas>
+        </div>
+        <div class="card-foot">
+          <div class="metrics" id="m1">渲染耗时: -- ms | 离屏缓冲: 120×72 px</div>
+          <ul class="desc-list">
+            <li>直接移植《小丑牌》<code>flame.fs</code> 思路：滚动 2D 噪声 + 胶囊距离场 + 3 层硬切卡通色阶。</li>
+            <li>离屏低分辨率渲染后近邻放大，带复古像素锯齿感，与像素棋盘高度呼应。</li>
+            <li>可按 30fps 更新离屏火焰 + 60fps 贴图以兼顾低端机流畅度。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">方案 2 · 绘本多层卡通火舌</span>
+          <span class="card-tag">纯 Canvas 2D 三层矢量叠绘</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="cv2" width="720" height="600"></canvas>
+        </div>
+        <div class="card-foot">
+          <div class="metrics" id="m2">渲染耗时: -- ms | 零像素上传</div>
+          <ul class="desc-list">
+            <li>围绕连击胶囊轮廓生成 3 层叠绘水滴/舌状火团（外焰 → 中焰 → 炽白内芯）+ 火星。</li>
+            <li>零 <code>putImageData</code> 开销，微信 iOS/安卓全机型稳定 60fps，边缘圆润贴合绘本胶囊。</li>
+            <li>命中瞬间火舌同步暴涨，静止思考时火势平滑压低，节奏反馈直观。</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const W = 360;
+      const H = 300;
+      const DPR = 2;
+      const IDLE_LIMIT = 4500;
+      const TIER_FLOORS = [0, 3, 8, 15, 25, 40];
+
+      const state = {
+        combo: 18,
+        lastHitAt: performance.now(),
+        tierUpAt: 0,
+        comboIdleMs: 0,
+        dropAt: -9999,
+        dropLabel: '',
+        autoShoot: false,
+        autoIdle: false,
+        darkBg: false,
+        lastAutoShot: 0
+      };
+
+      function clamp(v, lo, hi) {
+        return Math.max(lo, Math.min(hi, v));
+      }
+
+      // 与 game.js 完全一致的 5 阶配置 + 专属小丑牌火焰色板（外焰、中焰、内芯）
+      function getComboTier(combo) {
+        if (combo >= 40) {
+          return {
+            level: 5,
+            title: '破晓无双★',
+            bgTop: '#ffdf6b', bgMid: '#ff5e8e', bgBot: '#7c4dff',
+            border: '#ffffff', numCol: '#fffef2', labelCol: '#fff3b8',
+            stroke: '#36104a', aura: 'rgba(255, 220, 108, 0.56)', barCol: '#fff6a6',
+            sparkColors: ['#ffe866', '#ff6699', '#6ee7ff', '#ffffff'],
+            // 炽白金虹狂焰
+            flameOuter: [196, 36, 138],
+            flameMid: [255, 118, 56],
+            flameCore: [255, 248, 186],
+            flameOuterHex: '#c4248a',
+            flameMidHex: '#ff7638',
+            flameCoreHex: '#fff8ba',
+            flamePower: 1.38,
+            numSize: 30, labelSize: 13
+          };
+        }
+        if (combo >= 25) {
+          return {
+            level: 4,
+            title: '星辉暴走!!!',
+            bgTop: '#d46bff', bgMid: '#ff4f8b', bgBot: '#b81d62',
+            border: '#ffe97d', numCol: '#fff9cf', labelCol: '#ffe68c',
+            stroke: '#3c0b38', aura: 'rgba(212, 107, 255, 0.48)', barCol: '#ffe675',
+            sparkColors: ['#ffe675', '#e49bff', '#6ecbff', '#ffffff'],
+            // 小丑牌爆分同款蓝紫灵焰
+            flameOuter: [98, 42, 224],
+            flameMid: [54, 174, 255],
+            flameCore: [224, 249, 255],
+            flameOuterHex: '#622ae0',
+            flameMidHex: '#36aeff',
+            flameCoreHex: '#e0f9ff',
+            flamePower: 1.18,
+            numSize: 27, labelSize: 12.5
+          };
+        }
+        if (combo >= 15) {
+          return {
+            level: 3,
+            title: '烈焰狂袭!!',
+            bgTop: '#ff7a59', bgMid: '#e82c5b', bgBot: '#a8133a',
+            border: '#ffd873', numCol: '#fff6c2', labelCol: '#ffe49e',
+            stroke: '#450a18', aura: 'rgba(255, 86, 106, 0.42)', barCol: '#ffcf5c',
+            sparkColors: ['#ffcf5c', '#ff6b6b', '#ffb84d', '#ffffff'],
+            // 小丑牌经典橘红烈焰
+            flameOuter: [224, 38, 38],
+            flameMid: [255, 138, 24],
+            flameCore: [255, 244, 168],
+            flameOuterHex: '#e02626',
+            flameMidHex: '#ff8a18',
+            flameCoreHex: '#fff4a8',
+            flamePower: 0.98,
+            numSize: 24.5, labelSize: 12
+          };
+        }
+        if (combo >= 8) {
+          return {
+            level: 2,
+            title: '疾风连射!',
+            bgTop: '#ffd452', bgMid: '#ff8a1f', bgBot: '#d9570b',
+            border: '#ffefb0', numCol: '#fffbe0', labelCol: '#fff0bd',
+            stroke: '#4f1e05', aura: 'rgba(255, 162, 46, 0.34)', barCol: '#fff099',
+            sparkColors: ['#ffe275', '#ff9b30', '#ffffff'],
+            // 初燃金橙火苗
+            flameOuter: [232, 92, 18],
+            flameMid: [255, 178, 44],
+            flameCore: [255, 246, 194],
+            flameOuterHex: '#e85c12',
+            flameMidHex: '#ffb22c',
+            flameCoreHex: '#fff6c2',
+            flamePower: 0.56,
+            numSize: 22, labelSize: 11.5
+          };
+        }
+        if (combo >= 3) {
+          return {
+            level: 1,
+            title: '连击',
+            bgTop: '#ffe98c', bgMid: '#f2a92c', bgBot: '#c97614',
+            border: '#fff5c8', numCol: '#fffef0', labelCol: '#fff4cc',
+            stroke: '#522607', aura: 'rgba(255, 212, 92, 0.24)', barCol: '#fff4b0',
+            sparkColors: ['#ffe87d', '#ffffff'],
+            flamePower: 0,
+            numSize: 19, labelSize: 11
+          };
+        }
+        return null;
+      }
+
+      // ---- 共享绘本绘制工具（对齐 js/storybook-theme.js） ----
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+      function fillRound(ctx, x, y, w, h, r, fill) {
+        ctx.save();
+        roundRectPath(ctx, x, y, w, h, r);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.restore();
+      }
+      function strokeRound(ctx, x, y, w, h, r, stroke, lw) {
+        ctx.save();
+        roundRectPath(ctx, x, y, w, h, r);
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lw;
+        ctx.stroke();
+        ctx.restore();
+      }
+      function drawStyledText(ctx, text, x, y, size, fill, opts = {}) {
+        ctx.save();
+        ctx.font = `bold ${size}px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (opts.shadowColor) {
+          ctx.shadowColor = opts.shadowColor;
+          ctx.shadowOffsetY = opts.shadowDy || 2;
+          ctx.shadowBlur = 0;
+        }
+        if (opts.stroke) {
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = opts.stroke;
+          ctx.lineWidth = opts.strokeWidth || 3;
+          ctx.strokeText(text, x, y);
+        }
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = fill;
+        ctx.fillText(text, x, y);
+        ctx.restore();
+      }
+      function drawFourPointStar(ctx, x, y, r, color, rot) {
+        ctx.save();
+        ctx.translate(x, y);
+        if (rot) ctx.rotate(rot);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const inner = r * 0.34;
+        for (let i = 0; i < 8; i++) {
+          const rad = i % 2 === 0 ? r : inner;
+          const ang = (i * Math.PI) / 4;
+          const px = Math.cos(ang) * rad;
+          const py = Math.sin(ang) * rad;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      function drawMiniCrown(ctx, cx, cy, s) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(s, s);
+        ctx.fillStyle = '#ffd54f';
+        ctx.strokeStyle = '#5e2c05';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-11, 5);
+        ctx.lineTo(-13, -5);
+        ctx.lineTo(-5, 0);
+        ctx.lineTo(0, -8);
+        ctx.lineTo(5, 0);
+        ctx.lineTo(13, -5);
+        ctx.lineTo(11, 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ff4d6d';
+        ctx.beginPath();
+        ctx.arc(0, 1, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 模拟真实游戏战场背景（胡桃木棋盘 + 像素方块，方便检查浅/深背景可读性）
+      function drawMockBattleBackdrop(ctx, dark) {
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        if (dark) {
+          bg.addColorStop(0, '#1e2758');
+          bg.addColorStop(1, '#121736');
+        } else {
+          bg.addColorStop(0, '#5fbbf7');
+          bg.addColorStop(0.55, '#92d878');
+          bg.addColorStop(1, '#5ca842');
+        }
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // 顶部状态栏条
+        fillRound(ctx, 16, 12, 328, 34, 10, dark ? 'rgba(35,38,72,0.9)' : 'rgba(255,250,238,0.92)');
+        strokeRound(ctx, 16, 12, 328, 34, 10, dark ? '#7e86c7' : '#cfa063', 1.5);
+        drawStyledText(ctx, dark ? '第 95 关 · 暗夜王城（深色棋盘）' : '第 11 关 · 晨露林地（浅色棋盘）', W / 2, 29, 11.5, dark ? '#eef0ff' : '#5c3310');
+
+        // 胡桃木四宫格棋盘框（位于连击徽章下方，与真实游戏布局一致）
+        fillRound(ctx, 40, 126, 280, 162, 16, '#9c6630');
+        strokeRound(ctx, 40, 126, 280, 162, 16, '#56310f', 2);
+        fillRound(ctx, 52, 138, 256, 138, 10, '#543519');
+        const colors = dark
+          ? ['#343b6b', '#564385', '#cf3b62', '#3c8eb8', '#e5b14c']
+          : ['#e4d8ba', '#ca2621', '#1d1620', '#fac88e', '#2d7d43'];
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 15; c++) {
+            const x = 58 + c * 16.2;
+            const y = 144 + r * 16;
+            const col = colors[(r * 7 + c * 3) % colors.length];
+            fillRound(ctx, x, y, 14.8, 14.5, 3, col);
+            ctx.fillStyle = 'rgba(255,255,255,0.22)';
+            ctx.fillRect(x + 2, y + 1.5, 10.5, 3);
+          }
+        }
+      }
+
+      // =========================================================================
+      // 方案 1：小丑牌同款离屏像素噪声火焰（2D Value/FBM 噪声 + 胶囊 SDF + 硬切 3 色阶）
+      // =========================================================================
+      const PIX_W = 120;
+      const PIX_H = 72;
+      const fireOff = document.createElement('canvas');
+      fireOff.width = PIX_W;
+      fireOff.height = PIX_H;
+      const fireOffCtx = fireOff.getContext('2d');
+      const fireImg = fireOffCtx.createImageData(PIX_W, PIX_H);
+
+      // 预计算置换表用于超快 2D 平滑噪声（零 GC、纯整数查表）
+      const PERM = new Uint8Array(512);
+      const VALS = new Float32Array(256);
+      {
+        let s = 1337;
+        for (let i = 0; i < 256; i++) {
+          s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+          VALS[i] = s / 4294967296;
+          PERM[i] = i;
+        }
+        for (let i = 255; i > 0; i--) {
+          s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+          const j = s % (i + 1);
+          const tmp = PERM[i]; PERM[i] = PERM[j]; PERM[j] = tmp;
+        }
+        for (let i = 0; i < 256; i++) PERM[i + 256] = PERM[i];
+      }
+
+      function noise2D(x, y) {
+        const xi = Math.floor(x);
+        const yi = Math.floor(y);
+        const xf = x - xi;
+        const yf = y - yi;
+        const u = xf * xf * (3 - 2 * xf);
+        const v = yf * yf * (3 - 2 * yf);
+        const X = xi & 255;
+        const Y = yi & 255;
+        const aa = VALS[PERM[PERM[X] + Y]];
+        const ba = VALS[PERM[PERM[X + 1] + Y]];
+        const ab = VALS[PERM[PERM[X] + Y + 1]];
+        const bb = VALS[PERM[PERM[X + 1] + Y + 1]];
+        const x1 = aa + (ba - aa) * u;
+        const x2 = ab + (bb - ab) * u;
+        return x1 + (x2 - x1) * v;
+      }
+
+      function fbm2(x, y) {
+        return noise2D(x, y) * 0.65 + noise2D(x * 2.15 + 11.3, y * 2.15 - 5.7) * 0.35;
+      }
+
+      function drawScheme1PixelFlame(ctx, cx, cy, pillW, pillH, tier, now, intensity, hitSurge) {
+        if (!tier || tier.flamePower <= 0 || intensity <= 0.04) return;
+        const data = fireImg.data;
+        const t = now * 0.001;
+        // 像素缩放比：1 离屏像素 = 2.4 逻辑 px（呈现小丑牌标志性的复古像素火颗粒）
+        const pixelScale = 2.4;
+        const boxW = PIX_W * pixelScale; // 288
+        const boxH = PIX_H * pixelScale; // 172.8
+        // 胶囊在离屏画布中的相对中心（偏下放置，给上方留足火舌升腾高度）
+        const localCx = PIX_W * 0.5;
+        const localCy = PIX_H * 0.68;
+        const halfPillX = (pillW * 0.5) / pixelScale;
+        const halfPillY = (pillH * 0.5) / pixelScale;
+        const capR = halfPillY;
+        const segHalf = Math.max(0, halfPillX - capR);
+
+        const power = tier.flamePower * intensity * (1 + hitSurge * 0.35);
+        const riseHeight = (10 + 18 * power); // 向上窜起的像素高度
+        const sideReach = (3.5 + 5.5 * power);
+
+        const cOut = tier.flameOuter;
+        const cMid = tier.flameMid;
+        const cCore = tier.flameCore;
+        const speed = 3.6 + tier.level * 0.7;
+
+        for (let py = 0; py < PIX_H; py++) {
+          const dy = py - localCy;
+          // 上方允许更高火舌，下方轻微裹住底缘
+          const upFactor = dy < 0 ? (-dy / riseHeight) : (dy / (halfPillY + 4.5));
+          for (let px = 0; px < PIX_W; px++) {
+            const off = (py * PIX_W + px) * 4;
+            const dx = px - localCx;
+
+            // 胶囊（Rounded Pill）有符号距离场 SDF
+            const qx = Math.max(0, Math.abs(dx) - segHalf);
+            const dist = Math.hypot(qx, dy) - capR;
+
+            // 只在胶囊周身一定范围内算噪声（大幅省算力）
+            if (dist > riseHeight + 4 || dy > halfPillY + 5 || Math.abs(dx) > halfPillX + sideReach + 6) {
+              data[off + 3] = 0;
+              continue;
+            }
+
+            // 向上翻涌的扭曲火焰场（模拟 Balatro flame.fs）
+            const taper = dy < 0 ? (1 - clamp(-dy / (riseHeight + 6), 0, 1) * 0.42) : 1;
+            const nx = (dx / (6.8 * taper)) + Math.sin(t * 2.2 + py * 0.12) * 0.25;
+            const ny = (py / 6.2) + t * speed;
+            const n = fbm2(nx + 40, ny + 40);
+
+            // 越往上方火焰向中心微微收束形成尖舌
+            const radialMask = dy < 0
+              ? (Math.max(0, Math.abs(dx) - (halfPillX - 1) * taper) / Math.max(1, sideReach))
+              : (dist / Math.max(1, sideReach * 0.85));
+
+            let heat;
+            if (dist <= 0) {
+              heat = 1.1; // 胶囊内部保持高温，确保边缘无缝衔接
+            } else if (dy < 0) {
+              // 顶部及斜上方主火焰舌
+              heat = (1.0 - upFactor * 0.86) - radialMask * 0.58 + (n - 0.36) * 1.15;
+            } else {
+              // 底部与两侧包裹火边
+              heat = (1.0 - dist / (3.8 + power * 2.8)) + (n - 0.42) * 0.72;
+            }
+
+            // 3 阶硬切卡通色带（小丑牌灵魂！）
+            if (heat > 0.74) {
+              data[off] = cCore[0]; data[off + 1] = cCore[1]; data[off + 2] = cCore[2]; data[off + 3] = 255;
+            } else if (heat > 0.48) {
+              data[off] = cMid[0]; data[off + 1] = cMid[1]; data[off + 2] = cMid[2]; data[off + 3] = 248;
+            } else if (heat > 0.26) {
+              data[off] = cOut[0]; data[off + 1] = cOut[1]; data[off + 2] = cOut[2]; data[off + 3] = 232;
+            } else {
+              data[off + 3] = 0;
+            }
+          }
+        }
+
+        fireOffCtx.putImageData(fireImg, 0, 0);
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(fireOff, cx - localCx * pixelScale, cy - localCy * pixelScale, boxW, boxH);
+
+        // 额外零星像素火星（小方块上升）
+        const emberCount = 5 + tier.level * 3;
+        for (let i = 0; i < emberCount; i++) {
+          const p = ((t * (0.9 + (i % 4) * 0.22)) + i * 0.19) % 1;
+          const ex = cx + Math.sin(i * 2.3 + p * 5.2) * (pillW * 0.52);
+          const ey = cy - pillH * 0.2 - p * (36 + tier.level * 12) * intensity;
+          const sz = p < 0.7 ? 3 : 2;
+          ctx.globalAlpha = (1 - p) * intensity;
+          ctx.fillStyle = i % 2 === 0 ? tier.flameCoreHex : tier.flameMidHex;
+          ctx.fillRect(Math.round(ex), Math.round(ey), sz, sz);
+        }
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // 方案 2：纯 Canvas 2D 多层色阶卡通火舌（零 putImageData，紧裹胶囊周身）
+      // =========================================================================
+      const TONGUE_SEEDS = Array.from({ length: 34 }, (_, i) => ({
+        u: (i / 34) * 2 - 1, // -1 .. +1 沿胶囊横向均匀分布
+        phase: (i * 0.371) % 1,
+        speed: 0.95 + ((i * 19) % 10) * 0.08,
+        wobble: 3.5 + ((i * 13) % 7) * 0.9,
+        sizeMul: 0.78 + ((i * 29) % 10) * 0.055,
+        sideBias: i % 5 === 0 // 少量分布在底部/两侧包边
+      }));
+
+      function drawFlameTongue(ctx, x, y, rx, ry, lean) {
+        // 卡通水滴火舌（圆底尖顶 + 轻微随风摆动）
+        ctx.beginPath();
+        ctx.moveTo(x + lean, y - ry * 1.45);
+        ctx.bezierCurveTo(
+          x + rx * 1.15, y - ry * 0.45,
+          x + rx * 1.05, y + ry * 0.72,
+          x, y + ry * 0.85
+        );
+        ctx.bezierCurveTo(
+          x - rx * 1.05, y + ry * 0.72,
+          x - rx * 1.15, y - ry * 0.45,
+          x + lean, y - ry * 1.45
+        );
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawScheme2CartoonFlame(ctx, cx, cy, pillW, pillH, tier, now, intensity, hitSurge) {
+        if (!tier || tier.flamePower <= 0 || intensity <= 0.04) return;
+        const t = now * 0.001;
+        const power = tier.flamePower * intensity * (1 + hitSurge * 0.36);
+        const halfW = pillW * 0.5;
+        const halfH = pillH * 0.5;
+        const count = Math.min(TONGUE_SEEDS.length, Math.round(14 + tier.level * 5));
+
+        // 预先算出每个火舌当前帧的位置与尺寸，再按 外焰 → 中焰 → 炽白内芯 三遍叠绘（零色带混脏，呈硬切小丑牌质感！）
+        const flames = [];
+        for (let i = 0; i < count; i++) {
+          const sd = TONGUE_SEEDS[i];
+          const p = (t * sd.speed * (0.9 + tier.level * 0.12) + sd.phase) % 1;
+          const lifeShape = Math.sin(p * Math.PI); // 0 -> 1 -> 0
+          const edgeTaper = 1 - Math.abs(sd.u) * 0.25;
+          const baseX = cx + sd.u * (halfW - 4);
+          const sway = Math.sin(t * 5.2 + i * 1.7 + p * 4) * sd.wobble * (0.4 + p * 0.9);
+          const rise = (18 + 26 * power) * edgeTaper * sd.sizeMul;
+          const baseY = sd.sideBias ? (cy + halfH * 0.55) : (cy - halfH * 0.15);
+          const fx = baseX + sway * 0.65;
+          const fy = baseY - p * rise;
+          const rx = (6.5 + 4.8 * power) * sd.sizeMul * (1 - p * 0.58) * (0.65 + 0.35 * lifeShape);
+          const ry = (8.5 + 8.5 * power) * sd.sizeMul * (1 - p * 0.42) * (0.7 + 0.3 * lifeShape);
+          const lean = sway * 0.7;
+          flames.push({ fx, fy, rx, ry, lean, p });
+        }
+
+        ctx.save();
+        // 底层：紧裹胶囊周身的脉动外焰底座光带
+        const pulse = 1 + Math.sin(t * 11) * 0.04;
+        fillRound(
+          ctx,
+          cx - (halfW + 4.5 * power) * pulse,
+          cy - (halfH + 4.5 * power) * pulse,
+          (pillW + 9 * power) * pulse,
+          (pillH + 9 * power) * pulse,
+          halfH + 6,
+          tier.flameOuterHex
+        );
+
+        // Pass 1：外焰层（深红 / 蓝紫 / 玫紫）
+        ctx.fillStyle = tier.flameOuterHex;
+        for (let i = 0; i < flames.length; i++) {
+          const f = flames[i];
+          drawFlameTongue(ctx, f.fx, f.fy, f.rx * 1.18, f.ry * 1.16, f.lean);
+        }
+
+        // Pass 2：中焰层（炽橙 / 电光蓝）
+        ctx.fillStyle = tier.flameMidHex;
+        fillRound(
+          ctx,
+          cx - (halfW + 2.2 * power),
+          cy - (halfH + 2.2 * power),
+          pillW + 4.4 * power,
+          pillH + 4.4 * power,
+          halfH + 3,
+          tier.flameMidHex
+        );
+        for (let i = 0; i < flames.length; i++) {
+          const f = flames[i];
+          if (f.p > 0.84) continue;
+          drawFlameTongue(ctx, f.fx, f.fy + f.ry * 0.18, f.rx * 0.78, f.ry * 0.8, f.lean * 0.7);
+        }
+
+        // Pass 3：内芯层（炽白亮黄）
+        ctx.fillStyle = tier.flameCoreHex;
+        for (let i = 0; i < flames.length; i++) {
+          const f = flames[i];
+          if (f.p > 0.56) continue;
+          drawFlameTongue(ctx, f.fx, f.fy + f.ry * 0.36, f.rx * 0.45, f.ry * 0.46, f.lean * 0.35);
+        }
+
+        // 上升星火微粒
+        const sparkCount = 5 + tier.level * 2;
+        for (let i = 0; i < sparkCount; i++) {
+          const p = ((t * (0.85 + (i % 3) * 0.25)) + i * 0.21) % 1;
+          const sx = cx + Math.sin(i * 2.9 + p * 4.5) * (halfW + 8);
+          const sy = cy - halfH * 0.3 - p * (38 + tier.level * 13) * intensity;
+          const sr = (2.4 + tier.level * 0.45) * Math.sin(p * Math.PI);
+          if (sr > 0.5) {
+            ctx.globalAlpha = (1 - p) * intensity;
+            drawFourPointStar(ctx, sx, sy, sr, i % 2 === 0 ? tier.flameCoreHex : tier.flameMidHex, p * 3);
+          }
+        }
+        ctx.restore();
+      }
+
+      // ---- 共享连击徽章本体（与 game.js 完全一致） ----
+      function drawComboScene(ctx, now, flameDrawer) {
+        drawMockBattleBackdrop(ctx, state.darkBg);
+        const tier = getComboTier(state.combo);
+        if (!tier) return;
+
+        const hitElapsed = Math.max(0, now - state.lastHitAt);
+        const dropElapsed = Math.max(0, now - state.dropAt);
+        const remainRatio = clamp(1 - state.comboIdleMs / IDLE_LIMIT, 0, 1);
+        // 思考时间越长，火焰越柔和压低（最低保留 30%，一旦命中立刻飙回 100%+）
+        const flameIntensity = 0.3 + 0.7 * remainRatio;
+        const hitSurge = hitElapsed < 220 ? Math.pow(1 - hitElapsed / 220, 2) : 0;
+
+        // 命中弹性缩放
+        const peak = 1.24 + tier.level * 0.055;
+        let popScale = 1;
+        if (hitElapsed < 42) {
+          popScale = 1 + (peak - 1) * (hitElapsed / 42);
+        } else if (hitElapsed < 175) {
+          const k = (hitElapsed - 42) / 133;
+          popScale = 1 + (peak - 1) * Math.pow(1 - k, 2.2) - Math.sin(k * Math.PI) * 0.04;
+        } else if (tier.level >= 4) {
+          popScale = 1 + Math.sin(now / 95) * 0.03;
+        }
+        let dropDy = 0;
+        if (dropElapsed < 320) {
+          const dp = dropElapsed / 320;
+          dropDy = Math.sin(dp * Math.PI) * 6;
+          popScale *= (1 - Math.sin(dp * Math.PI) * 0.08);
+        }
+
+        const tiltDir = state.combo % 2 === 0 ? 1 : -1;
+        const tiltDecay = hitElapsed < 180 ? Math.pow(1 - hitElapsed / 180, 2) : 0;
+        const tilt = tiltDir * (0.025 + tier.level * 0.012) * tiltDecay;
+
+        const cx = W / 2;
+        const cy = 112 + dropDy;
+        const numStr = `${state.combo}`;
+        const pillW = Math.min(220, 88 + numStr.length * 14 + tier.title.length * 10 + tier.level * 4);
+        const pillH = 30 + tier.level * 2.2;
+        const halfW = pillW / 2;
+        const halfH = pillH / 2;
+        const radius = halfH;
+
+        // 1. 先绘制周身火焰特效（在徽章外圈与上方燃烧）
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(tilt * 0.5);
+        ctx.scale(popScale, popScale);
+        flameDrawer(ctx, 0, 0, pillW, pillH, tier, now, flameIntensity, hitSurge);
+        ctx.restore();
+
+        // 2. 再绘制连击徽章本体
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(tilt);
+        ctx.scale(popScale, popScale);
+
+        fillRound(ctx, -halfW, -halfH + 3.5, pillW, pillH, radius, 'rgba(34, 14, 10, 0.48)');
+        const g = ctx.createLinearGradient(-halfW, -halfH, tier.level >= 5 ? halfW : -halfW, halfH);
+        g.addColorStop(0, tier.bgTop);
+        g.addColorStop(0.52, tier.bgMid);
+        g.addColorStop(1, tier.bgBot);
+        fillRound(ctx, -halfW, -halfH, pillW, pillH, radius, g);
+        fillRound(ctx, -halfW + 5, -halfH + 2.5, pillW - 10, pillH * 0.36, radius * 0.7, 'rgba(255, 255, 255, 0.32)');
+
+        if (tier.level >= 3) {
+          const sweepP = (now % 950) / 950;
+          const sx = -halfW - 22 + sweepP * (pillW + 44);
+          ctx.save();
+          roundRectPath(ctx, -halfW, -halfH, pillW, pillH, radius);
+          ctx.clip();
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+          ctx.beginPath();
+          ctx.moveTo(sx, -halfH);
+          ctx.lineTo(sx + 16, -halfH);
+          ctx.lineTo(sx + 4, halfH);
+          ctx.lineTo(sx - 12, halfH);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (hitElapsed < 85) {
+          fillRound(ctx, -halfW, -halfH, pillW, pillH, radius, `rgba(255, 255, 240, ${(1 - hitElapsed / 85) * 0.42})`);
+        } else if (dropElapsed < 220) {
+          fillRound(ctx, -halfW, -halfH, pillW, pillH, radius, `rgba(170, 214, 255, ${(1 - dropElapsed / 220) * 0.35})`);
+        }
+
+        strokeRound(ctx, -halfW, -halfH, pillW, pillH, radius, tier.stroke, 3.2);
+        strokeRound(ctx, -halfW + 1, -halfH + 1, pillW - 2, pillH - 2, radius - 1, tier.border, tier.level >= 3 ? 2 : 1.5);
+
+        // 底部续航能量条
+        const barW = pillW - 24;
+        const barY = halfH - 5.2;
+        fillRound(ctx, -barW / 2, barY, barW, 2.8, 1.4, 'rgba(28, 10, 8, 0.45)');
+        if (remainRatio > 0.02) {
+          const lowWarn = remainRatio < 0.25 && Math.sin(now / 85) > 0;
+          fillRound(ctx, -barW / 2, barY, barW * remainRatio, 2.8, 1.4, lowWarn ? '#ff7d7d' : tier.barCol);
+        }
+
+        if (tier.level >= 5) {
+          drawMiniCrown(ctx, 0, -halfH - 5, 0.78);
+        }
+
+        const numBlockW = numStr.length * (tier.numSize * 0.62) + 12;
+        const labelBlockW = tier.title.length * (tier.labelSize * 0.96);
+        const totalTextW = numBlockW + labelBlockW;
+        const numX = -totalTextW / 2 + numBlockW / 2;
+        const labelX = -totalTextW / 2 + numBlockW + labelBlockW / 2 + 2;
+        drawStyledText(ctx, `${numStr}×`, numX, -1, tier.numSize, tier.numCol, {
+          stroke: tier.stroke, strokeWidth: 4.4, shadowColor: 'rgba(32, 10, 4, 0.5)', shadowDy: 2
+        });
+        drawStyledText(ctx, tier.title, labelX, -0.5, tier.labelSize, tier.labelCol, {
+          stroke: tier.stroke, strokeWidth: 3.2
+        });
+        ctx.restore();
+
+        // 降档浮字提示
+        if (dropElapsed < 900 && state.dropLabel) {
+          const dp = dropElapsed / 900;
+          ctx.save();
+          ctx.globalAlpha = dp < 0.65 ? 0.95 : Math.max(0, (1 - dp) / 0.35);
+          drawStyledText(ctx, state.dropLabel, cx, cy + halfH + 14 + dp * 8, 10.5, '#d6ecff', {
+            stroke: '#24304a', strokeWidth: 2.6
+          });
+          ctx.restore();
+        }
+      }
+
+      // ---- 主循环与交互绑定 ----
+      const ctx1 = document.getElementById('cv1').getContext('2d');
+      const ctx2 = document.getElementById('cv2').getContext('2d');
+      const m1 = document.getElementById('m1');
+      const m2 = document.getElementById('m2');
+      const idleSlider = document.getElementById('idleSlider');
+      const idleText = document.getElementById('idleText');
+      const tierBtns = [...document.querySelectorAll('button[data-combo]')];
+
+      function syncTierButtons() {
+        const cur = getComboTier(state.combo);
+        const lvl = cur ? cur.level : 0;
+        tierBtns.forEach((b) => {
+          const t = getComboTier(Number(b.dataset.combo));
+          b.classList.toggle('active', Boolean(t && t.level === lvl));
+        });
+      }
+
+      function syncIdleUI() {
+        idleSlider.value = Math.round(state.comboIdleMs);
+        const pct = Math.round((0.3 + 0.7 * clamp(1 - state.comboIdleMs / IDLE_LIMIT, 0, 1)) * 100);
+        idleText.textContent = `${(state.comboIdleMs / 1000).toFixed(1)}s / 4.5s（火势 ${pct}%）`;
+      }
+
+      function triggerHit(now = performance.now()) {
+        state.combo = state.combo < 3 ? 3 : state.combo + 1;
+        state.lastHitAt = now;
+        state.comboIdleMs = 0;
+        syncTierButtons();
+        syncIdleUI();
+      }
+
+      function triggerDrop(label, now = performance.now()) {
+        const cur = getComboTier(state.combo);
+        const lvl = cur ? cur.level : 0;
+        const nextLvl = Math.max(1, lvl - 1);
+        state.combo = TIER_FLOORS[nextLvl];
+        state.comboIdleMs = 0;
+        state.dropAt = now;
+        state.dropLabel = label;
+        syncTierButtons();
+        syncIdleUI();
+      }
+
+      tierBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.combo = Number(btn.dataset.combo);
+          state.lastHitAt = performance.now();
+          state.comboIdleMs = 0;
+          syncTierButtons();
+          syncIdleUI();
+        });
+      });
+
+      document.getElementById('btnHit').addEventListener('click', () => triggerHit());
+
+      const btnAuto = document.getElementById('btnAuto');
+      btnAuto.addEventListener('click', () => {
+        state.autoShoot = !state.autoShoot;
+        if (state.autoShoot) {
+          state.autoIdle = false;
+          document.getElementById('btnAutoIdle').classList.remove('active');
+          if (state.combo >= 48) state.combo = 3;
+        }
+        btnAuto.classList.toggle('on', state.autoShoot);
+        btnAuto.textContent = state.autoShoot ? '⚡ 自动连射飙升：开' : '⚡ 自动连射飙升：关';
+      });
+
+      document.getElementById('btnDrop').addEventListener('click', () => triggerDrop('未命中 · 降档'));
+
+      const btnBg = document.getElementById('btnBg');
+      btnBg.addEventListener('click', () => {
+        state.darkBg = !state.darkBg;
+        btnBg.textContent = state.darkBg ? '🌙 背景：深色暗夜王城' : '🌄 背景：浅色晨露林地';
+      });
+
+      idleSlider.addEventListener('input', () => {
+        state.autoIdle = false;
+        document.getElementById('btnAutoIdle').classList.remove('active');
+        state.comboIdleMs = Number(idleSlider.value);
+        syncIdleUI();
+      });
+
+      const btnAutoIdle = document.getElementById('btnAutoIdle');
+      btnAutoIdle.addEventListener('click', () => {
+        state.autoIdle = !state.autoIdle;
+        if (state.autoIdle) {
+          state.autoShoot = false;
+          btnAuto.classList.remove('on');
+          btnAuto.textContent = '⚡ 自动连射飙升：关';
+        }
+        btnAutoIdle.classList.toggle('active', state.autoIdle);
+      });
+
+      let prevNow = performance.now();
+      let avg1 = 0, avg2 = 0, frameCount = 0;
+
+      function loop(now) {
+        const dt = Math.min(60, now - prevNow);
+        prevNow = now;
+
+        if (state.autoShoot && now - state.lastAutoShot >= 210) {
+          state.lastAutoShot = now;
+          if (state.combo >= 54) state.combo = 3;
+          triggerHit(now);
+        }
+        if (state.autoIdle) {
+          state.comboIdleMs += dt;
+          if (state.comboIdleMs >= IDLE_LIMIT) {
+            triggerDrop('降温 · 降档', now);
+          } else {
+            syncIdleUI();
+          }
+        }
+
+        const t0 = performance.now();
+        ctx1.setTransform(DPR, 0, 0, DPR, 0, 0);
+        drawComboScene(ctx1, now, drawScheme1PixelFlame);
+        const t1 = performance.now();
+        ctx2.setTransform(DPR, 0, 0, DPR, 0, 0);
+        drawComboScene(ctx2, now, drawScheme2CartoonFlame);
+        const t2 = performance.now();
+
+        avg1 = avg1 * 0.9 + (t1 - t0) * 0.1;
+        avg2 = avg2 * 0.9 + (t2 - t1) * 0.1;
+        if (++frameCount % 15 === 0) {
+          m1.textContent = `渲染耗时: ${avg1.toFixed(2)} ms | 离屏像素缓冲: ${PIX_W}×${PIX_H}`;
+          m2.textContent = `渲染耗时: ${avg2.toFixed(2)} ms | 纯 Canvas 2D 矢量三层`;
+        }
+
+        requestAnimationFrame(loop);
+      }
+
+      syncTierButtons();
+      syncIdleUI();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
